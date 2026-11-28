@@ -9,9 +9,9 @@
 ;; Aspecto común de las webs de Álgebra Lineal (2026-11-27; reglas en
 ;; ../coordinacion/coordinacion-entre-repositorios.md): toda página sale con la hoja única
 ;; (sin el estilo por defecto de Org) y con la barra de enlaces justo detrás del título.
-;; Las páginas de los vídeos llevan la barra por decisión de Marcos (2026-11-28), aunque la
-;; regla general la reserva a las portadas: así se vuelve de ellas a la portada y a las otras
-;; webs. Si la barra cambia, cambiarla aquí, en index.org y en los html ya publicados.
+;; Las páginas de los vídeos llevan la barra, como manda la regla común (portadas y páginas
+;; que se enlazan desde la portada). Si la barra cambia, cambiarla aquí, en index.org y en los
+;; html ya publicados.
 ;; La portada (index.org) trae su propia barra y también se exporta así:
 ;;   emacs --batch -l lib/exporta.el --visit=index.org -f org-html-export-to-html
 
@@ -25,7 +25,12 @@
 (require 'ox-html)
 (setq org-html-head-include-default-style nil
       org-html-head
-      "<link rel=\"stylesheet\" href=\"https://mbujosab.github.io/css/algebra-lineal.css\">")
+      (concat
+       "<link rel=\"stylesheet\" href=\"https://mbujosab.github.io/css/algebra-lineal.css\">\n"
+       ;; Macros del paquete nacal para MathJax (\\Vect, \\Mat, \\eleM...): las fórmulas del texto
+       ;; se componen como en el PDF. Debe cargarse antes que MathJax; org-html-head va antes.
+       ;; Si un comando sale en rojo, pedir que lo añadan (../coordinacion/para-nacaltex/).
+       "<script src=\"https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js\"></script>"))
 
 (defconst vm2-barra-comun
   "<nav class=\"blocknav\" aria-label=\"Webs de Álgebra Lineal\">

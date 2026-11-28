@@ -99,12 +99,19 @@ selector, "componente a componente", etc.).
     a mano): `emacs --batch -l lib/exporta.el --visit=FICHERO.org -f org-html-export-to-html`, con `index.org` o con el
     org del vídeo. `lib/exporta.el` carga htmlize, no evalúa bloques, pone la hoja común en vez del estilo de Org e
     inserta la barra tras el título (salvo que el documento ya la traiga, como `index.org`).
-  - **La barra va también en las páginas de los vídeos** (decisión de Marcos, 2026-11-28, comunicada a NAcAL): la regla
-    general la reserva a las portadas, pero aquí sirve para volver a la portada y saltar a las otras webs. Cuando la
+  - **La barra va también en las páginas de los vídeos** (regla común desde el 2026-11-28: portadas y páginas que se
+    enlazan desde la portada; quedan fuera las páginas sueltas a las que se llega desde otro documento). Cuando la
     barra cambie (aviso de otra sesión), cambiarla en tres sitios: `index.org`, `lib/exporta.el` y, con un script de
     sustitución, los html de los vídeos ya publicados (sin reexportarlos, para no mover sus anclas). Los enlaces al
     paquete de LaTeX van a su web (`https://mbujosab.github.io/nacal-latex-package/`); al repositorio, solo si el
     destino es el código y el texto lo dice.
+  - **Macros de `nacal` en las fórmulas del texto** (2026-11-28): las páginas cargan
+    `https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js` antes de MathJax (lo pone `lib/exporta.el`), que
+    define `\Vect`, `\Mat`, `\eleM`, `\R[n]`... como el paquete; no definir macros por nuestra cuenta. Un comando que no
+    esté en su lista sale en rojo: pedir que lo añadan en `../coordinacion/para-nacaltex/`. Fuera de una fórmula
+    (`$...$`), una macro sale tal cual: en los encabezados, escribirla entre dólares. Comprobación tras exportar:
+    `google-chrome --headless=new --virtual-time-budget=15000 --dump-dom file://.../PAGINA.html | grep -c '<mjx-merror'`
+    debe dar 0.
 - Comprobar visualmente: extraer fotogramas con ffmpeg (bloque
   `fotogramas`, en especial alrededor de cada unión) y mirarlos.
 - **Antes de enseñar un vídeo a Marcos, y tras cada retoque de la narración, repasar
@@ -910,3 +917,10 @@ Se van poniendo en orden desde V02 (V02-V13 es/en hechas el 2026-11-24; V13 espe
   mano de 4.2.1 nuevo. Lección 5: la 5.1 acaba en la 5.1.4 (la antigua 5.1.5 no existe); la inversa de una triangular es la Sección
   5.A y el «espejo» la 5.B; Lema 5.2.1 y Proposición 5.2.2 nuevos, propiedades del rango 5.2.3 a 5.2.8. Vocabulario del libro:
   «secuencia» (no «sucesión») de transformaciones, «matriz intercambio», «forma pre-escalonada de A», «componente» en femenino.
+  **Lección 6 revisada y publicada el 2026-11-28** (`encargo-libro-publicado-leccion-6-desde-el-libro.md`; lecciones 1 a 6 ya
+  auditadas, la siguiente es la 7): secciones y anclas sin cambios en todo el libro; cambian números de resultados y de página a
+  partir de la Lección 5. Lección 5: Proposición 5.1.10 nueva (la inversa de una matriz permutación es su transpuesta), los
+  resultados 5.1.10-5.1.14 pasan a 5.1.11-5.1.15 y la caracterización de las invertibles es el Corolario 5.1.13. Lección 6:
+  Proposición 6.2.3 nueva (f lineal ⇒ f(0) = 0), Proposición 6.3.1 nueva (caracterización de los subespacios), el teorema de la
+  intersección es el 6.3.2 y siguen 6.3.3-6.3.7; la definición formal de ℝⁿ está en 6.A.6 (un vector es una función con dominio
+  {1, …, n}). Resumen de la Lección 6 en el capítulo de resúmenes.
