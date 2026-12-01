@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+<!-- 2026-12-01 mar 13:43 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lección 1 del curso - Vídeo 15: el escalar a la derecha</title>
+<meta name="author" content="Marcos Bujosa" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="https://mbujosab.github.io/css/algebra-lineal.css">
+<script src="https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Lección 1 del curso - Vídeo 15: el escalar a la derecha</h1>
+<nav class="blocknav" aria-label="Webs de Álgebra Lineal">
+  <div class="container">
+    <a href="https://mbujosab.github.io/CursoDeAlgebraLineal/">Libro</a>
+    <a href="https://mbujosab.github.io/MatematicasII/">Material de clase</a>
+    <a href="https://mbujosab.github.io/nacal-Jupyter-Notebooks/">Notebooks</a>
+    <a href="https://mbujosab.github.io/VideosMates2/" aria-current="page">Vídeos</a>
+    <a href="https://mbujosab.github.io/nacallib/">NAcAL</a>
+    <a href="https://mbujosab.github.io/nacal-latex-package/">Paquete de LaTeX</a>
+    <a href="https://mbujosab.github.io/">Marcos Bujosa</a>
+  </div>
+</nav>
+<div id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org8e52bab">1. El escalar a la derecha - V15</a>
+<ul>
+<li><a href="#org9d5e585">1.1. Guion (escenas)</a></li>
+<li><a href="#org3555439">1.2. Ensamblado de los ficheros de python (uno por idioma)</a></li>
+<li><a href="#org2920eda">1.3. Clases de las escenas</a></li>
+<li><a href="#org958a70c">1.4. Título del vídeo</a></li>
+<li><a href="#org2f64844">1.5. Utilidades del vídeo</a></li>
+<li><a href="#org0874a4b">1.6. Código de cada escena</a>
+<ul>
+<li><a href="#org518f5ad">1.6.1. Portada (escena 0)</a></li>
+<li><a href="#org6280faa">1.6.2. Escena 1 - Arranque; el problema</a></li>
+<li><a href="#org290a5e1">1.6.3. Escena 2 - El convenio</a></li>
+<li><a href="#orgdd0d22e">1.6.4. Escena 3 - Demostración</a></li>
+<li><a href="#org083b47c">1.6.5. Escena 4 - Lo mismo con matrices</a></li>
+<li><a href="#org4a37d4f">1.6.6. Escena 5 - Resumen</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgb1d5d30">2. Trozos comunes de código</a></li>
+<li><a href="#orgf4d2858">3. Rodando: 1,2,3&hellip; ¡acción!</a>
+<ul>
+<li><a href="#org7096ce4">3.1. Generamos un fichero <code>mpeg</code> por cada escena</a></li>
+<li><a href="#orgdf8412f">3.2. Montaje: concatenar las escenas, música de entrada y salida, subtítulos</a></li>
+<li><a href="#orge9b11ac">3.3. Comprobar las uniones y los subtítulos</a></li>
+<li><a href="#org8848d0b">3.4. Extraer el guion (la narración) para revisarlo</a></li>
+<li><a href="#org404993d">3.5. Tangle desde la terminal (sin abrir Emacs)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8e52bab" class="outline-2">
+<h2 id="org8e52bab"><span class="section-number-2">1.</span> El escalar a la derecha - V15</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Cubre las Secciones 1.4.4 (extensión de la notación vectorial y reglas de reescritura) y 1.6 (lo mismo
+para matrices) del libro, tras la revisión del 2026-11-10. Vídeo corto, propuesto el 2026-11-11 para no
+alargar V14; pendiente de que Marcos apruebe la partición.
+</p>
+
+<p>
+La regla se deduce del convenio y de las definiciones, así que se <b>demuestra</b> (criterio del libro desde
+el 2026-11-14, recuadro de la Sección 1.4.5; «comprobar» queda para un caso concreto). El borrador la
+cuenta con una cadena breve con rótulos, sin panel, sin contadores y sin tarjeta de pausa: son tres
+pasos y el vídeo es corto (decidido el 2026-11-15, con el visto bueno de Marcos).
+</p>
+
+<p>
+<b>Preparación para la auditoría (2026-11-19).</b> Clase del vídeo completo añadida. Retoques de la fase A: «Ni el escalar
+ni el vector cambian de sitio» (antes «no cambian de orden»: «orden» es ambiguo en la serie); «Para que vuelva a bastar con
+desplazar los paréntesis, adoptamos un convenio» (antes «esa regla», sin antecedente tras el cambio de escena); la
+demostración dice qué demuestra al empezar; el paso de los números nombra la conmutativa (también en el rótulo); la regla de
+la transposición dice de dónde se deduce; «&#x2026;porque muestran la regla que se aplica» (sin interrogativo indirecto); el
+final anuncia la lección 2 («En el próximo empieza la segunda, con el producto punto»); respiro tras el arranque. Siete
+tomas nuevas de Tristan (la de «intercambiarlos» es la tercera tirada, injertada: era la única que cerraba). Azure 480p
+español rehecho (2:54). Copia anterior en <code>tmp/L01-V15-EscalarALaDerecha.antes_preparar.org</code>.
+</p>
+
+<p>
+<b>Auditoría externa aplicada (2026-11-19, <code>tmp/auditoria_V14_V15.md</code>).</b> Aplicado: A1 («Ningún símbolo cambia de sitio:
+solo se mueven los paréntesis», con el selector en verde y el escalar en amarillo también arriba); A2 (pasos 2 y 3 de la
+cadena enteros en su verbo, los dos números señalados); A3 («Se demuestra del mismo modo»); A4 (rótulo «intercambian sus
+posiciones»; «notación asociativa» fuera del rótulo); A5 («La igualdad es cierta, pero ya no basta con desplazar los
+paréntesis»); B1 (frase nueva al final de la escena 1, «Cuando basta con desplazar los paréntesis, podemos escribir sin
+ellos», con λ b|i en pantalla); B2 (el selector y el escalar se cruzan con el viaje de ida y vuelta); B3 (lo que se va a
+demostrar, atenuado abajo desde el principio de la escena 3); B4 (rótulos a 32-34 pt); B5 (respiros); B6 (la regla de la
+transposición con su deducción en pantalla, los pasos intermedios atenuados hasta «Se deduce»); B7 (viaje de los
+paréntesis en el resumen, en «por la derecha» y «por la izquierda»); B8 («En este curso»; la clase de la escena 3 pasa a
+<code>L01_V15_E03_Demostracion</code>). No aplicado: el ejemplo numérico antes del problema (B1, opcional) y la tercera línea del
+resumen (A5 mínima: con la frase de la escena 1 basta). Cinco tomas nuevas y dos marcas injertadas. Azure 480p español:
+3:08. Copia anterior en <code>tmp/L01-V15-EscalarALaDerecha.antes_auditoria.org</code>.
+</p>
+
+<p>
+<b>Escucha de Marcos (2026-11-20).</b> Escena 2: «El vector por dos es lo mismo que dos por el vector», sin «En este
+ejemplo» (el convenio vale siempre); toma nueva, tirada 1 (el recorte de la anterior se notaba).
+Escena 1: la frase del selector a la derecha empieza diciendo qué se hace, «Seleccionemos una componente del producto de
+un escalar por un vector. Con el selector a la derecha, la definición&#x2026;» (Marcos: faltaba el contexto; antes «Cuando el
+selector actúa por la derecha de un vector, &#x2026;»). Toma nueva, tirada 3 (25444867). Sin punto en 2(1, 2, 3) (decidido: el
+libro y la serie yuxtaponen; el punto solo entre dos números).
+Escena 3, segundo paso (2026-11-21): primero baja «( b )» y en «deja fuera al escalar» el escalar y el selector
+bajan intercambiando sus posiciones (como en V14). Ejemplo de la escena 2 con (1, 1, 1) y (2, 2, 2).
+Escena 3: lo que se demuestra sigue abajo y atenuado hasta reunir los extremos (Marcos probó el pleno color y prefiere
+esto: a pleno color, el paralelismo pediría ponerlo arriba); al completarse, recuadro amarillo. Paréntesis pequeños (<code>\eleVLpE</code>, antes <code>\eleVLPE</code>) en las escenas 1 y 3.
+Escena 2: «Para que también baste con desplazar los paréntesis cuando el selector actúa por la izquierda, adoptamos un
+convenio&#x2026;» (Marcos: faltaba decir en qué caso; antes «Para que vuelva a bastar&#x2026;»). Toma nueva, tirada 1 (2024edfe).
+</p>
+
+<p>
+<b>Segunda auditoría externa (2026-11-21, <code>tmp/auditoria_V13_V14_V15_2.md</code>), aplicada por indicación de Marcos.</b> Escena 1
+(A3): la regla aparece en dos tiempos, el lado izquierdo con «Seleccionemos una componente&#x2026;» y el derecho en «la
+definición de producto por un escalar» (marca injertada). Escena 2 (B1, B2): la regla del problema queda a la vista,
+atenuada, hasta que aparece el convenio en su sitio; el ejemplo aparece en tres tiempos (marca injertada) y hay un respiro
+detrás. Escena 3: la cadena y los rótulos, 0,6 a la izquierda (A1: el tercero tocaba la firma); en el segundo paso «( b )»
+baja atenuado y sin el igual (A2, como en V14: <code>nace(..., tenue=True)</code>); y la voz dice «&#x2026;así que también podemos sacar
+el escalar», con el rótulo «el escalar pasa delante del selector» (B3: «deja fuera al escalar» ya solo se decía aquí; toma
+nueva). Resumen (B1 de V14): frase nueva, «Por eso decimos que el selector es asociativo con el producto por un escalar»,
+que enlaza con el vocabulario de V14. Respiros de 0,4-0,5 s (B4).
+</p>
+
+<p>
+<b>Repaso de Marcos (2026-12-01).</b> Escena 3: «Por el nuevo convenio de notación» (el rótulo sigue en «el convenio»); el
+segundo paso remite a la escena 1 con sus mismas palabras («Como vimos al principio, podemos sacar el escalar: el escalar y el
+selector intercambian sus posiciones»; antes «El selector actúa igual por los dos lados del vector», que no es el motivo);
+«por la propiedad conmutativa». Escena 4: «Se demuestra del mismo modo, cambiando la minúscula del vector por la mayúscula de
+la matriz», en locución propia y con la A volviéndose b y otra vez A; y la transposición contada de nuevo, con una frase de
+transición y las dos colocaciones del escalar: a la izquierda basta desplazar los paréntesis (lo de V14), a la derecha el
+escalar y la transposición intercambian sus posiciones (libro, Sección 1.6: no es desplazar los paréntesis), y de dónde se
+deduce. Copia anterior en <code>tmp/L01-V15-EscalarALaDerecha.antes_repaso_20261201.org</code>.
+</p>
+</div>
+<div id="outline-container-org9d5e585" class="outline-3">
+<h3 id="org9d5e585"><span class="section-number-3">1.1.</span> Guion (escenas)</h3>
+<div class="outline-text-3" id="text-1-1">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Escena</th>
+<th scope="col" class="org-left">Contenido</th>
+<th scope="col" class="org-left">Pausas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">0</td>
+<td class="org-left">Portada</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">Arranque; el problema: por la derecha basta desplazar los paréntesis, por la izquierda no</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">El convenio: el escalar a la derecha de un vector (ejemplo numérico)</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">Demostración: con el escalar a la derecha vuelve a bastar desplazar los paréntesis</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">Lo mismo con matrices: filas, columnas y transposición</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">Resumen: notación asociativa; fin de la lección</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org3555439" class="outline-3">
+<h3 id="org3555439"><span class="section-number-3">1.2.</span> Ensamblado de los ficheros de python (uno por idioma)</h3>
+<div class="outline-text-3" id="text-1-2">
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 1 </span>Fichero de python del vídeo en español</label><pre class="src src-python" id="org671ac64"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "es")
+</span>
+&lt;&lt;T&#237;tulo <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Utilidades <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Clases de las escenas&gt;&gt;
+</pre>
+</div>
+
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 2 </span>Fichero de python del vídeo en inglés</label><pre class="src src-python" id="orgfefba42"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "en")
+</span>
+&lt;&lt;T&#237;tulo <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Utilidades <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Clases de las escenas&gt;&gt;
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2920eda" class="outline-3">
+<h3 id="org2920eda"><span class="section-number-3">1.3.</span> Clases de las escenas</h3>
+<div class="outline-text-3" id="text-1-3">
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 3 </span>Vídeo completo y escenas separadas</label><pre class="src src-python" id="org6ef7ed3"><span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_EscalarALaDerecha</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Portada&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Primera escena&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Segunda escena&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Tercera escena&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Cuarta escena&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Quinta escena&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_E00_Portada</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Portada&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_E01_Problema</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Primera escena&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_E02_Convenio</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Segunda escena&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_E03_Demostracion</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Tercera escena&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_E04_Matrices</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Cuarta escena&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V15_E05_Resumen</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Quinta escena&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">ZCreditosFinales</span>(CreditosFinales):   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">manim solo renderiza clases definidas en este fichero
+</span>    <span style="font-weight: bold;">pass</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org958a70c" class="outline-3">
+<h3 id="org958a70c"><span class="section-number-3">1.4.</span> Título del vídeo</h3>
+<div class="outline-text-3" id="text-1-4">
+<div class="org-src-container">
+<pre class="src src-python" id="org58d4ab8"><span style="font-weight: bold; font-style: italic;">TITULO</span> = tr(<span style="font-style: italic;">"El escalar a la derecha"</span>, <span style="font-style: italic;">"The scalar on the right"</span>)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2f64844" class="outline-3">
+<h3 id="org2f64844"><span class="section-number-3">1.5.</span> Utilidades del vídeo</h3>
+<div class="outline-text-3" id="text-1-5">
+<p>
+<code>nace</code> y <code>entera</code> son las de V13 y V14 (cada expresión nace de la anterior). <code>viaje</code> es el viaje de ida
+y vuelta de los paréntesis de V10 y V13: los glifos de un lado van a la colocación del otro y vuelven.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orgb32208f"><span style="font-weight: bold; font-style: italic;">COLOR_SELECTOR</span> = GREEN     <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el selector, en verde; el escalar, en amarillo (COLOR_ESCALAR)
+</span>
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Las reglas del v&#237;deo: (lado izquierdo, lado derecho)
+</span><span style="font-weight: bold; font-style: italic;">DER_VEC</span>  = (r<span style="font-style: italic;">"\elemRp{\lambda\Vect{b}}{i}"</span>, r<span style="font-style: italic;">"\lambda\eleVRpE{b}{i}"</span>)      <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">( &#955; b ) | i  =  &#955; ( b | i )
+</span><span style="font-weight: bold; font-style: italic;">IZQ_VEC</span>  = (r<span style="font-style: italic;">"\elemLp{\lambda\Vect{b}}{i}"</span>, r<span style="font-style: italic;">"\lambda\eleVLpE{b}{i}"</span>)      <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">i | ( &#955; b )  =  &#955; ( i | b )
+</span><span style="font-weight: bold; font-style: italic;">IZQ_VEC2</span> = (r<span style="font-style: italic;">"\elemLp{\Vect{b}\lambda}{i}"</span>, r<span style="font-style: italic;">"\eleVLpE{b}{i}\lambda"</span>)      <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">i | ( b &#955; )  =  ( i | b ) &#955;
+</span><span style="font-weight: bold; font-style: italic;">FIL_MAT</span>  = (r<span style="font-style: italic;">"\elemLp{\Mat{A}\lambda}{i}"</span>, r<span style="font-style: italic;">"\VectFpE{A}{i}\lambda"</span>)       <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">i | ( A &#955; )  =  ( i | A ) &#955;
+</span><span style="font-weight: bold; font-style: italic;">COL_MAT</span>  = (r<span style="font-style: italic;">"\elemRp{\lambda\Mat{A}}{j}"</span>, r<span style="font-style: italic;">"\lambda\VectCpE{A}{j}"</span>)       <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">( &#955; A ) | j  =  &#955; ( A | j )
+</span><span style="font-weight: bold; font-style: italic;">TRA_MAT</span>  = (r<span style="font-style: italic;">"\Transp{\Mat{A}\lambda}"</span>, r<span style="font-style: italic;">"\MatTpE{A}\lambda"</span>)              <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">( A &#955; ) T  =  ( A T ) &#955;
+</span>
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">regla</span>(par, font_size=48):
+    <span style="font-weight: bold;">return</span> MathTex(par[0], <span style="font-style: italic;">"="</span>, par[1], tex_template=myTemplate, font_size=font_size)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">fila_vec</span>(fila):
+    <span style="font-style: italic;">"""Un vector num&#233;rico escrito en horizontal, entre par&#233;ntesis y con la coma final del libro."""</span>
+    <span style="font-weight: bold;">return</span> <span style="font-style: italic;">"("</span> + r<span style="font-style: italic;">",\;"</span>.join(<span style="font-weight: bold;">str</span>(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> fila) + <span style="font-style: italic;">",)"</span>
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">resalta</span>(escena, mobs, color=COLOR_ESCALAR, factor=1.3, run_time=0.3):
+    <span style="font-style: italic;">"""Resaltado inmediato y sostenido (color y tama&#241;o), sin la subida lenta de Indicate."""</span>
+    escena.play(*[x.animate.set_color(color).scale(factor) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> mobs], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">apaga</span>(escena, mobs, color=WHITE, factor=1.3, run_time=0.3):
+    escena.play(*[x.animate.set_color(color).scale(1/factor) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> mobs], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">viaje</span>(escena, formula, mapa, run_time=2.4):
+    <span style="font-style: italic;">"""Los glifos del lado izquierdo de la regla viajan a la colocaci&#243;n del derecho y vuelven (V10, V13):
+    mapa[i] es el glifo del lado derecho al que va el glifo i del izquierdo."""</span>
+    <span style="font-weight: bold; font-style: italic;">destino</span> = formula[2].copy().move_to(formula[0])
+    escena.play(*[Transform(formula[0][i], destino[j], rate_func=rate_functions.there_and_back_with_pause)
+                  <span style="font-weight: bold;">for</span> i, j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">enumerate</span>(mapa)], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">rotulo</span>(texto, junto_a, x, font_size=34):
+    <span style="font-style: italic;">"""R&#243;tulo gris peque&#241;o a la derecha de una l&#237;nea (lo que justifica el paso)."""</span>
+    <span style="font-weight: bold; font-style: italic;">r</span> = Tex(texto, tex_template=myTemplate, font_size=font_size, color=GRAY_A).next_to(junto_a, RIGHT, buff=0.6)
+    <span style="font-weight: bold;">return</span> r.shift((x - r.get_left()[0])*RIGHT)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">nace</span>(escena, origen, destino, fijos, moviles=(), aparecen=(), con_igual=<span style="font-weight: bold; text-decoration: underline;">True</span>, extra=(), marca=<span style="font-weight: bold; text-decoration: underline;">None</span>,
+         t_fijos=0.8, t_moviles=0.9, tenue=<span style="font-weight: bold; text-decoration: underline;">False</span>):
+    <span style="font-style: italic;">"""Una expresi&#243;n nace de la anterior (CLAUDE.md, &#171;Cada expresi&#243;n nace de la anterior&#187;). Primero, mientras la
+    voz nombra la regla, se copia lo que no cambia (fijos: parejas glifo de origen, glifo de destino) y aparece el
+    igual; despu&#233;s (en la marca, si se da) viaja lo que el paso mueve (moviles) y surge lo nuevo (aparecen).
+    Con tenue=True (como en V14), lo fijo baja atenuado y sin el igual; el igual aparece y lo fijo se enciende
+    cuando llega lo m&#243;vil: as&#237; no se lee una igualdad falsa mientras la voz dice el pre&#225;mbulo."""</span>
+    <span style="font-weight: bold; font-style: italic;">cubiertos</span> = <span style="font-weight: bold;">sorted</span>({j <span style="font-weight: bold;">for</span> _, j <span style="font-weight: bold;">in</span> fijos} | {j <span style="font-weight: bold;">for</span> _, j <span style="font-weight: bold;">in</span> moviles} | <span style="font-weight: bold;">set</span>(aparecen) | ({0} <span style="font-weight: bold;">if</span> con_igual <span style="font-weight: bold;">else</span> <span style="font-weight: bold;">set</span>()))
+    <span style="font-weight: bold;">assert</span> cubiertos == <span style="font-weight: bold;">list</span>(<span style="font-weight: bold;">range</span>(<span style="font-weight: bold;">len</span>(destino))), (cubiertos, <span style="font-weight: bold;">len</span>(destino))
+    <span style="font-weight: bold; font-style: italic;">al_final</span> = []
+    <span style="font-weight: bold;">if</span> tenue:
+        <span style="font-weight: bold;">for</span> _, j <span style="font-weight: bold;">in</span> fijos:
+            destino[j].set_opacity(0.35)
+        <span style="font-weight: bold; font-style: italic;">al_final</span> = [destino[j].animate.set_opacity(1) <span style="font-weight: bold;">for</span> _, j <span style="font-weight: bold;">in</span> fijos] + ([FadeIn(destino[0])] <span style="font-weight: bold;">if</span> con_igual <span style="font-weight: bold;">else</span> [])
+    escena.play(*extra, *([FadeIn(destino[0])] <span style="font-weight: bold;">if</span> con_igual <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">not</span> tenue <span style="font-weight: bold;">else</span> []),
+                *[TransformFromCopy(origen[i], destino[j]) <span style="font-weight: bold;">for</span> i, j <span style="font-weight: bold;">in</span> fijos], run_time=t_fijos)
+    <span style="font-weight: bold;">if</span> marca <span style="font-weight: bold;">is</span> <span style="font-weight: bold;">not</span> <span style="font-weight: bold; text-decoration: underline;">None</span>:
+        escena.wait_until_bookmark(marca)
+    <span style="font-weight: bold;">if</span> moviles <span style="font-weight: bold;">or</span> aparecen:
+        escena.play(*[TransformFromCopy(origen[i], destino[j]) <span style="font-weight: bold;">for</span> i, j <span style="font-weight: bold;">in</span> moviles],
+                    *[FadeIn(destino[j]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> aparecen], *al_final, run_time=t_moviles)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">entera</span>(escena, linea):
+    <span style="font-style: italic;">"""Tras nacer glifo a glifo, la l&#237;nea vuelve a estar en la escena como un solo objeto."""</span>
+    escena.remove(*linea[0]); escena.add(linea)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org0874a4b" class="outline-3">
+<h3 id="org0874a4b"><span class="section-number-3">1.6.</span> Código de cada escena</h3>
+<div class="outline-text-3" id="text-1-6">
+</div>
+<div id="outline-container-org518f5ad" class="outline-4">
+<h4 id="org518f5ad"><span class="section-number-4">1.6.1.</span> Portada (escena 0)</h4>
+<div class="outline-text-4" id="text-1-6-1">
+<div class="org-src-container">
+<pre class="src src-python" id="org0efb81b"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">portada</span> = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(<span style="font-weight: bold;">min</span>(portada.width, config.frame_width*0.9))
+<span style="font-weight: bold;">self</span>.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+<span style="font-weight: bold;">self</span>.wait(4.5)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org6280faa" class="outline-4">
+<h4 id="org6280faa"><span class="section-number-4">1.6.2.</span> Escena 1 - Arranque; el problema</h4>
+<div class="outline-text-4" id="text-1-6-2">
+<p>
+Con el selector a la derecha, sacar el escalar es «desplazar los paréntesis»: los símbolos no cambian
+de orden (se ve viajar la pareja de paréntesis). Con el selector a la izquierda, el escalar y el
+selector intercambian sus posiciones: la imagen de los paréntesis ya no sirve.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orgbfee848"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">titulo</span> = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+<span style="font-weight: bold; font-style: italic;">der</span> = regla(DER_VEC).move_to([0, 1.2, 0])
+<span style="font-weight: bold; font-style: italic;">izq</span> = regla(IZQ_VEC).move_to([0, -1.2, 0])
+<span style="font-weight: bold; font-style: italic;">r_der</span> = Tex(tr(<span style="font-style: italic;">"selector a la derecha: basta desplazar los par&#233;ntesis"</span>, <span style="font-style: italic;">"selector on the right: moving the parentheses is enough"</span>),
+            font_size=32, color=GRAY_A).next_to(der, DOWN, buff=0.35)
+<span style="font-weight: bold; font-style: italic;">r_izq</span> = Tex(tr(<span style="font-style: italic;">"selector a la izquierda: el escalar y el selector intercambian sus posiciones"</span>, <span style="font-style: italic;">"selector on the left: the scalar and the selector swap their positions"</span>),
+            font_size=32, color=GRAY_A).next_to(izq, DOWN, buff=0.35)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos de izq: i | ( &#955; b ) (0-5)  =  &#955; ( i | b ) (0-5)
+</span><span style="font-weight: bold; font-style: italic;">sel</span> = [izq[0][0:2], izq[2][2:4]]
+<span style="font-weight: bold; font-style: italic;">esc</span> = [izq[0][3], izq[2][0]]
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos de der: ( &#955; b ) | i (0-5)  =  &#955; ( b | i ) (0-5)
+</span><span style="font-weight: bold; font-style: italic;">sel_d</span> = [der[0][4:6], der[2][3:5]]
+<span style="font-weight: bold; font-style: italic;">esc_d</span> = [der[0][1], der[2][0]]
+<span style="font-weight: bold; font-style: italic;">sin_par</span> = MathTex(r<span style="font-style: italic;">"=\lambda\eleVR{b}{i}"</span>, tex_template=myTemplate, font_size=48).next_to(der, RIGHT, buff=0.2)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""En este v&#237;deo veremos una &#250;ltima extensi&#243;n de la notaci&#243;n: escribir el escalar a la derecha de un vector o de una matriz."""</span>,
+                            <span style="font-style: italic;">"""In this video we will see one last extension of the notation: writing the scalar on the right of a vector or a matrix."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(titulo), run_time=1.2)
+
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Seleccionemos una componente del producto de un escalar por un vector. Con el selector a la derecha, &lt;bookmark mark='q'/&gt; la definici&#243;n de producto por un escalar permite &lt;bookmark mark='p'/&gt; desplazar los par&#233;ntesis. &lt;bookmark mark='n'/&gt; Ning&#250;n s&#237;mbolo cambia de sitio: solo se mueven los par&#233;ntesis."""</span>,
+                            <span style="font-style: italic;">"""Let us select a component of the product of a scalar and a vector. With the selector on the right, &lt;bookmark mark='q'/&gt; the definition of the product by a scalar lets us &lt;bookmark mark='p'/&gt; move the parentheses. &lt;bookmark mark='n'/&gt; No symbol changes place: only the parentheses move."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">en dos tiempos (auditor&#237;a 2026-11-21): primero la componente del producto; el otro lado, cuando la voz llega a la definici&#243;n
+</span>    <span style="font-weight: bold;">self</span>.play(FadeIn(der[0]), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"q"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(der[1]), FadeIn(der[2]), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    <span style="font-weight: bold; font-style: italic;">parentesis</span> = [der[0][0], der[0][3], der[2][1], der[2][5]]
+    resalta(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    viaje(<span style="font-weight: bold;">self</span>, der, [1, 0, 2, 5, 3, 4])
+    apaga(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"n"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[x.animate.set_color(COLOR_SELECTOR) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> sel_d], *[x.animate.set_color(COLOR_ESCALAR) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> esc_d],
+              FadeIn(r_der), run_time=0.5)
+
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""El selector tambi&#233;n puede actuar por la izquierda, con el mismo resultado. &lt;bookmark mark='x'/&gt; Pero entonces, al sacar el escalar, &lt;bookmark mark='c'/&gt; el escalar y el selector intercambian sus posiciones. La igualdad es cierta, pero ya no basta con desplazar los par&#233;ntesis."""</span>,
+                            <span style="font-style: italic;">"""The selector can also act on the left, with the same result. &lt;bookmark mark='x'/&gt; But then, when we take the scalar out, &lt;bookmark mark='c'/&gt; the scalar and the selector swap their positions. The equality holds, but moving the parentheses is no longer enough."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(izq[0]), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"x"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(izq[1]), FadeIn(izq[2]), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[x.animate.set_color(COLOR_SELECTOR) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> sel], *[x.animate.set_color(COLOR_ESCALAR) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> esc], run_time=0.4)
+    viaje(<span style="font-weight: bold;">self</span>, izq, [2, 3, 1, 0, 4, 5], run_time=2.2)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el selector y el escalar se cruzan, ida y vuelta
+</span>    <span style="font-weight: bold;">self</span>.play(FadeIn(r_izq), run_time=0.5)
+
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Cuando basta con desplazar los par&#233;ntesis, &lt;bookmark mark='o'/&gt; podemos escribir sin ellos."""</span>,
+                            <span style="font-style: italic;">"""When moving the parentheses is enough, &lt;bookmark mark='o'/&gt; we can write without them."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"o"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(sin_par), run_time=0.8)
+
+<span style="font-weight: bold;">self</span>.pausa_media()
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org290a5e1" class="outline-4">
+<h4 id="org290a5e1"><span class="section-number-4">1.6.3.</span> Escena 2 - El convenio</h4>
+<div class="outline-text-4" id="text-1-6-3">
+<p>
+El convenio \(\Vect{b}\lambda=\lambda\Vect{b}\), «por definición» (recuadro de la Sección 1.4.4), con
+un ejemplo numérico. No es una operación nueva, y no es la escritura habitual (nota al pie del libro).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orgb430924"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Un convenio de notaci&#243;n"</span>, <span style="font-style: italic;">"A notational convention"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">convenio</span> = MathTex(r<span style="font-style: italic;">"\Vect{b}\lambda"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\lambda\Vect{b}"</span>, tex_template=myTemplate, font_size=60).move_to([0, 1.3, 0])
+<span style="font-weight: bold; font-style: italic;">caja</span> = SurroundingRectangle(convenio, color=COLOR_ESCALAR, buff=0.25, corner_radius=0.15, stroke_width=3)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">ejemplo con todas las componentes iguales: menos cifras distintas y se ve de un vistazo (Marcos, 2026-11-21)
+</span><span style="font-weight: bold; font-style: italic;">ejemplo</span> = MathTex(fila_vec([1, 1, 1]), <span style="font-style: italic;">"2"</span>, <span style="font-style: italic;">"="</span>, <span style="font-style: italic;">"2"</span>, fila_vec([1, 1, 1]), <span style="font-style: italic;">"="</span>, fila_vec([2, 2, 2]), tex_template=myTemplate, font_size=44).move_to([0, -0.7, 0])
+ejemplo[1].set_color(COLOR_ESCALAR); ejemplo[3].set_color(COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">problema</span> = regla(IZQ_VEC, 60).move_to([0, 1.3, 0]).set_opacity(0.35)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la regla del problema (escena 1), atenuada: el antecedente de &#171;cuando el selector act&#250;a por la izquierda&#187;
+</span><span style="font-weight: bold; font-style: italic;">habitual</span> = Tex(tr(r<span style="font-style: italic;">"Lo habitual es escribir el escalar primero: $2\Vect{b}$"</span>, r<span style="font-style: italic;">"The usual way is to write the scalar first: $2\Vect{b}$"</span>),
+               tex_template=myTemplate, font_size=34, color=GRAY_A).move_to([0, -2.3, 0])
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Para que tambi&#233;n baste con desplazar los par&#233;ntesis cuando el selector act&#250;a por la izquierda, adoptamos un convenio: &lt;bookmark mark='c'/&gt; aceptamos escribir el escalar a la derecha del vector. Por definici&#243;n, significa lo mismo que con el escalar a la izquierda."""</span>,
+                            <span style="font-style: italic;">"""So that moving the parentheses is also enough when the selector acts on the left, we adopt a convention: &lt;bookmark mark='c'/&gt; we accept writing the scalar on the right of the vector. By definition, it means the same as with the scalar on the left."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(problema), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeOut(problema), FadeIn(convenio[0]), run_time=0.8)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el convenio ocupa el sitio del problema
+</span>    <span style="font-weight: bold;">self</span>.wait(1.5)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(convenio[1]), FadeIn(convenio[2]), Create(caja), run_time=1)
+
+<span style="font-weight: bold;">self</span>.wait(0.6)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""El vector por dos &lt;bookmark mark='m'/&gt; es lo mismo que dos por el vector."""</span>,
+                            <span style="font-style: italic;">"""The vector times two &lt;bookmark mark='m'/&gt; is the same as two times the vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">sin &#171;En este ejemplo&#187; (Marcos, 2026-11-20: el convenio vale siempre); toma nueva (el recorte se notaba).
+</span>    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">En tres tiempos (auditor&#237;a 2026-11-21): cada forma en su frase y el resultado al acabar
+</span>    <span style="font-weight: bold;">self</span>.play(FadeIn(ejemplo[0:2]), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"m"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(ejemplo[2:5]), run_time=0.6)
+<span style="font-weight: bold;">self</span>.play(FadeIn(ejemplo[5:]), run_time=0.6)
+<span style="font-weight: bold;">self</span>.wait(0.5)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""No es una operaci&#243;n nueva, sino otra manera de escribir el mismo producto. &lt;bookmark mark='h'/&gt; Lo habitual es escribir el escalar primero. En este curso lo escribiremos a la derecha solo cuando convenga a la notaci&#243;n."""</span>,
+                            <span style="font-style: italic;">"""It is not a new operation, but another way of writing the same product. &lt;bookmark mark='h'/&gt; The usual way is to write the scalar first. In this course we will write it on the right only when it suits the notation."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"h"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(habitual), run_time=0.8)
+
+<span style="font-weight: bold;">self</span>.pausa_media()
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgdd0d22e" class="outline-4">
+<h4 id="orgdd0d22e"><span class="section-number-4">1.6.4.</span> Escena 3 - Demostración</h4>
+<div class="outline-text-4" id="text-1-6-4">
+<p>
+La cadena de la Sección 1.4.4, \(\elemLp{\Vect{b}\lambda}{i}=\elemLp{\lambda\Vect{b}}{i}=
+\lambda\eleVLpE{b}{i}=\eleVLpE{b}{i}\lambda\), con un rótulo por paso (convenio; el selector deja fuera
+al escalar; la conmutativa del producto de números). Después los dos extremos se recogen en la regla y los paréntesis
+viajan: con el escalar a la derecha vuelve a bastar desplazarlos.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orgcde40fa"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Con el escalar a la derecha"</span>, <span style="font-style: italic;">"With the scalar on the right"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Glifos: i | ( b &#955; ) (0-5);  = i | ( &#955; b ) (0-6);  = &#955; ( i | b ) (0-6);  = ( i | b ) &#955; (0-6)
+</span><span style="font-weight: bold; font-style: italic;">cadena</span> = [MathTex(f, tex_template=myTemplate, font_size=48) <span style="font-weight: bold;">for</span> f <span style="font-weight: bold;">in</span>
+          (IZQ_VEC2[0], <span style="font-style: italic;">"="</span> + IZQ_VEC[0], <span style="font-style: italic;">"="</span> + IZQ_VEC[1], <span style="font-style: italic;">"="</span> + IZQ_VEC2[1])]
+<span style="font-weight: bold;">for</span> k, l <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">enumerate</span>(cadena):
+    l.move_to([0, 1.7 - 0.95*k, 0]).align_to([-4.2 + (0.7 <span style="font-weight: bold;">if</span> k <span style="font-weight: bold;">else</span> 0), 0, 0], LEFT)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">0,6 m&#225;s a la izquierda: el tercer r&#243;tulo tocaba la firma del margen
+</span><span style="font-weight: bold; font-style: italic;">rotulos</span> = [rotulo(t, l, 0.0) <span style="font-weight: bold;">for</span> t, l <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>([tr(<span style="font-style: italic;">"el convenio"</span>, <span style="font-style: italic;">"the convention"</span>),
+                                              tr(<span style="font-style: italic;">"intercambian sus posiciones"</span>, <span style="font-style: italic;">"they swap their positions"</span>),
+                                              tr(<span style="font-style: italic;">"la propiedad conmutativa de los n&#250;meros"</span>, <span style="font-style: italic;">"the commutative property of numbers"</span>)], cadena[1:])]
+<span style="font-weight: bold; font-style: italic;">final</span> = regla(IZQ_VEC2, 52).move_to([0, -2.6, 0])
+<span style="font-weight: bold; font-style: italic;">objetivo</span> = final.copy().set_opacity(0.35)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">lo que se va a demostrar, atenuado hasta reunir los extremos
+</span>
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Vamos a demostrar que, con el escalar a la derecha, vuelve a bastar con desplazar los par&#233;ntesis. &lt;bookmark mark='l0'/&gt; Seleccionamos por la izquierda una componente del producto, escrito con el escalar a la derecha."""</span>,
+                            <span style="font-style: italic;">"""Let us prove that, with the scalar on the right, moving the parentheses is enough again. &lt;bookmark mark='l0'/&gt; We select, on the left, a component of the product, written with the scalar on the right."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(objetivo), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"l0"</span>)
+    <span style="font-weight: bold;">self</span>.play(Write(cadena[0]), run_time=1)
+<span style="font-weight: bold;">self</span>.wait(0.4)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Por el nuevo convenio de notaci&#243;n, &lt;bookmark mark='x'/&gt; podemos escribir el escalar a la izquierda."""</span>,
+                            <span style="font-style: italic;">"""By the new notational convention, &lt;bookmark mark='x'/&gt; we can write the scalar on the left."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el vector y el escalar se cruzan dentro de los par&#233;ntesis
+</span>    nace(<span style="font-weight: bold;">self</span>, cadena[0][0], cadena[1][0], [(0, 1), (1, 2), (2, 3), (5, 6)], [(3, 5), (4, 4)], extra=[FadeIn(rotulos[0])], marca=<span style="font-style: italic;">"x"</span>)
+    entera(<span style="font-weight: bold;">self</span>, cadena[1])
+<span style="font-weight: bold;">self</span>.wait(0.5)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Como vimos al principio, podemos sacar el escalar: &lt;bookmark mark='x'/&gt; el escalar y el selector intercambian sus posiciones."""</span>,   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">es la igualdad de la escena 1 (Marcos, 2026-12-01), con sus mismas palabras
+</span>                            <span style="font-style: italic;">"""As we saw at the start, we can take the scalar out: &lt;bookmark mark='x'/&gt; the scalar and the selector swap their positions."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">primero baja &#171;( b )&#187;, atenuado y sin el igual; en &#171;podemos sacar el escalar&#187; el escalar y el selector bajan
+</span>    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">intercambiando sus posiciones (Marcos, 2026-11-21, como en V14: antes viajaban los par&#233;ntesis)
+</span>    nace(<span style="font-weight: bold;">self</span>, cadena[1][0], cadena[2][0], [(3, 2), (5, 5), (6, 6)], [(4, 1), (1, 3), (2, 4)], extra=[FadeIn(rotulos[1])], marca=<span style="font-style: italic;">"x"</span>, tenue=<span style="font-weight: bold; text-decoration: underline;">True</span>)
+    entera(<span style="font-weight: bold;">self</span>, cadena[2])
+<span style="font-weight: bold;">self</span>.wait(0.5)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Lo que queda es un producto de dos n&#250;meros, as&#237; que por la propiedad conmutativa &lt;bookmark mark='x'/&gt; podemos intercambiarlos."""</span>,
+                            <span style="font-style: italic;">"""What remains is a product of two numbers, so by the commutative property &lt;bookmark mark='x'/&gt; we can swap them."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">los dos n&#250;meros (&#955; e i|b), se&#241;alados en &#171;un producto de dos n&#250;meros&#187;; el cruce, entero en &#171;podemos intercambiarlos&#187;
+</span>    <span style="font-weight: bold; font-style: italic;">numeros</span> = VGroup(cadena[2][0][1], cadena[2][0][3:6])
+    <span style="font-weight: bold;">self</span>.play(numeros.animate.set_color(COLOR_ESCALAR), run_time=0.3)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"x"</span>)
+    nace(<span style="font-weight: bold;">self</span>, cadena[2][0], cadena[3][0], [(2, 1), (3, 2), (4, 3), (5, 4), (6, 5)], [(1, 6)], extra=[FadeIn(rotulos[2])])
+    entera(<span style="font-weight: bold;">self</span>, cadena[3])
+    <span style="font-weight: bold;">self</span>.play(numeros.animate.set_color(WHITE), run_time=0.3)
+
+<span style="font-weight: bold;">self</span>.pausa_corta()
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Reunamos los dos extremos de la cadena. &lt;bookmark mark='p'/&gt; Con el escalar a la derecha, vuelve a bastar con desplazar los par&#233;ntesis."""</span>,
+                            <span style="font-style: italic;">"""Let us put the two ends of the chain together. &lt;bookmark mark='p'/&gt; With the scalar on the right, moving the parentheses is enough again."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeOut(objetivo), TransformFromCopy(cadena[0][0], final[0]), FadeIn(final[1]), TransformFromCopy(cadena[3][0][1:], final[2]), run_time=1.2)
+    <span style="font-weight: bold; font-style: italic;">caja</span> = SurroundingRectangle(final, color=COLOR_ESCALAR, buff=0.2, corner_radius=0.15, stroke_width=3)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">lo demostrado, recuadrado
+</span>    <span style="font-weight: bold;">self</span>.play(Create(caja), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos: i | ( b &#955; ) (0-5)  -&gt;  ( i | b ) &#955; (0-5)
+</span>    <span style="font-weight: bold; font-style: italic;">parentesis</span> = [final[0][2], final[0][5], final[2][0], final[2][4]]
+    resalta(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    viaje(<span style="font-weight: bold;">self</span>, final, [1, 2, 0, 3, 5, 4])
+    apaga(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+
+<span style="font-weight: bold;">self</span>.pausa_media()
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org083b47c" class="outline-4">
+<h4 id="org083b47c"><span class="section-number-4">1.6.5.</span> Escena 4 - Lo mismo con matrices</h4>
+<div class="outline-text-4" id="text-1-6-5">
+<p>
+Definición 1.21 del libro, \(\Mat{A}\lambda=\lambda\Mat{A}\), y sus tres consecuencias (Sección 1.6): con
+el selector de filas basta desplazar los paréntesis (se demuestra como con los vectores, cambiando la letra). La
+transposición se escribe a la derecha, como el selector de columnas: con el escalar a la izquierda basta desplazar los
+paréntesis (V14) y con el escalar a la derecha el escalar y la transposición intercambian sus posiciones.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org7656b57"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Lo mismo con matrices"</span>, <span style="font-style: italic;">"The same with matrices"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">convenio</span> = MathTex(r<span style="font-style: italic;">"\Mat{A}\lambda"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\lambda\Mat{A}"</span>, tex_template=myTemplate, font_size=56).move_to([0, 1.9, 0])
+<span style="font-weight: bold; font-style: italic;">caja</span> = SurroundingRectangle(convenio, color=COLOR_ESCALAR, buff=0.22, corner_radius=0.15, stroke_width=3)
+<span style="font-weight: bold; font-style: italic;">filas</span> = regla(FIL_MAT).move_to([0, 0.2, 0])
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos de filas: i | ( A &#955; ) (0-5)  =  ( i | A ) &#955; (0-5). Las &#171;b&#187; de la regla de los vectores, en el sitio de cada &#171;A&#187;
+</span><span style="font-weight: bold; font-style: italic;">bes</span> = [MathTex(r<span style="font-style: italic;">"\Vect{b}"</span>, tex_template=myTemplate, font_size=48).set_color(COLOR_ESCALAR).move_to(g).align_to(g, DOWN)
+       <span style="font-weight: bold;">for</span> g <span style="font-weight: bold;">in</span> (filas[0][3], filas[2][3])]
+<span style="font-weight: bold; font-style: italic;">aes</span> = [filas[0][3], filas[2][3]]
+<span style="font-weight: bold; font-style: italic;">r_filas</span> = Tex(tr(<span style="font-style: italic;">"filas: basta desplazar los par&#233;ntesis"</span>, <span style="font-style: italic;">"rows: moving the parentheses is enough"</span>), font_size=34, color=GRAY_A).next_to(filas, DOWN, buff=0.3)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la transposici&#243;n se escribe a la derecha, como el selector de columnas: con el escalar a la izquierda basta desplazar
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">los par&#233;ntesis (V14); con el escalar a la derecha, el escalar y la transposici&#243;n intercambian sus posiciones (libro, 1.6)
+</span><span style="font-weight: bold; font-style: italic;">tra_izq</span> = MathTex(r<span style="font-style: italic;">"\Transp{\lambda\Mat{A}}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\lambda\MatTpE{A}"</span>, tex_template=myTemplate, font_size=48).move_to([0, 0.2, 0])
+<span style="font-weight: bold; font-style: italic;">r_tra_izq</span> = Tex(tr(<span style="font-style: italic;">"escalar a la izquierda: basta desplazar los par&#233;ntesis"</span>, <span style="font-style: italic;">"scalar on the left: moving the parentheses is enough"</span>),
+                font_size=34, color=GRAY_A).next_to(tra_izq, DOWN, buff=0.3)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la regla nueva con su deducci&#243;n: convenio, la regla de arriba, convenio
+</span><span style="font-weight: bold; font-style: italic;">tras</span> = MathTex(r<span style="font-style: italic;">"\Transp{\Mat{A}\lambda}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\Transp{\lambda\Mat{A}}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\lambda\MatTpE{A}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\MatTpE{A}\lambda"</span>,
+               tex_template=myTemplate, font_size=48).move_to([0, -1.6, 0])
+<span style="font-weight: bold; font-style: italic;">tra_der</span> = MathTex(r<span style="font-style: italic;">"\Transp{\Mat{A}\lambda}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\MatTpE{A}\lambda"</span>, tex_template=myTemplate, font_size=48)
+tra_der.shift(tras[0].get_center() - tra_der[0].get_center())   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la regla corta nace donde empezar&#225; la cadena
+</span><span style="font-weight: bold; font-style: italic;">r_tras</span> = Tex(tr(<span style="font-style: italic;">"escalar a la derecha: el escalar y la transposici&#243;n intercambian sus posiciones"</span>,
+                <span style="font-style: italic;">"scalar on the right: the scalar and the transposition swap their positions"</span>), font_size=32, color=GRAY_A).next_to(tras, DOWN, buff=0.3)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Con las matrices adoptamos el mismo convenio: &lt;bookmark mark='c'/&gt; una matriz con el escalar a la derecha significa, por definici&#243;n, lo mismo que con el escalar a la izquierda."""</span>,
+                            <span style="font-style: italic;">"""With matrices we adopt the same convention: &lt;bookmark mark='c'/&gt; a matrix with the scalar on the right means, by definition, the same as with the scalar on the left."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(convenio), Create(caja), run_time=1)
+
+<span style="font-weight: bold;">self</span>.wait(0.5)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""As&#237;, con el selector de filas, que act&#250;a por la izquierda, &lt;bookmark mark='p'/&gt; tambi&#233;n basta con desplazar los par&#233;ntesis."""</span>,
+                            <span style="font-style: italic;">"""So with the row selector, which acts on the left, &lt;bookmark mark='p'/&gt; moving the parentheses is enough too."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(filas), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos: i | ( A &#955; ) (0-5)  -&gt;  ( i | A ) &#955; (0-5)
+</span>    <span style="font-weight: bold; font-style: italic;">parentesis</span> = [filas[0][2], filas[0][5], filas[2][0], filas[2][4]]
+    resalta(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    viaje(<span style="font-weight: bold;">self</span>, filas, [1, 2, 0, 3, 5, 4])
+    apaga(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(r_filas), run_time=0.5)
+
+<span style="font-weight: bold;">self</span>.wait(0.3)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Marcos (2026-12-01): la misma idea de V13, la demostraci&#243;n de los vectores vale cambiando la letra. En pantalla, la &#171;A&#187;
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">de la regla se vuelve la &#171;b&#187; de la escena anterior en &#171;la min&#250;scula del vector&#187; y vuelve en &#171;la may&#250;scula de la matriz&#187;
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Se demuestra del mismo modo, cambiando &lt;bookmark mark='v'/&gt; la min&#250;scula del vector por &lt;bookmark mark='m'/&gt; la may&#250;scula de la matriz."""</span>,
+                            <span style="font-style: italic;">"""It is proved in the same way, replacing &lt;bookmark mark='v'/&gt; the lower-case letter of the vector with &lt;bookmark mark='m'/&gt; the capital letter of the matrix."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"v"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> aes], *[FadeIn(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> bes], run_time=0.35)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"m"</span>)
+    <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> aes:
+        x.set_color(COLOR_ESCALAR)
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> bes], *[FadeIn(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> aes], run_time=0.35)
+<span style="font-weight: bold;">self</span>.play(*[x.animate.set_color(WHITE) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> aes], run_time=0.3)
+
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">La transposici&#243;n, contada de nuevo (Marcos, 2026-12-01): frase de transici&#243;n, y las dos colocaciones del escalar
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Queda la transposici&#243;n, que se escribe a la derecha de la matriz. &lt;bookmark mark='t'/&gt; Con el escalar a la izquierda, &lt;bookmark mark='p'/&gt; basta con desplazar los par&#233;ntesis."""</span>,
+                            <span style="font-style: italic;">"""That leaves the transposition, which is written on the right of the matrix. &lt;bookmark mark='t'/&gt; With the scalar on the left, &lt;bookmark mark='p'/&gt; moving the parentheses is enough."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeOut(filas), FadeOut(r_filas), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"t"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(tra_izq), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos: ( &#955; A ) T (0-4)  -&gt;  &#955; ( A T ) (0-4)
+</span>    <span style="font-weight: bold; font-style: italic;">parentesis</span> = [tra_izq[0][0], tra_izq[0][3], tra_izq[2][1], tra_izq[2][4]]
+    resalta(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    viaje(<span style="font-weight: bold;">self</span>, tra_izq, [1, 0, 2, 4, 3])
+    apaga(<span style="font-weight: bold;">self</span>, parentesis, factor=1.25)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(r_tra_izq), run_time=0.5)
+
+<span style="font-weight: bold;">self</span>.wait(0.6)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Con el escalar a la derecha, &lt;bookmark mark='c'/&gt; el escalar y la transposici&#243;n intercambian sus posiciones. &lt;bookmark mark='d'/&gt; Se deduce del nuevo convenio de notaci&#243;n y de &lt;bookmark mark='r'/&gt; la regla anterior."""</span>,
+                            <span style="font-style: italic;">"""With the scalar on the right, &lt;bookmark mark='c'/&gt; the scalar and the transposition swap their positions. &lt;bookmark mark='d'/&gt; It follows from the new notational convention and from &lt;bookmark mark='r'/&gt; the previous rule."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(tra_der), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">glifos: ( A &#955; ) T (0-4)  -&gt;  ( A T ) &#955; (0-4): el escalar y la transposici&#243;n se cruzan, ida y vuelta
+</span>    <span style="font-weight: bold; font-style: italic;">cruzan</span> = [tra_der[0][2], tra_der[0][4], tra_der[2][2], tra_der[2][4]]
+    <span style="font-weight: bold;">self</span>.play(*[x.animate.set_color(COLOR_ESCALAR) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> cruzan], run_time=0.3)
+    viaje(<span style="font-weight: bold;">self</span>, tra_der, [0, 1, 4, 3, 2], run_time=2.2)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(r_tras), run_time=0.5)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la regla corta se abre en la cadena: el lado derecho viaja al final y aparecen los pasos intermedios
+</span>    <span style="font-weight: bold;">self</span>.remove(tra_der[0]); <span style="font-weight: bold;">self</span>.add(tras[0])
+    <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (2, 4):
+        tras[0][k].set_color(COLOR_ESCALAR); tras[6][k].set_color(COLOR_ESCALAR)
+    <span style="font-weight: bold;">self</span>.play(ReplacementTransform(tra_der[1], tras[5]), ReplacementTransform(tra_der[2], tras[6]),
+              FadeIn(tras[1]), FadeIn(tras[2]), FadeIn(tras[3]), FadeIn(tras[4]), run_time=0.9)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"r"</span>)
+    <span style="font-weight: bold; font-style: italic;">medio</span> = VGroup(tras[2], tras[3], tras[4])
+    <span style="font-weight: bold;">self</span>.play(tra_izq.animate.set_color(COLOR_ESCALAR), medio.animate.set_color(COLOR_ESCALAR), run_time=0.3)
+    <span style="font-weight: bold;">self</span>.wait(1.0)
+    <span style="font-weight: bold;">self</span>.play(tra_izq.animate.set_color(WHITE), medio.animate.set_color(WHITE), run_time=0.3)
+
+<span style="font-weight: bold;">self</span>.pausa_media()
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org4a37d4f" class="outline-4">
+<h4 id="org4a37d4f"><span class="section-number-4">1.6.6.</span> Escena 5 - Resumen</h4>
+<div class="outline-text-4" id="text-1-6-6">
+<p>
+Las reglas de reescritura del recuadro de la Sección 1.6 y su consecuencia: la notación es asociativa,
+así que los paréntesis se pueden omitir (en las demostraciones se siguen escribiendo). Cierra la
+lección 1 (provisional: depende del plan de Marcos para lo que siga).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org68063c3"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Resumen"</span>, <span style="font-style: italic;">"Key Takeaways"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">convenios</span> = MathTex(r<span style="font-style: italic;">"\Vect{b}\lambda=\lambda\Vect{b}\qquad\quad \Mat{A}\lambda=\lambda\Mat{A}"</span>, tex_template=myTemplate, font_size=44).move_to([0, 1.7, 0])
+<span style="font-weight: bold; font-style: italic;">col_r</span>, <span style="font-weight: bold; font-style: italic;">fil_r</span> = regla(COL_MAT, 44), regla(FIL_MAT, 44)
+<span style="font-weight: bold; font-style: italic;">reglas</span> = VGroup(col_r, fil_r).arrange(RIGHT, buff=1.2).move_to([0, 0.2, 0])
+<span style="font-weight: bold; font-style: italic;">r_reglas</span> = Tex(tr(<span style="font-style: italic;">"por los dos lados, basta desplazar los par&#233;ntesis"</span>, <span style="font-style: italic;">"on both sides, moving the parentheses is enough"</span>), font_size=34, color=GRAY_A).next_to(reglas, DOWN, buff=0.3)
+<span style="font-weight: bold; font-style: italic;">sin</span> = MathTex(r<span style="font-style: italic;">"\lambda\VectC{A}{j}\qquad\quad \VectF{A}{i}\lambda"</span>, tex_template=myTemplate, font_size=44).move_to([0, -1.6, 0])
+<span style="font-weight: bold; font-style: italic;">r_sin</span> = Tex(tr(<span style="font-style: italic;">"los par&#233;ntesis se pueden omitir"</span>, <span style="font-style: italic;">"the parentheses can be omitted"</span>), font_size=34, color=GRAY_A).next_to(sin, DOWN, buff=0.3)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Resumamos. Aceptamos escribir el escalar a la derecha de un vector o de una matriz, con el mismo significado. &lt;bookmark mark='r'/&gt; As&#237;, tanto si el selector act&#250;a &lt;bookmark mark='d'/&gt; por la derecha como &lt;bookmark mark='i'/&gt; por la izquierda, basta con desplazar los par&#233;ntesis."""</span>,
+                            <span style="font-style: italic;">"""Let us sum up. We accept writing the scalar on the right of a vector or a matrix, with the same meaning. &lt;bookmark mark='r'/&gt; So whether the selector acts &lt;bookmark mark='d'/&gt; on the right or &lt;bookmark mark='i'/&gt; on the left, moving the parentheses is enough."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(convenios), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"r"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(reglas), FadeIn(r_reglas), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    viaje(<span style="font-weight: bold;">self</span>, col_r, [1, 0, 2, 5, 3, 4], run_time=1.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"i"</span>)
+    viaje(<span style="font-weight: bold;">self</span>, fil_r, [1, 2, 0, 3, 5, 4], run_time=1.6)
+
+<span style="font-weight: bold;">self</span>.wait(0.5)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el nombre que V14 dio a esta propiedad (auditor&#237;a 2026-11-21): aqu&#237; se ve, porque basta desplazar los par&#233;ntesis
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Por eso decimos que el selector es asociativo con el producto por un escalar."""</span>,
+                            <span style="font-style: italic;">"""That is why we say that the selector is associative with scalar multiplication."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Indicate(col_r, color=COLOR_ESCALAR, scale_factor=1.08), Indicate(fil_r, color=COLOR_ESCALAR, scale_factor=1.08), run_time=1.5)
+
+<span style="font-weight: bold;">self</span>.wait(0.5)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Como el resultado no depende de la colocaci&#243;n de los par&#233;ntesis, &lt;bookmark mark='o'/&gt; muchas veces podremos omitirlos. En las demostraciones los seguiremos escribiendo, porque muestran la regla que se aplica en cada paso."""</span>,
+                            <span style="font-style: italic;">"""Since the result does not depend on where the parentheses are, &lt;bookmark mark='o'/&gt; we will often be able to omit them. In proofs we will keep writing them, because they show the rule applied at each step."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"o"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(sin), FadeIn(r_sin), run_time=0.8)
+
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Con este v&#237;deo termina la primera lecci&#243;n del curso. En el pr&#243;ximo empieza la segunda, con el producto punto."""</span>,
+                            <span style="font-style: italic;">"""This video ends the first lecture of the course. The next one starts the second lecture, with the dot product."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">pass</span>
+
+<span style="font-weight: bold;">self</span>.pausa_media()
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb1d5d30" class="outline-2">
+<h2 id="orgb1d5d30"><span class="section-number-2">2.</span> Trozos comunes de código</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+Viven en <code>Comunes.org</code>, que se tangle a <code>lib/vm2comun.py</code> (y a
+<code>../videoMath2/lib/vm2comun.py</code>): carga de librerías, <code>LANG</code> y <code>tr()</code>,
+voces de Azure, código de colores, <code>myTemplate</code>, <code>MiEscenaConVoz</code> (con
+<code>voiceover</code>, <code>anuncia_regla=/=destaca_regla</code>, créditos, tarjeta de
+pausa), la pantalla de créditos, Omega y los vectores de \(\mathbb{R}^2\)
+y \(\mathbb{R}^3\). Si <code>vm2comun.py</code> no existe o está anticuado, tangle
+primero <code>Comunes.org</code>.
+</p>
+</div>
+</div>
+<div id="outline-container-orgf4d2858" class="outline-2">
+<h2 id="orgf4d2858"><span class="section-number-2">3.</span> Rodando: 1,2,3&hellip; ¡acción!</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org7096ce4" class="outline-3">
+<h3 id="org7096ce4"><span class="section-number-3">3.1.</span> Generamos un fichero <code>mpeg</code> por cada escena</h3>
+<div class="outline-text-3" id="text-3-1">
+<div class="org-src-container">
+<pre class="src src-bash" id="org230f127">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
+<span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"$escena"</span> | <span style="font-weight: bold; font-style: italic;">VOZ</span>=$<span style="font-weight: bold; font-style: italic;">voz</span> ~/.venvs/manim/bin/manim -pql $<span style="font-weight: bold; font-style: italic;">fichero</span>.py --disable_caching
+</pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-bash" id="org595958d">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
+<span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"$escena"</span> | <span style="font-weight: bold; font-style: italic;">VOZ</span>=$<span style="font-weight: bold; font-style: italic;">voz</span> ~/.venvs/manim/bin/manim -qh $<span style="font-weight: bold; font-style: italic;">fichero</span>.py --disable_caching
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgdf8412f" class="outline-3">
+<h3 id="orgdf8412f"><span class="section-number-3">3.2.</span> Montaje: concatenar las escenas, música de entrada y salida, subtítulos</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen <code>volumen</code>) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena <code>cierre</code> (bajo la voz, con
+<code>volumen_voz</code>), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con <code>loudnorm</code> en una pasada, que
+subía el volumen poco a poco al empezar). Los <code>.srt</code> de las escenas se desplazan y se
+funden en un único <code>video.srt</code> junto al mp4 (para subirlo a YouTube).
+</p>
+
+<p>
+<code>escenas</code> es la lista ordenada de clases; <code>cierre</code> la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash" id="orgad638b1"><span style="font-weight: bold;">export</span> <span style="font-weight: bold; font-style: italic;">LC_ALL</span>=C   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">decimales con punto para bc y printf
+</span>[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
+<span style="font-weight: bold; font-style: italic;">dir</span>=$<span style="font-weight: bold; font-style: italic;">raiz</span>/lib/media/videos/$<span style="font-weight: bold; font-style: italic;">fichero</span>/$<span style="font-weight: bold; font-style: italic;">calidad</span>
+<span style="font-weight: bold; font-style: italic;">tmp</span>=$<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/$<span style="font-weight: bold; font-style: italic;">video</span>; mkdir -p $<span style="font-weight: bold; font-style: italic;">tmp</span>; rm -f $<span style="font-weight: bold; font-style: italic;">tmp</span>/seg_*.mp4
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">1. Un segmento por escena, con audio y v&#237;deo de la misma duraci&#243;n exacta
+</span><span style="font-weight: bold; font-style: italic;">i</span>=0; <span style="font-weight: bold; font-style: italic;">lista</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">offsets</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">T</span>=0; <span style="font-weight: bold; font-style: italic;">T0</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">Tc</span>=<span style="font-style: italic;">""</span>
+<span style="font-weight: bold;">for</span> esc<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">escenas</span>; <span style="font-weight: bold;">do</span>
+  <span style="font-weight: bold; font-style: italic;">seg</span>=$(<span style="font-weight: bold;">printf "%s/seg_%02d.mp4" $tmp $i</span>)
+  <span style="font-weight: bold; font-style: italic;">dur</span>=$(<span style="font-weight: bold;">ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4</span>)
+  <span style="font-weight: bold; font-style: italic;">fps</span>=$(<span style="font-weight: bold;">ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4</span>)
+  <span style="font-weight: bold;">if</span> ffprobe -loglevel error -select_streams a -show_entries <span style="font-weight: bold; font-style: italic;">stream</span>=codec_type -of <span style="font-weight: bold; font-style: italic;">csv</span>=<span style="font-weight: bold; font-style: italic;">p</span>=0 $<span style="font-weight: bold; font-style: italic;">dir</span>/$<span style="font-weight: bold; font-style: italic;">esc</span>.mp4 | grep -q audio; <span style="font-weight: bold;">then</span>
+    ffmpeg -loglevel error -y -i $<span style="font-weight: bold; font-style: italic;">dir</span>/$<span style="font-weight: bold; font-style: italic;">esc</span>.mp4 -af <span style="font-style: italic;">"aresample=48000,apad"</span> -ac 2 -t $<span style="font-weight: bold; font-style: italic;">dur</span> -r $<span style="font-weight: bold; font-style: italic;">fps</span> -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $<span style="font-weight: bold; font-style: italic;">seg</span>
+  <span style="font-weight: bold;">else</span>
+    ffmpeg -loglevel error -y -i $<span style="font-weight: bold; font-style: italic;">dir</span>/$<span style="font-weight: bold; font-style: italic;">esc</span>.mp4 -f lavfi -i <span style="font-weight: bold; font-style: italic;">anullsrc</span>=<span style="font-weight: bold; font-style: italic;">r</span>=48000:<span style="font-weight: bold; font-style: italic;">cl</span>=stereo -map 0:v -map 1:a -t $<span style="font-weight: bold; font-style: italic;">dur</span> -r $<span style="font-weight: bold; font-style: italic;">fps</span> -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $<span style="font-weight: bold; font-style: italic;">seg</span>
+  <span style="font-weight: bold;">fi</span>
+  <span style="font-weight: bold; font-style: italic;">d</span>=$(<span style="font-weight: bold;">ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg</span>)
+  <span style="font-weight: bold; font-style: italic;">offsets</span>=<span style="font-style: italic;">"$offsets $T"</span>; [ <span style="font-style: italic;">"$esc"</span> = <span style="font-style: italic;">"$cierre"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">Tc</span>=$<span style="font-weight: bold; font-style: italic;">T</span>
+  <span style="font-weight: bold;">printf</span> <span style="font-style: italic;">"%2d  %-55s %8.3f s  (empieza en %8.3f)\n"</span> $<span style="font-weight: bold; font-style: italic;">i</span> $<span style="font-weight: bold; font-style: italic;">esc</span> $<span style="font-weight: bold; font-style: italic;">d</span> $<span style="font-weight: bold; font-style: italic;">T</span>
+  <span style="font-weight: bold; font-style: italic;">T</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T+$d"</span>); [ -z <span style="font-style: italic;">"$T0"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">T0</span>=$<span style="font-weight: bold; font-style: italic;">d</span>; <span style="font-weight: bold; font-style: italic;">dl</span>=$<span style="font-weight: bold; font-style: italic;">d</span>
+  <span style="font-weight: bold; font-style: italic;">lista</span>=<span style="font-style: italic;">"$lista $seg"</span>; <span style="font-weight: bold; font-style: italic;">i</span>=$(<span style="font-weight: bold;">(i+1</span>))
+<span style="font-weight: bold;">done</span>
+<span style="font-weight: bold; font-style: italic;">n</span>=$<span style="font-weight: bold; font-style: italic;">i</span>; <span style="font-weight: bold; font-style: italic;">Tl</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T-$dl"</span>); [ -z <span style="font-style: italic;">"$Tc"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">Tc</span>=$<span style="font-weight: bold; font-style: italic;">Tl</span>
+<span style="font-weight: bold;">printf</span> <span style="font-style: italic;">"Duraci&#243;n total %.3f s; m&#250;sica hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (cr&#233;ditos)\n"</span> $<span style="font-weight: bold; font-style: italic;">T</span> $<span style="font-weight: bold; font-style: italic;">T0</span> $<span style="font-weight: bold; font-style: italic;">Tc</span> $<span style="font-weight: bold; font-style: italic;">Tl</span>
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">2. Concatenaci&#243;n recodificada, voz normalizada, m&#250;sica de entrada y salida, fundido final
+</span><span style="font-weight: bold; font-style: italic;">inputs</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">fc</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">k</span>=0
+<span style="font-weight: bold;">for</span> seg<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">lista</span>; <span style="font-weight: bold;">do</span> <span style="font-weight: bold; font-style: italic;">inputs</span>=<span style="font-style: italic;">"$inputs -i $seg"</span>; <span style="font-weight: bold; font-style: italic;">fc</span>=<span style="font-style: italic;">"$fc[$k:v][$k:a]"</span>; <span style="font-weight: bold; font-style: italic;">k</span>=$(<span style="font-weight: bold;">(k+1</span>)); <span style="font-weight: bold;">done</span>
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">(loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB m&#225;s baja.)
+</span><span style="font-weight: bold; font-style: italic;">ia</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold;">for</span> k<span style="font-weight: bold;"> in</span> $(<span style="font-weight: bold;">seq 0 $((n-1</span>))); <span style="font-weight: bold;">do</span> <span style="font-weight: bold; font-style: italic;">ia</span>=<span style="font-style: italic;">"$ia[$k:a]"</span>; <span style="font-weight: bold;">done</span>
+<span style="font-weight: bold; font-style: italic;">I</span>=$(<span style="font-weight: bold;">ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2&gt;&amp;1 | awk '$1=="I:"{v=$2} END{print v}'</span>)
+<span style="font-weight: bold; font-style: italic;">ganancia</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "-16 - ($I</span><span style="font-style: italic;">)"</span>); <span style="font-weight: bold;">printf</span> <span style="font-style: italic;">"Voz: %s LUFS; ganancia %.2f dB\n"</span> $<span style="font-weight: bold; font-style: italic;">I</span> $<span style="font-weight: bold; font-style: italic;">ganancia</span>
+<span style="font-weight: bold; font-style: italic;">fin_m1</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T0+5"</span>); <span style="font-weight: bold; font-style: italic;">tfade</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T-6"</span>)
+<span style="font-weight: bold; font-style: italic;">dur_m2</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$Tl-$Tc"</span>); <span style="font-weight: bold; font-style: italic;">ms_m2</span>=$(<span style="font-weight: bold;">printf "%.0f" $(bc -l &lt;&lt;&lt; "$Tc*1000"</span>)); <span style="font-weight: bold; font-style: italic;">fade_m2</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$dur_m2-1"</span>)
+<span style="font-weight: bold; font-style: italic;">fin_m3</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T-$Tc"</span>); <span style="font-weight: bold; font-style: italic;">ms_m3</span>=$(<span style="font-weight: bold;">printf "%.0f" $(bc -l &lt;&lt;&lt; "$Tl*1000"</span>))
+ffmpeg -loglevel error -y $<span style="font-weight: bold; font-style: italic;">inputs</span> -i $<span style="font-weight: bold; font-style: italic;">musica</span> -i $<span style="font-weight: bold; font-style: italic;">musica</span> -i $<span style="font-weight: bold; font-style: italic;">musica</span> -filter_complex <span style="font-style: italic;">"
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$(</span><span style="font-weight: bold;">(n+1</span><span style="font-style: italic;">)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$(</span><span style="font-weight: bold;">(n+2</span><span style="font-style: italic;">)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]"</span> <span style="font-style: italic;">\</span>
+  -map <span style="font-style: italic;">"[v]"</span> -map <span style="font-style: italic;">"[a]"</span> -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $<span style="font-weight: bold; font-style: italic;">raiz</span>/$<span style="font-weight: bold; font-style: italic;">video</span>.mp4
+<span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"V&#237;deo: $raiz/$video.mp4"</span>
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">3. Subt&#237;tulos: desplazar el srt de cada escena y fundirlos en uno
+</span><span style="font-weight: bold; font-style: italic;">ESCENAS</span>=<span style="font-style: italic;">"$escenas"</span> <span style="font-weight: bold; font-style: italic;">OFFSETS</span>=<span style="font-style: italic;">"$offsets"</span> python3 - <span style="font-style: italic;">"$dir"</span> <span style="font-style: italic;">"$raiz/$video.srt"</span> &lt;&lt;<span style="font-style: italic;">'EOF'</span><span style="font-weight: bold;">
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) &lt; 3 or "--&gt;" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("--&gt;")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --&gt; {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subt&#237;tulos: {salida} ({k-1} entradas)")
+EOF</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orge9b11ac" class="outline-3">
+<h3 id="orge9b11ac"><span class="section-number-3">3.3.</span> Comprobar las uniones y los subtítulos</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime <a href="#orgad638b1">No description for this link</a>) para mirar que no haya parones ni desfases.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash" id="orgb4bd776">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
+mkdir -p $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas
+<span style="font-weight: bold;">for</span> t<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">tiempos</span>; <span style="font-weight: bold;">do</span>
+  <span style="font-weight: bold;">for</span> dt<span style="font-weight: bold;"> in</span> -0.1 0.1; <span style="font-weight: bold;">do</span>
+    <span style="font-weight: bold; font-style: italic;">ti</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$t+$dt"</span>); [ $(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$ti &lt; 0"</span>) = 1 ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">ti</span>=0
+    ffmpeg -loglevel error -y -ss $<span style="font-weight: bold; font-style: italic;">ti</span> -i $<span style="font-weight: bold; font-style: italic;">raiz</span>/$<span style="font-weight: bold; font-style: italic;">video</span>.mp4 -frames:v 1 $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas/$(<span style="font-weight: bold;">printf "%08.2f" $ti</span>).png
+  <span style="font-weight: bold;">done</span>
+<span style="font-weight: bold;">done</span>
+ls $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8848d0b" class="outline-3">
+<h3 id="org8848d0b"><span class="section-number-3">3.4.</span> Extraer el guion (la narración) para revisarlo</h3>
+<div class="outline-text-3" id="text-3-4">
+<p>
+Recorre el fichero de python y saca, escena por escena, los textos
+<code>tr(...)</code> del idioma pedido: en prosa la narración (los que están dentro
+de <code>self.voiceover</code>) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en <code>LANG</code>, lee siempre el fichero español (<code>./lib/</code>).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org4ab84a2"><span style="font-weight: bold;">import</span> ast, textwrap
+
+<span style="font-weight: bold; font-style: italic;">arbol</span> = ast.parse(<span style="font-weight: bold;">open</span>(f<span style="font-style: italic;">"lib/</span>{fichero}<span style="font-style: italic;">.py"</span>, encoding=<span style="font-style: italic;">"utf-8"</span>).read())
+<span style="font-weight: bold; font-style: italic;">idx</span>   = 0 <span style="font-weight: bold;">if</span> idioma == <span style="font-style: italic;">"es"</span> <span style="font-weight: bold;">else</span> 1
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">texto</span>(nodo):
+    <span style="font-weight: bold;">try</span>:
+        <span style="font-weight: bold;">return</span> ast.literal_eval(nodo)
+    <span style="font-weight: bold;">except</span> <span style="font-weight: bold; text-decoration: underline;">Exception</span>:
+        <span style="font-weight: bold;">return</span> ast.unparse(nodo)
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">es_tr</span>(n):
+    <span style="font-weight: bold;">return</span> (<span style="font-weight: bold;">isinstance</span>(n, ast.Call) <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">isinstance</span>(n.func, ast.Name)
+            <span style="font-weight: bold;">and</span> n.func.<span style="font-weight: bold;">id</span> == <span style="font-style: italic;">"tr"</span> <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">len</span>(n.args) &gt;= 2)
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">es_borrado</span>(stmt):
+    <span style="font-weight: bold;">return</span> ast.unparse(stmt).startswith(<span style="font-style: italic;">"self.play(*[FadeOut(mob) for mob in self.mobjects])"</span>)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Primera clase con construct(): la del v&#237;deo completo.
+</span><span style="font-weight: bold; font-style: italic;">construct</span> = <span style="font-weight: bold;">next</span>(f <span style="font-weight: bold;">for</span> c <span style="font-weight: bold;">in</span> arbol.body <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">isinstance</span>(c, ast.ClassDef)
+                 <span style="font-weight: bold;">for</span> f <span style="font-weight: bold;">in</span> c.body <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">isinstance</span>(f, ast.FunctionDef) <span style="font-weight: bold;">and</span> f.name == <span style="font-style: italic;">"construct"</span>)
+
+<span style="font-weight: bold; font-style: italic;">escena</span>, <span style="font-weight: bold; font-style: italic;">items</span> = 0, []   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la portada es la escena 0
+</span><span style="font-weight: bold;">def</span> <span style="font-weight: bold;">volcar</span>():
+    <span style="font-weight: bold;">global</span> items
+    <span style="font-weight: bold;">if</span> items:
+        <span style="font-weight: bold;">print</span>(f<span style="font-style: italic;">"==== </span>{'Escena' <span style="font-weight: bold;">if</span> idioma == 'es' <span style="font-weight: bold;">else</span> 'Scene'}<span style="font-style: italic;"> </span>{escena}<span style="font-style: italic;"> ====</span><span style="font-weight: bold; text-decoration: underline;">\n</span><span style="font-style: italic;">"</span>)
+        <span style="font-weight: bold;">for</span> tipo, t <span style="font-weight: bold;">in</span> items:
+            <span style="font-weight: bold;">if</span> tipo == <span style="font-style: italic;">"voz"</span>:
+                <span style="font-weight: bold;">print</span>(textwrap.fill(t, 72), <span style="font-style: italic;">"</span><span style="font-weight: bold; text-decoration: underline;">\n</span><span style="font-style: italic;">"</span>)
+            <span style="font-weight: bold;">else</span>:
+                <span style="font-weight: bold;">print</span>(f<span style="font-style: italic;">"    [</span>{t}<span style="font-style: italic;">]</span><span style="font-weight: bold; text-decoration: underline;">\n</span><span style="font-style: italic;">"</span>)
+    <span style="font-weight: bold; font-style: italic;">items</span> = []
+
+<span style="font-weight: bold;">for</span> stmt <span style="font-weight: bold;">in</span> construct.body:
+    <span style="font-weight: bold;">if</span> es_borrado(stmt):
+        volcar(); <span style="font-weight: bold; font-style: italic;">escena</span> += 1; <span style="font-weight: bold;">continue</span>
+    <span style="font-weight: bold; font-style: italic;">en_voz</span> = <span style="font-weight: bold;">set</span>()
+    <span style="font-weight: bold;">for</span> n <span style="font-weight: bold;">in</span> ast.walk(stmt):
+        <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">isinstance</span>(n, ast.Call) <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">isinstance</span>(n.func, ast.Attribute) <span style="font-weight: bold;">and</span> n.func.attr == <span style="font-style: italic;">"voiceover"</span>:
+            <span style="font-weight: bold; font-style: italic;">en_voz</span> |= {<span style="font-weight: bold;">id</span>(s) <span style="font-weight: bold;">for</span> s <span style="font-weight: bold;">in</span> ast.walk(n) <span style="font-weight: bold;">if</span> es_tr(s)}
+    <span style="font-weight: bold;">for</span> n <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">sorted</span>((n <span style="font-weight: bold;">for</span> n <span style="font-weight: bold;">in</span> ast.walk(stmt) <span style="font-weight: bold;">if</span> es_tr(n)), key=<span style="font-weight: bold;">lambda</span> n: (n.lineno, n.col_offset)):
+        items.append((<span style="font-style: italic;">"voz"</span> <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">id</span>(n) <span style="font-weight: bold;">in</span> en_voz <span style="font-weight: bold;">else</span> <span style="font-style: italic;">"pantalla"</span>, texto(n.args[idx])))
+volcar()
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org404993d" class="outline-3">
+<h3 id="org404993d"><span class="section-number-3">3.5.</span> Tangle desde la terminal (sin abrir Emacs)</h3>
+<div class="outline-text-3" id="text-3-5">
+<div class="org-src-container">
+<pre class="src src-bash">emacs --batch -l org --eval <span style="font-style: italic;">'(org-babel-tangle-file "Comunes.org")'</span>   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">solo si cambi&#243; el c&#243;digo com&#250;n
+</span>emacs --batch -l org --eval <span style="font-style: italic;">'(org-babel-tangle-file "L01-V15-EscalarALaDerecha.org")'</span>
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: Marcos Bujosa</p>
+<p class="date">Created: 2026-12-01 mar 13:43</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

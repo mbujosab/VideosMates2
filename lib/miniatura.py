@@ -222,10 +222,17 @@ def motivo_v14(idioma):          # la suma de V13 mirada por filas (cada fila co
     t = MathTex(r"(\Mat{A}+\Mat{B})^{\T}=\MatT{A}+\MatT{B}", tex_template=myTemplate, font_size=64)
     return VGroup(suma, t).arrange(DOWN, buff=0.5)
 
+def motivo_v15(idioma):          # el convenio bλ = λb y la regla que permite: i|(bλ) = (i|b)λ
+    c = MathTex(r"\Vect{b}", r"\lambda", "=", r"\lambda", r"\Vect{b}", tex_template=myTemplate, font_size=96)
+    for i, col in ((0, COLOR_A), (1, COLOR_ESCALAR), (3, COLOR_ESCALAR), (4, COLOR_A)):
+        c[i].set_color(col)
+    r = MathTex(r"\elemLp{\Vect{b}\lambda}{i}=\eleVLpE{b}{i}\lambda", tex_template=myTemplate, font_size=80)
+    return VGroup(c, r).arrange(DOWN, buff=0.6)
+
 
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
-     motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14], start=1)}
+     motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
 ESCALA_EXTRA = {"L01_V11": 0.9}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 

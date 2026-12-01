@@ -1,0 +1,89 @@
+# Ficha de YouTube del vídeo L01 V15 (una sección por idioma).
+# Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
+#   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L01_V15.toml es
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es, 2026-12-01; los ingleses, del Azure 480p: rehacerlos con el HD en).
+
+[comun]
+erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+categoria = "27"        # Educación
+privacidad = "public"   # public | unlisted | private
+# miniatura: en cada idioma (lib/miniatura.py)
+
+[es]
+youtube = "TzMJx2767EI"   # subido por la API el 2026-12-01 (adelantado por Marcos del jueves 3)
+video = "L01_V15_EscalarALaDerecha.mp4"
+subtitulos = "L01_V15_EscalarALaDerecha.srt"
+idioma = "es"
+titulo = "El escalar a la derecha | Álgebra lineal 1.15"
+titulo_miniatura = "El escalar\na la derecha"
+miniatura = "miniaturas/L01_V15_es.png"
+lista = "Curso de Álgebra Lineal"   # título exacto de la lista (o su identificador PL...)
+etiquetas = ["álgebra lineal", "vectores", "matrices", "producto por un escalar", "operador selector", "notación",
+             "convenio de notación", "asociatividad", "transposición", "matemáticas", "GECO", "UCM"]
+descripcion = """
+Aceptamos escribir el escalar a la derecha de un vector o de una matriz, y así el selector es asociativo con el producto por un escalar.
+
+Decimoquinto y último vídeo de la lección primera del curso de álgebra lineal.
+
+00:00 Título
+00:06 El selector a uno y otro lado
+00:48 Un convenio de notación
+01:19 Con el escalar a la derecha
+01:58 Lo mismo con matrices
+02:44 Resumen
+03:22 Créditos finales
+
+Con el selector a la derecha, la definición de producto por un escalar permite desplazar los paréntesis; con el selector a la izquierda, el escalar y el selector intercambian sus posiciones. Para que también baste con desplazar los paréntesis, adoptamos un convenio: el escalar a la derecha significa, por definición, lo mismo que a la izquierda. Demostramos que, con ese convenio, vuelve a bastar con desplazar los paréntesis, y lo extendemos a las matrices: el selector de filas y la transposición. Por eso decimos que el selector es asociativo con el producto por un escalar.
+
+Correspondientes secciones del libro (Secciones 1.4.4 y 1.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.6
+
+Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc01-Secc1.5.ipynb
+Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Vídeo anterior: https://youtu.be/Y1Fgr43z_cw
+Siguiente vídeo: (se añade al publicarlo)
+Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
+
+Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
+Música: Zeta, de Vincent Rubinetti.
+Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+"""
+
+[en]
+video = "../videoMath2/L01_V15_ScalarOnTheRight.mp4"
+subtitulos = "../videoMath2/L01_V15_ScalarOnTheRight.srt"
+idioma = "en"
+titulo = "The scalar on the right | Linear algebra 1.15"
+titulo_miniatura = "The scalar\non the right"
+miniatura = "miniaturas/L01_V15_en.png"
+lista = "Linear Algebra Course"
+etiquetas = ["linear algebra", "vectors", "matrices", "scalar multiplication", "selector operator", "notation",
+             "notational convention", "associativity", "transposition", "mathematics", "GECO", "UCM"]
+descripcion = """
+We accept writing the scalar on the right of a vector or a matrix, and so the selector is associative with the product by a scalar.
+
+Fifteenth and last video of the first lecture of the linear algebra course.
+
+00:00 Title
+00:06 The selector on either side
+00:48 A notational convention
+01:20 With the scalar on the right
+01:57 The same with matrices
+02:41 Key takeaways
+03:17 Closing credits
+
+With the selector on the right, the definition of the product by a scalar lets us move the parentheses; with the selector on the left, the scalar and the selector swap their positions. So that moving the parentheses is enough in that case too, we adopt a convention: the scalar on the right means, by definition, the same as on the left. We prove that, with this convention, moving the parentheses is enough again, and we extend it to matrices: the row selector and transposition. That is why we say that the selector is associative with the product by a scalar.
+
+Corresponding book sections (Sections 1.4.4 and 1.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.6 (the book is in Spanish)
+
+Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.5-Eng.ipynb
+All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Previous video: https://youtu.be/qB6fE-WuoAU
+Next video: (added when published)
+Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
+
+This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc
+Music: Zeta, by Vincent Rubinetti.
+License: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+"""

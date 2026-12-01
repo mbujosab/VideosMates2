@@ -190,8 +190,8 @@ class L01_V15_EscalarALaDerecha(MiEscenaConVoz):
         for k, l in enumerate(cadena):
             l.move_to([0, 1.7 - 0.95*k, 0]).align_to([-4.2 + (0.7 if k else 0), 0, 0], LEFT)   # 0,6 más a la izquierda: el tercer rótulo tocaba la firma del margen
         rotulos = [rotulo(t, l, 0.0) for t, l in zip([tr("el convenio", "the convention"),
-                                                      tr("el escalar pasa delante del selector", "the scalar moves in front of the selector"),
-                                                      tr("la conmutativa del producto de números", "commutativity of the product of numbers")], cadena[1:])]
+                                                      tr("intercambian sus posiciones", "they swap their positions"),
+                                                      tr("la propiedad conmutativa de los números", "the commutative property of numbers")], cadena[1:])]
         final = regla(IZQ_VEC2, 52).move_to([0, -2.6, 0])
         objetivo = final.copy().set_opacity(0.35)   # lo que se va a demostrar, atenuado hasta reunir los extremos
         
@@ -202,22 +202,22 @@ class L01_V15_EscalarALaDerecha(MiEscenaConVoz):
             self.play(Write(cadena[0]), run_time=1)
         self.wait(0.4)
         
-        with self.voiceover(text=tr("""Por el convenio, <bookmark mark='x'/> podemos escribir el escalar a la izquierda.""",
-                                    """By the convention, <bookmark mark='x'/> we can write the scalar on the left.""")) as tracker:
+        with self.voiceover(text=tr("""Por el nuevo convenio de notación, <bookmark mark='x'/> podemos escribir el escalar a la izquierda.""",
+                                    """By the new notational convention, <bookmark mark='x'/> we can write the scalar on the left.""")) as tracker:
             # el vector y el escalar se cruzan dentro de los paréntesis
             nace(self, cadena[0][0], cadena[1][0], [(0, 1), (1, 2), (2, 3), (5, 6)], [(3, 5), (4, 4)], extra=[FadeIn(rotulos[0])], marca="x")
             entera(self, cadena[1])
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""El selector actúa igual por los dos lados del vector, así que <bookmark mark='x'/> también podemos sacar el escalar.""",   # «sacar el escalar», como V14 y la escena 1 (auditoría 2026-11-21)
-                                    """The selector acts in the same way on both sides of the vector, so <bookmark mark='x'/> we can also take the scalar out.""")) as tracker:
+        with self.voiceover(text=tr("""Como vimos al principio, podemos sacar el escalar: <bookmark mark='x'/> el escalar y el selector intercambian sus posiciones.""",   # es la igualdad de la escena 1 (Marcos, 2026-12-01), con sus mismas palabras
+                                    """As we saw at the start, we can take the scalar out: <bookmark mark='x'/> the scalar and the selector swap their positions.""")) as tracker:
             # primero baja «( b )», atenuado y sin el igual; en «podemos sacar el escalar» el escalar y el selector bajan
             # intercambiando sus posiciones (Marcos, 2026-11-21, como en V14: antes viajaban los paréntesis)
             nace(self, cadena[1][0], cadena[2][0], [(3, 2), (5, 5), (6, 6)], [(4, 1), (1, 3), (2, 4)], extra=[FadeIn(rotulos[1])], marca="x", tenue=True)
             entera(self, cadena[2])
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""Lo que queda es un producto de dos números, así que por la conmutativa <bookmark mark='x'/> podemos intercambiarlos.""",
+        with self.voiceover(text=tr("""Lo que queda es un producto de dos números, así que por la propiedad conmutativa <bookmark mark='x'/> podemos intercambiarlos.""",
                                     """What remains is a product of two numbers, so by the commutative property <bookmark mark='x'/> we can swap them.""")) as tracker:
             # los dos números (λ e i|b), señalados en «un producto de dos números»; el cruce, entero en «podemos intercambiarlos»
             numeros = VGroup(cadena[2][0][1], cadena[2][0][3:6])
@@ -250,12 +250,23 @@ class L01_V15_EscalarALaDerecha(MiEscenaConVoz):
         convenio = MathTex(r"\Mat{A}\lambda", "=", r"\lambda\Mat{A}", tex_template=myTemplate, font_size=56).move_to([0, 1.9, 0])
         caja = SurroundingRectangle(convenio, color=COLOR_ESCALAR, buff=0.22, corner_radius=0.15, stroke_width=3)
         filas = regla(FIL_MAT).move_to([0, 0.2, 0])
-        # la regla de la transposición con su deducción (libro, 1.6): convenio, transpuesta de un producto por un escalar, convenio
-        tras = MathTex(r"\Transp{\Mat{A}\lambda}", "=", r"\Transp{\lambda\Mat{A}}", "=", r"\lambda\MatTpE{A}", "=", r"\MatTpE{A}\lambda",
-                       tex_template=myTemplate, font_size=48).move_to([0, -1.5, 0])
-        intermedios = VGroup(*tras[1:5])
+        # glifos de filas: i | ( A λ ) (0-5)  =  ( i | A ) λ (0-5). Las «b» de la regla de los vectores, en el sitio de cada «A»
+        bes = [MathTex(r"\Vect{b}", tex_template=myTemplate, font_size=48).set_color(COLOR_ESCALAR).move_to(g).align_to(g, DOWN)
+               for g in (filas[0][3], filas[2][3])]
+        aes = [filas[0][3], filas[2][3]]
         r_filas = Tex(tr("filas: basta desplazar los paréntesis", "rows: moving the parentheses is enough"), font_size=34, color=GRAY_A).next_to(filas, DOWN, buff=0.3)
-        r_tras = Tex(tr("transposición: el escalar se queda a la derecha", "transposition: the scalar stays on the right"), font_size=34, color=GRAY_A).next_to(tras, DOWN, buff=0.3)
+        # la transposición se escribe a la derecha, como el selector de columnas: con el escalar a la izquierda basta desplazar
+        # los paréntesis (V14); con el escalar a la derecha, el escalar y la transposición intercambian sus posiciones (libro, 1.6)
+        tra_izq = MathTex(r"\Transp{\lambda\Mat{A}}", "=", r"\lambda\MatTpE{A}", tex_template=myTemplate, font_size=48).move_to([0, 0.2, 0])
+        r_tra_izq = Tex(tr("escalar a la izquierda: basta desplazar los paréntesis", "scalar on the left: moving the parentheses is enough"),
+                        font_size=34, color=GRAY_A).next_to(tra_izq, DOWN, buff=0.3)
+        # la regla nueva con su deducción: convenio, la regla de arriba, convenio
+        tras = MathTex(r"\Transp{\Mat{A}\lambda}", "=", r"\Transp{\lambda\Mat{A}}", "=", r"\lambda\MatTpE{A}", "=", r"\MatTpE{A}\lambda",
+                       tex_template=myTemplate, font_size=48).move_to([0, -1.6, 0])
+        tra_der = MathTex(r"\Transp{\Mat{A}\lambda}", "=", r"\MatTpE{A}\lambda", tex_template=myTemplate, font_size=48)
+        tra_der.shift(tras[0].get_center() - tra_der[0].get_center())   # la regla corta nace donde empezará la cadena
+        r_tras = Tex(tr("escalar a la derecha: el escalar y la transposición intercambian sus posiciones",
+                        "scalar on the right: the scalar and the transposition swap their positions"), font_size=32, color=GRAY_A).next_to(tras, DOWN, buff=0.3)
         
         with self.voiceover(text=tr("""Con las matrices adoptamos el mismo convenio: <bookmark mark='c'/> una matriz con el escalar a la derecha significa, por definición, lo mismo que con el escalar a la izquierda.""",
                                     """With matrices we adopt the same convention: <bookmark mark='c'/> a matrix with the scalar on the right means, by definition, the same as with the scalar on the left.""")) as tracker:
@@ -265,8 +276,8 @@ class L01_V15_EscalarALaDerecha(MiEscenaConVoz):
         
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""Así, con el selector de filas, que actúa por la izquierda, <bookmark mark='p'/> también basta con desplazar los paréntesis. Se demuestra del mismo modo.""",
-                                    """So with the row selector, which acts on the left, <bookmark mark='p'/> moving the parentheses is enough too. It is proved in the same way.""")) as tracker:
+        with self.voiceover(text=tr("""Así, con el selector de filas, que actúa por la izquierda, <bookmark mark='p'/> también basta con desplazar los paréntesis.""",
+                                    """So with the row selector, which acts on the left, <bookmark mark='p'/> moving the parentheses is enough too.""")) as tracker:
             self.play(FadeIn(filas), run_time=0.8)
             self.wait_until_bookmark("p")
             # glifos: i | ( A λ ) (0-5)  ->  ( i | A ) λ (0-5)
@@ -276,15 +287,59 @@ class L01_V15_EscalarALaDerecha(MiEscenaConVoz):
             apaga(self, parentesis, factor=1.25)
             self.play(FadeIn(r_filas), run_time=0.5)
         
-        self.wait(0.8)
+        self.wait(0.3)
         
-        with self.voiceover(text=tr("""Y al transponer, <bookmark mark='t'/> el escalar puede quedarse a la derecha. <bookmark mark='d'/> Se deduce del convenio y de la transpuesta de un producto por un escalar.""",
-                                    """And when we transpose, <bookmark mark='t'/> the scalar can stay on the right. <bookmark mark='d'/> It follows from the convention and from the transpose of a product by a scalar.""")) as tracker:
+        # Marcos (2026-12-01): la misma idea de V13, la demostración de los vectores vale cambiando la letra. En pantalla, la «A»
+        # de la regla se vuelve la «b» de la escena anterior en «la minúscula del vector» y vuelve en «la mayúscula de la matriz»
+        with self.voiceover(text=tr("""Se demuestra del mismo modo, cambiando <bookmark mark='v'/> la minúscula del vector por <bookmark mark='m'/> la mayúscula de la matriz.""",
+                                    """It is proved in the same way, replacing <bookmark mark='v'/> the lower-case letter of the vector with <bookmark mark='m'/> the capital letter of the matrix.""")) as tracker:
+            self.wait_until_bookmark("v")
+            self.play(*[FadeOut(x) for x in aes], *[FadeIn(x) for x in bes], run_time=0.35)
+            self.wait_until_bookmark("m")
+            for x in aes:
+                x.set_color(COLOR_ESCALAR)
+            self.play(*[FadeOut(x) for x in bes], *[FadeIn(x) for x in aes], run_time=0.35)
+        self.play(*[x.animate.set_color(WHITE) for x in aes], run_time=0.3)
+        
+        self.wait(1.0)
+        
+        # La transposición, contada de nuevo (Marcos, 2026-12-01): frase de transición, y las dos colocaciones del escalar
+        with self.voiceover(text=tr("""Queda la transposición, que se escribe a la derecha de la matriz. <bookmark mark='t'/> Con el escalar a la izquierda, <bookmark mark='p'/> basta con desplazar los paréntesis.""",
+                                    """That leaves the transposition, which is written on the right of the matrix. <bookmark mark='t'/> With the scalar on the left, <bookmark mark='p'/> moving the parentheses is enough.""")) as tracker:
+            self.play(FadeOut(filas), FadeOut(r_filas), run_time=0.6)
             self.wait_until_bookmark("t")
-            intermedios.set_opacity(0.25)
-            self.play(FadeIn(tras), FadeIn(r_tras), run_time=1)
+            self.play(FadeIn(tra_izq), run_time=0.8)
+            self.wait_until_bookmark("p")
+            # glifos: ( λ A ) T (0-4)  ->  λ ( A T ) (0-4)
+            parentesis = [tra_izq[0][0], tra_izq[0][3], tra_izq[2][1], tra_izq[2][4]]
+            resalta(self, parentesis, factor=1.25)
+            viaje(self, tra_izq, [1, 0, 2, 4, 3])
+            apaga(self, parentesis, factor=1.25)
+            self.play(FadeIn(r_tra_izq), run_time=0.5)
+        
+        self.wait(0.6)
+        
+        with self.voiceover(text=tr("""Con el escalar a la derecha, <bookmark mark='c'/> el escalar y la transposición intercambian sus posiciones. <bookmark mark='d'/> Se deduce del nuevo convenio de notación y de <bookmark mark='r'/> la regla anterior.""",
+                                    """With the scalar on the right, <bookmark mark='c'/> the scalar and the transposition swap their positions. <bookmark mark='d'/> It follows from the new notational convention and from <bookmark mark='r'/> the previous rule.""")) as tracker:
+            self.play(FadeIn(tra_der), run_time=0.8)
+            self.wait_until_bookmark("c")
+            # glifos: ( A λ ) T (0-4)  ->  ( A T ) λ (0-4): el escalar y la transposición se cruzan, ida y vuelta
+            cruzan = [tra_der[0][2], tra_der[0][4], tra_der[2][2], tra_der[2][4]]
+            self.play(*[x.animate.set_color(COLOR_ESCALAR) for x in cruzan], run_time=0.3)
+            viaje(self, tra_der, [0, 1, 4, 3, 2], run_time=2.2)
+            self.play(FadeIn(r_tras), run_time=0.5)
             self.wait_until_bookmark("d")
-            self.play(intermedios.animate.set_opacity(1), run_time=0.8)
+            # la regla corta se abre en la cadena: el lado derecho viaja al final y aparecen los pasos intermedios
+            self.remove(tra_der[0]); self.add(tras[0])
+            for k in (2, 4):
+                tras[0][k].set_color(COLOR_ESCALAR); tras[6][k].set_color(COLOR_ESCALAR)
+            self.play(ReplacementTransform(tra_der[1], tras[5]), ReplacementTransform(tra_der[2], tras[6]),
+                      FadeIn(tras[1]), FadeIn(tras[2]), FadeIn(tras[3]), FadeIn(tras[4]), run_time=0.9)
+            self.wait_until_bookmark("r")
+            medio = VGroup(tras[2], tras[3], tras[4])
+            self.play(tra_izq.animate.set_color(COLOR_ESCALAR), medio.animate.set_color(COLOR_ESCALAR), run_time=0.3)
+            self.wait(1.0)
+            self.play(tra_izq.animate.set_color(WHITE), medio.animate.set_color(WHITE), run_time=0.3)
         
         self.pausa_media()
 
@@ -453,8 +508,8 @@ class L01_V15_E03_Demostracion(MiEscenaConVoz):
         for k, l in enumerate(cadena):
             l.move_to([0, 1.7 - 0.95*k, 0]).align_to([-4.2 + (0.7 if k else 0), 0, 0], LEFT)   # 0,6 más a la izquierda: el tercer rótulo tocaba la firma del margen
         rotulos = [rotulo(t, l, 0.0) for t, l in zip([tr("el convenio", "the convention"),
-                                                      tr("el escalar pasa delante del selector", "the scalar moves in front of the selector"),
-                                                      tr("la conmutativa del producto de números", "commutativity of the product of numbers")], cadena[1:])]
+                                                      tr("intercambian sus posiciones", "they swap their positions"),
+                                                      tr("la propiedad conmutativa de los números", "the commutative property of numbers")], cadena[1:])]
         final = regla(IZQ_VEC2, 52).move_to([0, -2.6, 0])
         objetivo = final.copy().set_opacity(0.35)   # lo que se va a demostrar, atenuado hasta reunir los extremos
         
@@ -465,22 +520,22 @@ class L01_V15_E03_Demostracion(MiEscenaConVoz):
             self.play(Write(cadena[0]), run_time=1)
         self.wait(0.4)
         
-        with self.voiceover(text=tr("""Por el convenio, <bookmark mark='x'/> podemos escribir el escalar a la izquierda.""",
-                                    """By the convention, <bookmark mark='x'/> we can write the scalar on the left.""")) as tracker:
+        with self.voiceover(text=tr("""Por el nuevo convenio de notación, <bookmark mark='x'/> podemos escribir el escalar a la izquierda.""",
+                                    """By the new notational convention, <bookmark mark='x'/> we can write the scalar on the left.""")) as tracker:
             # el vector y el escalar se cruzan dentro de los paréntesis
             nace(self, cadena[0][0], cadena[1][0], [(0, 1), (1, 2), (2, 3), (5, 6)], [(3, 5), (4, 4)], extra=[FadeIn(rotulos[0])], marca="x")
             entera(self, cadena[1])
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""El selector actúa igual por los dos lados del vector, así que <bookmark mark='x'/> también podemos sacar el escalar.""",   # «sacar el escalar», como V14 y la escena 1 (auditoría 2026-11-21)
-                                    """The selector acts in the same way on both sides of the vector, so <bookmark mark='x'/> we can also take the scalar out.""")) as tracker:
+        with self.voiceover(text=tr("""Como vimos al principio, podemos sacar el escalar: <bookmark mark='x'/> el escalar y el selector intercambian sus posiciones.""",   # es la igualdad de la escena 1 (Marcos, 2026-12-01), con sus mismas palabras
+                                    """As we saw at the start, we can take the scalar out: <bookmark mark='x'/> the scalar and the selector swap their positions.""")) as tracker:
             # primero baja «( b )», atenuado y sin el igual; en «podemos sacar el escalar» el escalar y el selector bajan
             # intercambiando sus posiciones (Marcos, 2026-11-21, como en V14: antes viajaban los paréntesis)
             nace(self, cadena[1][0], cadena[2][0], [(3, 2), (5, 5), (6, 6)], [(4, 1), (1, 3), (2, 4)], extra=[FadeIn(rotulos[1])], marca="x", tenue=True)
             entera(self, cadena[2])
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""Lo que queda es un producto de dos números, así que por la conmutativa <bookmark mark='x'/> podemos intercambiarlos.""",
+        with self.voiceover(text=tr("""Lo que queda es un producto de dos números, así que por la propiedad conmutativa <bookmark mark='x'/> podemos intercambiarlos.""",
                                     """What remains is a product of two numbers, so by the commutative property <bookmark mark='x'/> we can swap them.""")) as tracker:
             # los dos números (λ e i|b), señalados en «un producto de dos números»; el cruce, entero en «podemos intercambiarlos»
             numeros = VGroup(cadena[2][0][1], cadena[2][0][3:6])
@@ -514,12 +569,23 @@ class L01_V15_E04_Matrices(MiEscenaConVoz):
         convenio = MathTex(r"\Mat{A}\lambda", "=", r"\lambda\Mat{A}", tex_template=myTemplate, font_size=56).move_to([0, 1.9, 0])
         caja = SurroundingRectangle(convenio, color=COLOR_ESCALAR, buff=0.22, corner_radius=0.15, stroke_width=3)
         filas = regla(FIL_MAT).move_to([0, 0.2, 0])
-        # la regla de la transposición con su deducción (libro, 1.6): convenio, transpuesta de un producto por un escalar, convenio
-        tras = MathTex(r"\Transp{\Mat{A}\lambda}", "=", r"\Transp{\lambda\Mat{A}}", "=", r"\lambda\MatTpE{A}", "=", r"\MatTpE{A}\lambda",
-                       tex_template=myTemplate, font_size=48).move_to([0, -1.5, 0])
-        intermedios = VGroup(*tras[1:5])
+        # glifos de filas: i | ( A λ ) (0-5)  =  ( i | A ) λ (0-5). Las «b» de la regla de los vectores, en el sitio de cada «A»
+        bes = [MathTex(r"\Vect{b}", tex_template=myTemplate, font_size=48).set_color(COLOR_ESCALAR).move_to(g).align_to(g, DOWN)
+               for g in (filas[0][3], filas[2][3])]
+        aes = [filas[0][3], filas[2][3]]
         r_filas = Tex(tr("filas: basta desplazar los paréntesis", "rows: moving the parentheses is enough"), font_size=34, color=GRAY_A).next_to(filas, DOWN, buff=0.3)
-        r_tras = Tex(tr("transposición: el escalar se queda a la derecha", "transposition: the scalar stays on the right"), font_size=34, color=GRAY_A).next_to(tras, DOWN, buff=0.3)
+        # la transposición se escribe a la derecha, como el selector de columnas: con el escalar a la izquierda basta desplazar
+        # los paréntesis (V14); con el escalar a la derecha, el escalar y la transposición intercambian sus posiciones (libro, 1.6)
+        tra_izq = MathTex(r"\Transp{\lambda\Mat{A}}", "=", r"\lambda\MatTpE{A}", tex_template=myTemplate, font_size=48).move_to([0, 0.2, 0])
+        r_tra_izq = Tex(tr("escalar a la izquierda: basta desplazar los paréntesis", "scalar on the left: moving the parentheses is enough"),
+                        font_size=34, color=GRAY_A).next_to(tra_izq, DOWN, buff=0.3)
+        # la regla nueva con su deducción: convenio, la regla de arriba, convenio
+        tras = MathTex(r"\Transp{\Mat{A}\lambda}", "=", r"\Transp{\lambda\Mat{A}}", "=", r"\lambda\MatTpE{A}", "=", r"\MatTpE{A}\lambda",
+                       tex_template=myTemplate, font_size=48).move_to([0, -1.6, 0])
+        tra_der = MathTex(r"\Transp{\Mat{A}\lambda}", "=", r"\MatTpE{A}\lambda", tex_template=myTemplate, font_size=48)
+        tra_der.shift(tras[0].get_center() - tra_der[0].get_center())   # la regla corta nace donde empezará la cadena
+        r_tras = Tex(tr("escalar a la derecha: el escalar y la transposición intercambian sus posiciones",
+                        "scalar on the right: the scalar and the transposition swap their positions"), font_size=32, color=GRAY_A).next_to(tras, DOWN, buff=0.3)
         
         with self.voiceover(text=tr("""Con las matrices adoptamos el mismo convenio: <bookmark mark='c'/> una matriz con el escalar a la derecha significa, por definición, lo mismo que con el escalar a la izquierda.""",
                                     """With matrices we adopt the same convention: <bookmark mark='c'/> a matrix with the scalar on the right means, by definition, the same as with the scalar on the left.""")) as tracker:
@@ -529,8 +595,8 @@ class L01_V15_E04_Matrices(MiEscenaConVoz):
         
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""Así, con el selector de filas, que actúa por la izquierda, <bookmark mark='p'/> también basta con desplazar los paréntesis. Se demuestra del mismo modo.""",
-                                    """So with the row selector, which acts on the left, <bookmark mark='p'/> moving the parentheses is enough too. It is proved in the same way.""")) as tracker:
+        with self.voiceover(text=tr("""Así, con el selector de filas, que actúa por la izquierda, <bookmark mark='p'/> también basta con desplazar los paréntesis.""",
+                                    """So with the row selector, which acts on the left, <bookmark mark='p'/> moving the parentheses is enough too.""")) as tracker:
             self.play(FadeIn(filas), run_time=0.8)
             self.wait_until_bookmark("p")
             # glifos: i | ( A λ ) (0-5)  ->  ( i | A ) λ (0-5)
@@ -540,15 +606,59 @@ class L01_V15_E04_Matrices(MiEscenaConVoz):
             apaga(self, parentesis, factor=1.25)
             self.play(FadeIn(r_filas), run_time=0.5)
         
-        self.wait(0.8)
+        self.wait(0.3)
         
-        with self.voiceover(text=tr("""Y al transponer, <bookmark mark='t'/> el escalar puede quedarse a la derecha. <bookmark mark='d'/> Se deduce del convenio y de la transpuesta de un producto por un escalar.""",
-                                    """And when we transpose, <bookmark mark='t'/> the scalar can stay on the right. <bookmark mark='d'/> It follows from the convention and from the transpose of a product by a scalar.""")) as tracker:
+        # Marcos (2026-12-01): la misma idea de V13, la demostración de los vectores vale cambiando la letra. En pantalla, la «A»
+        # de la regla se vuelve la «b» de la escena anterior en «la minúscula del vector» y vuelve en «la mayúscula de la matriz»
+        with self.voiceover(text=tr("""Se demuestra del mismo modo, cambiando <bookmark mark='v'/> la minúscula del vector por <bookmark mark='m'/> la mayúscula de la matriz.""",
+                                    """It is proved in the same way, replacing <bookmark mark='v'/> the lower-case letter of the vector with <bookmark mark='m'/> the capital letter of the matrix.""")) as tracker:
+            self.wait_until_bookmark("v")
+            self.play(*[FadeOut(x) for x in aes], *[FadeIn(x) for x in bes], run_time=0.35)
+            self.wait_until_bookmark("m")
+            for x in aes:
+                x.set_color(COLOR_ESCALAR)
+            self.play(*[FadeOut(x) for x in bes], *[FadeIn(x) for x in aes], run_time=0.35)
+        self.play(*[x.animate.set_color(WHITE) for x in aes], run_time=0.3)
+        
+        self.wait(1.0)
+        
+        # La transposición, contada de nuevo (Marcos, 2026-12-01): frase de transición, y las dos colocaciones del escalar
+        with self.voiceover(text=tr("""Queda la transposición, que se escribe a la derecha de la matriz. <bookmark mark='t'/> Con el escalar a la izquierda, <bookmark mark='p'/> basta con desplazar los paréntesis.""",
+                                    """That leaves the transposition, which is written on the right of the matrix. <bookmark mark='t'/> With the scalar on the left, <bookmark mark='p'/> moving the parentheses is enough.""")) as tracker:
+            self.play(FadeOut(filas), FadeOut(r_filas), run_time=0.6)
             self.wait_until_bookmark("t")
-            intermedios.set_opacity(0.25)
-            self.play(FadeIn(tras), FadeIn(r_tras), run_time=1)
+            self.play(FadeIn(tra_izq), run_time=0.8)
+            self.wait_until_bookmark("p")
+            # glifos: ( λ A ) T (0-4)  ->  λ ( A T ) (0-4)
+            parentesis = [tra_izq[0][0], tra_izq[0][3], tra_izq[2][1], tra_izq[2][4]]
+            resalta(self, parentesis, factor=1.25)
+            viaje(self, tra_izq, [1, 0, 2, 4, 3])
+            apaga(self, parentesis, factor=1.25)
+            self.play(FadeIn(r_tra_izq), run_time=0.5)
+        
+        self.wait(0.6)
+        
+        with self.voiceover(text=tr("""Con el escalar a la derecha, <bookmark mark='c'/> el escalar y la transposición intercambian sus posiciones. <bookmark mark='d'/> Se deduce del nuevo convenio de notación y de <bookmark mark='r'/> la regla anterior.""",
+                                    """With the scalar on the right, <bookmark mark='c'/> the scalar and the transposition swap their positions. <bookmark mark='d'/> It follows from the new notational convention and from <bookmark mark='r'/> the previous rule.""")) as tracker:
+            self.play(FadeIn(tra_der), run_time=0.8)
+            self.wait_until_bookmark("c")
+            # glifos: ( A λ ) T (0-4)  ->  ( A T ) λ (0-4): el escalar y la transposición se cruzan, ida y vuelta
+            cruzan = [tra_der[0][2], tra_der[0][4], tra_der[2][2], tra_der[2][4]]
+            self.play(*[x.animate.set_color(COLOR_ESCALAR) for x in cruzan], run_time=0.3)
+            viaje(self, tra_der, [0, 1, 4, 3, 2], run_time=2.2)
+            self.play(FadeIn(r_tras), run_time=0.5)
             self.wait_until_bookmark("d")
-            self.play(intermedios.animate.set_opacity(1), run_time=0.8)
+            # la regla corta se abre en la cadena: el lado derecho viaja al final y aparecen los pasos intermedios
+            self.remove(tra_der[0]); self.add(tras[0])
+            for k in (2, 4):
+                tras[0][k].set_color(COLOR_ESCALAR); tras[6][k].set_color(COLOR_ESCALAR)
+            self.play(ReplacementTransform(tra_der[1], tras[5]), ReplacementTransform(tra_der[2], tras[6]),
+                      FadeIn(tras[1]), FadeIn(tras[2]), FadeIn(tras[3]), FadeIn(tras[4]), run_time=0.9)
+            self.wait_until_bookmark("r")
+            medio = VGroup(tras[2], tras[3], tras[4])
+            self.play(tra_izq.animate.set_color(COLOR_ESCALAR), medio.animate.set_color(COLOR_ESCALAR), run_time=0.3)
+            self.wait(1.0)
+            self.play(tra_izq.animate.set_color(WHITE), medio.animate.set_color(WHITE), run_time=0.3)
         
         self.pausa_media()
 

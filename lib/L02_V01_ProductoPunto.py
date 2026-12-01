@@ -39,7 +39,7 @@ def matriz(filas, color=WHITE, escala=0.8, h_buff=1.0):
     return m.scale(escala)
 
 
-def leyenda(rotulos, v, x_der, font_size=30):
+def leyenda(rotulos, v, x_der, font_size=36):
     """Rótulos alineados a la derecha en x_der, cada uno a la altura de su componente de v (como en V08)."""
     filas = VGroup(*[Tex(r, font_size=font_size) for r in rotulos])
     for f, e in zip(filas, v.get_entries()):
@@ -82,7 +82,7 @@ class Panel:
         self.piezas = {"def": MathTex(CADENA[0], tex_template=myTemplate, font_size=font_size),
                        "conm": MathTex(r"\alpha\beta=\beta\alpha", tex_template=myTemplate, font_size=font_size)}
         cab_izq = Tex(tr("Definición", "Definition"), font_size=24).set_color(GRAY_B)
-        cab_der = Tex(tr("Números reales", "Real numbers"), font_size=24).set_color(GRAY_B)
+        cab_der = Tex(tr("Conmutativa (números reales)", "Commutative (real numbers)"), font_size=24).set_color(GRAY_B)   # nombra la propiedad (Marcos, 2026-11-29)
         self.izq = VGroup(cab_izq, self.piezas["def"]).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(LEFT, buff=0.4)
         self.der = VGroup(cab_der, self.piezas["conm"]).arrange(DOWN, aligned_edge=LEFT, buff=0.2).to_edge(RIGHT, buff=1.0)
         for g in (self.izq, self.der):
@@ -173,8 +173,8 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         VGroup(nq, np_).arrange(RIGHT, buff=1.8).move_to([0.2, 0.75, 0])
         ley = leyenda([tr("patatas (kilos)", "potatoes (kilos)"), tr("huevos (docenas)", "eggs (dozens)"), tr("aceite (litros)", "oil (litres)")],
                       q, nq.get_left()[0] - 0.4)
-        rot_q = Tex(tr("cantidades", "quantities"), font_size=30).set_color(COLOR_A).next_to(q, UP, buff=0.25)
-        rot_p = Tex(tr("precios (euros)", "prices (euros)"), font_size=30).set_color(COLOR_B).next_to(p, UP, buff=0.25)
+        rot_q = Tex(tr("cantidades", "quantities"), font_size=36).set_color(COLOR_A).next_to(q, UP, buff=0.25)
+        rot_p = Tex(tr("precios (euros)", "prices (euros)"), font_size=36).set_color(COLOR_B).next_to(p, UP, buff=0.25)
         rot_p.align_to(rot_q, DOWN)
         cuenta = MathTex(*EJ_QP, tex_template=myTemplate, font_size=46).move_to([-0.9, -1.75, 0])
         cuenta[0][0].set_color(COLOR_A); cuenta[0][2].set_color(COLOR_B)
@@ -201,13 +201,16 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
             self.play(FadeIn(globo, scale=0.8), run_time=0.6)
         self.wait(0.6)
         
-        with self.voiceover(text=tr("""Un vector <bookmark mark='q'/> tiene la cantidad de cada ingrediente de la cesta. <bookmark mark='p'/> Otro tiene sus precios, en el mismo orden.""",
-                                    """One vector <bookmark mark='q'/> holds the quantity of each ingredient in the basket. <bookmark mark='p'/> Another holds their prices, in the same order.""")) as tracker:
+        # «en las mismas posiciones», no «en el mismo orden»: «orden» es en la serie el de una matriz, y la escena 6 dice «de orden
+        # tres» (auditoría del 2026-11-29). La primera locución es un trozo de la toma que había (tmp/parte_toma.py)
+        with self.voiceover(text=tr("""Un vector <bookmark mark='q'/> tiene la cantidad de cada ingrediente de la cesta.""",
+                                    """One vector <bookmark mark='q'/> holds the quantity of each ingredient in the basket.""")) as tracker:
             self.play(FadeOut(globo), run_time=0.4)
             cambia(self, om, "normal", mira=UL)   # Omega atiende a la cuenta
             self.wait_until_bookmark("q")
             self.play(FadeIn(ley), FadeIn(nq), FadeIn(rot_q), run_time=0.8)
-            self.wait_until_bookmark("p")
+        with self.voiceover(text=tr("""Otro tiene sus precios, en las mismas posiciones.""",
+                                    """Another holds their prices, in the same positions.""")) as tracker:
             self.play(FadeIn(np_), FadeIn(rot_p), run_time=0.8)
         self.wait(1.0)
         
@@ -223,6 +226,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
                 self.play(TransformFromCopy(eq[k], fa), TransformFromCopy(ep[k], fb), FadeIn(cuenta[2*k + 2][1]), run_time=0.6)
             self.wait(0.4)
             self.play(FadeOut(actual), ley[2].animate.set_color(WHITE), run_time=0.3)
+        self.wait(0.6)   # respiro: las dos locuciones iban pegadas (auditoría del 2026-11-29)
         
         with self.voiceover(text=tr("""Después sumamos los tres productos: <bookmark mark='s'/> la compra cuesta <bookmark mark='r'/> quince euros.""",
                                     """Then we add the three products: <bookmark mark='s'/> the shopping costs <bookmark mark='r'/> fifteen euros.""")) as tracker:
@@ -264,13 +268,15 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         ea, eb = a.get_entries(), b.get_entries()
         marcos_par = [VGroup(marco(ea[k]), marco(eb[k])) for k in range(3)]
         marcos_fin = [VGroup(marco(ea[k]), marco(eb[k])) for k in range(3)]   # los de arriba se deforman al encadenarlos
-        tres = [Tex(tr("3 componentes", "3 components"), font_size=30).set_color(COLOR_ESCALAR).next_to(v, DOWN, buff=0.3) for v in (a, b)]
+        tres = [Tex(tr("3 componentes", "3 components"), font_size=36).set_color(COLOR_ESCALAR).next_to(v, DOWN, buff=0.3) for v in (a, b)]
         
         # el arranque pasó a la escena del coste (2026-11-21); aquí, la misma operación con dos vectores cualesquiera. Sin
         # «Esta operación...», que repetía el final de la escena anterior (Marcos, 2026-11-23)
         # «cualesquiera» al final: delante de la coma quedaba en suspenso en todas las tiradas (Marcos, 2026-11-23); así cierra (tirada v3)
-        with self.voiceover(text=tr("""No solo cantidades y precios: del mismo modo podemos multiplicar <bookmark mark='v'/> dos vectores cualesquiera.<bookmark mark='v3'/>""",
-                                    """Not only quantities and prices: in the same way we can multiply <bookmark mark='v'/> any two vectors.""")) as tracker:
+        # «otros vectores», no «dos vectores cualesquiera»: han de tener el mismo número de componentes, y la escena lo dice al final
+        # (Marcos, 2026-11-29); tirada v2
+        with self.voiceover(text=tr("""No solo cantidades y precios: del mismo modo podemos multiplicar <bookmark mark='v'/> otros vectores.<bookmark mark='v2'/>""",
+                                    """Not only quantities and prices: in the same way we can multiply <bookmark mark='v'/> other vectors.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("v")
             self.play(FadeIn(na), FadeIn(nb), run_time=0.8)
@@ -290,13 +296,13 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
                 self.play(TransformFromCopy(ea[k], fa), TransformFromCopy(eb[k], fb), *[FadeIn(g) for g in resto[k]], run_time=0.6)
             self.play(FadeOut(actual), run_time=0.3)
         
-        with self.voiceover(text=tr("""Después sumamos los tres productos, <bookmark mark='s'/> y el resultado es <bookmark mark='r'/> cinco.""",
-                                    """Then we add the three products, <bookmark mark='s'/> and the result is <bookmark mark='r'/> five.""")) as tracker:
+        # sin «y el resultado es cinco»: se ve (Marcos, 2026-11-29); el resultado aparece al acabar la frase
+        with self.voiceover(text=tr("""Después <bookmark mark='s'/> sumamos los tres productos.""",
+                                    """Then <bookmark mark='s'/> we add the three products.""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(*[FadeIn(cuenta[k]) for k in range(7, 11)], run_time=0.6)
-            self.wait_until_bookmark("r")
-            self.play(FadeIn(cuenta[11]), FadeIn(cuenta[12]), run_time=0.5)
-            resalta(self, [cuenta[12]], factor=1.3)
+        self.play(FadeIn(cuenta[11]), FadeIn(cuenta[12]), run_time=0.5)
+        resalta(self, [cuenta[12]], factor=1.3)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Cada componente de un vector se multiplica por la que ocupa la misma posición en el otro. <bookmark mark='m'/> Por eso los dos vectores han de tener el mismo número de componentes.""",
@@ -326,8 +332,9 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         ejemplo = MathTex(*EJ_AB, tex_template=myTemplate, font_size=40).set_color(GRAY_A).move_to([0, -1.6, 0])
         espacio = MathTex(r"\Vect{a},\,\Vect{b}\in\R[n]", tex_template=myTemplate, font_size=40).move_to([0, 1.75, 0])
         espacio[0][0].set_color(COLOR_A); espacio[0][2].set_color(COLOR_B)
-        nota = Tex(tr(r"$\eleVRpE{a}{1}$: la primera componente de $\Vect{a}$", r"$\eleVRpE{a}{1}$: the first component of $\Vect{a}$"),
-                   tex_template=myTemplate, font_size=30).set_color(COLOR_ESCALAR)
+        # con i, no con 1: la nota explica el selector para todos los sumandos (Marcos, 2026-11-29)
+        nota = Tex(tr(r"$\eleVRpE{a}{i}$: la componente $i$-ésima de $\Vect{a}$", r"$\eleVRpE{a}{i}$: the $i$-th component of $\Vect{a}$"),
+                   tex_template=myTemplate, font_size=36).set_color(COLOR_ESCALAR)   # 30 pt y cuatro segundos eran poco (auditoría del 2026-11-29)
         
         with self.voiceover(text=tr("""En general, tomemos dos vectores <bookmark mark='v'/> con el mismo número de componentes. <bookmark mark='d'/> Su producto punto es la suma de los productos de las componentes que ocupan la misma posición.""",
                                     """In general, take two vectors <bookmark mark='v'/> with the same number of components. <bookmark mark='d'/> Their dot product is the sum of the products of the components in the same position.""")) as tracker:
@@ -348,7 +355,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
                           *([FadeIn(nota.next_to(deff[2], DOWN, buff=0.35))] if k == 2 else []), run_time=0.35)
                 actual = nuevo
             self.wait(0.6)
-            self.play(FadeOut(actual), FadeOut(nota), run_time=0.3)
+            self.play(FadeOut(actual), run_time=0.3)   # la nota se queda: es la única explicación del selector para quien llega suelto
         self.wait(0.8)
         
         with self.voiceover(text=tr("""El resultado <bookmark mark='r'/> es un número, no un vector. <bookmark mark='p'/> Se escribe con un punto entre los dos vectores, y de ahí su nombre.""",
@@ -417,26 +424,52 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         
         # la segunda frase es un trozo de la toma anterior («Volvamos al ejemplo. Si intercambiamos...», tmp/parte_toma.py):
         # al decir «intercambiamos» los vectores cambian de sitio, y después los factores de cada producto
-        with self.voiceover(text=tr("""Si intercambiamos los dos vectores, en cada producto los factores cambian de sitio, <bookmark mark='r'/> pero el resultado es el mismo.""",
-                                    """If we swap the two vectors, in each product the factors swap places, <bookmark mark='r'/> but the result is the same.""")) as tracker:
+        # los factores se cruzan cuando la voz lo dice (marca f) y la suma y el resultado llegan en «pero el resultado» (marca r);
+        # antes se cruzaban un segundo antes y la línea llegaba ya con el resultado (auditoría del 2026-11-29; marca injertada)
+        with self.voiceover(text=tr("""Si intercambiamos los dos vectores, <bookmark mark='f'/> en cada producto los factores cambian de sitio, <bookmark mark='r'/> pero el resultado es el mismo.""",
+                                    """If we swap the two vectors, <bookmark mark='f'/> in each product the factors swap places, <bookmark mark='r'/> but the result is the same.""")) as tracker:
             self.play(Swap(na, nb), run_time=0.9)
-            self.play(*[TransformFromCopy(x, y) for x, y in viajes], run_time=1.6)
+            self.wait_until_bookmark("f")
+            self.play(*[TransformFromCopy(x, y) for x, y in viajes[:15]], run_time=1.4)   # b·a = y los tres productos
             self.wait_until_bookmark("r")
+            self.play(*[TransformFromCopy(x, y) for x, y in viajes[15:]], run_time=0.6)   # la suma y el resultado
             resalta(self, [ab[12], ba[12]], factor=1.4)
         self.wait(1.2)
         apaga(self, [ab[12], ba[12]], factor=1.4)
         
-        with self.voiceover(text=tr("""Este ejemplo solo lo ilustra. <bookmark mark='e'/> Vamos a demostrar que ocurre con dos vectores cualesquiera.""",
-                                    """This example only illustrates it. <bookmark mark='e'/> We are going to prove that it happens with any two vectors.""")) as tracker:
+        # «ocurre siempre», no «con dos vectores cualesquiera» (han de tener el mismo número de componentes; Marcos, 2026-11-29)
+        with self.voiceover(text=tr("""Este ejemplo solo lo ilustra. <bookmark mark='e'/> Vamos a demostrar que ocurre siempre.""",
+                                    """This example only illustrates it. <bookmark mark='e'/> We are going to prove that it always happens.""")) as tracker:
             self.wait_until_bookmark("e")
             self.play(*[FadeOut(x) for x in (na, nb, ab, ba)], FadeIn(enunciado), run_time=0.8)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Cuando el resultado no depende de cuál de los dos va primero, <bookmark mark='s'/> decimos que el producto es simétrico. <bookmark mark='p'/> Para demostrarlo contamos con la definición y con las propiedades de los números reales.""",
-                                    """When the result does not depend on which of the two comes first, <bookmark mark='s'/> we say that the product is symmetric. <bookmark mark='p'/> To prove it we can use the definition and the properties of real numbers.""")) as tracker:
+        # la segunda locución nombra la propiedad que se usa, la conmutativa: «las propiedades de los números reales» anunciaba
+        # varias y solo hay una, la del panel (Marcos, 2026-11-29). La primera es un trozo de la toma que había
+        with self.voiceover(text=tr("""Cuando el resultado no depende de cuál de los dos va primero, <bookmark mark='s'/> decimos que el producto es simétrico.""",
+                                    """When the result does not depend on which of the two comes first, <bookmark mark='s'/> we say that the product is symmetric.""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(Indicate(enunciado, color=COLOR_ESCALAR, scale_factor=1.1), run_time=1.0)
-            self.wait_until_bookmark("p")
+        # Por qué «simétrico» y no «conmutativo» (Marcos, 2026-11-29: sin decirlo, el espectador supone que significan lo mismo).
+        # Es la razón del libro (tras el Ejercicio 11): «conmutativa» se dice de las operaciones cuyo resultado es del mismo tipo
+        # que los objetos que se operan. En pantalla, los tipos de cada operación, cada uno en su frase. Tirada v3.
+        tipos_n = Tex(tr(r"número $\cdot$ número $=$ número", r"number $\cdot$ number $=$ number"), font_size=38)
+        tipos_v = Tex(tr(r"vector $\cdot$ vector $=$ número", r"vector $\cdot$ vector $=$ number"), font_size=38)
+        nom_n = Tex(tr("conmutativo", "commutative"), font_size=38).set_color(COLOR_REGLA)
+        nom_v = Tex(tr("simétrico", "symmetric"), font_size=38).set_color(COLOR_ESCALAR)
+        tabla = VGroup(tipos_n, nom_n, tipos_v, nom_v).arrange_in_grid(rows=2, cols=2, buff=(1.0, 0.5), cell_alignment=LEFT).move_to([0, -0.2, 0])
+        with self.voiceover(text=tr("""No decimos que es conmutativo. Ese nombre se usa cuando el resultado es del mismo tipo que los objetos que se operan, <bookmark mark='n'/> como al multiplicar dos números. <bookmark mark='v'/> El producto punto opera con dos vectores, y su resultado es un número.<bookmark mark='v3'/>""",
+                                    """We do not say that it is commutative. That name is used when the result is of the same kind as the objects operated on, <bookmark mark='n'/> as when we multiply two numbers. <bookmark mark='v'/> The dot product operates on two vectors, and its result is a number.""")) as tracker:
+            self.wait_until_bookmark("n")
+            self.play(FadeIn(tipos_n), FadeIn(nom_n), run_time=0.6)
+            self.wait_until_bookmark("v")
+            self.play(FadeIn(tipos_v), FadeIn(nom_v), run_time=0.6)
+        self.wait(1.2)
+        self.play(FadeOut(tabla), run_time=0.4)
+        
+        # antes «las propiedades de los números reales»: solo se usa una, la del panel (Marcos, 2026-11-29)
+        with self.voiceover(text=tr("""Para demostrarlo contamos con la definición y con la propiedad conmutativa de los números reales.""",
+                                    """To prove it we can use the definition and the commutative property of real numbers.""")) as tracker:
             self.play(FadeIn(panel.todo), run_time=1)
         self.wait(0.8)
         
@@ -533,7 +566,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         a_cuadrado_x = [(g[0:4], g2[0:4]), (g[4:9], g2[4:9]), (g[9:14], g2[9]), (g[14], g2[10]), (g[15:18], g2[11:14]),
                         (g[18], g2[14]), (g[19:24], g2[15:20]), (g[24:29], g2[20]), (g[29], g2[21]), (g[30], g2[22])]
         sumandos_x = [g2[4:10], g2[15:21]]
-        componentes_x = [g2[4:9], g2[15:20]]
+        componentes_x = [g2[5:8], g2[16:19]]   # sin los paréntesis: el número es la componente (Marcos, 2026-11-29)
         cero = MathTex(r"\Vect{x}\cdot\Vect{x}=0\ \Leftrightarrow\ \Vect{x}=\Vect{0}", tex_template=myTemplate, font_size=44).move_to([0, -2.75, 0])
         
         # los productos nacen al decir «multipliquemos» (la marca c, injertada en la toma que había, ya no hace esperar) y se
@@ -623,10 +656,13 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         ambos[0][2:7].set_color(COLOR_COLUMNA); ambos[0][12:17].set_color(COLOR_COLUMNA)
         general = ambos[0][0:11]
         
-        with self.voiceover(text=tr("""Este vector tiene tres componentes. <bookmark mark='i'/> Tomemos ahora la matriz identidad de orden tres. <bookmark mark='c'/> Su segunda columna <bookmark mark='v'/> tiene un uno en la segunda posición y ceros en las demás.<bookmark mark='v2'/>""",
-                                    """This vector has three components. <bookmark mark='i'/> Now take the identity matrix of order three. <bookmark mark='c'/> Its second column <bookmark mark='v'/> has a one in the second position and zeros elsewhere.""")) as tracker:
+        # el vector se nombra por su letra (Marcos, 2026-11-29): tirada v3, la única con la 'a' entera (320 ms; en las otras, 40 ms).
+        # La segunda locución es un trozo de la toma que había
+        with self.voiceover(text=tr("""El vector, a, tiene tres componentes.<bookmark mark='v3'/>""",
+                                    """The vector, 'a', has three components.""")) as tracker:
             self.play(Write(cabecera), FadeIn(na), run_time=1)
-            self.wait_until_bookmark("i")
+        with self.voiceover(text=tr("""Tomemos ahora la matriz identidad de orden tres. <bookmark mark='c'/> Su segunda columna <bookmark mark='v'/> tiene un uno en la segunda posición y ceros en las demás.""",
+                                    """Now take the identity matrix of order three. <bookmark mark='c'/> Its second column <bookmark mark='v'/> has a one in the second position and zeros elsewhere.""")) as tracker:
             self.play(FadeIn(nI), run_time=0.6)
             self.wait_until_bookmark("c")
             self.play(FadeIn(franja), run_time=0.4)
@@ -635,13 +671,17 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
                       *[TransformFromCopy(I3.get_columns()[1][k], ec[k]) for k in range(3)], run_time=0.9)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Multipliquemos este vector por esa columna. <bookmark mark='z'/> Los ceros anulan la primera y la tercera componente, <bookmark mark='u'/> y el uno deja pasar la segunda. <bookmark mark='r'/> El resultado es la segunda componente del vector.""",
-                                    """Let us multiply this vector by that column. <bookmark mark='z'/> The zeros cancel out the first and the third component, <bookmark mark='u'/> and the one lets the second one through. <bookmark mark='r'/> The result is the second component of the vector.""")) as tracker:
+        # «el vector 'a'», no «este vector»: hay tres cosas en pantalla (Marcos, 2026-11-29). Sin comas: con ellas había 360 ms entre
+        # «vector» y la letra en todas las tiradas; con comillas, sin hueco y la 'a' de 280 ms (tirada v2). La segunda locución es
+        # un trozo de la toma que había
+        with self.voiceover(text=tr("""Multipliquemos el vector 'a' por esa columna.<bookmark mark='v2'/>""",
+                                    """Let us multiply the vector, 'a', by that column.""")) as tracker:
             self.play(FadeOut(franja), FadeIn(cuenta[0]), FadeIn(cuenta[1]), run_time=0.4)
             for k, p in zip(range(3), (2, 4, 6)):
                 self.play(TransformFromCopy(ea[k], cuenta[p][0]), TransformFromCopy(ec[k], cuenta[p][2]), FadeIn(cuenta[p][1]),
                           *([FadeIn(cuenta[p - 1])] if k else []), run_time=0.4)
-            self.wait_until_bookmark("z")
+        with self.voiceover(text=tr("""Los ceros anulan la primera y la tercera componente, <bookmark mark='u'/> y el uno deja pasar la segunda. <bookmark mark='r'/> El resultado es la segunda componente del vector.""",
+                                    """The zeros cancel out the first and the third component, <bookmark mark='u'/> and the one lets the second one through. <bookmark mark='r'/> The result is the second component of the vector.""")) as tracker:
             self.play(cuenta[2].animate.set_opacity(0.55), cuenta[6].animate.set_opacity(0.55),
                       ea[0].animate.set_opacity(0.55), ea[2].animate.set_opacity(0.55), run_time=0.4)   # 0.3 casi no se veía
             self.wait_until_bookmark("u")
@@ -651,11 +691,27 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
             resalta(self, [ea[1], cuenta[8]], factor=1.3)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""El mismo argumento vale para cualquier columna y cualquier vector: la columna i-ésima de la identidad tiene un uno en la posición i-ésima y ceros en las demás. <bookmark mark='g'/> Así que el producto punto por ella selecciona la componente i-ésima.""",
-                                    """The same argument works for any column and any vector: the i-th column of the identity has a one in the i-th position and zeros elsewhere. <bookmark mark='g'/> So the dot product with it selects the i-th component.""")) as tracker:
+        # El argumento general se decía con la pantalla quieta diez segundos (auditoría del 2026-11-29). Ahora: la franja recorre
+        # las columnas en «cualquier columna»; el producto general aparece en «la columna i-ésima»; los unos de la diagonal se
+        # resaltan en «un uno» y los ceros se atenúan en «ceros»; el resultado llega en «Así que». Marcas injertadas.
+        with self.voiceover(text=tr("""El mismo argumento vale para <bookmark mark='c'/> cualquier columna y cualquier vector: <bookmark mark='i'/> la columna i-ésima de la identidad tiene <bookmark mark='u'/> un uno en la posición i-ésima <bookmark mark='z'/> y ceros en las demás. <bookmark mark='g'/> Así que el producto punto por ella selecciona la componente i-ésima.""",
+                                    """The same argument works for <bookmark mark='c'/> any column and any vector: <bookmark mark='i'/> the i-th column of the identity has <bookmark mark='u'/> a one in the i-th position <bookmark mark='z'/> and zeros elsewhere. <bookmark mark='g'/> So the dot product with it selects the i-th component.""")) as tracker:
             self.play(ea[0].animate.set_opacity(1), ea[2].animate.set_opacity(1), run_time=0.5)
+            eI = I3.get_entries(); unos = [eI[0], eI[4], eI[8]]; ceros = [eI[k] for k in (1, 2, 3, 5, 6, 7)]
+            barre = franja_columna(I3, 0)
+            self.wait_until_bookmark("c")
+            self.play(FadeIn(barre), run_time=0.25)
+            for j in (1, 2):
+                self.play(barre.animate.set_x(I3.get_columns()[j].get_x()), run_time=0.45)
+            self.wait_until_bookmark("i")
+            self.play(FadeOut(barre), FadeIn(general[0:7]), run_time=0.5)   # a·(I|i)
+            self.wait_until_bookmark("u")
+            resalta(self, unos, factor=1.25)
+            self.wait_until_bookmark("z")
+            self.play(*[x.animate.set_opacity(0.45) for x in ceros], run_time=0.3)
             self.wait_until_bookmark("g")
-            self.play(FadeIn(general), run_time=0.8)
+            self.play(FadeIn(general[7:11]), run_time=0.6)   # = a|i
+            self.play(*[x.animate.set_color(WHITE).scale(1/1.25) for x in unos], *[x.animate.set_opacity(1) for x in ceros], run_time=0.4)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Como el producto punto es simétrico, da igual que la columna esté <bookmark mark='d'/> a la derecha <bookmark mark='i'/> o a la izquierda.""",
@@ -685,8 +741,8 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         rotulos = [tr("suma de productos, posición a posición (un número)", "sum of products, position by position (a number)"),
                    tr("simétrico", "symmetric"),
                    tr("nunca negativo; cero solo si el vector es nulo", "never negative; zero only if the vector is a zero vector"),
-                   tr("la columna i-ésima de I selecciona la componente i-ésima", "the i-th column of I selects the i-th component")]
-        filas = VGroup(*[VGroup(MathTex(*f, tex_template=myTemplate, font_size=42), Tex(r, tex_template=myTemplate, font_size=32, color=GRAY_A)).arrange(DOWN, buff=0.15)
+                   tr(r"la columna i-ésima de $\Mat{I}$ selecciona la componente i-ésima", r"the i-th column of $\Mat{I}$ selects the i-th component")]
+        filas = VGroup(*[VGroup(MathTex(*f, tex_template=myTemplate, font_size=42), Tex(r, tex_template=myTemplate, font_size=36, color=GRAY_A)).arrange(DOWN, buff=0.15)
                          for f, r in zip(formulas, rotulos)]).arrange(DOWN, buff=0.3).next_to(cabecera, DOWN, buff=0.35)
         
         with self.voiceover(text=tr("""Resumamos. El producto punto de dos vectores multiplica las componentes que ocupan la misma posición y suma los productos. Da un número. <bookmark mark='s'/> Además, es simétrico: da igual cuál de los dos vectores va primero.""",
@@ -701,6 +757,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         with self.voiceover(text=tr("""El producto punto de un vector por sí mismo nunca es negativo, y solo es cero cuando el vector es nulo.""",
                                     """The dot product of a vector with itself is never negative, and it is zero only when the vector is a zero vector.""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.8)
+        self.wait(0.7)   # respiro: los dos resultados iban pegados (auditoría del 2026-11-29)
         with self.voiceover(text=tr("""Y multiplicar por una columna de la identidad selecciona una componente.""",
                                     """And multiplying by a column of the identity selects a component.""")) as tracker:
             self.play(FadeIn(filas[3]), run_time=0.8)
@@ -737,8 +794,8 @@ class L02_V01_E01_Coste(MiEscenaConVoz):
         VGroup(nq, np_).arrange(RIGHT, buff=1.8).move_to([0.2, 0.75, 0])
         ley = leyenda([tr("patatas (kilos)", "potatoes (kilos)"), tr("huevos (docenas)", "eggs (dozens)"), tr("aceite (litros)", "oil (litres)")],
                       q, nq.get_left()[0] - 0.4)
-        rot_q = Tex(tr("cantidades", "quantities"), font_size=30).set_color(COLOR_A).next_to(q, UP, buff=0.25)
-        rot_p = Tex(tr("precios (euros)", "prices (euros)"), font_size=30).set_color(COLOR_B).next_to(p, UP, buff=0.25)
+        rot_q = Tex(tr("cantidades", "quantities"), font_size=36).set_color(COLOR_A).next_to(q, UP, buff=0.25)
+        rot_p = Tex(tr("precios (euros)", "prices (euros)"), font_size=36).set_color(COLOR_B).next_to(p, UP, buff=0.25)
         rot_p.align_to(rot_q, DOWN)
         cuenta = MathTex(*EJ_QP, tex_template=myTemplate, font_size=46).move_to([-0.9, -1.75, 0])
         cuenta[0][0].set_color(COLOR_A); cuenta[0][2].set_color(COLOR_B)
@@ -765,13 +822,16 @@ class L02_V01_E01_Coste(MiEscenaConVoz):
             self.play(FadeIn(globo, scale=0.8), run_time=0.6)
         self.wait(0.6)
         
-        with self.voiceover(text=tr("""Un vector <bookmark mark='q'/> tiene la cantidad de cada ingrediente de la cesta. <bookmark mark='p'/> Otro tiene sus precios, en el mismo orden.""",
-                                    """One vector <bookmark mark='q'/> holds the quantity of each ingredient in the basket. <bookmark mark='p'/> Another holds their prices, in the same order.""")) as tracker:
+        # «en las mismas posiciones», no «en el mismo orden»: «orden» es en la serie el de una matriz, y la escena 6 dice «de orden
+        # tres» (auditoría del 2026-11-29). La primera locución es un trozo de la toma que había (tmp/parte_toma.py)
+        with self.voiceover(text=tr("""Un vector <bookmark mark='q'/> tiene la cantidad de cada ingrediente de la cesta.""",
+                                    """One vector <bookmark mark='q'/> holds the quantity of each ingredient in the basket.""")) as tracker:
             self.play(FadeOut(globo), run_time=0.4)
             cambia(self, om, "normal", mira=UL)   # Omega atiende a la cuenta
             self.wait_until_bookmark("q")
             self.play(FadeIn(ley), FadeIn(nq), FadeIn(rot_q), run_time=0.8)
-            self.wait_until_bookmark("p")
+        with self.voiceover(text=tr("""Otro tiene sus precios, en las mismas posiciones.""",
+                                    """Another holds their prices, in the same positions.""")) as tracker:
             self.play(FadeIn(np_), FadeIn(rot_p), run_time=0.8)
         self.wait(1.0)
         
@@ -787,6 +847,7 @@ class L02_V01_E01_Coste(MiEscenaConVoz):
                 self.play(TransformFromCopy(eq[k], fa), TransformFromCopy(ep[k], fb), FadeIn(cuenta[2*k + 2][1]), run_time=0.6)
             self.wait(0.4)
             self.play(FadeOut(actual), ley[2].animate.set_color(WHITE), run_time=0.3)
+        self.wait(0.6)   # respiro: las dos locuciones iban pegadas (auditoría del 2026-11-29)
         
         with self.voiceover(text=tr("""Después sumamos los tres productos: <bookmark mark='s'/> la compra cuesta <bookmark mark='r'/> quince euros.""",
                                     """Then we add the three products: <bookmark mark='s'/> the shopping costs <bookmark mark='r'/> fifteen euros.""")) as tracker:
@@ -828,13 +889,15 @@ class L02_V01_E02_Ejemplo(MiEscenaConVoz):
         ea, eb = a.get_entries(), b.get_entries()
         marcos_par = [VGroup(marco(ea[k]), marco(eb[k])) for k in range(3)]
         marcos_fin = [VGroup(marco(ea[k]), marco(eb[k])) for k in range(3)]   # los de arriba se deforman al encadenarlos
-        tres = [Tex(tr("3 componentes", "3 components"), font_size=30).set_color(COLOR_ESCALAR).next_to(v, DOWN, buff=0.3) for v in (a, b)]
+        tres = [Tex(tr("3 componentes", "3 components"), font_size=36).set_color(COLOR_ESCALAR).next_to(v, DOWN, buff=0.3) for v in (a, b)]
         
         # el arranque pasó a la escena del coste (2026-11-21); aquí, la misma operación con dos vectores cualesquiera. Sin
         # «Esta operación...», que repetía el final de la escena anterior (Marcos, 2026-11-23)
         # «cualesquiera» al final: delante de la coma quedaba en suspenso en todas las tiradas (Marcos, 2026-11-23); así cierra (tirada v3)
-        with self.voiceover(text=tr("""No solo cantidades y precios: del mismo modo podemos multiplicar <bookmark mark='v'/> dos vectores cualesquiera.<bookmark mark='v3'/>""",
-                                    """Not only quantities and prices: in the same way we can multiply <bookmark mark='v'/> any two vectors.""")) as tracker:
+        # «otros vectores», no «dos vectores cualesquiera»: han de tener el mismo número de componentes, y la escena lo dice al final
+        # (Marcos, 2026-11-29); tirada v2
+        with self.voiceover(text=tr("""No solo cantidades y precios: del mismo modo podemos multiplicar <bookmark mark='v'/> otros vectores.<bookmark mark='v2'/>""",
+                                    """Not only quantities and prices: in the same way we can multiply <bookmark mark='v'/> other vectors.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("v")
             self.play(FadeIn(na), FadeIn(nb), run_time=0.8)
@@ -854,13 +917,13 @@ class L02_V01_E02_Ejemplo(MiEscenaConVoz):
                 self.play(TransformFromCopy(ea[k], fa), TransformFromCopy(eb[k], fb), *[FadeIn(g) for g in resto[k]], run_time=0.6)
             self.play(FadeOut(actual), run_time=0.3)
         
-        with self.voiceover(text=tr("""Después sumamos los tres productos, <bookmark mark='s'/> y el resultado es <bookmark mark='r'/> cinco.""",
-                                    """Then we add the three products, <bookmark mark='s'/> and the result is <bookmark mark='r'/> five.""")) as tracker:
+        # sin «y el resultado es cinco»: se ve (Marcos, 2026-11-29); el resultado aparece al acabar la frase
+        with self.voiceover(text=tr("""Después <bookmark mark='s'/> sumamos los tres productos.""",
+                                    """Then <bookmark mark='s'/> we add the three products.""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(*[FadeIn(cuenta[k]) for k in range(7, 11)], run_time=0.6)
-            self.wait_until_bookmark("r")
-            self.play(FadeIn(cuenta[11]), FadeIn(cuenta[12]), run_time=0.5)
-            resalta(self, [cuenta[12]], factor=1.3)
+        self.play(FadeIn(cuenta[11]), FadeIn(cuenta[12]), run_time=0.5)
+        resalta(self, [cuenta[12]], factor=1.3)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Cada componente de un vector se multiplica por la que ocupa la misma posición en el otro. <bookmark mark='m'/> Por eso los dos vectores han de tener el mismo número de componentes.""",
@@ -890,8 +953,9 @@ class L02_V01_E03_Definicion(MiEscenaConVoz):
         ejemplo = MathTex(*EJ_AB, tex_template=myTemplate, font_size=40).set_color(GRAY_A).move_to([0, -1.6, 0])
         espacio = MathTex(r"\Vect{a},\,\Vect{b}\in\R[n]", tex_template=myTemplate, font_size=40).move_to([0, 1.75, 0])
         espacio[0][0].set_color(COLOR_A); espacio[0][2].set_color(COLOR_B)
-        nota = Tex(tr(r"$\eleVRpE{a}{1}$: la primera componente de $\Vect{a}$", r"$\eleVRpE{a}{1}$: the first component of $\Vect{a}$"),
-                   tex_template=myTemplate, font_size=30).set_color(COLOR_ESCALAR)
+        # con i, no con 1: la nota explica el selector para todos los sumandos (Marcos, 2026-11-29)
+        nota = Tex(tr(r"$\eleVRpE{a}{i}$: la componente $i$-ésima de $\Vect{a}$", r"$\eleVRpE{a}{i}$: the $i$-th component of $\Vect{a}$"),
+                   tex_template=myTemplate, font_size=36).set_color(COLOR_ESCALAR)   # 30 pt y cuatro segundos eran poco (auditoría del 2026-11-29)
         
         with self.voiceover(text=tr("""En general, tomemos dos vectores <bookmark mark='v'/> con el mismo número de componentes. <bookmark mark='d'/> Su producto punto es la suma de los productos de las componentes que ocupan la misma posición.""",
                                     """In general, take two vectors <bookmark mark='v'/> with the same number of components. <bookmark mark='d'/> Their dot product is the sum of the products of the components in the same position.""")) as tracker:
@@ -912,7 +976,7 @@ class L02_V01_E03_Definicion(MiEscenaConVoz):
                           *([FadeIn(nota.next_to(deff[2], DOWN, buff=0.35))] if k == 2 else []), run_time=0.35)
                 actual = nuevo
             self.wait(0.6)
-            self.play(FadeOut(actual), FadeOut(nota), run_time=0.3)
+            self.play(FadeOut(actual), run_time=0.3)   # la nota se queda: es la única explicación del selector para quien llega suelto
         self.wait(0.8)
         
         with self.voiceover(text=tr("""El resultado <bookmark mark='r'/> es un número, no un vector. <bookmark mark='p'/> Se escribe con un punto entre los dos vectores, y de ahí su nombre.""",
@@ -981,26 +1045,52 @@ class L02_V01_E04_Simetria(MiEscenaConVoz):
         
         # la segunda frase es un trozo de la toma anterior («Volvamos al ejemplo. Si intercambiamos...», tmp/parte_toma.py):
         # al decir «intercambiamos» los vectores cambian de sitio, y después los factores de cada producto
-        with self.voiceover(text=tr("""Si intercambiamos los dos vectores, en cada producto los factores cambian de sitio, <bookmark mark='r'/> pero el resultado es el mismo.""",
-                                    """If we swap the two vectors, in each product the factors swap places, <bookmark mark='r'/> but the result is the same.""")) as tracker:
+        # los factores se cruzan cuando la voz lo dice (marca f) y la suma y el resultado llegan en «pero el resultado» (marca r);
+        # antes se cruzaban un segundo antes y la línea llegaba ya con el resultado (auditoría del 2026-11-29; marca injertada)
+        with self.voiceover(text=tr("""Si intercambiamos los dos vectores, <bookmark mark='f'/> en cada producto los factores cambian de sitio, <bookmark mark='r'/> pero el resultado es el mismo.""",
+                                    """If we swap the two vectors, <bookmark mark='f'/> in each product the factors swap places, <bookmark mark='r'/> but the result is the same.""")) as tracker:
             self.play(Swap(na, nb), run_time=0.9)
-            self.play(*[TransformFromCopy(x, y) for x, y in viajes], run_time=1.6)
+            self.wait_until_bookmark("f")
+            self.play(*[TransformFromCopy(x, y) for x, y in viajes[:15]], run_time=1.4)   # b·a = y los tres productos
             self.wait_until_bookmark("r")
+            self.play(*[TransformFromCopy(x, y) for x, y in viajes[15:]], run_time=0.6)   # la suma y el resultado
             resalta(self, [ab[12], ba[12]], factor=1.4)
         self.wait(1.2)
         apaga(self, [ab[12], ba[12]], factor=1.4)
         
-        with self.voiceover(text=tr("""Este ejemplo solo lo ilustra. <bookmark mark='e'/> Vamos a demostrar que ocurre con dos vectores cualesquiera.""",
-                                    """This example only illustrates it. <bookmark mark='e'/> We are going to prove that it happens with any two vectors.""")) as tracker:
+        # «ocurre siempre», no «con dos vectores cualesquiera» (han de tener el mismo número de componentes; Marcos, 2026-11-29)
+        with self.voiceover(text=tr("""Este ejemplo solo lo ilustra. <bookmark mark='e'/> Vamos a demostrar que ocurre siempre.""",
+                                    """This example only illustrates it. <bookmark mark='e'/> We are going to prove that it always happens.""")) as tracker:
             self.wait_until_bookmark("e")
             self.play(*[FadeOut(x) for x in (na, nb, ab, ba)], FadeIn(enunciado), run_time=0.8)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Cuando el resultado no depende de cuál de los dos va primero, <bookmark mark='s'/> decimos que el producto es simétrico. <bookmark mark='p'/> Para demostrarlo contamos con la definición y con las propiedades de los números reales.""",
-                                    """When the result does not depend on which of the two comes first, <bookmark mark='s'/> we say that the product is symmetric. <bookmark mark='p'/> To prove it we can use the definition and the properties of real numbers.""")) as tracker:
+        # la segunda locución nombra la propiedad que se usa, la conmutativa: «las propiedades de los números reales» anunciaba
+        # varias y solo hay una, la del panel (Marcos, 2026-11-29). La primera es un trozo de la toma que había
+        with self.voiceover(text=tr("""Cuando el resultado no depende de cuál de los dos va primero, <bookmark mark='s'/> decimos que el producto es simétrico.""",
+                                    """When the result does not depend on which of the two comes first, <bookmark mark='s'/> we say that the product is symmetric.""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(Indicate(enunciado, color=COLOR_ESCALAR, scale_factor=1.1), run_time=1.0)
-            self.wait_until_bookmark("p")
+        # Por qué «simétrico» y no «conmutativo» (Marcos, 2026-11-29: sin decirlo, el espectador supone que significan lo mismo).
+        # Es la razón del libro (tras el Ejercicio 11): «conmutativa» se dice de las operaciones cuyo resultado es del mismo tipo
+        # que los objetos que se operan. En pantalla, los tipos de cada operación, cada uno en su frase. Tirada v3.
+        tipos_n = Tex(tr(r"número $\cdot$ número $=$ número", r"number $\cdot$ number $=$ number"), font_size=38)
+        tipos_v = Tex(tr(r"vector $\cdot$ vector $=$ número", r"vector $\cdot$ vector $=$ number"), font_size=38)
+        nom_n = Tex(tr("conmutativo", "commutative"), font_size=38).set_color(COLOR_REGLA)
+        nom_v = Tex(tr("simétrico", "symmetric"), font_size=38).set_color(COLOR_ESCALAR)
+        tabla = VGroup(tipos_n, nom_n, tipos_v, nom_v).arrange_in_grid(rows=2, cols=2, buff=(1.0, 0.5), cell_alignment=LEFT).move_to([0, -0.2, 0])
+        with self.voiceover(text=tr("""No decimos que es conmutativo. Ese nombre se usa cuando el resultado es del mismo tipo que los objetos que se operan, <bookmark mark='n'/> como al multiplicar dos números. <bookmark mark='v'/> El producto punto opera con dos vectores, y su resultado es un número.<bookmark mark='v3'/>""",
+                                    """We do not say that it is commutative. That name is used when the result is of the same kind as the objects operated on, <bookmark mark='n'/> as when we multiply two numbers. <bookmark mark='v'/> The dot product operates on two vectors, and its result is a number.""")) as tracker:
+            self.wait_until_bookmark("n")
+            self.play(FadeIn(tipos_n), FadeIn(nom_n), run_time=0.6)
+            self.wait_until_bookmark("v")
+            self.play(FadeIn(tipos_v), FadeIn(nom_v), run_time=0.6)
+        self.wait(1.2)
+        self.play(FadeOut(tabla), run_time=0.4)
+        
+        # antes «las propiedades de los números reales»: solo se usa una, la del panel (Marcos, 2026-11-29)
+        with self.voiceover(text=tr("""Para demostrarlo contamos con la definición y con la propiedad conmutativa de los números reales.""",
+                                    """To prove it we can use the definition and the commutative property of real numbers.""")) as tracker:
             self.play(FadeIn(panel.todo), run_time=1)
         self.wait(0.8)
         
@@ -1097,7 +1187,7 @@ class L02_V01_E05_PorSiMismo(MiEscenaConVoz):
         a_cuadrado_x = [(g[0:4], g2[0:4]), (g[4:9], g2[4:9]), (g[9:14], g2[9]), (g[14], g2[10]), (g[15:18], g2[11:14]),
                         (g[18], g2[14]), (g[19:24], g2[15:20]), (g[24:29], g2[20]), (g[29], g2[21]), (g[30], g2[22])]
         sumandos_x = [g2[4:10], g2[15:21]]
-        componentes_x = [g2[4:9], g2[15:20]]
+        componentes_x = [g2[5:8], g2[16:19]]   # sin los paréntesis: el número es la componente (Marcos, 2026-11-29)
         cero = MathTex(r"\Vect{x}\cdot\Vect{x}=0\ \Leftrightarrow\ \Vect{x}=\Vect{0}", tex_template=myTemplate, font_size=44).move_to([0, -2.75, 0])
         
         # los productos nacen al decir «multipliquemos» (la marca c, injertada en la toma que había, ya no hace esperar) y se
@@ -1187,10 +1277,13 @@ class L02_V01_E06_Identidad(MiEscenaConVoz):
         ambos[0][2:7].set_color(COLOR_COLUMNA); ambos[0][12:17].set_color(COLOR_COLUMNA)
         general = ambos[0][0:11]
         
-        with self.voiceover(text=tr("""Este vector tiene tres componentes. <bookmark mark='i'/> Tomemos ahora la matriz identidad de orden tres. <bookmark mark='c'/> Su segunda columna <bookmark mark='v'/> tiene un uno en la segunda posición y ceros en las demás.<bookmark mark='v2'/>""",
-                                    """This vector has three components. <bookmark mark='i'/> Now take the identity matrix of order three. <bookmark mark='c'/> Its second column <bookmark mark='v'/> has a one in the second position and zeros elsewhere.""")) as tracker:
+        # el vector se nombra por su letra (Marcos, 2026-11-29): tirada v3, la única con la 'a' entera (320 ms; en las otras, 40 ms).
+        # La segunda locución es un trozo de la toma que había
+        with self.voiceover(text=tr("""El vector, a, tiene tres componentes.<bookmark mark='v3'/>""",
+                                    """The vector, 'a', has three components.""")) as tracker:
             self.play(Write(cabecera), FadeIn(na), run_time=1)
-            self.wait_until_bookmark("i")
+        with self.voiceover(text=tr("""Tomemos ahora la matriz identidad de orden tres. <bookmark mark='c'/> Su segunda columna <bookmark mark='v'/> tiene un uno en la segunda posición y ceros en las demás.""",
+                                    """Now take the identity matrix of order three. <bookmark mark='c'/> Its second column <bookmark mark='v'/> has a one in the second position and zeros elsewhere.""")) as tracker:
             self.play(FadeIn(nI), run_time=0.6)
             self.wait_until_bookmark("c")
             self.play(FadeIn(franja), run_time=0.4)
@@ -1199,13 +1292,17 @@ class L02_V01_E06_Identidad(MiEscenaConVoz):
                       *[TransformFromCopy(I3.get_columns()[1][k], ec[k]) for k in range(3)], run_time=0.9)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Multipliquemos este vector por esa columna. <bookmark mark='z'/> Los ceros anulan la primera y la tercera componente, <bookmark mark='u'/> y el uno deja pasar la segunda. <bookmark mark='r'/> El resultado es la segunda componente del vector.""",
-                                    """Let us multiply this vector by that column. <bookmark mark='z'/> The zeros cancel out the first and the third component, <bookmark mark='u'/> and the one lets the second one through. <bookmark mark='r'/> The result is the second component of the vector.""")) as tracker:
+        # «el vector 'a'», no «este vector»: hay tres cosas en pantalla (Marcos, 2026-11-29). Sin comas: con ellas había 360 ms entre
+        # «vector» y la letra en todas las tiradas; con comillas, sin hueco y la 'a' de 280 ms (tirada v2). La segunda locución es
+        # un trozo de la toma que había
+        with self.voiceover(text=tr("""Multipliquemos el vector 'a' por esa columna.<bookmark mark='v2'/>""",
+                                    """Let us multiply the vector, 'a', by that column.""")) as tracker:
             self.play(FadeOut(franja), FadeIn(cuenta[0]), FadeIn(cuenta[1]), run_time=0.4)
             for k, p in zip(range(3), (2, 4, 6)):
                 self.play(TransformFromCopy(ea[k], cuenta[p][0]), TransformFromCopy(ec[k], cuenta[p][2]), FadeIn(cuenta[p][1]),
                           *([FadeIn(cuenta[p - 1])] if k else []), run_time=0.4)
-            self.wait_until_bookmark("z")
+        with self.voiceover(text=tr("""Los ceros anulan la primera y la tercera componente, <bookmark mark='u'/> y el uno deja pasar la segunda. <bookmark mark='r'/> El resultado es la segunda componente del vector.""",
+                                    """The zeros cancel out the first and the third component, <bookmark mark='u'/> and the one lets the second one through. <bookmark mark='r'/> The result is the second component of the vector.""")) as tracker:
             self.play(cuenta[2].animate.set_opacity(0.55), cuenta[6].animate.set_opacity(0.55),
                       ea[0].animate.set_opacity(0.55), ea[2].animate.set_opacity(0.55), run_time=0.4)   # 0.3 casi no se veía
             self.wait_until_bookmark("u")
@@ -1215,11 +1312,27 @@ class L02_V01_E06_Identidad(MiEscenaConVoz):
             resalta(self, [ea[1], cuenta[8]], factor=1.3)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""El mismo argumento vale para cualquier columna y cualquier vector: la columna i-ésima de la identidad tiene un uno en la posición i-ésima y ceros en las demás. <bookmark mark='g'/> Así que el producto punto por ella selecciona la componente i-ésima.""",
-                                    """The same argument works for any column and any vector: the i-th column of the identity has a one in the i-th position and zeros elsewhere. <bookmark mark='g'/> So the dot product with it selects the i-th component.""")) as tracker:
+        # El argumento general se decía con la pantalla quieta diez segundos (auditoría del 2026-11-29). Ahora: la franja recorre
+        # las columnas en «cualquier columna»; el producto general aparece en «la columna i-ésima»; los unos de la diagonal se
+        # resaltan en «un uno» y los ceros se atenúan en «ceros»; el resultado llega en «Así que». Marcas injertadas.
+        with self.voiceover(text=tr("""El mismo argumento vale para <bookmark mark='c'/> cualquier columna y cualquier vector: <bookmark mark='i'/> la columna i-ésima de la identidad tiene <bookmark mark='u'/> un uno en la posición i-ésima <bookmark mark='z'/> y ceros en las demás. <bookmark mark='g'/> Así que el producto punto por ella selecciona la componente i-ésima.""",
+                                    """The same argument works for <bookmark mark='c'/> any column and any vector: <bookmark mark='i'/> the i-th column of the identity has <bookmark mark='u'/> a one in the i-th position <bookmark mark='z'/> and zeros elsewhere. <bookmark mark='g'/> So the dot product with it selects the i-th component.""")) as tracker:
             self.play(ea[0].animate.set_opacity(1), ea[2].animate.set_opacity(1), run_time=0.5)
+            eI = I3.get_entries(); unos = [eI[0], eI[4], eI[8]]; ceros = [eI[k] for k in (1, 2, 3, 5, 6, 7)]
+            barre = franja_columna(I3, 0)
+            self.wait_until_bookmark("c")
+            self.play(FadeIn(barre), run_time=0.25)
+            for j in (1, 2):
+                self.play(barre.animate.set_x(I3.get_columns()[j].get_x()), run_time=0.45)
+            self.wait_until_bookmark("i")
+            self.play(FadeOut(barre), FadeIn(general[0:7]), run_time=0.5)   # a·(I|i)
+            self.wait_until_bookmark("u")
+            resalta(self, unos, factor=1.25)
+            self.wait_until_bookmark("z")
+            self.play(*[x.animate.set_opacity(0.45) for x in ceros], run_time=0.3)
             self.wait_until_bookmark("g")
-            self.play(FadeIn(general), run_time=0.8)
+            self.play(FadeIn(general[7:11]), run_time=0.6)   # = a|i
+            self.play(*[x.animate.set_color(WHITE).scale(1/1.25) for x in unos], *[x.animate.set_opacity(1) for x in ceros], run_time=0.4)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Como el producto punto es simétrico, da igual que la columna esté <bookmark mark='d'/> a la derecha <bookmark mark='i'/> o a la izquierda.""",
@@ -1249,8 +1362,8 @@ class L02_V01_E07_Resumen(MiEscenaConVoz):
         rotulos = [tr("suma de productos, posición a posición (un número)", "sum of products, position by position (a number)"),
                    tr("simétrico", "symmetric"),
                    tr("nunca negativo; cero solo si el vector es nulo", "never negative; zero only if the vector is a zero vector"),
-                   tr("la columna i-ésima de I selecciona la componente i-ésima", "the i-th column of I selects the i-th component")]
-        filas = VGroup(*[VGroup(MathTex(*f, tex_template=myTemplate, font_size=42), Tex(r, tex_template=myTemplate, font_size=32, color=GRAY_A)).arrange(DOWN, buff=0.15)
+                   tr(r"la columna i-ésima de $\Mat{I}$ selecciona la componente i-ésima", r"the i-th column of $\Mat{I}$ selects the i-th component")]
+        filas = VGroup(*[VGroup(MathTex(*f, tex_template=myTemplate, font_size=42), Tex(r, tex_template=myTemplate, font_size=36, color=GRAY_A)).arrange(DOWN, buff=0.15)
                          for f, r in zip(formulas, rotulos)]).arrange(DOWN, buff=0.3).next_to(cabecera, DOWN, buff=0.35)
         
         with self.voiceover(text=tr("""Resumamos. El producto punto de dos vectores multiplica las componentes que ocupan la misma posición y suma los productos. Da un número. <bookmark mark='s'/> Además, es simétrico: da igual cuál de los dos vectores va primero.""",
@@ -1265,6 +1378,7 @@ class L02_V01_E07_Resumen(MiEscenaConVoz):
         with self.voiceover(text=tr("""El producto punto de un vector por sí mismo nunca es negativo, y solo es cero cuando el vector es nulo.""",
                                     """The dot product of a vector with itself is never negative, and it is zero only when the vector is a zero vector.""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.8)
+        self.wait(0.7)   # respiro: los dos resultados iban pegados (auditoría del 2026-11-29)
         with self.voiceover(text=tr("""Y multiplicar por una columna de la identidad selecciona una componente.""",
                                     """And multiplying by a column of the identity selects a component.""")) as tracker:
             self.play(FadeIn(filas[3]), run_time=0.8)
