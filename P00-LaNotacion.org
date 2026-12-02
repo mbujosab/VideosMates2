@@ -599,6 +599,12 @@ EOF
   vacía: una frase en la escena 4 («el libro la justifica con una construcción formal de las listas»). Si
   Marcos quiere defenderla entera, es una escena más de unos dos minutos, o el vídeo X01.
 - Las listas de índices y las submatrices ($A_{|(2,4,)}$): solo asoman en la escena 9, junto a NumPy.
+  Aviso del libro (2026-12-01, commit =11c51a0=): la Introducción dice ahora para qué sirven las listas de índices
+  (apartado «Tres tipos de objetos y dos operadores»): los enunciados sobre varias filas o columnas a la vez son igualdades
+  que se demuestran con las reglas del producto, por ejemplo $\mathbf{A}\mathbf{b}=(\mathbf{A}|\boldsymbol{\lambda})
+  (\boldsymbol{\lambda}|\mathbf{b})+(\mathbf{A}|\boldsymbol{\mu})(\boldsymbol{\mu}|\mathbf{b})$ (Ecuación 3.8, Sección 3.C.3;
+  la usan la Lección 7 y la Sección 12.3). Si el vídeo llega a hablar de la selección con listas, que diga eso, no solo
+  «una forma de escribir submatrices». Decide Marcos si merece una línea en la escena 9 o en la 10.
 - La suma de columnas por filas y la factorización $LU$ reescritas (introducción, «Las ecuaciones
   anteriores con esta notación»): buenas, pero la escena 7 ya hace ese trabajo.
 - El producto vector por matriz y «la transposición cambia de lado al vector»: se usa en la escena 8 sin

@@ -512,8 +512,8 @@ with self.voiceover(text=tr("""El coste de una compra es el producto punto de la
 self.wait(1.0)
 
 # la cesta total nace de las dos (cada componente, de las dos de su fila); su coste, de la suma y los precios
-with self.voiceover(text=tr("""Si hubieran comprado todo de una vez, <bookmark mark='s'/> la cesta sería la suma de las dos, <bookmark mark='t'/> y su coste, veintitrés euros: <bookmark mark='u'/> lo mismo que la suma de los dos costes.""",
-                            """Had they bought everything at once, <bookmark mark='s'/> the basket would be the sum of the two, <bookmark mark='t'/> and its cost, twenty-three euros: <bookmark mark='u'/> the same as the sum of the two costs.""")) as tracker:
+with self.voiceover(text=tr("""Si hubieran comprado todo de una vez, <bookmark mark='s'/> la cesta sería la suma de las dos, <bookmark mark='t'/> y el coste de esa cesta, veintitrés euros: <bookmark mark='u'/> lo mismo que la suma de los costes de las dos cestas.""",
+                            """Had they bought everything at once, <bookmark mark='s'/> the basket would be the sum of the two, <bookmark mark='t'/> and the cost of that basket, twenty-three euros: <bookmark mark='u'/> the same as the sum of the costs of the two baskets.""")) as tracker:
     self.wait_until_bookmark("s")
     eq_, er_, eqr = q.get_entries(), r.get_entries(), qr.get_entries()
     self.play(FadeIn(nqr[0]), FadeIn(qr.get_brackets()),
@@ -527,9 +527,10 @@ with self.voiceover(text=tr("""Si hubieran comprado todo de una vez, <bookmark m
     cambia(self, om, "normal", mira=UL)   # la alegría dura un instante
 self.wait(1.0)
 
-# la cantinela de V14: en cada verbo, la operación que nombra
-with self.voiceover(text=tr("""Da igual <bookmark mark='a1'/> sumar primero las cestas y <bookmark mark='a2'/> calcular después el coste, que <bookmark mark='a3'/> calcular primero los costes y <bookmark mark='a4'/> sumarlos después.""",
-                            """It makes no difference whether we <bookmark mark='a1'/> add the baskets first and <bookmark mark='a2'/> work out the cost afterwards, or <bookmark mark='a3'/> work out the costs first and <bookmark mark='a4'/> add them afterwards.""")) as tracker:
+# la cantinela de V14: en cada verbo, la operación que nombra. La voz dice de vez en cuando de qué cesta es el coste, no
+# «el coste» a secas (Marcos, 2026-12-01)
+with self.voiceover(text=tr("""Da igual <bookmark mark='a1'/> sumar primero las cestas y <bookmark mark='a2'/> calcular después el coste de la cesta total, que <bookmark mark='a3'/> calcular primero el coste de cada cesta y <bookmark mark='a4'/> sumar después los dos costes.""",
+                            """It makes no difference whether we <bookmark mark='a1'/> add the baskets first and <bookmark mark='a2'/> work out the cost of the total basket afterwards, or <bookmark mark='a3'/> work out the cost of each basket first and <bookmark mark='a4'/> add the two costs afterwards.""")) as tracker:
     previo = []
     for marca, mobs in (("a1", [cqr[2]]), ("a2", [cqr[5]]), ("a3", [cq[1], cr[1]]), ("a4", [cqr[11]])):
         self.wait_until_bookmark(marca)
@@ -540,8 +541,8 @@ with self.voiceover(text=tr("""Da igual <bookmark mark='a1'/> sumar primero las 
     self.play(*[x.animate.set_color(WHITE).scale(1/1.6) for x in previo], run_time=0.25)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Ahora, si la cena del sábado fuera para el doble de invitados, <bookmark mark='d'/> comprarían el doble de cada ingrediente, <bookmark mark='e'/> y el coste también sería el doble: treinta euros.""",
-                            """Now, if Saturday's dinner were for twice as many guests, <bookmark mark='d'/> they would buy twice as much of each ingredient, <bookmark mark='e'/> and the cost would be twice as much too: thirty euros.""")) as tracker:
+with self.voiceover(text=tr("""Ahora, si la cena del sábado fuera para el doble de invitados, <bookmark mark='d'/> comprarían el doble de cada ingrediente, <bookmark mark='e'/> y el coste de la cesta también sería el doble: treinta euros.""",
+                            """Now, if Saturday's dinner were for twice as many guests, <bookmark mark='d'/> they would buy twice as much of each ingredient, <bookmark mark='e'/> and the cost of the basket would be twice as much too: thirty euros.""")) as tracker:
     self.play(*[FadeOut(x) for x in (nr, rot[1], nqr, cr, cqr)], run_time=0.6)
     self.wait_until_bookmark("d")
     edq = dosq.get_entries()
@@ -553,8 +554,8 @@ with self.voiceover(text=tr("""Ahora, si la cena del sábado fuera para el doble
     self.play(FadeIn(c2q[8]), FadeIn(c2q[9]), FadeIn(c2q[10]), TransformFromCopy(cq[4], c2q[11]), run_time=0.8)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Da igual <bookmark mark='b1'/> multiplicar primero la cesta por dos y <bookmark mark='b2'/> calcular después el coste, que <bookmark mark='b3'/> calcular primero el coste y <bookmark mark='b4'/> multiplicarlo después por dos.""",
-                            """It makes no difference whether we <bookmark mark='b1'/> multiply the basket by two first and <bookmark mark='b2'/> work out the cost afterwards, or <bookmark mark='b3'/> work out the cost first and <bookmark mark='b4'/> multiply it by two afterwards.""")) as tracker:
+with self.voiceover(text=tr("""Da igual <bookmark mark='b1'/> multiplicar primero la cesta por dos y <bookmark mark='b2'/> calcular después el coste de la nueva cesta, que <bookmark mark='b3'/> calcular primero el coste de la cesta del sábado y <bookmark mark='b4'/> multiplicarlo después por dos.""",
+                            """It makes no difference whether we <bookmark mark='b1'/> multiply the basket by two first and <bookmark mark='b2'/> work out the cost of the new basket afterwards, or <bookmark mark='b3'/> work out the cost of Saturday's basket first and <bookmark mark='b4'/> multiply it by two afterwards.""")) as tracker:
     previo = []
     for marca, mobs in (("b1", [c2q[1]]), ("b2", [c2q[4]]), ("b3", [cq[1]]), ("b4", [c2q[9]])):
         self.wait_until_bookmark(marca)
