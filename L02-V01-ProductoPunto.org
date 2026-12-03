@@ -839,9 +839,9 @@ with self.voiceover(text=tr("""No decimos que es conmutativo. Reservamos ese nom
                             """We do not say that it is commutative. We keep that name for operations whose result is of the same kind as the objects operated on, <bookmark mark='n'/> such as the product of two numbers.""")) as tracker:
     self.wait_until_bookmark("n")
     self.play(FadeIn(tipos_n), FadeIn(nom_n), run_time=0.6)
-# «toma dos vectores y devuelve un número» (Marcos, 2026-12-02; con coma, tirada v4 elegida de oído entre nueve); la locución anterior es un trozo de la toma que había
-with self.voiceover(text=tr("""El producto punto toma dos vectores, y devuelve un número.<bookmark mark='v4'/>""",
-                            """The dot product takes two vectors and returns a number.""")) as tracker:
+# «En cambio, ... toma dos vectores pero devuelve un número» (Marcos, 2026-12-03: «En cambio» lo opone al producto de números; el «pero» marca el cambio de tipo; antes, el 2026-12-02, con coma, tirada v4 elegida de oído entre nueve); la locución anterior es un trozo de la toma que había
+with self.voiceover(text=tr("""En cambio, el producto punto toma dos vectores pero devuelve un número.""",
+                            """In contrast, the dot product takes two vectors but returns a number.""")) as tracker:
     self.play(FadeIn(tipos_v), FadeIn(nom_v), run_time=0.6)
 self.wait(1.2)
 self.play(FadeOut(tabla), run_time=0.4)

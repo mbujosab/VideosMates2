@@ -66,6 +66,9 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | V14   | es     | 4:54   | V15 es (TzMJx2767EI) | El escalar a la derecha  | Siguiente: vídeo 1.15     | «En el próximo vídeo veremos una última extensión de la notación» | 2026-12-01 |
 | V15   | es     | 0:18   | V04 es (SG4ZwRAIQLY) | Producto por un escalar  | Definición: vídeo 1.4     | «Con el selector a la derecha, la definición de producto por un escalar permite desplazar los paréntesis» | 2026-12-01 |
 | V15   | es     | 2:26   | V14 es (Y1Fgr43z_cw) | Transpuesta de un producto | Demostración: vídeo 1.14 | «Con el escalar a la izquierda, basta con desplazar los paréntesis» (transposición) | 2026-12-01 |
+| V15   | en     | 0:18   | V04 en (SHu1-X0MWk0) | Product by a scalar      | Definition: video 1.4     | «With the selector on the right, by the definition of the product by a scalar we can move the parentheses» | 2026-12-02 |
+| V15   | en     | 2:26   | V14 en (qB6fE-WuoAU) | Transpose of a product   | Proof: video 1.14         | «With the scalar on the left, moving the parentheses is enough» (transposición) | 2026-12-02 |
+| V14   | en     | 4:50   | V15 en (4pREKEpa7Qc) | The scalar on the right  | Next: video 1.15          | «In the next video we will see one last extension of...» | 2026-12-02 |
 
 * Pantallas finales
 
@@ -116,6 +119,8 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | V14   | en     | sin vídeo siguiente: lista y suscribirse desde 4:59 (créditos a las 4:58,85) | 2026-11-28 |
 | V14   | es     | V15 es añadido (5:03, arriba en el centro)  | 2026-12-01 |
 | V15   | es     | sin vídeo siguiente: lista y suscribirse desde 3:23 (créditos entre 3:22,5 y 3:23) | 2026-12-01 |
+| V14   | en     | V15 en añadido (4:59, arriba en el centro)  | 2026-12-02 |
+| V15   | en     | sin vídeo siguiente: lista y suscribirse desde 3:21:30 (créditos a las 3:21,25) | 2026-12-02 |
 
 * Revisados sin tarjeta
 
@@ -127,9 +132,8 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 
 * Pendientes
 
-- V14 en: tarjeta al siguiente (4:50) y V15 en la pantalla final cuando se publique V15 en. V15 en: las mismas
-  tarjetas hacia atrás que V15 es (V04 en y V14 en). V15 es y en: L02-V01 en la pantalla final y tarjeta al siguiente
-  (es 3:15, «En el próximo empieza la segunda») cuando se publique.
+- V15 es y en: L02-V01 en la pantalla final y tarjeta al siguiente (es 3:15, «En el próximo empieza la segunda»;
+  en 3:16, «The next one starts the second lecture») cuando se publique.
 - **Segunda pasada (Marcos, 2026-11-24)**: en cada vídeo, (a) tarjeta al siguiente donde la voz lo anuncia
   («En el próximo vídeo...») y (b) pantalla final con el vídeo siguiente (vídeo específico), la lista del curso
   y suscribirse. V01-V12 hechos el 2026-11-24 (es y en). El último publicado apunta a

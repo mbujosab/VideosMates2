@@ -1,0 +1,51 @@
+# Ficha de YouTube del vídeo L02 V01 (una sección por idioma).
+# Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
+#   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V01.toml es
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es, 2026-12-03).
+
+[comun]
+erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+categoria = "27"        # Educación
+privacidad = "public"   # public | unlisted | private
+
+[es]
+youtube = "PQo3GPQ1TPc"   # subido por la API el 2026-12-03
+video = "L02_V01_ProductoPunto.mp4"
+subtitulos = "L02_V01_ProductoPunto.srt"
+idioma = "es"
+titulo = "El producto punto | Álgebra lineal 2.1"
+titulo_miniatura = "El producto\npunto"
+miniatura = "miniaturas/L02_V01_es.png"
+lista = "Curso de Álgebra Lineal"
+etiquetas = ["álgebra lineal", "vectores", "producto punto", "producto escalar", "simetría", "matriz identidad",
+             "operador selector", "notación", "matemáticas", "GECO", "UCM"]
+descripcion = """
+El producto punto de dos vectores: la suma de los productos de sus componentes, una a una. Es simétrico, el de un vector por sí mismo solo es cero cuando el vector es nulo, y el producto punto por una columna de la identidad selecciona una componente.
+
+Primer vídeo de la lección segunda del curso de álgebra lineal.
+
+00:00 Título
+00:06 El coste de una compra
+00:50 Otro ejemplo
+01:20 Definición
+01:48 Simetría
+03:05 Un vector por sí mismo
+03:42 Las columnas de la identidad
+04:45 Resumen
+05:26 Créditos finales
+
+Empezamos con el coste de una compra: cantidades por precios. Esa operación es el producto punto, y vale para dos vectores cualesquiera con el mismo número de componentes. Lo definimos con el operador selector, demostramos que es simétrico con la propiedad conmutativa de los números reales, vemos que el producto punto de un vector por sí mismo es una suma de cuadrados, que solo es cero cuando el vector es nulo, y que el producto punto por una columna de la matriz identidad selecciona la componente correspondiente del otro vector.
+
+Sección correspondiente del libro (Sección 2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1
+
+Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc02-Secc2.1.ipynb
+Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Vídeo anterior: https://youtu.be/TzMJx2767EI
+Siguiente vídeo: (se añade al publicarlo)
+Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
+
+Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
+Música: Zeta, de Vincent Rubinetti.
+Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+"""

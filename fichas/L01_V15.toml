@@ -41,7 +41,7 @@ Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.o
 Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
 
 Vídeo anterior: https://youtu.be/Y1Fgr43z_cw
-Siguiente vídeo: (se añade al publicarlo)
+Siguiente vídeo: https://youtu.be/PQo3GPQ1TPc
 Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
 
 Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
@@ -50,6 +50,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
+youtube = "4pREKEpa7Qc"   # subido por la API el 2026-12-02 (adelantado por Marcos del sábado 5)
 video = "../videoMath2/L01_V15_ScalarOnTheRight.mp4"
 subtitulos = "../videoMath2/L01_V15_ScalarOnTheRight.srt"
 idioma = "en"
@@ -60,19 +61,19 @@ lista = "Linear Algebra Course"
 etiquetas = ["linear algebra", "vectors", "matrices", "scalar multiplication", "selector operator", "notation",
              "notational convention", "associativity", "transposition", "mathematics", "GECO", "UCM"]
 descripcion = """
-We accept writing the scalar on the right of a vector or a matrix, and so the selector is associative with the product by a scalar.
+The scalar may also be written on the right of a vector or a matrix, and so the selector is associative with respect to scalar multiplication.
 
 Fifteenth and last video of the first lecture of the linear algebra course.
 
 00:00 Title
 00:06 The selector on either side
 00:48 A notational convention
-01:20 With the scalar on the right
-01:57 The same with matrices
-02:41 Key takeaways
-03:17 Closing credits
+01:21 With the scalar on the right
+01:59 The same with matrices
+02:44 Key takeaways
+03:21 Closing credits
 
-With the selector on the right, the definition of the product by a scalar lets us move the parentheses; with the selector on the left, the scalar and the selector swap their positions. So that moving the parentheses is enough in that case too, we adopt a convention: the scalar on the right means, by definition, the same as on the left. We prove that, with this convention, moving the parentheses is enough again, and we extend it to matrices: the row selector and transposition. That is why we say that the selector is associative with the product by a scalar.
+With the selector on the right, by the definition of the product by a scalar we can move the parentheses; with the selector on the left, the scalar and the selector interchange their positions. We want moving the parentheses to be enough in that case too, so we adopt a convention: the scalar on the right means, by definition, the same as on the left. We prove that, with this convention, moving the parentheses is enough again, and we extend it to matrices: the row selector and transposition. These rules express that the selector is associative with respect to scalar multiplication.
 
 Corresponding book sections (Sections 1.4.4 and 1.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.6 (the book is in Spanish)
 

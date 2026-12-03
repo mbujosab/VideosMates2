@@ -1,0 +1,164 @@
+#+TITLE: Auditoría de un vídeo: qué se mira y cómo se informa
+#+AUTHOR: Marcos Bujosa
+
+Protocolo para cuando Marcos pide «audita el vídeo N». Primera versión: 2026-12-02 (borrador a la
+espera de su visto bueno). Se completa con el tiempo: cada cosa que Marcos, un alumno o un comentario
+detecte y que la auditoría no vio se añade aquí como pregunta nueva, con la fecha y el vídeo.
+
+*Qué es y qué no es.* =Comprobaciones.org= es la lista de quien *hace* el vídeo (seis pasadas, regla
+a regla). La auditoría es la mirada de quien *lo ve*: responde a una sola pregunta, «¿funciona este
+vídeo para un principiante que llega solo?», y la descompone en las ocho de abajo. No repite las
+reglas: cuando una pregunta tiene detalle en =Comprobaciones.org= o en =CLAUDE.md=, lo cita.
+
+*Quién la hace.* Mejor una sesión que no haya escrito el vídeo (ve lo que falta, no lo que quiso
+decir). Si la hace la misma sesión, decirlo en el informe.
+
+*Límites fijos.* La auditoría no cambia el org, el py ni la caché, no sintetiza con Azure, no hace
+commit. Entrega un informe. No oye: lo que diga de la voz sale de medidas y se marca como «para el
+oído de Marcos».
+
+* Cuándo se audita
+
+| Momento                          | Qué auditoría                    | Para qué                                   |
+|----------------------------------+----------------------------------+--------------------------------------------|
+| Guion en prosa, antes del código | preguntas 1, 2, 3, 6, 7          | lo más barato de cambiar: estructura       |
+| Prueba gTTS 480p                 | las ocho, salvo sincronía y voz  | cerrar la narración antes de pagar Azure   |
+| Azure 480p en español            | las ocho                         | última antes del HD                        |
+| Azure 480p en inglés             | auditoría del inglés (más abajo) | el vídeo ya está fijado: solo el idioma    |
+
+Cuanto antes se encuentre un fallo de estructura, menos cuesta. Una frase que cambia tras Azure cuesta
+una toma y repetir las pasadas 1 y 2.
+
+* Material (siempre el mismo)
+
+1. El org entero (decisiones del principio incluidas) y el fichero de cambios si lo hay.
+2. Narración por escenas, con los rótulos de pantalla (bloque =guion= o extracción del py).
+3. =python3 lib/revisa_guion.py lib/FICHERO.py --anterior lib/ANTERIOR.py=: sus avisos son preguntas.
+4. El =.srt= con tiempos (da el minuto de cada frase).
+5. Hojas de fotogramas cada 4 s con la hora sobreimpresa, y tiras a 3-4 fps en las frases con marcas
+   (solo con Azure: con gTTS las marcas son estimadas).
+6. Mapa de silencios del mp4 (=silencedetect=) y, con Azure, =tmp/pausas_raras.py= y
+   =tmp/tomas_cortadas.py= sobre =lib/media/voiceovers=.
+7. La sección del libro, las transparencias de clase si las hay, el guion del vídeo anterior, el
+   arranque del siguiente (si existe) y =../CursoDeAlgebraLineal-SRC/vocabulario-es-en.org=.
+
+* Las ocho preguntas (auditoría del español)
+
+** 1. ¿Qué se lleva el espectador?
+- ¿Se puede decir en una frase lo que el vídeo enseña? ¿Coincide con el título, con el arranque y con
+  el resumen? Si hacen falta dos frases con «y además», quizá son dos vídeos.
+- ¿Los primeros treinta segundos dicen qué se va a ver y dan una razón para quedarse (un ejemplo
+  cercano, una pregunta en pantalla)? El espectador de YouTube decide ahí.
+- ¿El resumen deja en pantalla el resultado, legible, y es lo último antes del anuncio del siguiente?
+
+** 2. ¿Es correcto?
+- Cada afirmación de la voz y cada igualdad de la pantalla, leída sola, ¿es cierta? Atención a
+  «cualesquiera», «siempre», «por eso», «por tanto» y a las paráfrasis de una regla.
+- Cada paso de una demostración, ¿usa la pieza que la voz nombra y el contador que sube?
+- ¿Se distingue lo que ilustra de lo que demuestra? ¿Algo se afirma antes de demostrarlo sin decir
+  que se va a demostrar?
+- ¿La pantalla muestra en algún instante una igualdad falsa o a medias que se lea como cierta?
+
+** 3. ¿Cubre lo que se fijó del libro?
+- Lista de lo que la sección del libro contiene; al lado, dónde está en el vídeo o por qué se dejó
+  fuera (y a qué vídeo va). Nada del libro contradicho; si el vídeo mejora al libro, apuntarlo en
+  =PendientesDesdeLosVideos.org= (lo hace la sesión del vídeo, no la auditoría).
+- Nombres, letras y orden de los argumentos, ¿los del libro? Si no, ¿hay un motivo escrito en el org?
+
+** 4. ¿Se entiende? (un principiante, sin base, que llega solo)
+- ¿Cada idea empieza por un ejemplo concreto? ¿El ejemplo conduce a lo simbólico o queda descolgado?
+- ¿Hay algún salto: un término, una letra o una regla que se usa sin haberla construido en este vídeo
+  o recordado en una frase?
+- ¿Cuántas cosas nuevas hay? Más de tres o cuatro ideas nuevas en un vídeo es demasiado.
+- ¿Cuál es el tramo más difícil? ¿Tiene delante un respiro, y detrás una frase que diga qué se ha
+  conseguido?
+- ¿Las tarjetas de pausa piden algo que el espectador puede intentar con lo que tiene en pantalla?
+
+** 5. ¿El ritmo es adecuado?
+- Duración total (menos de diez minutos; lo normal, de tres a siete) y reparto por escenas: ¿alguna
+  ocupa mucho más de lo que pesa su idea?
+- Silencios: respiro de 0,8-1,2 s entre ideas, más largo tras lo que hay que comprobar con la vista.
+  ¿Algún silencio parece un fallo? ¿Algún tramo de más de 20 s sin que nada cambie en pantalla?
+- ¿Algún momento en que la pantalla esté vacía (solo cabecera) más de 2-3 s mientras la voz habla?
+- ¿Frases de más de 25 palabras que no estén sostenidas por marcas en pantalla?
+- ¿Dos tramos seguidos con la misma forma (dos cadenas, dos «da igual... que...») sin nada que los
+  distinga? Si el segundo es «lo mismo», ¿va más deprisa?
+
+** 6. ¿El lenguaje es correcto y es el del curso?
+- Español: gramática, concordancias, preposiciones, antecedente claro de cada «esto», «él», «lo».
+- Vocabulario del curso (=NotacionNacal.org=, =vocabulario-es-en.org=, «Términos acordados» de la
+  coordinación): una sola forma para cada cosa en todo el vídeo, en la voz, en las cabeceras y en los
+  rótulos. Lista de las palabras que nombran lo mismo de dos maneras, o dos cosas con la misma palabra.
+- Reglas de la voz: sin preguntas, sin leer fórmulas, usted, letras sueltas en posición segura
+  (=CLAUDE.md=). Los avisos de =revisa_guion.py=, uno por uno.
+- Texto en pantalla: ortografía, mayúsculas, que el rótulo diga lo mismo que la voz y no repita la
+  cabecera.
+
+** 7. ¿Encadena con lo anterior y prepara lo siguiente?
+- Hacia atrás: ¿abre como lo anunció el vídeo anterior? ¿Reutiliza sus ejemplos, sus letras, sus
+  colores y sus frases para lo que ya se vio (misma frase = se reconoce)? ¿Vuelve a contar algo como
+  si fuera nuevo? ¿Se sostiene solo quien llega de una búsqueda?
+- Dentro: ¿cada escena empieza diciendo de dónde viene («Ya hemos demostrado..., veamos ahora...»)?
+- Hacia delante: ¿el anuncio final coincide con el arranque del vídeo siguiente? Si el siguiente va a
+  usar algo de este (un ejemplo, una regla, un nombre), ¿queda aquí dicho con las palabras con que
+  allí se recordará? No siempre hay que preparar: decir en el informe si aquí hacía falta.
+
+** 8. ¿La pantalla ayuda?
+- Legible en un móvil (fórmulas ≥ 40 pt, rótulos ≥ 32 pt, márgenes); una fórmula grande y un bloque
+  de texto a la vez.
+- Cada cosa que la voz nombra, ¿se señala en su palabra? Cada acción, ¿se anima en su verbo? (con
+  Azure; =Comprobaciones.org=, 4b).
+- Colores con un solo significado en todo el vídeo. Nada aparece y luego se recoloca. Nada de lo que
+  ya no toca se ve un instante.
+- Prueba de mudo (¿se sigue el hilo sin voz?) y prueba de radio (¿se sigue sin imagen?): decir en qué
+  tramo falla cada una.
+
+* Auditoría del inglés (el vídeo ya está fijado)
+
+No se reabre nada de las preguntas 1, 3, 4, 5 ni de la estructura: si aparece un defecto de fondo, se
+apunta para el español *y* el inglés, aparte. Aquí se mira solo:
+
+1. *Fidelidad*: cada =tr()=, ¿dice en inglés lo mismo que en español, ni más ni menos? ¿Se ha perdido
+   o añadido un matiz («en general», «solo», «también»)?
+2. *Vocabulario del curso*: la tabla =vocabulario-es-en.org= manda sobre la costumbre (order,
+   component, interchange, associative with respect to, distributes over, factor out, Lecture). Una
+   sola forma por cosa.
+3. *Inglés de clase, no de traducción*: frases que diría un profesor británico explicando despacio a
+   un grupo que no es angloparlante: cortas, verbo pronto, sin calcos («it results that», «we have
+   that»), sin modismos, sin frases hechas que un extranjero no conozca. «You» o «we», no el «usted»
+   calcado.
+4. *Matemática en inglés*: lectura de fórmulas y nombres como en los manuales («dot product»,
+   «scalar multiplication», «linear in the first argument»).
+5. *Rótulos y cabeceras*: ¿caben? El inglés cambia las longitudes: mirar cada rótulo en fotogramas.
+   Coma y punto decimal, mayúsculas de título.
+6. *Ollie*: letras sueltas, pausas raras y tomas cortadas (medidas); las marcas, ¿siguen cayendo en
+   su palabra? (el orden de las palabras cambia y una marca puede quedar al principio de la frase).
+7. *Ficha*: título (< 60 caracteres), descripción, capítulos, «(the book is in Spanish)».
+
+Informe aparte, con la misma forma. Modelo: =tmp/auditoria_V15_en.md=.
+
+* Forma del informe
+
+Fichero =tmp/auditoria_<vídeo>_<n>.md=, y en pantalla solo el resumen.
+
+1. Qué fichero se auditó (nombre exacto, duración, fecha, voz) y con qué material.
+2. *Veredicto* en tres líneas: funciona / funciona con arreglos / no funciona, y por qué.
+3. *Hallazgos por orden de importancia*, no por escena. Cada uno con: minuto, frase o fotograma
+   exacto, por qué es un problema para el espectador, propuesta concreta y *coste* (solo código /
+   marca injertada / toma nueva / rehacer escena).
+4. *Lo que está bien y no hay que tocar* (para que un retoque no lo rompa).
+5. *Para el oído de Marcos*: tomas a escuchar, con su fichero.
+6. *Qué haría*, en orden.
+
+Graduación: «arreglar» (error, o el espectador se pierde), «conviene» (mejora clara y barata),
+«opcional» (cuestión de gusto o cara para lo que da). Pocas cosas y ordenadas: un informe con cuarenta
+puntos iguales no se puede aplicar.
+
+* Preguntas añadidas con el uso
+
+(Fecha, vídeo, qué se escapó y qué pregunta nueva lo habría visto.)
+
+- 2026-12-02, L02-V02: una misma palabra («sumas») para tres cosas en veinte segundos → pregunta 6,
+  «dos cosas con la misma palabra».
+- 2026-12-02, L02-V02: rótulo que repite la cabecera → pregunta 6, texto en pantalla.
+- 2026-12-02, L02-V02: arranque de escena con la pantalla vacía → pregunta 5.

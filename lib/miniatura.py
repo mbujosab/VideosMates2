@@ -230,9 +230,23 @@ def motivo_v15(idioma):          # el convenio bλ = λb y la regla que permite:
     return VGroup(c, r).arrange(DOWN, buff=0.6)
 
 
+def motivo_l02_v01(idioma):      # el producto punto: (1,2,3)·(1,−1,2) = 1·1 + 2·(−1) + 3·2 = 5, cada pareja con su color
+    a = IntegerMatrix([[1], [2], [3]], left_bracket="(", right_bracket=")", v_buff=0.75, element_to_mobject_config={"font_size": 56})
+    b = IntegerMatrix([[1], [-1], [2]], left_bracket="(", right_bracket=")", v_buff=0.75, element_to_mobject_config={"font_size": 56})
+    cols = (COLOR_A, COLOR_B, COLOR_C)
+    for m in (a, b):
+        for e, c in zip(m.get_entries(), cols):
+            e.set_color(c)
+    ab = VGroup(a, MathTex(r"\cdot", font_size=96), b).arrange(RIGHT, buff=0.25)
+    s = MathTex("1", r"\cdot", "1", "+", "2", r"\cdot", "(-1)", "+", "3", r"\cdot", "2", "=", "5", font_size=72)
+    for k, c in ((0, COLOR_A), (2, COLOR_A), (4, COLOR_B), (6, COLOR_B), (8, COLOR_C), (10, COLOR_C)):
+        s[k].set_color(c)
+    return VGroup(ab, s).arrange(DOWN, buff=0.5)
+
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
      motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
+MOTIVOS["L02_V01"] = motivo_l02_v01
 ESCALA_EXTRA = {"L01_V11": 0.9}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 
