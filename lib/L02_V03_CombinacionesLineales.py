@@ -91,7 +91,7 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
         c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
         c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
-        cesta = Tex(tr("cesta", "basket"), font_size=36).next_to(c23[10], UP, buff=0.2)
+        cesta = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(c23[10], UP, buff=0.2)   # no es lo que compran (Marcos, 2026-12-04)
         cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
         llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
         cl.next_to(llave, DOWN, buff=0.15)
@@ -116,8 +116,8 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
             self.play(FadeIn(por_r), run_time=0.6)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector es la cesta de la compra.<bookmark mark='v3'/>""",
-                                    """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector is the shopping basket.""")) as tracker:
+        with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector da los ingredientes que necesitan para la cena.""",
+                                    """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector gives the ingredients they need for the dinner.""")) as tracker:
             self.play(FadeIn(c23[0]), TransformFromCopy(nt[0][0][0], c23[1]), FadeIn(c23[2]),
                       FadeIn(c23[3]), TransformFromCopy(ne[0][0][0], c23[4]), run_time=0.9)
             self.wait_until_bookmark("m")
@@ -137,8 +137,8 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         
         # una cuenta por estado: cambian los coeficientes y las componentes que no coinciden; signos, letras, paréntesis
         # y el 0 de la ensalada se quedan
-        with self.voiceover(text=tr("""Con otros números <bookmark mark='o'/> obtenemos otra cesta.""",
-                                    """With other numbers <bookmark mark='o'/> we get another basket.""")) as tracker:
+        with self.voiceover(text=tr("""Con otro número de raciones, <bookmark mark='o'/> necesitan otras cantidades.<bookmark mark='v2'/>""",
+                                    """With another number of servings, <bookmark mark='o'/> they need other quantities.""")) as tracker:
             # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
             # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
             self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
@@ -326,8 +326,8 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
         s, t = ValueTracker(1), ValueTracker(2)
         
-        with self.voiceover(text=tr("""Con vectores de dos componentes podemos dibujarlo. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.""",
-                                    """With vectors of two components we can draw it. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
+        with self.voiceover(text=tr("""Con vectores de dos componentes podemos construir una combinación lineal con flechas. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.<bookmark mark='v3'/>""",
+                                    """With vectors of two components we can build a linear combination with arrows. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
             self.play(Write(cabecera), FadeIn(ejes), run_time=1)
             self.play(GrowArrow(fa), GrowArrow(fb), FadeIn(la), FadeIn(lb), run_time=0.8)
             self.wait_until_bookmark("e")
@@ -400,9 +400,7 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
             for s_, t_ in ((1, -1), (-0.5, 1), (0.5, 0.5)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
                 self.wait(1.3)
-        self.wait(1.5)
-        
-        self.pausa_media()
+        # sin pausa al final (Marcos, 2026-12-04): la voz acabó durante las paradas y el resumen sigue sin más
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
@@ -426,8 +424,8 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         self.wait(1.0)
         
         # anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
-        with self.voiceover(text=tr("""En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
-                                    """In the next video we will see the picture formed by all the linear combinations of some vectors.""")) as tracker:
+        with self.voiceover(text=tr("""En el próximo vídeo veremos la figura que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
+                                    """In the next video we will see the figure formed by all the linear combinations of some vectors.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -465,7 +463,7 @@ class L02_V03_E01_Cena(MiEscenaConVoz):
         c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
         c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
         c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
-        cesta = Tex(tr("cesta", "basket"), font_size=36).next_to(c23[10], UP, buff=0.2)
+        cesta = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(c23[10], UP, buff=0.2)   # no es lo que compran (Marcos, 2026-12-04)
         cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
         llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
         cl.next_to(llave, DOWN, buff=0.15)
@@ -490,8 +488,8 @@ class L02_V03_E01_Cena(MiEscenaConVoz):
             self.play(FadeIn(por_r), run_time=0.6)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector es la cesta de la compra.<bookmark mark='v3'/>""",
-                                    """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector is the shopping basket.""")) as tracker:
+        with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector da los ingredientes que necesitan para la cena.""",
+                                    """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector gives the ingredients they need for the dinner.""")) as tracker:
             self.play(FadeIn(c23[0]), TransformFromCopy(nt[0][0][0], c23[1]), FadeIn(c23[2]),
                       FadeIn(c23[3]), TransformFromCopy(ne[0][0][0], c23[4]), run_time=0.9)
             self.wait_until_bookmark("m")
@@ -511,8 +509,8 @@ class L02_V03_E01_Cena(MiEscenaConVoz):
         
         # una cuenta por estado: cambian los coeficientes y las componentes que no coinciden; signos, letras, paréntesis
         # y el 0 de la ensalada se quedan
-        with self.voiceover(text=tr("""Con otros números <bookmark mark='o'/> obtenemos otra cesta.""",
-                                    """With other numbers <bookmark mark='o'/> we get another basket.""")) as tracker:
+        with self.voiceover(text=tr("""Con otro número de raciones, <bookmark mark='o'/> necesitan otras cantidades.<bookmark mark='v2'/>""",
+                                    """With another number of servings, <bookmark mark='o'/> they need other quantities.""")) as tracker:
             # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
             # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
             self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
@@ -700,8 +698,8 @@ class L02_V03_E04_Plano(MiEscenaConVoz):
         lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
         s, t = ValueTracker(1), ValueTracker(2)
         
-        with self.voiceover(text=tr("""Con vectores de dos componentes podemos dibujarlo. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.""",
-                                    """With vectors of two components we can draw it. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
+        with self.voiceover(text=tr("""Con vectores de dos componentes podemos construir una combinación lineal con flechas. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.<bookmark mark='v3'/>""",
+                                    """With vectors of two components we can build a linear combination with arrows. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
             self.play(Write(cabecera), FadeIn(ejes), run_time=1)
             self.play(GrowArrow(fa), GrowArrow(fb), FadeIn(la), FadeIn(lb), run_time=0.8)
             self.wait_until_bookmark("e")
@@ -774,9 +772,7 @@ class L02_V03_E04_Plano(MiEscenaConVoz):
             for s_, t_ in ((1, -1), (-0.5, 1), (0.5, 0.5)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
                 self.wait(1.3)
-        self.wait(1.5)
-        
-        self.pausa_media()
+        # sin pausa al final (Marcos, 2026-12-04): la voz acabó durante las paradas y el resumen sigue sin más
 
 class L02_V03_E05_Resumen(MiEscenaConVoz):
     def construct(self):
@@ -800,8 +796,8 @@ class L02_V03_E05_Resumen(MiEscenaConVoz):
         self.wait(1.0)
         
         # anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
-        with self.voiceover(text=tr("""En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
-                                    """In the next video we will see the picture formed by all the linear combinations of some vectors.""")) as tracker:
+        with self.voiceover(text=tr("""En el próximo vídeo veremos la figura que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
+                                    """In the next video we will see the figure formed by all the linear combinations of some vectors.""")) as tracker:
             pass
         
         self.pausa_media()
