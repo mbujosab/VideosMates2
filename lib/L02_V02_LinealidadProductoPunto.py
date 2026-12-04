@@ -122,20 +122,26 @@ def igual_trozo(lo, to, ld, td):
 
 
 def nace_l(escena, lo, ld, fijos=(), moviles=(), aparecen=(), tramo=None, marca=None, extra=(), t_fijos=0.8, t_moviles=0.9,
-           moviles2=(), aparecen2=(), marca2=None, arco=None):
+           moviles2=(), aparecen2=(), marca2=None, arco=None, tenue=False):
     """Una línea (o un tramo de una fila) nace de la anterior (V13). Índices de glifos de lo y ld. Con moviles2, lo que
     se mueve viaja en dos tiempos: primero moviles (con aparecen) y después moviles2 (con aparecen2), en marca2 si se
     da. Con arco = {glifo de origen: radianes}, ese glifo viaja en arco (hacia la derecha, positivo pasa por encima y
     negativo por debajo): en un intercambio, un vector va por encima y el otro por debajo, y las trayectorias no se
-    pisan (Marcos, 2026-12-02)."""
+    pisan (Marcos, 2026-12-02). Con tenue=True (V14, V15; H6 de la cuarta auditoría), lo que no cambia baja atenuado y
+    sin el igual, que aparece (y lo fijo se enciende) cuando llega lo que el paso mueve: lo fijo solo no se lee como una
+    igualdad."""
     arco = arco or {}
     t0, t1 = tramo or (0, len(ld.trozos) - 1)
     destino = [i for t in range(t0, t1 + 1) for i in ld(t)]
     igual = ld(t0)   # el tramo empieza por su igual
     cubiertos = sorted({j for _, j in fijos} | {j for _, j in moviles} | {j for _, j in moviles2} | set(aparecen) | set(aparecen2) | set(igual))
     assert cubiertos == destino, (sorted(set(destino) - set(cubiertos)), sorted(set(cubiertos) - set(destino)))
-    escena.play(*extra, *[FadeIn(ld.g[j]) for j in igual],
+    if tenue:
+        for _, j in fijos:
+            ld.g[j].set_opacity(0.3)
+    escena.play(*extra, *[FadeIn(ld.g[j]) for j in ([] if tenue else igual)],
                 *[TransformFromCopy(lo.g[i], ld.g[j]) for i, j in fijos], run_time=t_fijos)
+    enciende = ([FadeIn(ld.g[j]) for j in igual] + [ld.g[j].animate.set_opacity(1) for _, j in fijos]) if tenue else []
     if marca is not None:
         escena.wait_until_bookmark(marca)
     # si dos glifos de origen se reúnen en uno de destino, el segundo viaja como copia y se retira
@@ -154,7 +160,10 @@ def nace_l(escena, lo, ld, fijos=(), moviles=(), aparecen=(), tramo=None, marca=
             else:
                 vistos.add(j)
                 anims.append(TransformFromCopy(lo.g[i], ld.g[j], path_arc=arco.get(i, 0)))
-        escena.play(*anims, *[FadeIn(ld.g[j]) for j in nuevos], run_time=t_moviles)
+        escena.play(*anims, *[FadeIn(ld.g[j]) for j in nuevos], *enciende, run_time=t_moviles)
+        enciende = []
+    if enciende:
+        escena.play(*enciende, run_time=0.4)
     escena.remove(*sobran)
 
 
@@ -239,11 +248,11 @@ class Panel:
 
 
 def paso(escena, panel, claves, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, t_moviles=0.9, moviles2=(),
-         aparecen2=(), marca2=None):
+         aparecen2=(), marca2=None, tenue=False):
     """Un paso de una demostración con panel (orden de V06): la pieza parpadea mientras se copia lo que no cambia,
     en la marca viaja lo que el paso mueve y, con la línea completa, suben los contadores con la campanita."""
     nace_l(escena, lo, ld, fijos, moviles, aparecen, marca=marca, extra=[panel.senala(c) for c in claves],
-           t_moviles=t_moviles, moviles2=moviles2, aparecen2=aparecen2, marca2=marca2)
+           t_moviles=t_moviles, moviles2=moviles2, aparecen2=aparecen2, marca2=marca2, tenue=tenue)
     entera(escena, ld)
     for c in claves:
         panel.cuenta(c)
@@ -320,6 +329,10 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
         ndosq = con_nombre(r"2" + VQ + "=", dosq); ndosq[0][0][1].set_color(COLOR_A)
         ndosq.move_to(nr).align_to(nr, LEFT)
         om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
+        # H5 de la cuarta auditoría (2026-12-04): sin voz, las cuentas no dicen que son costes; rótulo a la izquierda de la
+        # columna de las cuentas, a la altura de la primera; entra con el primer coste y sale con las cuentas numéricas
+        rot_coste = Tex(tr("coste (euros)", "cost (euros)"), font_size=32).set_color(GRAY_A)
+        rot_coste.move_to([0, cq.get_y(), 0]).align_to([cqr.get_left()[0] - 0.45, 0, 0], RIGHT)
         
         with self.voiceover(text=tr("""En este vídeo veremos lo que ocurre al combinar el producto punto con la suma de vectores y con el producto por un escalar.""",
                                     """In this video we will see what happens when we combine the dot product with vector addition and with scalar multiplication.""")) as tracker:
@@ -346,7 +359,7 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
                                     """The cost of a purchase is the dot product of the basket and the prices: each quantity is multiplied by its price, and the results are added. <bookmark mark='c1'/> On Saturday they spend fifteen euros, <bookmark mark='c2'/> and on Sunday, eight.""")) as tracker:
             self.wait_until_bookmark("c1")
             self.play(TransformFromCopy(nq[0][0][0], cq[0]), TransformFromCopy(np_[0][0][0], cq[2]), FadeIn(cq[1]), run_time=0.6)
-            self.play(FadeIn(cq[3]), FadeIn(cq[4]), run_time=0.4)
+            self.play(FadeIn(cq[3]), FadeIn(cq[4]), FadeIn(rot_coste), run_time=0.4)
             self.wait_until_bookmark("c2")
             self.play(TransformFromCopy(nr[0][0][0], cr[0]), TransformFromCopy(np_[0][0][0], cr[2]), FadeIn(cr[1]), run_time=0.6)
             self.play(FadeIn(cr[3]), FadeIn(cr[4]), run_time=0.4)
@@ -402,7 +415,7 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
         with self.voiceover(text=tr("""Este ejemplo ilustra que el producto punto cumple <bookmark mark='i'/> estas dos igualdades. <bookmark mark='e'/> Vamos a demostrar que se cumplen siempre.""",
                                     """This example illustrates that the dot product satisfies <bookmark mark='i'/> these two equalities. <bookmark mark='e'/> We are going to prove that they always hold.""")) as tracker:
             self.wait_until_bookmark("i")
-            self.play(FadeOut(cq), *[FadeOut(c2q[k]) for k in range(7, 12)],
+            self.play(FadeOut(cq), FadeOut(rot_coste), *[FadeOut(c2q[k]) for k in range(7, 12)],
                       *[ReplacementTransform(c2q[k], L2[k]) for k in range(7)], FadeIn(L2[7:]), FadeIn(LS), run_time=1.0)
             self.wait_until_bookmark("e")
             self.play(Create(marco(VGroup(LS, L2))), run_time=0.5)
@@ -443,8 +456,10 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
             escena.remove(lo.tex, *lo.g); escena.add(ld.tex)
         
         
-        with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Vamos a demostrar que, con el segundo vector fijo, <bookmark mark='s'/> el producto punto se distribuye en las sumas <bookmark mark='p'/> y es asociativo con el producto por un escalar: <bookmark mark='d'/> podemos desplazar los paréntesis <bookmark mark='e'/> y sacar el escalar.""",
-                                    """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> We are going to prove that, with the second vector fixed, <bookmark mark='s'/> the dot product distributes over sums <bookmark mark='p'/> and is associative with respect to scalar multiplication: <bookmark mark='d'/> we can move the parentheses <bookmark mark='e'/> and factor out the scalar.""")) as tracker:
+        # H1 de la cuarta auditoría (2026-12-04): la frase de 34 palabras, partida; «dice que» describe lo que se va a demostrar
+        # (el «Vamos a demostrar» queda solo al final de la escena 1) y desplazar los paréntesis es la manera de sacar el escalar
+        with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Dejemos fijo el segundo vector. <bookmark mark='s'/> La primera igualdad dice que el producto punto se distribuye en las sumas. <bookmark mark='p'/> La segunda, que es asociativo con el producto por un escalar: <bookmark mark='d'/> al desplazar los paréntesis, <bookmark mark='e'/> sacamos el escalar.""",
+                                    """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> Let us keep the second vector fixed. <bookmark mark='s'/> The first equality says that the dot product distributes over sums. <bookmark mark='p'/> The second, that it is associative with respect to scalar multiplication: <bookmark mark='d'/> by moving the parentheses, <bookmark mark='e'/> we factor out the scalar.""")) as tracker:
             # (Marcos, 2026-12-02) los precios se señalan mientras la voz dice que estaban fijos, y las cestas (la suma y la
             # doble) mientras dice que cambiaba la cesta; con el segundo vector fijo, las dos igualdades pasan a ser generales y
             # se señala z; cada regla se escenifica en su palabra
@@ -566,7 +581,7 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Por la definición del producto por un escalar, <bookmark mark='l2'/> en cada sumando podemos desplazar los paréntesis.""",
                                     """By the definition of scalar multiplication, <bookmark mark='l2'/> in each term we can move the parentheses.""")) as tracker:
-            paso(self, panel, ["producto"], A1, A2, f12, m12, marca="l2", t_moviles=1.2)
+            paso(self, panel, ["producto"], A1, A2, f12, m12, marca="l2", t_moviles=1.2, tenue=True)   # H6, cuarta auditoría
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Ya todo son números reales. <bookmark mark='k'/> Por la asociativa <bookmark mark='l3'/> podemos desplazar otra vez los paréntesis.""",
@@ -718,13 +733,14 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
         self.wait(0.8)
         
         # transición (Marcos, 2026-12-02): las dos reglas juntas, cada una en su palabra, y la conclusión que las reúne
-        with self.voiceover(text=tr("""Ya hemos demostrado las dos reglas en el primer vector: <bookmark mark='a'/> el producto punto es asociativo con el producto por un escalar <bookmark mark='d'/> y se distribuye en la suma. <bookmark mark='l'/> Por tanto, es lineal en el primer argumento.""",
-                                    """We have now proved both rules in the first vector: <bookmark mark='a'/> the dot product is associative with respect to scalar multiplication <bookmark mark='d'/> and distributes over the sum. <bookmark mark='l'/> Therefore, it is linear in the first argument.""")) as tracker:
+        # H4 de la cuarta auditoría (2026-12-04): sin repetir los nombres de las dos reglas (la frase anterior acaba de decir
+        # «se distribuye en la suma»); las dos igualdades entran una tras otra en «las dos reglas»
+        with self.voiceover(text=tr("""Ya hemos demostrado <bookmark mark='a'/> las dos reglas en el primer vector. <bookmark mark='l'/> Por tanto, el producto punto es lineal en el primer argumento.<bookmark mark='v2'/>""",
+                                    """We have now proved <bookmark mark='a'/> both rules in the first vector. <bookmark mark='l'/> Therefore, the dot product is linear in the first argument.""")) as tracker:
             self.play(*[FadeOut(m) for m in self.mobjects if m is not cabecera and m not in sello], run_time=0.6)
             self.wait_until_bookmark("a")
-            self.play(FadeIn(GE.tex), run_time=0.6)
-            self.wait_until_bookmark("d")
-            self.play(FadeIn(GS.tex), run_time=0.6)
+            self.play(FadeIn(GE.tex), run_time=0.5)
+            self.play(FadeIn(GS.tex), run_time=0.5)
             self.wait_until_bookmark("l")   # la cabecera pasa a decir lo que se acaba de concluir
             self.play(FadeTransform(cabecera, cabecera2), run_time=0.8)   # sin rótulo debajo (H4)
         self.wait(0.6)   # transición a la escena 5 algo más corta (Marcos, 2026-12-02)
@@ -760,16 +776,15 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
         F.tex.move_to([0, -2.75, 0])
         
         # transición (Marcos, 2026-12-02): qué se va a ver y por qué
-        with self.voiceover(text=tr("""Veamos ahora el segundo argumento. <bookmark mark='t'/> El producto punto también es lineal en él, y esto se debe a su simetría.""",
-                                    """Now let us look at the second argument. <bookmark mark='t'/> The dot product is linear in it too, and this is due to its symmetry.""")) as tracker:
+        # H4 de la cuarta auditoría (2026-12-04): una sola locución («...a su simetría. El producto punto es simétrico: ...»
+        # decía lo mismo dos veces); x·y entra en «su simetría» y los vectores se cruzan en «da igual»
+        with self.voiceover(text=tr("""Veamos ahora el segundo argumento. <bookmark mark='t'/> El producto punto también es lineal en él, <bookmark mark='m'/> y esto se debe a su simetría: <bookmark mark='s'/> da igual cuál de los dos vectores va primero.""",
+                                    """Now let us look at the second argument. <bookmark mark='t'/> The dot product is linear in it too, <bookmark mark='m'/> and this is due to its symmetry: <bookmark mark='s'/> it does not matter which of the two vectors comes first.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("t")   # H1: el escalar y la suma, ahora en el segundo vector, ya en su sitio
             self.play(*[FadeIn(C.g[i]) for t in range(6) for i in C(t)], *[FadeIn(D.g[i]) for t in range(7) for i in D(t)], run_time=0.8)
-        self.wait(0.8)
-        
-        with self.voiceover(text=tr("""El producto punto es simétrico: <bookmark mark='s'/> da igual cuál de los dos vectores va primero.""",
-                                    """The dot product is symmetric: <bookmark mark='s'/> it does not matter which of the two vectors comes first.""")) as tracker:
-            self.play(*[FadeIn(SIM.g[SIM.ini[t]]) for t in range(3)], run_time=1)
+            self.wait_until_bookmark("m")
+            self.play(*[FadeIn(SIM.g[SIM.ini[t]]) for t in range(3)], run_time=0.6)
             # los dos vectores se cruzan
             nace_l(self, SIM, SIM, [(SIM.ini[1], SIM.ini[5])], [(SIM.ini[0], SIM.ini[6]), (SIM.ini[2], SIM.ini[4])],
                    tramo=(3, 6), marca="s", t_moviles=1.1, arco={SIM.ini[0]: ARRIBA, SIM.ini[2]: ABAJO})
@@ -821,13 +836,17 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
             self.play(*[FadeIn(F.g[F.ini[t]]) for t in range(6)], run_time=0.8)
             entera(self, F)
         self.wait(1.0)
+        # H2 de la cuarta auditoría (2026-12-04): en el silencio, se retira lo que ya ha cumplido y F sube al centro, para
+        # que la línea del escalar a la derecha nazca debajo con aire, a 44 pt y lejos de los subtítulos
+        self.play(FadeOut(SIM.tex), FadeOut(C.tex), FadeOut(D.tex), *[FadeOut(r_) for r_ in rot_c + rot_d],
+                  F.tex.animate.move_to([0, 0.6, 0]), run_time=0.8)
         
         # el escalar a la derecha del segundo vector (encargo del 2026-12-02, primera aplicación del convenio de L01-V15,
         # bλ = λb): x·(λz) se copia debajo, λ pasa al otro lado de z y, al desplazar los paréntesis, nace (x·z)λ.
         # Sin cadena ni panel: no es una propiedad nueva. Una MathTex por estado: S1 = x·(λz) y S3 = x·(zλ) = (x·z)λ
-        S1 = Linea([VX, PUNTO, "(", LAM, VZ, ")"], 40)
-        S3 = Linea([VX, PUNTO, "(", VZ, LAM, ")", "=", "(", VX, PUNTO, VZ, ")", LAM], 40)
-        S3.tex.move_to([0, -3.35, 0])
+        S1 = Linea([VX, PUNTO, "(", LAM, VZ, ")"], 44)
+        S3 = Linea([VX, PUNTO, "(", VZ, LAM, ")", "=", "(", VX, PUNTO, VZ, ")", LAM], 44)
+        S3.tex.move_to([0, -0.6, 0])   # F ya está en su sitio final (y = 0,6): 1,2 por debajo
         S3.tex.shift((F.g[F.ini[14]].get_left()[0] - S3.g[S3.ini[0]].get_left()[0])*RIGHT)   # bajo x·(λz)
         S1.tex.shift(S3.g[S3.ini[0]].get_center() - S1.g[S1.ini[0]].get_center())
         with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector. <bookmark mark='d'/> Si lo escribimos a la derecha del segundo vector, <bookmark mark='p'/> basta desplazar los paréntesis.""",
@@ -873,7 +892,7 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
             m = MathTex(*trozos, tex_template=myTemplate, font_size=44)
             for k, t in enumerate(trozos):
                 m[k].set_color(COL.get(t, WHITE))
-            v = vector_col(resultado, escala=0.7)
+            v = vector_col(resultado, escala=0.8)   # H3 de la cuarta auditoría: al tamaño de los datos
             return VGroup(m, v).arrange(RIGHT, buff=0.2).move_to([0, y, 0])
         
         
@@ -1038,6 +1057,10 @@ class L02_V02_E01_Compra(MiEscenaConVoz):
         ndosq = con_nombre(r"2" + VQ + "=", dosq); ndosq[0][0][1].set_color(COLOR_A)
         ndosq.move_to(nr).align_to(nr, LEFT)
         om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
+        # H5 de la cuarta auditoría (2026-12-04): sin voz, las cuentas no dicen que son costes; rótulo a la izquierda de la
+        # columna de las cuentas, a la altura de la primera; entra con el primer coste y sale con las cuentas numéricas
+        rot_coste = Tex(tr("coste (euros)", "cost (euros)"), font_size=32).set_color(GRAY_A)
+        rot_coste.move_to([0, cq.get_y(), 0]).align_to([cqr.get_left()[0] - 0.45, 0, 0], RIGHT)
         
         with self.voiceover(text=tr("""En este vídeo veremos lo que ocurre al combinar el producto punto con la suma de vectores y con el producto por un escalar.""",
                                     """In this video we will see what happens when we combine the dot product with vector addition and with scalar multiplication.""")) as tracker:
@@ -1064,7 +1087,7 @@ class L02_V02_E01_Compra(MiEscenaConVoz):
                                     """The cost of a purchase is the dot product of the basket and the prices: each quantity is multiplied by its price, and the results are added. <bookmark mark='c1'/> On Saturday they spend fifteen euros, <bookmark mark='c2'/> and on Sunday, eight.""")) as tracker:
             self.wait_until_bookmark("c1")
             self.play(TransformFromCopy(nq[0][0][0], cq[0]), TransformFromCopy(np_[0][0][0], cq[2]), FadeIn(cq[1]), run_time=0.6)
-            self.play(FadeIn(cq[3]), FadeIn(cq[4]), run_time=0.4)
+            self.play(FadeIn(cq[3]), FadeIn(cq[4]), FadeIn(rot_coste), run_time=0.4)
             self.wait_until_bookmark("c2")
             self.play(TransformFromCopy(nr[0][0][0], cr[0]), TransformFromCopy(np_[0][0][0], cr[2]), FadeIn(cr[1]), run_time=0.6)
             self.play(FadeIn(cr[3]), FadeIn(cr[4]), run_time=0.4)
@@ -1120,7 +1143,7 @@ class L02_V02_E01_Compra(MiEscenaConVoz):
         with self.voiceover(text=tr("""Este ejemplo ilustra que el producto punto cumple <bookmark mark='i'/> estas dos igualdades. <bookmark mark='e'/> Vamos a demostrar que se cumplen siempre.""",
                                     """This example illustrates that the dot product satisfies <bookmark mark='i'/> these two equalities. <bookmark mark='e'/> We are going to prove that they always hold.""")) as tracker:
             self.wait_until_bookmark("i")
-            self.play(FadeOut(cq), *[FadeOut(c2q[k]) for k in range(7, 12)],
+            self.play(FadeOut(cq), FadeOut(rot_coste), *[FadeOut(c2q[k]) for k in range(7, 12)],
                       *[ReplacementTransform(c2q[k], L2[k]) for k in range(7)], FadeIn(L2[7:]), FadeIn(LS), run_time=1.0)
             self.wait_until_bookmark("e")
             self.play(Create(marco(VGroup(LS, L2))), run_time=0.5)
@@ -1161,8 +1184,10 @@ class L02_V02_E02_Lineal(MiEscenaConVoz):
             escena.remove(lo.tex, *lo.g); escena.add(ld.tex)
         
         
-        with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Vamos a demostrar que, con el segundo vector fijo, <bookmark mark='s'/> el producto punto se distribuye en las sumas <bookmark mark='p'/> y es asociativo con el producto por un escalar: <bookmark mark='d'/> podemos desplazar los paréntesis <bookmark mark='e'/> y sacar el escalar.""",
-                                    """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> We are going to prove that, with the second vector fixed, <bookmark mark='s'/> the dot product distributes over sums <bookmark mark='p'/> and is associative with respect to scalar multiplication: <bookmark mark='d'/> we can move the parentheses <bookmark mark='e'/> and factor out the scalar.""")) as tracker:
+        # H1 de la cuarta auditoría (2026-12-04): la frase de 34 palabras, partida; «dice que» describe lo que se va a demostrar
+        # (el «Vamos a demostrar» queda solo al final de la escena 1) y desplazar los paréntesis es la manera de sacar el escalar
+        with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Dejemos fijo el segundo vector. <bookmark mark='s'/> La primera igualdad dice que el producto punto se distribuye en las sumas. <bookmark mark='p'/> La segunda, que es asociativo con el producto por un escalar: <bookmark mark='d'/> al desplazar los paréntesis, <bookmark mark='e'/> sacamos el escalar.""",
+                                    """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> Let us keep the second vector fixed. <bookmark mark='s'/> The first equality says that the dot product distributes over sums. <bookmark mark='p'/> The second, that it is associative with respect to scalar multiplication: <bookmark mark='d'/> by moving the parentheses, <bookmark mark='e'/> we factor out the scalar.""")) as tracker:
             # (Marcos, 2026-12-02) los precios se señalan mientras la voz dice que estaban fijos, y las cestas (la suma y la
             # doble) mientras dice que cambiaba la cesta; con el segundo vector fijo, las dos igualdades pasan a ser generales y
             # se señala z; cada regla se escenifica en su palabra
@@ -1284,7 +1309,7 @@ class L02_V02_E03_Escalar(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Por la definición del producto por un escalar, <bookmark mark='l2'/> en cada sumando podemos desplazar los paréntesis.""",
                                     """By the definition of scalar multiplication, <bookmark mark='l2'/> in each term we can move the parentheses.""")) as tracker:
-            paso(self, panel, ["producto"], A1, A2, f12, m12, marca="l2", t_moviles=1.2)
+            paso(self, panel, ["producto"], A1, A2, f12, m12, marca="l2", t_moviles=1.2, tenue=True)   # H6, cuarta auditoría
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Ya todo son números reales. <bookmark mark='k'/> Por la asociativa <bookmark mark='l3'/> podemos desplazar otra vez los paréntesis.""",
@@ -1436,13 +1461,14 @@ class L02_V02_E04_Suma(MiEscenaConVoz):
         self.wait(0.8)
         
         # transición (Marcos, 2026-12-02): las dos reglas juntas, cada una en su palabra, y la conclusión que las reúne
-        with self.voiceover(text=tr("""Ya hemos demostrado las dos reglas en el primer vector: <bookmark mark='a'/> el producto punto es asociativo con el producto por un escalar <bookmark mark='d'/> y se distribuye en la suma. <bookmark mark='l'/> Por tanto, es lineal en el primer argumento.""",
-                                    """We have now proved both rules in the first vector: <bookmark mark='a'/> the dot product is associative with respect to scalar multiplication <bookmark mark='d'/> and distributes over the sum. <bookmark mark='l'/> Therefore, it is linear in the first argument.""")) as tracker:
+        # H4 de la cuarta auditoría (2026-12-04): sin repetir los nombres de las dos reglas (la frase anterior acaba de decir
+        # «se distribuye en la suma»); las dos igualdades entran una tras otra en «las dos reglas»
+        with self.voiceover(text=tr("""Ya hemos demostrado <bookmark mark='a'/> las dos reglas en el primer vector. <bookmark mark='l'/> Por tanto, el producto punto es lineal en el primer argumento.<bookmark mark='v2'/>""",
+                                    """We have now proved <bookmark mark='a'/> both rules in the first vector. <bookmark mark='l'/> Therefore, the dot product is linear in the first argument.""")) as tracker:
             self.play(*[FadeOut(m) for m in self.mobjects if m is not cabecera and m not in sello], run_time=0.6)
             self.wait_until_bookmark("a")
-            self.play(FadeIn(GE.tex), run_time=0.6)
-            self.wait_until_bookmark("d")
-            self.play(FadeIn(GS.tex), run_time=0.6)
+            self.play(FadeIn(GE.tex), run_time=0.5)
+            self.play(FadeIn(GS.tex), run_time=0.5)
             self.wait_until_bookmark("l")   # la cabecera pasa a decir lo que se acaba de concluir
             self.play(FadeTransform(cabecera, cabecera2), run_time=0.8)   # sin rótulo debajo (H4)
         self.wait(0.6)   # transición a la escena 5 algo más corta (Marcos, 2026-12-02)
@@ -1478,16 +1504,15 @@ class L02_V02_E05_SegundoArgumento(MiEscenaConVoz):
         F.tex.move_to([0, -2.75, 0])
         
         # transición (Marcos, 2026-12-02): qué se va a ver y por qué
-        with self.voiceover(text=tr("""Veamos ahora el segundo argumento. <bookmark mark='t'/> El producto punto también es lineal en él, y esto se debe a su simetría.""",
-                                    """Now let us look at the second argument. <bookmark mark='t'/> The dot product is linear in it too, and this is due to its symmetry.""")) as tracker:
+        # H4 de la cuarta auditoría (2026-12-04): una sola locución («...a su simetría. El producto punto es simétrico: ...»
+        # decía lo mismo dos veces); x·y entra en «su simetría» y los vectores se cruzan en «da igual»
+        with self.voiceover(text=tr("""Veamos ahora el segundo argumento. <bookmark mark='t'/> El producto punto también es lineal en él, <bookmark mark='m'/> y esto se debe a su simetría: <bookmark mark='s'/> da igual cuál de los dos vectores va primero.""",
+                                    """Now let us look at the second argument. <bookmark mark='t'/> The dot product is linear in it too, <bookmark mark='m'/> and this is due to its symmetry: <bookmark mark='s'/> it does not matter which of the two vectors comes first.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("t")   # H1: el escalar y la suma, ahora en el segundo vector, ya en su sitio
             self.play(*[FadeIn(C.g[i]) for t in range(6) for i in C(t)], *[FadeIn(D.g[i]) for t in range(7) for i in D(t)], run_time=0.8)
-        self.wait(0.8)
-        
-        with self.voiceover(text=tr("""El producto punto es simétrico: <bookmark mark='s'/> da igual cuál de los dos vectores va primero.""",
-                                    """The dot product is symmetric: <bookmark mark='s'/> it does not matter which of the two vectors comes first.""")) as tracker:
-            self.play(*[FadeIn(SIM.g[SIM.ini[t]]) for t in range(3)], run_time=1)
+            self.wait_until_bookmark("m")
+            self.play(*[FadeIn(SIM.g[SIM.ini[t]]) for t in range(3)], run_time=0.6)
             # los dos vectores se cruzan
             nace_l(self, SIM, SIM, [(SIM.ini[1], SIM.ini[5])], [(SIM.ini[0], SIM.ini[6]), (SIM.ini[2], SIM.ini[4])],
                    tramo=(3, 6), marca="s", t_moviles=1.1, arco={SIM.ini[0]: ARRIBA, SIM.ini[2]: ABAJO})
@@ -1539,13 +1564,17 @@ class L02_V02_E05_SegundoArgumento(MiEscenaConVoz):
             self.play(*[FadeIn(F.g[F.ini[t]]) for t in range(6)], run_time=0.8)
             entera(self, F)
         self.wait(1.0)
+        # H2 de la cuarta auditoría (2026-12-04): en el silencio, se retira lo que ya ha cumplido y F sube al centro, para
+        # que la línea del escalar a la derecha nazca debajo con aire, a 44 pt y lejos de los subtítulos
+        self.play(FadeOut(SIM.tex), FadeOut(C.tex), FadeOut(D.tex), *[FadeOut(r_) for r_ in rot_c + rot_d],
+                  F.tex.animate.move_to([0, 0.6, 0]), run_time=0.8)
         
         # el escalar a la derecha del segundo vector (encargo del 2026-12-02, primera aplicación del convenio de L01-V15,
         # bλ = λb): x·(λz) se copia debajo, λ pasa al otro lado de z y, al desplazar los paréntesis, nace (x·z)λ.
         # Sin cadena ni panel: no es una propiedad nueva. Una MathTex por estado: S1 = x·(λz) y S3 = x·(zλ) = (x·z)λ
-        S1 = Linea([VX, PUNTO, "(", LAM, VZ, ")"], 40)
-        S3 = Linea([VX, PUNTO, "(", VZ, LAM, ")", "=", "(", VX, PUNTO, VZ, ")", LAM], 40)
-        S3.tex.move_to([0, -3.35, 0])
+        S1 = Linea([VX, PUNTO, "(", LAM, VZ, ")"], 44)
+        S3 = Linea([VX, PUNTO, "(", VZ, LAM, ")", "=", "(", VX, PUNTO, VZ, ")", LAM], 44)
+        S3.tex.move_to([0, -0.6, 0])   # F ya está en su sitio final (y = 0,6): 1,2 por debajo
         S3.tex.shift((F.g[F.ini[14]].get_left()[0] - S3.g[S3.ini[0]].get_left()[0])*RIGHT)   # bajo x·(λz)
         S1.tex.shift(S3.g[S3.ini[0]].get_center() - S1.g[S1.ini[0]].get_center())
         with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector. <bookmark mark='d'/> Si lo escribimos a la derecha del segundo vector, <bookmark mark='p'/> basta desplazar los paréntesis.""",
@@ -1591,7 +1620,7 @@ class L02_V02_E06_TresVectores(MiEscenaConVoz):
             m = MathTex(*trozos, tex_template=myTemplate, font_size=44)
             for k, t in enumerate(trozos):
                 m[k].set_color(COL.get(t, WHITE))
-            v = vector_col(resultado, escala=0.7)
+            v = vector_col(resultado, escala=0.8)   # H3 de la cuarta auditoría: al tamaño de los datos
             return VGroup(m, v).arrange(RIGHT, buff=0.2).move_to([0, y, 0])
         
         

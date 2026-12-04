@@ -241,7 +241,7 @@ def paso(escena, panel, claves, lo, ld, fijos=(), moviles=(), aparecen=(), marca
     for c in claves:
         panel.cuenta(c)
 
-class L02_V05_ComponentesDeAb(MiEscenaConVoz):
+class L02_V06_ComponentesDeAb(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
@@ -683,7 +683,7 @@ class L02_V05_ComponentesDeAb(MiEscenaConVoz):
         self.creditos_finales()
 
 
-class L02_V05_E00_Portada(MiEscenaConVoz):
+class L02_V06_E00_Portada(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
@@ -691,7 +691,7 @@ class L02_V05_E00_Portada(MiEscenaConVoz):
         self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
         self.wait(4.5)
 
-class L02_V05_E01_Cena(MiEscenaConVoz):
+class L02_V06_E01_Cena(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
@@ -776,7 +776,7 @@ class L02_V05_E01_Cena(MiEscenaConVoz):
         
         self.pausa_media()
 
-class L02_V05_E02_FilaAFila(MiEscenaConVoz):
+class L02_V06_E02_FilaAFila(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Fila a fila", "Row by row"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
@@ -841,7 +841,7 @@ class L02_V05_E02_FilaAFila(MiEscenaConVoz):
         
         self.pausa_media()
 
-class L02_V05_E03_Demostracion(MiEscenaConVoz):
+class L02_V06_E03_Demostracion(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Demostración", "Proof"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
@@ -941,7 +941,7 @@ class L02_V05_E03_Demostracion(MiEscenaConVoz):
         
         self.pausa_media()
 
-class L02_V05_E04_DosManeras(MiEscenaConVoz):
+class L02_V06_E04_DosManeras(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Por columnas o por filas", "By columns or by rows"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
@@ -1004,7 +1004,7 @@ class L02_V05_E04_DosManeras(MiEscenaConVoz):
         
         self.pausa_media()
 
-class L02_V05_E05_UnaFila(MiEscenaConVoz):
+class L02_V06_E05_UnaFila(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Una sola fila", "A single row"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
@@ -1090,7 +1090,7 @@ class L02_V05_E05_UnaFila(MiEscenaConVoz):
         
         self.pausa_media()
 
-class L02_V05_E06_Resumen(MiEscenaConVoz):
+class L02_V06_E06_Resumen(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)

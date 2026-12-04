@@ -1,0 +1,901 @@
+#+TITLE: Lección 2 del curso - Vídeo 4: rectas y planos
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Rectas y planos - L02 V04
+
+Cuarto vídeo de la lección 2, justo después de «Combinaciones lineales» (L02-V03): el dibujo que forman todas las
+combinaciones lineales de unos vectores. El libro no lo tiene en la Lección 2; sale de las transparencias de clase
+(=../MatematicasII-SRC/clases/lecciones/L02.tex=, líneas 175-310). *Ilustra, no demuestra* (rótulo en la escena 1).
+El vídeo siguiente es «Matriz por vector» (L02-V05).
+
+Título: «Rectas y planos» / «Lines and planes» (en YouTube, «Rectas y planos | Álgebra lineal 2.4»).
+
+Ficheros: =./lib/L02_V04_RectasYPlanos.py= (español) y =../videoMath2/lib/L02_V04_LinesAndPlanes.py= (inglés).
+
+*Guion aprobado por Marcos el 2026-12-03* (encargo =tmp/HANDOFF_L02V04_rectas_y_planos_opus.md=, parte B; las figuras
+del resumen, en ℝ³). Código escrito el mismo día, directamente con Azure. Decisiones y cambios al guion:
+1. Escena 2: una frase nueva, «Por ejemplo, a este punto llegamos con estos coeficientes», para que el punto y sus
+   coeficientes no aparezcan sin que la voz los nombre (el guion solo lo decía en las notas de pantalla). El punto es
+   (6, −2) = 1·a + (−2)·b.
+2. En ℝ³, u = (1, 0, 1) y v = (0, 1, 1) (plano z = x + y); fuera del plano, w = (1, −1, 1); dentro, (1, 1, 2) = u + v.
+   La cámara pone el plano de canto mirando en la dirección de u (φ = 45°, θ = 0°).
+3. En 3D no hay fórmula con los coeficientes ni letras: los colores distinguen los vectores, como pide el guion (sin
+   letras sueltas en la voz).
+4. El resumen dibuja las cuatro figuras de ℝ³ en perspectiva fija (ejes oblicuos, mismo ángulo), en una escena 2D:
+   cuatro escenas 3D pequeñas complicaban la cámara (lo permite el encargo).
+5. Escena «todo el espacio»: copias del plano desplazadas a lo largo del tercer vector y un cubo translúcido.
+6. Clase común nueva =MiEscena3DConVoz= en =Comunes.org= (escena con voz y cámara 3D; =fijo()= deja rótulos y cabeceras
+   fijos a la pantalla, y =creditos()= deja fijo el sello).
+7. Escena 2, el rastro: los puntos que caerían fuera de la cuadrícula no se dibujan.
+8. Tomas: tirada 1 salvo cuatro elegidas por su cierre entre tres (marcas v2): «...por el origen» (escena 1), «...el
+   vector nulo», «...forman un plano...» (pausa de 300-360 ms antes de «forman» en las tres: frontera natural tras la
+   relativa) y el anuncio final (la toma de V03 no tenía la misma clave). «...llegamos con estos coeficientes» se queda
+   la tirada 1 (las tres suben en «coeficientes»): a escuchar. Copia de la caché en
+   =cache.json.antes_rectas_y_planos_20261203=; tomas en =tmp/escucha_L02V04/=.
+
+Colores: a y u en =COLOR_A=, b y v en =COLOR_B=, el tercer vector en =COLOR_C=; coeficientes en =COLOR_ESCALAR=; las
+combinaciones (punta del rastro, resultado) en =COLOR_RESULTADO=.
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                  |
+|--------+----------------------------------------------------------------------------|
+|      0 | Portada                                                                    |
+|      1 | Un vector: sus combinaciones forman una recta por el origen; vector nulo   |
+|      2 | Dos vectores: llenan el plano; un punto y sus coeficientes; b en la recta  |
+|      3 | En el espacio: recta y plano por el origen; el plano de canto              |
+|      4 | Un tercer vector: fuera del plano, todo el espacio; dentro, el mismo plano |
+|      5 | Con más componentes: la idea es la misma                                   |
+|      6 | Resumen (cuatro figuras de ℝ³) y anuncio de matriz por vector              |
+
+Duración prevista: 4-5 minutos.
+
+** Narración, escena por escena
+
+Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en el código).
+
+*** Escena 1 - Un vector
+1. «En este vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.» [título; «Ilustra, no
+   demuestra»]
+2. «Empecemos con un solo vector. [el coeficiente recorre valores; la flecha se estira, encoge y da la vuelta; rastro]
+   Sus combinaciones lineales son sus productos por un número.»
+3. «Todas ellas forman [el rastro se convierte en la recta] una recta que pasa [el origen] por el origen.»
+4. «Pasa por el origen porque con el coeficiente cero [el coeficiente va a 0] obtenemos el vector nulo.»
+5. «Con el vector nulo, en cambio, [el coeficiente se mueve y el punto no] no salimos del origen: [el punto] sus
+   combinaciones lineales forman un solo punto.»
+
+*** Escena 2 - Dos vectores
+1. [pregunta de V03] «Con dos vectores podemos movernos [cada vector se estira y vuelve] en dos direcciones.»
+2. «Sus combinaciones lineales [el rastro llena la cuadrícula] llenan todo el plano.»
+3. «Por ejemplo, [un punto] a este punto [los coeficientes] llegamos con estos coeficientes.»
+4. «Pero si el segundo vector [b pasa a (−2, −1), sobre la recta de a] está en la recta del primero, no ganamos nada:
+   [el rastro solo recorre la recta] seguimos en esa recta.»
+
+*** Escena 3 - En el espacio
+1. «Con vectores de tres componentes ocurre lo mismo. [un vector y su recta] Las combinaciones lineales de un vector
+   forman una recta que pasa por el origen.»
+2. «Las de dos vectores [el segundo] que no están en la misma recta [el rastro y el plano] forman un plano que pasa por
+   el origen.» [la cámara lo enseña de canto]
+
+*** Escena 4 - Un tercer vector
+1. «Si añadimos un tercer vector [el tercero, fuera del plano] que no está en ese plano, podemos salir de él: [planos
+   desplazados; el espacio] las combinaciones lineales de los tres llenan todo el espacio.»
+2. «Si el tercero [pasa al plano] ya está en el plano, seguimos en el mismo plano.»
+
+*** Escena 5 - Con más componentes
+1. «Con vectores de más de tres componentes ya no podemos dibujarlo, pero la idea es la misma: [1 vector → recta] un
+   vector da una recta, [2 → plano; 3 → …] y cada vector nuevo añade una dirección, siempre que no esté ya entre las
+   combinaciones lineales de los anteriores.»
+
+*** Escena 6 - Resumen y anuncio
+1. «Resumamos. Las combinaciones lineales del vector nulo [el punto] forman un punto; las de otro vector, [la recta] una
+   recta que pasa por el origen. Con dos vectores [el plano] podemos obtener un plano, y con tres, [el espacio] todo el
+   espacio.»
+2. «En el próximo vídeo escribiremos las combinaciones lineales de forma compacta: como el producto de una matriz por un
+   vector.» (la toma de V03)
+
+* Código
+
+La narración está dos veces en este fichero (arriba, en prosa, y en los =tr()=): si se cambia una, cambiar las dos.
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L02_V04_RectasYPlanos.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L02_V04_LinesAndPlanes.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+El vídeo completo usa la clase 3D (las escenas 2D se ven igual con la cámara de frente); para el montaje se usan las
+escenas sueltas.
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L02_V04_RectasYPlanos(MiEscena3DConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Un vector>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Dos vectores>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<En el espacio>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Un tercer vector>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+        self.stop_ambient_camera_rotation(); self.set_camera_orientation(phi=0, theta=-90*DEGREES, zoom=1)
+
+        <<Más componentes>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L02_V04_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L02_V04_E01_UnVector(MiEscenaConVoz):
+    def construct(self):
+        <<Un vector>>
+
+class L02_V04_E02_DosVectores(MiEscenaConVoz):
+    def construct(self):
+        <<Dos vectores>>
+
+class L02_V04_E03_Espacio(MiEscena3DConVoz):
+    def construct(self):
+        <<En el espacio>>
+
+class L02_V04_E04_TercerVector(MiEscena3DConVoz):
+    def construct(self):
+        <<Un tercer vector>>
+
+class L02_V04_E05_MasComponentes(MiEscenaConVoz):
+    def construct(self):
+        <<Más componentes>>
+
+class L02_V04_E06_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Rectas y planos", "Lines and planes")
+#+END_SRC
+
+** Utilidades del vídeo
+
+De L02-V03: =tx=, =fila=, =decimal=, =flecha=. Nuevas:
+- =plano2d=: la cuadrícula de las escenas 1 y 2 (mismo aspecto que la de V03, más ancha).
+- =rastro=: un grupo de puntos que crece solo mientras se mueven los coeficientes (un punto cada =cada= segundos en
+  la posición que da =punto=; los que caen fuera, si se da =dentro=, no se dibujan).
+- =espacio3d=, =flecha3d=, =plano3d=: los ejes, las flechas y el plano de las escenas 3D.
+- =figura=: las figuras del resumen en perspectiva fija (ejes oblicuos).
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+A_PL, B_PL = [4, 2], [-1, 2]     # los vectores de V03 (transparencia de clase)
+B_RECTA = [-2, -1]               # el segundo vector, sobre la recta del primero
+U3, V3 = [1, 0, 1], [0, 1, 1]    # en el espacio: el plano z = x + y
+W_FUERA, W_DENTRO = [1, -1, 1], [1, 1, 2]   # un tercero fuera del plano y otro dentro (u + v)
+V5 = [1, 0, 2, -1, 3]
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.06):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados (coeficiente y su vector)."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+def decimal(v):
+    """Un entero sin decimales; si no, una cifra decimal, en español con coma."""
+    if abs(v - round(v)) < 0.05:
+        return str(int(round(v)))
+    t = f"{v:.1f}"
+    return t.replace(".", "{,}") if LANG == "es" else t
+
+
+def num(tr_):
+    v = tr_.get_value()   # un coeficiente negativo, entre paréntesis
+    return tx(decimal(v) if v > -0.05 else rf"({decimal(v)})", COLOR_ESCALAR)
+
+
+def flecha(ini, fin, color, ancho=5):
+    return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
+
+
+def plano2d():
+    return NumberPlane(x_range=(-7, 7, 1), y_range=(-3.5, 3.5, 1), x_length=11.2, y_length=5.6,
+                       background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).move_to([0, -0.55, 0])
+
+
+def rastro(punto, color=COLOR_RESULTADO, cada=0.05, dentro=None, radio=0.045, dot=Dot):
+    """Puntos que se van dejando en punto() mientras la escena anima; parar con g.clear_updaters()."""
+    g = VGroup(); reloj = {"t": 0.0}
+    def deja(m, dt):
+        reloj["t"] += dt
+        if reloj["t"] >= cada:
+            reloj["t"] = 0.0
+            q = punto()
+            if dentro is None or dentro(q):
+                m.add(dot(q, radius=radio, color=color))
+    g.add_updater(deja)
+    return g
+
+
+def espacio3d():
+    return ThreeDAxes(x_range=(-3, 3, 1), y_range=(-3, 3, 1), z_range=(-3, 3, 1), x_length=6, y_length=6, z_length=6,
+                      axis_config={"stroke_opacity": 0.6})
+
+
+def flecha3d(ejes, v, color):
+    fin = ejes.c2p(*v)
+    if np.linalg.norm(fin - ejes.c2p(0, 0, 0)) < 0.08:
+        return Dot3D(ejes.c2p(0, 0, 0), radius=0.08, color=color)
+    return Arrow3D(ejes.c2p(0, 0, 0), fin, color=color, thickness=0.025, height=0.25, base_radius=0.07)
+
+
+def plano3d(ejes, u, v, lado=1.6, opacidad=0.45):
+    return Surface(lambda a, b: ejes.c2p(*[a*x + b*y for x, y in zip(u, v)]), u_range=(-lado, lado), v_range=(-lado, lado),
+                   resolution=(8, 8), fill_opacity=opacidad, checkerboard_colors=[BLUE_D, BLUE_E], stroke_width=0.3)
+
+
+def envolvente(puntos):
+    """Polígono convexo de unos puntos del plano (cadena monótona)."""
+    ps = sorted({(round(p[0], 6), round(p[1], 6)) for p in puntos})
+    def giro(o, a, b): return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    inf, sup = [], []
+    for p in ps:
+        while len(inf) >= 2 and giro(inf[-2], inf[-1], p) <= 0: inf.pop()
+        inf.append(p)
+    for p in reversed(ps):
+        while len(sup) >= 2 and giro(sup[-2], sup[-1], p) <= 0: sup.pop()
+        sup.append(p)
+    return [np.array([x, y, 0]) for x, y in inf[:-1] + sup[:-1]]
+
+
+def figura(tipo, centro, esc=0.5):
+    """Una figura de ℝ³ en perspectiva fija: ejes oblicuos y el punto, la recta, el plano o el espacio."""
+    c = np.array(centro, dtype=float)
+    ex, ey, ez = np.array([-0.55, -0.42, 0]), np.array([1, 0, 0]), np.array([0, 1, 0])
+    def P(x, y, z): return c + esc*(x*ex + y*ey + z*ez)
+    ejes = VGroup(*[Arrow(P(0, 0, 0), P(*e), buff=0, color=GRAY_B, stroke_width=3, tip_length=0.15)
+                    for e in ((2.4, 0, 0), (0, 2.4, 0), (0, 0, 2.4))])
+    if tipo == "punto":
+        cosa = Dot(P(0, 0, 0), radius=0.1, color=COLOR_RESULTADO)
+    elif tipo == "recta":
+        cosa = Line(P(*[-2.2*x for x in U3]), P(*[2.2*x for x in U3]), color=COLOR_A, stroke_width=6)
+    elif tipo == "plano":
+        cosa = Polygon(*[P(*[s*x + t*y for x, y in zip(U3, V3)]) for s, t in ((-1.6, -1.6), (1.6, -1.6), (1.6, 1.6), (-1.6, 1.6))],
+                       color=BLUE_D, fill_opacity=0.5, stroke_width=2)
+    else:
+        l = 1.7
+        cosa = Polygon(*envolvente([P(x, y, z) for x in (-l, l) for y in (-l, l) for z in (-l, l)]),
+                       color=BLUE_D, fill_opacity=0.35, stroke_width=2)
+    return VGroup(cosa, ejes)
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - Un vector
+
+La cuadrícula de V03, más ancha; =a = (4, 2)=. La fórmula =s a= (con =s= el coeficiente, en amarillo) arriba a la
+izquierda, con fondo, sigue al coeficiente. El rastro de la punta se convierte en la recta. Después el vector nulo: la
+fórmula pasa a =s 0= y el punto no se mueve.
+
+#+name: Un vector
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+ilustra = aviso("ilustra").to_corner(DR, buff=0.35)
+ejes = plano2d(); O = ejes.c2p(0, 0)
+def p(v): return ejes.c2p(*v)
+s = ValueTracker(1)
+modo = {"nulo": False}
+def punta(): return O if modo["nulo"] else p([s.get_value()*x for x in A_PL])
+def dibujo():
+    if modo["nulo"] or abs(s.get_value()) < 0.04:
+        return Dot(O, radius=0.1, color=COLOR_RESULTADO if modo["nulo"] else COLOR_A)
+    return flecha(O, punta(), COLOR_A)
+def formula():
+    g = VGroup(num(s), tx(r"\Vect{0}" if modo["nulo"] else r"\Vect{a}", COLOR_RESULTADO if modo["nulo"] else COLOR_A))
+    fila(list(g), pegados=() if modo["nulo"] else (0,))   # «1,6 0» pegado se leería 1,60
+    g.move_to([-4.7, 1.55, 0])
+    return VGroup(BackgroundRectangle(g, fill_opacity=0.9, buff=0.15), g)
+fa = flecha(O, p(A_PL), COLOR_A)
+la = tx(r"\Vect{a}", COLOR_A, 44).next_to(fa.get_end(), UP, buff=0.12)
+
+with self.voiceover(text=tr("""En este vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.""",
+                            """In this video we will see the picture formed by all the linear combinations of some vectors.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+    self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Empecemos con un solo vector. <bookmark mark='p'/> Sus combinaciones lineales son sus productos por un número.""",
+                            """Let us start with a single vector. <bookmark mark='p'/> Its linear combinations are its products by a number.""")) as tracker:
+    self.play(GrowArrow(fa), FadeIn(la), run_time=0.8)
+    self.wait_until_bookmark("p")
+    self.remove(fa)
+    F = always_redraw(formula); dib = always_redraw(dibujo)
+    huella = rastro(punta, COLOR_A)
+    self.add(dib, huella, F)
+    self.play(FadeOut(la), run_time=0.4)
+    for v_ in (1.6, 0.5, -1.0, -1.6, 1.0):
+        self.play(s.animate.set_value(v_), run_time=1.0 + 0.5*abs(v_ - s.get_value()))
+    huella.clear_updaters()
+self.wait(0.6)
+
+recta = Line(p([-1.75*x for x in A_PL]), p([1.75*x for x in A_PL]), color=COLOR_A, stroke_width=5)
+origen = Dot(O, radius=0.11, color=COLOR_ESCALAR)
+with self.voiceover(text=tr("""Todas ellas forman <bookmark mark='r'/> una recta que pasa <bookmark mark='o'/> por el origen.<bookmark mark='v2'/>""",
+                            """All of them form <bookmark mark='r'/> a line through <bookmark mark='o'/> the origin.""")) as tracker:
+    self.wait_until_bookmark("r")
+    self.play(Create(recta), FadeOut(huella), run_time=1.0)
+    self.wait_until_bookmark("o")
+    self.play(GrowFromCenter(origen), run_time=0.4)
+    self.play(origen.animate.scale(1.6), rate_func=there_and_back, run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Pasa por el origen porque con el coeficiente cero <bookmark mark='c'/> obtenemos el vector nulo.<bookmark mark='v2'/>""",
+                            """It goes through the origin because with coefficient zero <bookmark mark='c'/> we get the zero vector.""")) as tracker:
+    self.play(FadeOut(origen), run_time=0.3)
+    self.wait_until_bookmark("c")
+    self.play(s.animate.set_value(0), run_time=1.2)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Con el vector nulo, en cambio, <bookmark mark='n'/> no salimos del origen: <bookmark mark='u'/> sus combinaciones lineales forman un solo punto.""",
+                            """With the zero vector, on the other hand, <bookmark mark='n'/> we never leave the origin: <bookmark mark='u'/> its linear combinations form a single point.""")) as tracker:
+    self.play(FadeOut(recta), run_time=0.5)
+    s.set_value(1); modo["nulo"] = True
+    self.wait_until_bookmark("n")
+    for v_ in (1.6, -1.2, 1.0):
+        self.play(s.animate.set_value(v_), run_time=1.0)
+    self.wait_until_bookmark("u")
+    self.remove(dib); punto = Dot(O, radius=0.1, color=COLOR_RESULTADO); self.add(punto)
+    self.play(punto.animate.scale(1.8).set_color(COLOR_ESCALAR), run_time=0.3)
+self.wait(1.2)
+
+self.pausa_media()
+#+END_SRC
+
+*** Escena 2 - Dos vectores
+
+=a= y =b= como acaba V03; la fórmula =s a + t b= arriba a la izquierda, con fondo; la pregunta de V03 abajo a la
+derecha. Los coeficientes barren la cuadrícula en zigzag y la punta deja el rastro (lo que cae fuera, no); después el
+plano se colorea. El punto (6, −2) = 1·a + (−2)·b. Al final =b= pasa a (−2, −1), sobre la recta de =a=.
+
+#+name: Dos vectores
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Dos vectores", "Two vectors"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+pregunta = aviso("pregunta", tr("¿A qué vectores\\\\podemos llegar?", "Which vectors\\\\can we reach?"), font_size=32)
+pregunta.to_corner(DR, buff=0.35)
+ejes = plano2d(); O = ejes.c2p(0, 0)
+def p(v): return ejes.c2p(*v)
+s, t, k = ValueTracker(1), ValueTracker(1), ValueTracker(0)   # k: de b = (−1, 2) a (−2, −1)
+def bv(): return [(1 - k.get_value())*x + k.get_value()*y for x, y in zip(B_PL, B_RECTA)]
+def fin(): return [s.get_value()*x + t.get_value()*y for x, y in zip(A_PL, bv())]
+def tramos():
+    sa = [s.get_value()*x for x in A_PL]
+    g = VGroup()
+    if abs(s.get_value()) > 0.04: g.add(flecha(O, p(sa), COLOR_A))
+    if abs(t.get_value()) > 0.04: g.add(flecha(p(sa), p(fin()), COLOR_B))
+    if np.linalg.norm(fin()) > 0.1: g.add(flecha(O, p(fin()), COLOR_RESULTADO, 6))
+    return g
+def formula():
+    g = VGroup(num(s), tx(r"\Vect{a}", COLOR_A), tx("+"), num(t), tx(r"\Vect{b}", COLOR_B))
+    fila(list(g), pegados=(0, 3)); g.move_to([-4.3, 1.55, 0])
+    return VGroup(BackgroundRectangle(g, fill_opacity=0.9, buff=0.15), g)
+def dentro(q): return abs(q[0] - O[0]) <= 5.6 and abs(q[1] - O[1]) <= 2.8
+fa, fb = flecha(O, p(A_PL), COLOR_A), flecha(O, p(B_PL), COLOR_B)
+la = tx(r"\Vect{a}", COLOR_A, 44).next_to(fa.get_end(), UP, buff=0.12)
+lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
+
+with self.voiceover(text=tr("""Con dos vectores podemos movernos <bookmark mark='d'/> en dos direcciones.""",
+                            """With two vectors we can move <bookmark mark='d'/> in two directions.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(ejes), FadeIn(pregunta), run_time=1)
+    self.play(GrowArrow(fa), GrowArrow(fb), FadeIn(la), FadeIn(lb), run_time=0.8)
+    self.wait_until_bookmark("d")
+    self.play(Transform(fa, flecha(O, p([1.5*x for x in A_PL]), COLOR_A), rate_func=there_and_back_with_pause), run_time=1.6)
+    self.play(Transform(fb, flecha(O, p([1.5*x for x in B_PL]), COLOR_B), rate_func=there_and_back_with_pause), run_time=1.6)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Sus combinaciones lineales <bookmark mark='l'/> llenan todo el plano.""",
+                            """Their linear combinations <bookmark mark='l'/> fill the whole plane.""")) as tracker:
+    self.wait_until_bookmark("l")
+    self.remove(fa, fb); self.play(FadeOut(la), FadeOut(lb), run_time=0.3)
+    dib = always_redraw(tramos); F = always_redraw(formula)
+    # barrido en zigzag por filas del resultado (x, y), que así no sale de la cuadrícula:
+    # s = (y + 2x)/10, t = 4s − x (las flechas intermedias tampoco salen)
+    def st(x, y): s_ = (y + 2*x)/10; return s_, 4*s_ - x
+    s0, t0 = st(-6.5, -3); s.set_value(s0); t.set_value(t0)
+    huella = rastro(lambda: p(fin()), cada=0.025, dentro=dentro)
+    self.add(dib, huella, F)   # sin FadeIn: always_redraw cambia de número de piezas
+    for j, y_ in enumerate(np.linspace(-3, 3, 9)):
+        xa, xb = (-6.5, 6.5) if j % 2 == 0 else (6.5, -6.5)
+        s_, t_ = st(xa, y_); self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=0.2, rate_func=linear)
+        s_, t_ = st(xb, y_); self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=0.75, rate_func=linear)
+    huella.clear_updaters()
+    color_plano = Rectangle(width=ejes.width, height=ejes.height, stroke_width=0, fill_color=COLOR_RESULTADO,
+                            fill_opacity=0.22).move_to(ejes)
+    self.play(FadeIn(color_plano), FadeOut(huella), run_time=0.8)
+self.wait(0.8)
+
+P_EJ = [6, -2]   # = 1·a + (−2)·b
+punto = Dot(p(P_EJ), radius=0.11, color=COLOR_ESCALAR)
+coord = tx(r"(6,\,-2)", COLOR_ESCALAR, 36).next_to(punto, RIGHT, buff=0.15)
+with self.voiceover(text=tr("""Por ejemplo, <bookmark mark='p'/> a este punto <bookmark mark='c'/> llegamos con estos coeficientes.""",
+                            """For example, <bookmark mark='p'/> we reach this point <bookmark mark='c'/> with these coefficients.""")) as tracker:
+    self.play(FadeOut(color_plano), s.animate.set_value(1), t.animate.set_value(1), run_time=0.8)
+    self.wait_until_bookmark("p")
+    self.play(GrowFromCenter(punto), FadeIn(coord), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(t.animate.set_value(-2), run_time=1.2)
+    self.remove(F); F_fijo = formula(); self.add(F_fijo)
+    self.play(*[F_fijo[1][j].animate.scale(1.2) for j in (0, 3)], run_time=0.3)
+self.wait(1.0)
+self.play(*[F_fijo[1][j].animate.scale(1/1.2) for j in (0, 3)], run_time=0.3)
+
+recta_a = DashedLine(p([-1.75*x for x in A_PL]), p([1.75*x for x in A_PL]), color=COLOR_A, stroke_width=3)
+with self.voiceover(text=tr("""Pero si el segundo vector <bookmark mark='s'/> está en la recta del primero, no ganamos nada: <bookmark mark='t'/> seguimos en esa recta.""",
+                            """But if the second vector <bookmark mark='s'/> lies on the line of the first, we gain nothing: <bookmark mark='t'/> we stay on that line.""")) as tracker:
+    self.play(FadeOut(punto), FadeOut(coord), FadeOut(F_fijo), run_time=0.4)
+    F = always_redraw(formula); self.add(F)
+    self.play(s.animate.set_value(1), t.animate.set_value(1), run_time=0.6)
+    self.wait_until_bookmark("s")
+    self.play(Create(recta_a), k.animate.set_value(1), run_time=1.2)
+    self.wait_until_bookmark("t")
+    huella = rastro(lambda: p(fin()), cada=0.03, dentro=dentro); self.add(huella)
+    for s_, t_ in ((1.2, -1.0), (-1.0, 1.0), (-1.2, -1.0), (1.0, 1.0)):
+        self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.2)
+    huella.clear_updaters()
+self.wait(1.5)
+
+self.pausa_media()
+#+END_SRC
+
+*** Escena 3 - En el espacio
+
+=ThreeDAxes=, la cámara gira despacio, desde un punto de vista que ve el plano casi de frente (θ = −135°). Un vector y el rastro de sus productos, que pasa a la recta; el segundo vector y
+el rastro de las combinaciones (en zigzag), que pasa al plano; la cámara lo pone de canto (mirando en la dirección de
+=u=, que está en el plano) y vuelve.
+
+#+name: En el espacio
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("En el espacio", "In space"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+self.add_fixed_in_frame_mobjects(cabecera); self.remove(cabecera)
+self.set_camera_orientation(phi=68*DEGREES, theta=-135*DEGREES, zoom=0.95)
+ejes = espacio3d()
+s, t = ValueTracker(1), ValueTracker(0)
+def fin(): return [s.get_value()*x + t.get_value()*y for x, y in zip(U3, V3)]
+def p3(v): return ejes.c2p(*v)
+pto = lambda q, radius, color: Dot3D(q, radius=radius, color=color, resolution=(4, 4))
+
+with self.voiceover(text=tr("""Con vectores de tres componentes ocurre lo mismo. <bookmark mark='u'/> Las combinaciones lineales de un vector forman una recta que pasa por el origen.""",
+                            """With vectors of three components the same thing happens. <bookmark mark='u'/> The linear combinations of one vector form a line through the origin.""")) as tracker:
+    self.play(Write(cabecera), Create(ejes), run_time=1.2)
+    self.begin_ambient_camera_rotation(rate=0.05)
+    self.wait_until_bookmark("u")
+    fu = always_redraw(lambda: flecha3d(ejes, [s.get_value()*x for x in U3], COLOR_A))
+    self.add(fu)
+    huella = rastro(lambda: p3(fin()), COLOR_A, cada=0.06, dot=pto); self.add(huella)
+    for v_ in (2.2, -2.2, 1.0):
+        self.play(s.animate.set_value(v_), run_time=1.4)
+    huella.clear_updaters()
+    recta = Line3D(p3([-2.4*x for x in U3]), p3([2.4*x for x in U3]), color=COLOR_A, thickness=0.02)
+    self.play(FadeIn(recta), FadeOut(huella), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Las de dos vectores <bookmark mark='v'/> que no están en la misma recta <bookmark mark='p'/> forman un plano que pasa por el origen.<bookmark mark='v2'/>""",
+                            """Those of two vectors <bookmark mark='v'/> that are not on the same line <bookmark mark='p'/> form a plane through the origin.""")) as tracker:
+    self.wait_until_bookmark("v")
+    fv = flecha3d(ejes, V3, COLOR_B)
+    self.play(FadeIn(fv), run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.remove(fu); fr = always_redraw(lambda: flecha3d(ejes, fin(), COLOR_RESULTADO)); self.add(fr)
+    huella = rastro(lambda: p3(fin()), cada=0.025, dot=pto); self.add(huella)
+    s.set_value(-1.6); t.set_value(-1.6)
+    for j, t_ in enumerate(np.linspace(-1.6, 1.6, 9)):
+        self.play(t.animate.set_value(t_), run_time=0.15)
+        self.play(s.animate.set_value(1.6 if j % 2 == 0 else -1.6), run_time=0.6, rate_func=linear)
+    huella.clear_updaters()
+    plano = plano3d(ejes, U3, V3)
+    self.play(FadeIn(plano), FadeOut(huella), FadeOut(fr), FadeOut(recta), run_time=1.0)
+    fu = flecha3d(ejes, U3, COLOR_A); self.add(fu)
+self.wait(0.6)
+# el plano de canto: la cámara mira en la dirección de u, que está en el plano
+self.stop_ambient_camera_rotation()
+self.move_camera(phi=45*DEGREES, theta=0*DEGREES, run_time=2.0)
+self.wait(1.5)
+self.move_camera(phi=68*DEGREES, theta=-135*DEGREES, run_time=2.0)
+self.wait(0.8)
+
+self.pausa_media()
+#+END_SRC
+
+*** Escena 4 - Un tercer vector
+
+La misma figura (los dos vectores y su plano). El tercer vector, fuera del plano; copias del plano desplazadas a lo
+largo de él y un cubo translúcido. Después el tercero pasa a =u + v=, en el plano, y solo queda el plano.
+
+#+name: Un tercer vector
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Un tercer vector", "A third vector"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+self.add_fixed_in_frame_mobjects(cabecera); self.remove(cabecera)
+self.set_camera_orientation(phi=68*DEGREES, theta=-135*DEGREES, zoom=0.72)
+ejes = espacio3d()
+plano = plano3d(ejes, U3, V3)
+fu, fv = flecha3d(ejes, U3, COLOR_A), flecha3d(ejes, V3, COLOR_B)
+fw = flecha3d(ejes, W_FUERA, COLOR_C)
+copias = VGroup(*[plano3d(ejes, U3, V3, opacidad=0.18).shift(ejes.c2p(*[c*x for x in W_FUERA]) - ejes.c2p(0, 0, 0))
+                  for c in (-1.6, -0.8, 0.8, 1.6)])
+cubo = Cube(side_length=4.4, fill_opacity=0.08, fill_color=BLUE_D, stroke_width=1, stroke_color=BLUE_D).move_to(ejes.c2p(0, 0, 0))
+
+self.play(Write(cabecera), FadeIn(ejes), FadeIn(plano), FadeIn(fu), FadeIn(fv), run_time=1.0)
+self.begin_ambient_camera_rotation(rate=0.05)
+with self.voiceover(text=tr("""Si añadimos un tercer vector <bookmark mark='w'/> que no está en ese plano, podemos salir de él: <bookmark mark='s'/> las combinaciones lineales de los tres llenan todo el espacio.""",
+                            """If we add a third vector <bookmark mark='w'/> that is not in that plane, we can leave it: <bookmark mark='s'/> the linear combinations of the three fill the whole space.""")) as tracker:
+    self.wait_until_bookmark("w")
+    self.play(FadeIn(fw), run_time=0.6)
+    self.wait_until_bookmark("s")
+    self.play(LaggedStart(*[FadeIn(c_) for c_ in copias], lag_ratio=0.3), run_time=1.6)
+    self.play(FadeIn(cubo), run_time=0.8)
+self.wait(1.2)
+
+fw_d = flecha3d(ejes, W_DENTRO, COLOR_C)
+with self.voiceover(text=tr("""Si el tercero <bookmark mark='e'/> ya está en el plano, seguimos en el mismo plano.""",
+                            """If the third one <bookmark mark='e'/> is already in the plane, we stay in the same plane.""")) as tracker:
+    self.play(FadeOut(copias), FadeOut(cubo), run_time=0.6)
+    self.wait_until_bookmark("e")
+    self.play(Transform(fw, fw_d), run_time=1.0)
+    self.play(plano.animate.set_fill(opacity=0.7), rate_func=there_and_back, run_time=1.0)
+self.wait(1.5)
+self.stop_ambient_camera_rotation()
+
+self.pausa_media()
+#+END_SRC
+
+*** Escena 5 - Con más componentes
+
+Un vector de ℝ⁵ a la izquierda; a la derecha, tres rótulos que aparecen en su palabra.
+
+#+name: Más componentes
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Con más componentes", "With more components"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+v5 = IntegerMatrix([[x] for x in V5], v_buff=0.62, left_bracket="(", right_bracket=")").scale(0.8)
+v5.get_entries().set_color(COLOR_A)
+v5.move_to([-3.8, -0.3, 0])
+r1 = Tex(tr(r"1 vector $\to$ una recta", r"1 vector $\to$ a line"), font_size=40)
+r2 = Tex(tr(r"2 vectores $\to$ un plano", r"2 vectors $\to$ a plane"), font_size=40)
+r3 = Tex(tr(r"3 vectores $\to$ \dots", r"3 vectors $\to$ \dots"), font_size=40)
+VGroup(r1, r2, r3).arrange(DOWN, buff=0.6, aligned_edge=LEFT).move_to([2.2, -0.3, 0])
+
+with self.voiceover(text=tr("""Con vectores de más de tres componentes ya no podemos dibujarlo, pero la idea es la misma: <bookmark mark='r'/> un vector da una recta, <bookmark mark='n'/> y cada vector nuevo añade una dirección, siempre que no esté ya entre las combinaciones lineales de los anteriores.""",
+                            """With vectors of more than three components we can no longer draw it, but the idea is the same: <bookmark mark='r'/> one vector gives a line, <bookmark mark='n'/> and each new vector adds a direction, as long as it is not already among the linear combinations of the previous ones.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(v5), run_time=1.0)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(r1), run_time=0.6)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(r2), run_time=0.6)
+    self.wait(0.5)
+    self.play(FadeIn(r3), run_time=0.6)
+self.wait(1.5)
+
+self.pausa_media()
+#+END_SRC
+
+*** Escena 6 - Resumen y anuncio
+
+Cuatro figuras de ℝ³ en perspectiva fija (=figura=), cada una con su rótulo, que aparecen en su palabra.
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+xs = (-5.1, -1.7, 1.7, 5.1)
+figs = [figura(tp, [x, 0.5, 0]) for tp, x in zip(("punto", "recta", "plano", "espacio"), xs)]
+textos = (tr("vector nulo", "zero vector"), tr("un vector", "one vector"), tr("dos vectores", "two vectors"), tr("tres vectores", "three vectors"))
+dan = (tr("un punto", "a point"), tr("una recta", "a line"), tr("un plano", "a plane"), tr("todo el espacio", "the whole space"))
+rots = [VGroup(Tex(a_, font_size=36).set_color(GRAY_B), Tex(b_, font_size=40)).arrange(DOWN, buff=0.2).move_to([x, -2.1, 0])
+        for a_, b_, x in zip(textos, dan, xs)]
+
+with self.voiceover(text=tr("""Resumamos. Las combinaciones lineales del vector nulo <bookmark mark='n'/> forman un punto; las de otro vector, <bookmark mark='r'/> una recta que pasa por el origen. Con dos vectores <bookmark mark='p'/> podemos obtener un plano, y con tres, <bookmark mark='e'/> todo el espacio.""",
+                            """Let us sum up. The linear combinations of the zero vector <bookmark mark='n'/> form a point; those of another vector, <bookmark mark='r'/> a line through the origin. With two vectors <bookmark mark='p'/> we can get a plane, and with three, <bookmark mark='e'/> the whole space.""")) as tracker:
+    self.play(Write(cabecera), run_time=1)
+    for m, f_, r_ in zip("nrpe", figs, rots):
+        self.wait_until_bookmark(m)
+        self.play(FadeIn(f_), FadeIn(r_), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En el próximo vídeo escribiremos las combinaciones lineales de forma compacta: como el producto de una matriz por un vector.<bookmark mark='v2'/>""",
+                            """In the next video we will write linear combinations in a compact form: as the product of a matrix and a vector.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L02_V04_RectasYPlanos", escena="1", idioma="es", voz="gtts")
+# +call: rodando(fichero="L02_V04_LinesAndPlanes", escena="1", idioma="en", voz="gtts")
+
+# +call: montaje(fichero="L02_V04_RectasYPlanos", escenas="L02_V04_E00_Portada L02_V04_E01_UnVector L02_V04_E02_DosVectores L02_V04_E03_Espacio L02_V04_E04_TercerVector L02_V04_E05_MasComponentes L02_V04_E06_Resumen ZCreditosFinales", cierre="L02_V04_E06_Resumen", video="L02_V04_RectasYPlanos", idioma="es")
+# +call: montaje(fichero="L02_V04_LinesAndPlanes", escenas="L02_V04_E00_Portada L02_V04_E01_UnVector L02_V04_E02_DosVectores L02_V04_E03_Espacio L02_V04_E04_TercerVector L02_V04_E05_MasComponentes L02_V04_E06_Resumen ZCreditosFinales", cierre="L02_V04_E06_Resumen", video="L02_V04_LinesAndPlanes", idioma="en")
+
+# +call: guion(fichero="L02_V04_RectasYPlanos", idioma="es")
+# +call: guion(fichero="L02_V04_RectasYPlanos", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V02-LinealidadProductoPunto.org=. Montaje de las pruebas: =tmp/montaje_l02v03_{es,en}.sh=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L02_V04_RectasYPlanos" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L02_V04_RectasYPlanos" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L02-V04-RectasYPlanos.org")'
+#+END_SRC

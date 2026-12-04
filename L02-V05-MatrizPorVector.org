@@ -10,19 +10,22 @@
 #+PROPERTY: header-args :eval never-export
 #+PROPERTY: header-args:emacs-lisp :eval export :results silent
 
-* Matriz por vector - L02 V04
+* Matriz por vector - L02 V05
 
-Cuarto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 348-532:
+Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 348-532:
 definición del producto de una matriz por un vector, el ejemplo y los dos casos especiales, $\Mat{I}\Vect{a}=\Vect{a}$
 y $\Mat{A}(\Mat{I}_{|j})=\Mat{A}_{|j}$). Las componentes de $\Mat{A}\Vect{b}$ como productos punto son el vídeo
-siguiente (L02-V05); la linealidad en el vector, L02-V06 (Sección 2.2.3).
+siguiente (L02-V06); la linealidad en el vector, L02-V07 (Sección 2.2.3).
+
+*Renumerado el 2026-12-03*: era L02-V04 (vídeo nuevo «Rectas y planos» delante); los informes y encargos anteriores
+(=tmp/auditoria_L02V04_*=, =tmp/HANDOFF_L02V04_*=) conservan el número viejo.
 
 *Guion propuesto por la sesión de Fable (encargo =tmp/HANDOFF_L02V04_opus.md=, 2026-12-02), sin aprobar frase a frase
 por Marcos.* Código escrito el mismo día y, por indicación de Marcos, renderizado directamente con Azure (el encargo
 pedía gTTS: con la voz buena se evalúa mejor).
 
-Ficheros: =./lib/L02_V04_MatrizPorVector.py= (español) y =../videoMath2/lib/L02_V04_MatrixTimesVector.py= (inglés).
-Título: «Matriz por vector» / «Matrix times vector» (en YouTube, «Matriz por vector | Álgebra lineal 2.4»).
+Ficheros: =./lib/L02_V05_MatrizPorVector.py= (español) y =../videoMath2/lib/L02_V05_MatrixTimesVector.py= (inglés).
+Título: «Matriz por vector» / «Matrix times vector» (en YouTube, «Matriz por vector | Álgebra lineal 2.5»).
 
 Idea en una frase: /el producto de una matriz por un vector es la combinación lineal de las columnas de la matriz
 cuyos coeficientes son las componentes del vector/.
@@ -65,7 +68,7 @@ retirado; H7, coeficientes separados del paréntesis; H8, la condición en el re
 34 pt, rótulos a 36 y «esté definido» en lugar de «exista». No aplicado: la redacción de la definición (pregunta 2 del
 informe: la decide Marcos de oído) ni los paréntesis de $(\Mat{A}_{|1})$ (H9, «o dejarlo»); «Dicho de otro modo, todo
 vector...» se queda (H9 la proponía solo si había que aligerar, y H6 ya aligera la escena). Ocho tomas nuevas, cada una
-elegida por medida entre tres tiradas (=tmp/escucha_L02V04/auditoria2/=); «Cada columna de la identidad tiene...» es un
+elegida por medida entre tres tiradas (=tmp/escucha_L02V05/auditoria2/=); «Cada columna de la identidad tiene...» es un
 trozo de la toma anterior.
 
 *Repaso de Marcos del 2026-12-03*: las indicaciones son las habituales de la serie (la pieza crece y pasa a amarillo,
@@ -74,7 +77,7 @@ razón de los coeficientes a la derecha vuelve a la propuesta que pasó Marcos (
 escritura nos convendrá en algunas demostraciones» y, aparte, la forma habitual a la izquierda); frase de transición al
 empezar los casos; el caso de la identidad dice lo que se ve en sus dos líneas; «Esto ocurre con cualquier vector...»
 queda en la conclusión (trozo de la toma anterior); «multiplicar la matriz, por la derecha, por...»; en el resumen,
-«selecciona». Siete tomas nuevas elegidas por medida entre tres tiradas (=tmp/escucha_L02V04/repaso_20261203/=).
+«selecciona». Siete tomas nuevas elegidas por medida entre tres tiradas (=tmp/escucha_L02V05/repaso_20261203/=).
 
 *Recetas realistas (Marcos, 2026-12-03; parte D de =tmp/HANDOFF_L02V04_rectas_y_planos_opus.md=)*: cada columna es la
 receta de una ración, con patatas y huevos en unidades y aceite en cucharadas: tortilla $(2,1,3)$, ensalada campera
@@ -84,6 +87,16 @@ $(1,1,2)$; con dos raciones de tortilla y tres de ensalada, $(7,5,12)$. Rótulo 
 
 Colores: $\Vect{t}$ =COLOR_A=, $\Vect{e}$ =COLOR_B= (V03); coeficientes y componentes del vector que multiplica, en
 =COLOR_ESCALAR=; la matriz en blanco.
+
+*Auditoría 3 (=tmp/auditoria_L02V04_3.md=), aplicada el 2026-12-03 (encargo =tmp/HANDOFF_L02V04_auditoria3_opus.md=)*: H1, el
+caso general de la columna de la identidad pasa de cuatro locuciones a dos («En general, una matriz por una columna de la
+identidad da la columna correspondiente de la matriz.» y «Así pues, para seleccionar una columna de una matriz, basta
+multiplicarla por esa columna de la identidad.»; con «seleccionar ... es lo mismo que» Tristan pausaba 360-440 ms antes de
+«es» en las tres tiradas), con el ejemplo a su tamaño, A(I|j) = A|j grande y la condición de órdenes solo en pantalla; H2, el
+contraejemplo justo tras la condición (mismas tomas); H3, sin tanto «escribir»; H4, fuera «Dicho de otro modo...»; H5, «el
+número de raciones de cada plato»; H6, la línea de la cena sin «= 2t + 3e» y el resumen mayor. Cinco tomas nuevas, cada una
+elegida por medida entre tres tiradas (marcas v2 en el org), en =tmp/escucha_L02V05/auditoria3/=; copia de la caché en
+=cache.json.antes_v04_auditoria3_20261203=. Inglés: solo los =tr()=.
 
 ** Guion (escenas)
 
@@ -111,7 +124,7 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
    segunda. [llave: combinación lineal] Es una combinación lineal de las dos recetas, [el 2 y el 3] y el dos y el tres son sus
    coeficientes.»
 4. «Guardemos las dos recetas [las recetas forman las columnas] como columnas de una matriz, [el 2 y el 3 forman un
-   vector] y las raciones de cada una en un vector.»
+   vector] y el número de raciones de cada plato, en un vector.» (auditoría 3, H5)
 5. «El producto de la matriz por el vector [la matriz y el vector; después el igual y la combinación] es, por definición, esa misma
    combinación lineal.»
 6. «Cada columna de la matriz se multiplica [cada columna y su componente, enmarcadas, y su sumando] por la componente
@@ -121,10 +134,10 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
 1. «Tomemos una matriz [el vector] y un vector.»
 2. «Su producto [las columnas viajan a la suma] es la combinación lineal de las columnas de la matriz [las componentes
    viajan a la derecha de cada columna] cuyos coeficientes son las componentes del vector.»
-3. «Escribimos el vector [el vector y su sitio] a la derecha de la matriz, y lo escribimos [el vector, crece] en vertical
-   para recordar que operamos [las columnas] con las columnas.» (orden de Marcos, 2026-12-03)
-4. «Escribimos también cada coeficiente [los coeficientes; sus columnas] a la derecha de su columna, [Ab] en el mismo
-   orden que en el producto. Este orden en la escritura nos convendrá en algunas demostraciones.»
+3. «El vector [el vector y su sitio] va a la derecha de la matriz, [el vector, crece] y en vertical, para recordar que
+   operamos [las columnas] con las columnas.» (auditoría 3, H3: sin tanto «escribir»)
+4. «Cada coeficiente va también [los coeficientes; sus columnas] a la derecha de su columna, [Ab] en el mismo
+   orden que en el producto. Esta escritura nos convendrá en algunas demostraciones.»
 5. «Pero como el escalar puede escribirse a cualquier lado del vector, también podemos escribir los coeficientes [los
    coeficientes pasan a la izquierda, en una línea nueva] a la izquierda, que es la forma más habitual.» (las dos, propuesta que pasó Marcos el 2026-12-03; «Es la misma
    combinación lineal», fuera: Marcos, 2026-12-03)
@@ -132,9 +145,10 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
 *** Escena 3 - Cuándo está definido el producto
 1. «Para que el producto esté definido, [las dos columnas] la matriz debe tener tantas columnas [las dos componentes] como
    componentes tiene el vector: [cada columna con su coeficiente] un coeficiente por cada columna.» [órdenes: las dos n]
-2. «El resultado es un vector con tantas componentes como filas tiene la matriz.» [las tres filas y el resultado; las dos m]
-3. «Con dos columnas [el vector] y tres coeficientes, en cambio, [el tercer coeficiente] un coeficiente se queda sin
-   columna, [aspa] así que el producto no está definido.» (el motivo, en la voz: Marcos, 2026-12-03) (la matriz de la cena)
+2. «Con dos columnas [el vector] y tres coeficientes, en cambio, [el tercer coeficiente] un coeficiente se queda sin
+   columna, [aspa] así que el producto no está definido.» (el motivo, en la voz: Marcos, 2026-12-03) (la matriz de la cena;
+   justo tras la condición: auditoría 3, H2)
+3. «El resultado es un vector con tantas componentes como filas tiene la matriz.» [las tres filas y el resultado; las dos m]
 
 *** Escena 4 - Un ejemplo
 1. «Tomemos ahora esta matriz y este vector.»
@@ -152,20 +166,15 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
    productos] queda en la posición de ese uno, [sus ceros] y las demás componentes son cero.»
    «Al sumar los tres vectores, [el resultado; el vector de partida y el resultado] obtenemos el vector de partida.»
 3. «La matriz identidad por un vector da ese mismo vector.» [Ia = a] (antes «Esto ocurre con cualquier vector...»)
-4. «Dicho de otro modo, [las columnas de la identidad] todo vector es combinación lineal de las columnas de la matriz
-   identidad, [los coeficientes] y los coeficientes son sus componentes.»
+   (fuera «Dicho de otro modo, todo vector es combinación lineal...»: auditoría 3, H4)
 5. «Pasemos al segundo caso: multipliquemos esta matriz [la columna y su nombre] por la segunda columna de la identidad.»
 6. «Su producto es esta combinación lineal de las columnas de la matriz.»
 7. «Las columnas multiplicadas por cero dan el vector nulo, [la que queda] así que solo queda la que se multiplica por
    uno: [el resultado; la columna de la matriz, resaltada] el producto selecciona esa columna de la matriz.»
-8. [el ejemplo sube, pequeño] «El mismo razonamiento vale para [A por columnas, con la columna j en medio] una matriz con
-   cualquier número de columnas [la columna j de la identidad, con su uno en medio] y la matriz identidad con ese mismo número
-   de columnas.» (Marcos, 2026-12-03: «y cualquier columna de una matriz identidad con ese mismo número de columnas») «Su producto es, como antes, una combinación lineal de las columnas de la matriz, [los sumandos con cero se
-   atenúan; el de la columna j, en amarillo] y solo la columna correspondiente se multiplica por uno.» [= A|j] «Así que el
-   producto por ella selecciona la columna correspondiente de la matriz.» (lo general repite el ejemplo: Marcos, 2026-12-03;
-   sin «j-ésima»: Tristan lee «ye»)
-9. «Por tanto, seleccionar una columna de una matriz, [el selector |j de la derecha] con el selector a la derecha, [la
-   columna de la identidad] es lo mismo que multiplicar la matriz, por la derecha, por la columna correspondiente de la identidad.»
+8. «En general, [A(I|j), con la condición de órdenes debajo] una matriz por una columna de la identidad [= A|j] da la
+   columna correspondiente de la matriz.» (auditoría 3, H1: el ejemplo se queda a su tamaño; sin el desarrollo general)
+9. «Así pues, [A|j] para seleccionar una columna de una matriz, [(I|j)] basta multiplicarla por esa columna de la
+   identidad.»
 
 *** Escena 6 - Resumen y anuncio
 1. «Resumamos. El producto de una matriz por un vector [la definición] es la combinación lineal de las columnas de la
@@ -189,7 +198,7 @@ La narración está dos veces en este fichero (arriba, en prosa, y en los =tr()=
 
 #+caption: Fichero de python del vídeo en español
 #+name: Fichero en español
-#+BEGIN_SRC python :noweb tangle :tangle ./lib/L02_V04_MatrizPorVector.py
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L02_V05_MatrizPorVector.py
 from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
 
 <<Título del vídeo>>
@@ -201,7 +210,7 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es
 
 #+caption: Fichero de python del vídeo en inglés
 #+name: Fichero en inglés
-#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L02_V04_MatrixTimesVector.py
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L02_V05_MatrixTimesVector.py
 from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
 
 <<Título del vídeo>>
@@ -216,7 +225,7 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en
 #+caption: Vídeo completo y escenas separadas
 #+name: Clases de las escenas
 #+BEGIN_SRC python :noweb no-export :eval no
-class L02_V04_MatrizPorVector(MiEscenaConVoz):
+class L02_V05_MatrizPorVector(MiEscenaConVoz):
     def construct(self):
         <<Portada>>
 
@@ -249,31 +258,31 @@ class L02_V04_MatrizPorVector(MiEscenaConVoz):
         self.creditos_finales()
 
 
-class L02_V04_E00_Portada(MiEscenaConVoz):
+class L02_V05_E00_Portada(MiEscenaConVoz):
     def construct(self):
         <<Portada>>
 
-class L02_V04_E01_Cena(MiEscenaConVoz):
+class L02_V05_E01_Cena(MiEscenaConVoz):
     def construct(self):
         <<La cena>>
 
-class L02_V04_E02_Definicion(MiEscenaConVoz):
+class L02_V05_E02_Definicion(MiEscenaConVoz):
     def construct(self):
         <<Definición>>
 
-class L02_V04_E03_Condicion(MiEscenaConVoz):
+class L02_V05_E03_Condicion(MiEscenaConVoz):
     def construct(self):
         <<Cuándo está definido>>
 
-class L02_V04_E04_Ejemplo(MiEscenaConVoz):
+class L02_V05_E04_Ejemplo(MiEscenaConVoz):
     def construct(self):
         <<Un ejemplo>>
 
-class L02_V04_E05_Casos(MiEscenaConVoz):
+class L02_V05_E05_Casos(MiEscenaConVoz):
     def construct(self):
         <<Dos casos>>
 
-class L02_V04_E06_Resumen(MiEscenaConVoz):
+class L02_V05_E06_Resumen(MiEscenaConVoz):
     def construct(self):
         <<Resumen>>
 
@@ -437,14 +446,13 @@ om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
 # la fila de abajo: [t e](2, 3) = 2t + 3e = (7, 5, 12)
 R = matriz([T_EJ, E_EJ], [COLOR_A, COLOR_B])
 v23 = vector_col([2, 3], COLOR_ESCALAR)
-# entre el producto y 2t + 3e, la combinación lineal con las columnas a la vista (Marcos, 2026-12-03): coeficientes a la
-# izquierda, como en 2t + 3e; el paso a la derecha se cuenta en la escena 2
+# la combinación lineal con las columnas a la vista, coeficientes a la izquierda (el paso a la derecha se cuenta en la
+# escena 2); sin «= 2t + 3e» (auditoría 3, H6: la línea iba de borde a borde y el igual quedaba pegado)
 P = [R, v23, tx("="), tx("2", COLOR_ESCALAR), vector_col(T_EJ, COLOR_A), tx("+"), tx("3", COLOR_ESCALAR), vector_col(E_EJ, COLOR_B),
-     tx("="), tx("2", COLOR_ESCALAR), tx(VT, COLOR_A), tx("+"), tx("3", COLOR_ESCALAR), tx(VE, COLOR_B), tx("="),
-     vector_col([2*a + 3*b_ for a, b_ in zip(T_EJ, E_EJ)])]   # (7, 5, 12)
-fila(P, pegados=(0, 3, 6, 9, 12))
-VGroup(*P).scale_to_fit_width(min(VGroup(*P).width, 10.4)).move_to([-0.95, -1.75, 0])
-llave = Brace(VGroup(*P[9:14]), DOWN, color=COLOR_ESCALAR)
+     tx("="), vector_col([2*a + 3*b_ for a, b_ in zip(T_EJ, E_EJ)])]   # (7, 5, 12)
+fila(P, pegados=(0, 3, 6))
+VGroup(*P).move_to([-0.95, -1.75, 0])
+llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
 rot_cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
 
 with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
@@ -472,25 +480,25 @@ self.wait(1.0)
 with self.voiceover(text=tr("""Para hacer dos raciones de tortilla y tres de ensalada <bookmark mark='c'/> necesitan dos veces la primera receta y tres veces la segunda. <bookmark mark='l'/> Es una combinación lineal de las dos recetas, <bookmark mark='k'/> y el dos y el tres son sus coeficientes.<bookmark mark='v2'/>""",
                             """To make two servings of tortilla and three of salad <bookmark mark='c'/> they need the first recipe twice and the second one three times. <bookmark mark='l'/> It is a linear combination of the two recipes, <bookmark mark='k'/> and the two and the three are its coefficients.""")) as tracker:
     self.wait_until_bookmark("c")
-    self.play(FadeIn(P[9]), TransformFromCopy(nt[0][0][0], P[10]), FadeIn(P[11]), FadeIn(P[12]),
-              TransformFromCopy(ne[0][0][0], P[13]), FadeIn(P[14]), FadeIn(P[15]), run_time=1.0)
+    self.play(FadeIn(P[3]), TransformFromCopy(t, P[4]), FadeIn(P[5]), FadeIn(P[6]),
+              TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), run_time=1.0)
     self.wait_until_bookmark("l")
     self.play(GrowFromCenter(llave), FadeIn(rot_cl), run_time=0.6)
     self.wait_until_bookmark("k")
-    resalta(self, [P[9], P[12]], factor=1.3)
+    resalta(self, [P[3], P[6]], factor=1.3)
 self.wait(0.8)
-apaga(self, [P[9], P[12]], color=COLOR_ESCALAR, factor=1.3)
+apaga(self, [P[3], P[6]], color=COLOR_ESCALAR, factor=1.3)
 self.wait(0.4)
 
-with self.voiceover(text=tr("""Guardemos las dos recetas <bookmark mark='m'/> como columnas de una matriz, <bookmark mark='v'/> y las raciones de cada una en un vector.""",
-                            """Let us store the two recipes <bookmark mark='m'/> as the columns of a matrix, <bookmark mark='v'/> and the number of servings of each in a vector.""")) as tracker:
+with self.voiceover(text=tr("""Guardemos las dos recetas <bookmark mark='m'/> como columnas de una matriz, <bookmark mark='v'/> y el número de raciones de cada plato, en un vector.<bookmark mark='v2'/>""",
+                            """Let us store the two recipes <bookmark mark='m'/> as the columns of a matrix, <bookmark mark='v'/> and the number of servings of each dish in a vector.""")) as tracker:
     self.play(FadeOut(llave), FadeOut(rot_cl), run_time=0.4)
     self.wait_until_bookmark("m")
     self.play(FadeIn(R.get_brackets()), *[TransformFromCopy(v.get_entries()[k], R.get_columns()[c][k])
                                           for c, v in ((0, t), (1, e)) for k in range(3)], run_time=1.2)
     self.wait_until_bookmark("v")
-    self.play(FadeIn(v23.get_brackets()), TransformFromCopy(P[9], v23.get_entries()[0]),
-              TransformFromCopy(P[12], v23.get_entries()[1]), run_time=1.0)
+    self.play(FadeIn(v23.get_brackets()), TransformFromCopy(P[3], v23.get_entries()[0]),
+              TransformFromCopy(P[6], v23.get_entries()[1]), run_time=1.0)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""El producto de la matriz por el vector <bookmark mark='d'/> es, por definición, esa misma combinación lineal.""",
@@ -499,10 +507,7 @@ with self.voiceover(text=tr("""El producto de la matriz por el vector <bookmark 
     self.wait_until_bookmark("d")
     suelta(self, rv_, a1)
     cl_ = [VGroup(*P[3:8])]
-    self.play(FadeIn(P[2]), FadeIn(P[5]), FadeIn(P[8]),
-              *[TransformFromCopy(R.get_columns()[c], P[d].get_entries()) for c, d in ((0, 4), (1, 7))],
-              *[FadeIn(P[d].get_brackets()) for d in (4, 7)],
-              *[TransformFromCopy(v23.get_entries()[c], P[d]) for c, d in ((0, 3), (1, 6))], run_time=1.2)
+    self.play(FadeIn(P[2]), run_time=0.5)   # la combinación ya está escrita: solo falta el igual
     a2 = senala(self, cl_, factor=1.1)
 self.wait(0.8)
 suelta(self, cl_, a2)
@@ -526,7 +531,7 @@ with self.voiceover(text=tr("""Cada columna de la matriz se multiplica <bookmark
     self.wait_until_bookmark("s")
     self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
     suelta(self, [sumandos[1]], a2)
-    fin_ = [P[5], P[15]]; a3 = senala(self, fin_, factor=1.25)
+    fin_ = [P[5], P[9]]; a3 = senala(self, fin_, factor=1.25)
 self.wait(1.5)
 suelta(self, fin_, a3)
 
@@ -579,8 +584,9 @@ with self.voiceover(text=tr("""Su producto <bookmark mark='d'/> es la combinaci�
               *[DEF[k].animate.set_opacity(1) for k in (2, 5, 8, 10)], *[FadeIn(DEF[k]) for k in (1, 4, 7, 9)], run_time=1.2)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Escribimos el vector <bookmark mark='v'/> a la derecha de la matriz, y lo escribimos <bookmark mark='h'/> en vertical para recordar que operamos <bookmark mark='r'/> con las columnas.<bookmark mark='v3'/>""",
-                            """We write the vector <bookmark mark='v'/> to the right of the matrix, and we write it <bookmark mark='h'/> vertically to remember that we operate <bookmark mark='r'/> with the columns.""")) as tracker:
+# sin tanto «escribir» (auditoría 3, H3)
+with self.voiceover(text=tr("""El vector <bookmark mark='v'/> va a la derecha de la matriz, <bookmark mark='h'/> y en vertical, para recordar que operamos <bookmark mark='r'/> con las columnas.""",
+                            """The vector <bookmark mark='v'/> goes to the right of the matrix, <bookmark mark='h'/> and vertically, to remind us that we operate <bookmark mark='r'/> with the columns.""")) as tracker:
     self.wait_until_bookmark("v")
     v_ = [vb, DEF[0][1]]; a1 = senala(self, v_, factor=1.15)
     self.wait_until_bookmark("h")
@@ -594,8 +600,8 @@ suelta(self, cols_, a2)
 
 # la razón y la forma habitual, en dos locuciones (propuesta que pasó Marcos el 2026-12-03); la forma de la izquierda
 # nace en «a la izquierda»
-with self.voiceover(text=tr("""Escribimos también cada coeficiente <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. Este orden en la escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
-                            """We also write each coefficient <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. This order in the writing will be convenient in some proofs.""")) as tracker:
+with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
+                            """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. This way of writing will be convenient in some proofs.""")) as tracker:
     k_ = [DEF[k] for k in (3, 6, 11)]; a1 = senala(self, k_, factor=1.3)
     self.wait_until_bookmark("c")
     c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.15)
@@ -664,17 +670,6 @@ with self.voiceover(text=tr("""Para que el producto esté definido, <bookmark ma
 self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
 self.wait(0.7)
 
-with self.voiceover(text=tr("""El resultado es un vector con tantas componentes como filas tiene la matriz.""",
-                            """The result is a vector with as many components as the matrix has rows.""")) as tracker:
-    r_ = [res]; a1 = senala(self, r_, factor=1.15)
-    self.wait(0.6)
-    fl_ = list(R.get_rows()); a2 = senala(self, fl_, factor=1.15)
-    self.play(FadeIn(ORD[2]), run_time=0.4)
-    resalta(self, [ORD[0][0][3], ORD[2][0][4]], factor=1.4)
-self.wait(0.8)
-suelta(self, r_ + fl_, a1 + a2)
-self.wait(0.5)
-
 with self.voiceover(text=tr("""Con dos columnas <bookmark mark='t'/> y tres coeficientes, en cambio, <bookmark mark='u'/> un coeficiente se queda sin columna, <bookmark mark='x'/> así que el producto no está definido.""",
                             """With two columns <bookmark mark='t'/> and three coefficients, on the other hand, <bookmark mark='u'/> one coefficient is left without a column, <bookmark mark='x'/> so the product is not defined.""")) as tracker:
     self.play(FadeIn(CM), run_time=0.4)
@@ -688,6 +683,18 @@ with self.voiceover(text=tr("""Con dos columnas <bookmark mark='t'/> y tres coef
     suelta(self, sobra_, a2)
     self.play(Create(Cross(CX, stroke_color=RED, stroke_width=6)), FadeIn(no_def), run_time=0.6)
 self.wait(1.5)
+self.wait(0.5)   # el contraejemplo, justo tras la condición (auditoría 3, H2)
+
+with self.voiceover(text=tr("""El resultado es un vector con tantas componentes como filas tiene la matriz.""",
+                            """The result is a vector with as many components as the matrix has rows.""")) as tracker:
+    r_ = [res]; a1 = senala(self, r_, factor=1.15)
+    self.wait(0.6)
+    fl_ = list(R.get_rows()); a2 = senala(self, fl_, factor=1.15)
+    self.play(FadeIn(ORD[2]), run_time=0.4)
+    resalta(self, [ORD[0][0][3], ORD[2][0][4]], factor=1.4)
+self.wait(0.8)
+suelta(self, r_ + fl_, a1 + a2)
+self.wait(0.5)
 
 self.pausa_media()
 #+END_SRC
@@ -822,16 +829,7 @@ with self.voiceover(text=tr("""La matriz identidad por un vector da ese mismo ve
     self.play(FadeIn(G1), run_time=0.8)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Dicho de otro modo, <bookmark mark='c'/> todo vector es combinación lineal de las columnas de la matriz identidad, <bookmark mark='k'/> y los coeficientes son sus componentes.""",
-                            """In other words, <bookmark mark='c'/> every vector is a linear combination of the columns of the identity matrix, <bookmark mark='k'/> and the coefficients are its components.""")) as tracker:
-    self.wait_until_bookmark("c")
-    a1 = senala(self, e_, factor=1.15)
-    self.wait_until_bookmark("k")
-    suelta(self, e_, a1)
-    resalta(self, kv, factor=1.3)
-self.wait(0.8)
-apaga(self, kv, color=COLOR_ESCALAR, factor=1.3)
-self.wait(0.6)
+# fuera «Dicho de otro modo, todo vector...» (auditoría 3, H4)
 
 # segundo caso: una matriz de columnas fáciles de distinguir (unos, pares, múltiplos de tres; Marcos, 2026-12-02)
 # por la segunda columna de la identidad
@@ -844,7 +842,6 @@ M2 = [tx("="), vector_col(A_SEL[1])]
 # el resultado en la misma línea (Marcos, 2026-12-03): aquí no hay paso intermedio que pida una segunda línea
 fila(M1 + M2, pegados=(0, 3, 6, 9)).move_to([0, 1.2, 0])
 nombre_u = tx(r"\VectC{I}{2}", font_size=46).next_to(u, UP, buff=0.25)   # encima: debajo, con «= (2,4,6)» al lado, se leía I|2 = (2,4,6) (auditoría 2, H1)
-G2 = tx(r"\Mat{A}\VectCpE{I}{j}=\VectC{A}{j}", font_size=56).move_to([0, -2.6, 0])
 
 with self.voiceover(text=tr("""Pasemos al segundo caso: multipliquemos esta matriz <bookmark mark='u'/> por la segunda columna de la identidad.""",
                             """Let us move on to the second case: let us multiply this matrix <bookmark mark='u'/> by the second column of the identity.""")) as tracker:
@@ -875,67 +872,31 @@ suelta(self, col_, a2)
 
 # Cierre paralelo al de L02-V01 (Marcos, 2026-12-02): allí el producto punto por una columna de la identidad selecciona una
 # componente; aquí el producto de la matriz por ella selecciona una columna, que es aplicar el selector por la derecha.
-# Lo general repite visualmente el ejemplo (Marcos, 2026-12-03): el ejemplo sube, pequeño, y debajo la matriz escrita por
-# columnas, con la columna j en medio, por la columna j de la identidad, con su uno en medio; la combinación lineal nace de
-# ellas y solo queda el sumando de la columna j.
-numerico = VGroup(*[m for m in self.mobjects if m not in sello and m is not cabecera and isinstance(m, VMobject)])
-destino = numerico.copy().scale(0.75)
-destino.move_to([0, 3.05 - destino.height/2 - 0.55, 0])   # bajo la cabecera, sin pisarla
-GM = MathTex(r"\big[", r"\VectC{A}{1}", r"\;\cdots", r"\;\VectC{A}{j}", r"\;\cdots", r"\;\VectC{A}{n}", r"\big]",
-             tex_template=myTemplate, font_size=44)
-GU = vector_sim(["0", r"\vdots", "1", r"\vdots", "0"], COLOR_ESCALAR, escala=0.62)
-jl = MathTex("j", font_size=30).set_color(COLOR_ESCALAR)
-SUM = MathTex("=", r"\VectCpE{A}{1}", "0", "+", r"\cdots", "+", r"\VectCpE{A}{j}", "1", "+", r"\cdots", "+",
-              r"\VectCpE{A}{n}", "0", tex_template=myTemplate, font_size=44)
-for k in (2, 7, 12):
-    SUM[k].set_color(COLOR_ESCALAR)
-L = [GM, GU, jl, SUM]
-fila(L, pegados=(0, 1))
-jl.set_y(GU.get_entries()[2].get_y())
-g_ = VGroup(*L); g_.scale_to_fit_width(min(g_.width, 12.2)).set_x(0).set_y(-0.9)
-FIN = [tx("=", font_size=44), tx(r"\VectC{A}{j}", font_size=44)]
-fila(FIN); bajo(FIN, SUM[0], -2.15)
-cond_A = MathTex(r"\Mat{A}\in\R[m\times n]", tex_template=myTemplate, font_size=40).move_to([-4.6, -3.15, 0])
-cond_I = Tex(tr(r"$\Mat{I}$ de orden $n$", r"$\Mat{I}$ of order $n$"), tex_template=myTemplate, font_size=40).move_to([4.6, -3.15, 0])
-G2.move_to([0, -3.15, 0])
+# Auditoría 3, H1: de cuatro locuciones a dos; el ejemplo se queda a su tamaño, debajo la fórmula general grande y la
+# condición de órdenes solo en pantalla, legible; sin el desarrollo general (lo dice el ejemplo).
+G2 = MathTex(r"\Mat{A}", r"\VectCpE{I}{j}", "=", r"\VectC{A}{j}", tex_template=myTemplate, font_size=64).move_to([0, -1.25, 0])
+cond = Tex(tr(r"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ de orden $n$", r"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ of order $n$"),
+           tex_template=myTemplate, font_size=40).move_to([0, -2.65, 0])
 
-with self.voiceover(text=tr("""El mismo razonamiento vale para <bookmark mark='c'/> una matriz con cualquier número de columnas <bookmark mark='n'/> y cualquier columna de una matriz identidad con ese mismo número de columnas.<bookmark mark='v3'/>""",
-                            """The same reasoning works for <bookmark mark='c'/> a matrix with any number of columns <bookmark mark='n'/> and any column of an identity matrix with that same number of columns.""")) as tracker:
-    self.play(Transform(numerico, destino), run_time=0.8)
-    self.wait_until_bookmark("c")
-    self.play(FadeIn(GM), FadeIn(cond_A), run_time=0.6)
-    self.wait_until_bookmark("n")
-    self.play(FadeIn(GU), FadeIn(jl), FadeIn(cond_I), run_time=0.6)
+with self.voiceover(text=tr("""En general, <bookmark mark='g'/> una matriz por una columna de la identidad <bookmark mark='d'/> da la columna correspondiente de la matriz.<bookmark mark='v2'/>""",
+                            """In general, <bookmark mark='g'/> a matrix times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.""")) as tracker:
+    self.wait_until_bookmark("g")
+    self.play(FadeIn(G2[0]), FadeIn(G2[1]), FadeIn(cond), run_time=0.8)
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(G2[2]), FadeIn(G2[3]), run_time=0.6)
+    aj_ = [G2[3]]; a1 = senala(self, aj_, factor=1.2)
 self.wait(0.8)
+suelta(self, aj_, a1)
 
-with self.voiceover(text=tr("""Su producto es, como antes, una combinación lineal de las columnas de la matriz, <bookmark mark='k'/> y solo la columna correspondiente se multiplica por uno.""",
-                            """Their product is, as before, a linear combination of the columns of the matrix, <bookmark mark='k'/> and only the corresponding column is multiplied by one.""")) as tracker:
-    eg = GU.get_entries()
-    self.play(*[TransformFromCopy(GM[o], SUM[d]) for o, d in ((1, 1), (2, 4), (3, 6), (4, 9), (5, 11))],
-              *[TransformFromCopy(eg[o], SUM[d]) for o, d in ((0, 2), (2, 7), (4, 12))],
-              *[FadeIn(SUM[k]) for k in (0, 3, 5, 8, 10)], run_time=1.2)
-    self.wait_until_bookmark("k")
-    self.play(*[SUM[k].animate.set_opacity(0.55) for k in (1, 2, 4, 9, 11, 12)], run_time=0.4)
-    sj_ = [VGroup(SUM[6], SUM[7])]; a1 = senala(self, sj_, factor=1.15)
-self.wait(0.8)
-
-with self.voiceover(text=tr("""Así que el producto por ella selecciona la columna correspondiente de la matriz.""",
-                            """So the product by it selects the corresponding column of the matrix.""")) as tracker:
-    suelta(self, sj_, a1)
-    self.play(FadeIn(FIN[0]), TransformFromCopy(SUM[6], FIN[1]), run_time=0.8)
-    cj_ = [GM[3]]; a2 = senala(self, cj_, factor=1.2)
-self.wait(1.0)
-suelta(self, cj_, a2)
-
-with self.voiceover(text=tr("""Por tanto, seleccionar una columna de una matriz, <bookmark mark='s'/> con el selector a la derecha, <bookmark mark='m'/> es lo mismo que multiplicar la matriz, por la derecha, por la columna correspondiente de la identidad.<bookmark mark='v5'/>""",
-                            """So selecting a column of a matrix, <bookmark mark='s'/> with the selector on the right, <bookmark mark='m'/> is the same as multiplying the matrix, on the right, by the corresponding column of the identity.""")) as tracker:
-    self.play(FadeIn(G2), run_time=0.6)
+with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por esa columna de la identidad.<bookmark mark='v2'/>""",
+                            """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by that column of the identity.""")) as tracker:
     self.wait_until_bookmark("s")
-    resalta(self, list(G2[0][8:10]), factor=1.3)
+    sel_ = [G2[3]]; a1 = senala(self, sel_, factor=1.25)
     self.wait_until_bookmark("m")
-    apaga(self, list(G2[0][8:10]), factor=1.3)
-    resalta(self, list(G2[0][1:6]), factor=1.2)
+    suelta(self, sel_, a1)
+    fac_ = [G2[1]]; a2 = senala(self, fac_, factor=1.2)
 self.wait(1.5)
+suelta(self, fac_, a2)
 
 self.pausa_media()
 #+END_SRC
@@ -947,15 +908,15 @@ self.pausa_media()
 self.creditos()
 cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
 DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", "b_1", "+", r"\VectCpE{A}{2}", "b_2", "+", r"\cdots", "+",
-              r"\VectCpE{A}{n}", "b_n", tex_template=myTemplate, font_size=54).move_to([0, 1.75, 0])
+              r"\VectCpE{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
 for k in (3, 6, 11):
     DEF[k].set_color(COLOR_ESCALAR)
-rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=40)
+rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
 rot.next_to(DEF, DOWN, buff=0.4)   # blanco: el amarillo es el de los coeficientes (auditoría 2, H8)
-ORD = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=48) for f in
-               (r"\Mat{A}\in\R[m\times n]", r"\Vect{b}\in\R[n]", r"\MV{A}{b}\in\R[m]")]).arrange(RIGHT, buff=1.2).move_to([0, -0.35, 0])
-G1, G2 = tx(r"\MV{I}{a}=\Vect{a}", font_size=54), tx(r"\Mat{A}\VectCpE{I}{j}=\VectC{A}{j}", font_size=54)
-VGroup(G1, G2).arrange(RIGHT, buff=2.4).move_to([0, -2.25, 0])
+ORD = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=54) for f in
+               (r"\Mat{A}\in\R[m\times n]", r"\Vect{b}\in\R[n]", r"\MV{A}{b}\in\R[m]")]).arrange(RIGHT, buff=1.3).move_to([0, -0.5, 0])
+G1, G2 = tx(r"\MV{I}{a}=\Vect{a}", font_size=62), tx(r"\Mat{A}\VectCpE{I}{j}=\VectC{A}{j}", font_size=62)
+VGroup(G1, G2).arrange(RIGHT, buff=2.6).move_to([0, -2.45, 0])
 
 with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector <bookmark mark='d'/> es la combinación lineal de las columnas de la matriz cuyos coeficientes son las componentes del vector.""",
                             """Let us sum up. The product of a matrix and a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
@@ -993,28 +954,28 @@ existe o está anticuado, tangle primero =Comunes.org=.
 
 * Rodando: 1,2,3\dots ¡acción!
 
-# +call: rodando(fichero="L02_V04_MatrizPorVector", escena="1", idioma="es", voz="gtts")
-# +call: rodando(fichero="L02_V04_MatrixTimesVector", escena="1", idioma="en", voz="gtts")
+# +call: rodando(fichero="L02_V05_MatrizPorVector", escena="1", idioma="es", voz="gtts")
+# +call: rodando(fichero="L02_V05_MatrixTimesVector", escena="1", idioma="en", voz="gtts")
 
-# +call: montaje(fichero="L02_V04_MatrizPorVector", escenas="L02_V04_E00_Portada L02_V04_E01_Cena L02_V04_E02_Definicion L02_V04_E03_Condicion L02_V04_E04_Ejemplo L02_V04_E05_Casos L02_V04_E06_Resumen ZCreditosFinales", cierre="L02_V04_E06_Resumen", video="L02_V04_MatrizPorVector", idioma="es")
-# +call: montaje(fichero="L02_V04_MatrixTimesVector", escenas="L02_V04_E00_Portada L02_V04_E01_Cena L02_V04_E02_Definicion L02_V04_E03_Condicion L02_V04_E04_Ejemplo L02_V04_E05_Casos L02_V04_E06_Resumen ZCreditosFinales", cierre="L02_V04_E06_Resumen", video="L02_V04_MatrixTimesVector", idioma="en")
+# +call: montaje(fichero="L02_V05_MatrizPorVector", escenas="L02_V05_E00_Portada L02_V05_E01_Cena L02_V05_E02_Definicion L02_V05_E03_Condicion L02_V05_E04_Ejemplo L02_V05_E05_Casos L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_MatrizPorVector", idioma="es")
+# +call: montaje(fichero="L02_V05_MatrixTimesVector", escenas="L02_V05_E00_Portada L02_V05_E01_Cena L02_V05_E02_Definicion L02_V05_E03_Condicion L02_V05_E04_Ejemplo L02_V05_E05_Casos L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_MatrixTimesVector", idioma="en")
 
-# +call: guion(fichero="L02_V04_MatrizPorVector", idioma="es")
-# +call: guion(fichero="L02_V04_MatrizPorVector", idioma="en")
+# +call: guion(fichero="L02_V05_MatrizPorVector", idioma="es")
+# +call: guion(fichero="L02_V05_MatrizPorVector", idioma="en")
 
 Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
-=L02-V02-LinealidadProductoPunto.org=. Montaje de las pruebas: =tmp/montaje_l02v04_{es,en}.sh=.
+=L02-V02-LinealidadProductoPunto.org=. Montaje de las pruebas: =tmp/montaje_l02v05_{es,en}.sh=.
 
 ** Generamos un fichero ~mpeg~ por cada escena
 
 #+name: rodando
-#+BEGIN_SRC bash :var fichero="L02_V04_MatrizPorVector" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+#+BEGIN_SRC bash :var fichero="L02_V05_MatrizPorVector" :var escena="1" :var idioma="es" :var voz="azure" :results silent
 [ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
 echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
 #+END_SRC
 
 #+name: rodandoHD
-#+BEGIN_SRC bash :var fichero="L02_V04_MatrizPorVector" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+#+BEGIN_SRC bash :var fichero="L02_V05_MatrizPorVector" :var escena="1" :var idioma="es" :var voz="azure" :results silent
 [ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
 echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
 #+END_SRC
@@ -1194,5 +1155,5 @@ volcar()
 
 #+BEGIN_SRC bash :results silent
 emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
-emacs --batch -l org --eval '(org-babel-tangle-file "L02-V04-MatrizPorVector.org")'
+emacs --batch -l org --eval '(org-babel-tangle-file "L02-V05-MatrizPorVector.org")'
 #+END_SRC

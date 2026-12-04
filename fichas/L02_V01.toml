@@ -49,3 +49,45 @@ Este curso usa la notación del libro (listas y operador selector), presentada e
 Música: Zeta, de Vincent Rubinetti.
 Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 """
+
+[en]
+# capítulos del Azure 480p inglés (2026-12-04); revisarlos con el montaje HD
+video = "../videoMath2/L02_V01_DotProduct.mp4"
+subtitulos = "../videoMath2/L02_V01_DotProduct.srt"
+idioma = "en"
+titulo = "The dot product | Linear algebra 2.1"
+titulo_miniatura = "The dot\nproduct"
+miniatura = "miniaturas/L02_V01_en.png"
+lista = "Linear Algebra Course"
+etiquetas = ["linear algebra", "vectors", "dot product", "scalar product", "inner product", "symmetry", "identity matrix",
+             "selector operator", "notation", "mathematics", "GECO", "UCM"]
+descripcion = """
+The dot product of two vectors: the sum of the products of their components, one by one. It is symmetric, the dot product of a vector with itself is zero only when the vector is a zero vector, and the dot product with a column of the identity selects a component.
+
+First video of the second lecture of the linear algebra course.
+
+00:00 Title
+00:06 The cost of some shopping
+00:50 Another example
+01:21 Definition
+01:48 Symmetry
+03:03 A vector times itself
+03:41 The columns of the identity
+04:40 Key takeaways
+05:22 Closing credits
+
+We start with the cost of some shopping: quantities times prices. That operation is the dot product, and it works for any two vectors with the same number of components. We define it with the selector operator, prove that it is symmetric with the commutative property of real numbers, see that the dot product of a vector with itself is a sum of squares, which is zero only when the vector is a zero vector, and that the dot product with a column of the identity matrix selects the corresponding component of the other vector.
+
+Corresponding book section (Section 2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1 (the book is in Spanish)
+
+Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.1-Eng.ipynb
+All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Previous video: https://youtu.be/4pREKEpa7Qc
+Next video: (added when published)
+Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
+
+This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc
+Music: Zeta, by Vincent Rubinetti.
+License: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+"""

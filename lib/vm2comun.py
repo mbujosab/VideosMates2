@@ -184,6 +184,21 @@ class CreditosFinales(Scene):
     def construct(self):
         pantalla_de_creditos(self)
 
+
+class MiEscena3DConVoz(MiEscenaConVoz, ThreeDScene):
+    """Escena con voz y cámara 3D (desde L02-V04 «Rectas y planos», 2026-12-03). Lo que se añade con fijo() no
+    gira con la cámara (cabeceras, rótulos, sello de autoría); creditos() ya deja el sello fijo."""
+    def fijo(self, *mobs):
+        self.add_fixed_in_frame_mobjects(*mobs)
+        return mobs[0] if len(mobs) == 1 else mobs
+
+    def creditos(self, variante=1):
+        antes = set(self.mobjects)
+        super().creditos(variante)
+        nuevos = [m for m in self.mobjects if m not in antes]
+        if nuevos:
+            self.add_fixed_in_frame_mobjects(*nuevos)
+
 OMEGA_COLOR  = PURPLE_B     # fuera del código de colores de la serie
 
 

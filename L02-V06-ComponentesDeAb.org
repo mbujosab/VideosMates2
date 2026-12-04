@@ -10,18 +10,22 @@
 #+PROPERTY: header-args :eval never-export
 #+PROPERTY: header-args:emacs-lisp :eval export :results silent
 
-* Matriz por vector, fila a fila - L02 V05
+* Matriz por vector, fila a fila - L02 V06
 
-Quinto vídeo de la lección 2. Cubre el final de la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas
+Sexto vídeo de la lección 2. Cubre el final de la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas
 534-560): el ejercicio «la componente $i$-ésima de $\Mat{A}\Vect{b}$ es el producto punto de la fila $i$ de $\Mat{A}$
 por $\Vect{b}$» y su solución en cinco pasos.
+
+*Renumerado el 2026-12-03*: era L02-V05 (vídeo nuevo «Rectas y planos» en el V04); los informes y encargos anteriores
+(=tmp/auditoria_L02V05_*=, =tmp/HANDOFF_L02V05_*=) conservan el número viejo. Referencias «V04» en las notas
+de abajo = el vídeo de matriz por vector, ahora L02-V05.
 
 *Guion propuesto por la sesión de Fable (encargo =tmp/HANDOFF_L02V05_opus.md=, 2026-12-02), sin aprobar por Marcos.*
 Código escrito el mismo día y, por indicación de Marcos, renderizado directamente con Azure.
 
-Ficheros: =./lib/L02_V05_ComponentesDeAb.py= (español) y =../videoMath2/lib/L02_V05_ComponentsOfAb.py= (inglés).
+Ficheros: =./lib/L02_V06_ComponentesDeAb.py= (español) y =../videoMath2/lib/L02_V06_ComponentsOfAb.py= (inglés).
 Título propuesto: «Matriz por vector, fila a fila» / «Matrix times vector, row by row» (YouTube: «Matriz por vector,
-fila a fila | Álgebra lineal 2.5», 47 caracteres). Decide Marcos.
+fila a fila | Álgebra lineal 2.6», 47 caracteres). Decide Marcos.
 
 Idea en una frase: /cada componente de $\Mat{A}\Vect{b}$ es el producto punto de una fila de $\Mat{A}$ por $\Vect{b}$/.
 
@@ -150,7 +154,7 @@ La narración está dos veces en este fichero (arriba, en prosa, y en los =tr()=
 
 #+caption: Fichero de python del vídeo en español
 #+name: Fichero en español
-#+BEGIN_SRC python :noweb tangle :tangle ./lib/L02_V05_ComponentesDeAb.py
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L02_V06_ComponentesDeAb.py
 from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
 
 <<Título del vídeo>>
@@ -162,7 +166,7 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es
 
 #+caption: Fichero de python del vídeo en inglés
 #+name: Fichero en inglés
-#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L02_V05_ComponentsOfAb.py
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L02_V06_ComponentsOfAb.py
 from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
 
 <<Título del vídeo>>
@@ -177,7 +181,7 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en
 #+caption: Vídeo completo y escenas separadas
 #+name: Clases de las escenas
 #+BEGIN_SRC python :noweb no-export :eval no
-class L02_V05_ComponentesDeAb(MiEscenaConVoz):
+class L02_V06_ComponentesDeAb(MiEscenaConVoz):
     def construct(self):
         <<Portada>>
 
@@ -210,31 +214,31 @@ class L02_V05_ComponentesDeAb(MiEscenaConVoz):
         self.creditos_finales()
 
 
-class L02_V05_E00_Portada(MiEscenaConVoz):
+class L02_V06_E00_Portada(MiEscenaConVoz):
     def construct(self):
         <<Portada>>
 
-class L02_V05_E01_Cena(MiEscenaConVoz):
+class L02_V06_E01_Cena(MiEscenaConVoz):
     def construct(self):
         <<La cena>>
 
-class L02_V05_E02_FilaAFila(MiEscenaConVoz):
+class L02_V06_E02_FilaAFila(MiEscenaConVoz):
     def construct(self):
         <<Fila a fila>>
 
-class L02_V05_E03_Demostracion(MiEscenaConVoz):
+class L02_V06_E03_Demostracion(MiEscenaConVoz):
     def construct(self):
         <<Demostración>>
 
-class L02_V05_E04_DosManeras(MiEscenaConVoz):
+class L02_V06_E04_DosManeras(MiEscenaConVoz):
     def construct(self):
         <<Dos maneras>>
 
-class L02_V05_E05_UnaFila(MiEscenaConVoz):
+class L02_V06_E05_UnaFila(MiEscenaConVoz):
     def construct(self):
         <<Una sola fila>>
 
-class L02_V05_E06_Resumen(MiEscenaConVoz):
+class L02_V06_E06_Resumen(MiEscenaConVoz):
     def construct(self):
         <<Resumen>>
 
@@ -252,7 +256,7 @@ TITULO = tr("Matriz por vector, fila a fila", "Matrix times vector, row by row")
 
 ** Utilidades del vídeo
 
-De L02-V04: =vector_col=, =matriz=, =con_nombre=, =marco=, =resalta=, =apaga=, =tx=, =coef=, =fila=, =bajo=,
+De L02-V05: =vector_col=, =matriz=, =con_nombre=, =marco=, =resalta=, =apaga=, =tx=, =coef=, =fila=, =bajo=,
 =nace_vector=. De L02-V02: =Linea=, =nace_l=, =entera=, =coloca_cadena=, =paso= y la campanita. Nuevas: =leyenda= recibe
 las componentes a las que acompaña (una columna de una matriz); =punto_fila= escribe un producto punto de números
 ($1\cdot 2+2\cdot 3=8$) en piezas; =Panel= con dos columnas, las definiciones y las reglas del selector.
@@ -262,7 +266,7 @@ las componentes a las que acompaña (una columna de una matriz); =punto_fila= es
 T_EJ = [2, 1, 3]    # una ración de tortilla: patatas, huevos, cucharadas de aceite (V03; Marcos, 2026-12-03)
 E_EJ = [1, 1, 2]    # una ración de ensalada campera
 RAC = [2, 3]        # raciones
-A_COLS = [[1, 1, 1], [1, 0, 1], [-2, 2, 1]]   # la matriz del ejemplo de L02-V04 (el del libro), por columnas
+A_COLS = [[1, 1, 1], [1, 0, 1], [-2, 2, 1]]   # la matriz del ejemplo de L02-V05 (el del libro), por columnas
 B_EJ = [1, 2, -3]                             # y el vector; A b = (9, -5, 0)
 
 
@@ -606,7 +610,7 @@ self.pausa_media()
 
 *** Escena 2 - Fila a fila
 
-La matriz y el vector del ejemplo de L02-V04, construidos en pantalla; su producto por columnas; después cada
+La matriz y el vector del ejemplo de L02-V05, construidos en pantalla; su producto por columnas; después cada
 componente del resultado como producto punto de su fila por el vector; al final, la regla general.
 
 #+name: Fila a fila
@@ -988,28 +992,28 @@ existe o está anticuado, tangle primero =Comunes.org=.
 
 * Rodando: 1,2,3\dots ¡acción!
 
-# +call: rodando(fichero="L02_V05_ComponentesDeAb", escena="1", idioma="es", voz="gtts")
-# +call: rodando(fichero="L02_V05_ComponentsOfAb", escena="1", idioma="en", voz="gtts")
+# +call: rodando(fichero="L02_V06_ComponentesDeAb", escena="1", idioma="es", voz="gtts")
+# +call: rodando(fichero="L02_V06_ComponentsOfAb", escena="1", idioma="en", voz="gtts")
 
-# +call: montaje(fichero="L02_V05_ComponentesDeAb", escenas="L02_V05_E00_Portada L02_V05_E01_Cena L02_V05_E02_FilaAFila L02_V05_E03_Demostracion L02_V05_E04_DosManeras L02_V05_E05_UnaFila L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_ComponentesDeAb", idioma="es")
-# +call: montaje(fichero="L02_V05_ComponentsOfAb", escenas="L02_V05_E00_Portada L02_V05_E01_Cena L02_V05_E02_FilaAFila L02_V05_E03_Demostracion L02_V05_E04_DosManeras L02_V05_E05_UnaFila L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_ComponentsOfAb", idioma="en")
+# +call: montaje(fichero="L02_V06_ComponentesDeAb", escenas="L02_V06_E00_Portada L02_V06_E01_Cena L02_V06_E02_FilaAFila L02_V06_E03_Demostracion L02_V06_E04_DosManeras L02_V06_E05_UnaFila L02_V06_E06_Resumen ZCreditosFinales", cierre="L02_V06_E06_Resumen", video="L02_V06_ComponentesDeAb", idioma="es")
+# +call: montaje(fichero="L02_V06_ComponentsOfAb", escenas="L02_V06_E00_Portada L02_V06_E01_Cena L02_V06_E02_FilaAFila L02_V06_E03_Demostracion L02_V06_E04_DosManeras L02_V06_E05_UnaFila L02_V06_E06_Resumen ZCreditosFinales", cierre="L02_V06_E06_Resumen", video="L02_V06_ComponentsOfAb", idioma="en")
 
-# +call: guion(fichero="L02_V05_ComponentesDeAb", idioma="es")
-# +call: guion(fichero="L02_V05_ComponentesDeAb", idioma="en")
+# +call: guion(fichero="L02_V06_ComponentesDeAb", idioma="es")
+# +call: guion(fichero="L02_V06_ComponentesDeAb", idioma="en")
 
 Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
-=L02-V02-LinealidadProductoPunto.org=. Montaje de las pruebas: =tmp/montaje_l02v05_{es,en}.sh=.
+=L02-V02-LinealidadProductoPunto.org=. Montaje de las pruebas: =tmp/montaje_l02v06_{es,en}.sh=.
 
 ** Generamos un fichero ~mpeg~ por cada escena
 
 #+name: rodando
-#+BEGIN_SRC bash :var fichero="L02_V05_ComponentesDeAb" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+#+BEGIN_SRC bash :var fichero="L02_V06_ComponentesDeAb" :var escena="1" :var idioma="es" :var voz="azure" :results silent
 [ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
 echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
 #+END_SRC
 
 #+name: rodandoHD
-#+BEGIN_SRC bash :var fichero="L02_V05_ComponentesDeAb" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+#+BEGIN_SRC bash :var fichero="L02_V06_ComponentesDeAb" :var escena="1" :var idioma="es" :var voz="azure" :results silent
 [ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
 echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
 #+END_SRC
@@ -1189,5 +1193,5 @@ volcar()
 
 #+BEGIN_SRC bash :results silent
 emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
-emacs --batch -l org --eval '(org-babel-tangle-file "L02-V05-ComponentesDeAb.org")'
+emacs --batch -l org --eval '(org-babel-tangle-file "L02-V06-ComponentesDeAb.org")'
 #+END_SRC

@@ -28,14 +28,15 @@ Ficheros que generará: =./lib/L02_V03_CombinacionesLineales.py= (español) y
 
 Decisiones (Marcos, 2026-12-02):
 1. *Vídeo propio para la combinación lineal.* El producto de una matriz por un vector (definición, coeficientes a la
-   derecha, $\Mat{I}\Vect{a}=\Vect{a}$, $\Mat{A}(\Mat{I}_{|j})=\Mat{A}_{|j}$) es el vídeo siguiente, L02-V04; después, las
-   componentes de $\Mat{A}\Vect{b}$ como productos punto (V05) y la linealidad en el vector (V06, donde se usa L02-V02).
+   derecha, $\Mat{I}\Vect{a}=\Vect{a}$, $\Mat{A}(\Mat{I}_{|j})=\Mat{A}_{|j}$) es L02-V05 (desde el 2026-12-03; el vídeo
+   siguiente es «Rectas y planos», L02-V04); después, las componentes de $\Mat{A}\Vect{b}$ como productos punto (V06) y la
+   linealidad en el vector (V07, donde se usa L02-V02).
 2. *Recetas de una ración* $\Vect{t}=(2,1,3)$ (tortilla) y $\Vect{e}=(1,1,2)$ (ensalada campera): patatas y huevos en
    unidades y aceite en cucharadas (Marcos, 2026-12-03; antes kilos, docenas y litros, que llamaban la atención por
    irreales). Una de cada da $(3,2,5)$, que ya no es la cesta de L02-V01 (la voz nunca lo dijo).
 3. *Sin «múltiplo»* (criterio de V13): «cada vector multiplicado por un número», como V08, que ya nombró la combinación
    lineal con la cesta de recetas.
-4. Los coeficientes van *a la izquierda* de los vectores (Definición del libro). A la derecha pasan en L02-V04.
+4. Los coeficientes van *a la izquierda* de los vectores (Definición del libro). A la derecha pasan en L02-V05 (matriz por vector).
 5. Entra la frase «Una combinación lineal puede dar el vector nulo sin que sus coeficientes sean cero» (escena 3).
 
 *Recetas realistas (Marcos, 2026-12-03; parte D de =tmp/HANDOFF_L02V04_rectas_y_planos_opus.md=)*: cada columna es la
@@ -153,8 +154,8 @@ Cabecera «Resumen».
    un número. [c] Esos números son sus coeficientes.»
    [s: $a_1\Vect{b}_1+a_2\Vect{b}_2+\cdots+a_p\Vect{b}_p$ con el rótulo «combinación lineal»; c: los coeficientes en amarillo y
    el rótulo «coeficientes»]
-2. Voz: «En el próximo vídeo escribiremos las combinaciones lineales de forma compacta: como el producto de una matriz
-   por un vector.»
+2. Voz: «En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.» (desde el
+   2026-12-03: el vídeo siguiente es «Rectas y planos»; la frase de la escena 4, «Más adelante...», se queda)
 
 ** Notas para la voz (Azure)
 
@@ -735,8 +736,9 @@ with self.voiceover(text=tr("""Resumamos. Una combinación lineal de varios vect
               *[GrowArrow(f) for f in flechas], run_time=0.6)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""En el próximo vídeo escribiremos las combinaciones lineales de forma compacta: como el producto de una matriz por un vector.""",
-                            """In the next video we will write linear combinations in a compact form: as the product of a matrix and a vector.""")) as tracker:
+# anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
+with self.voiceover(text=tr("""En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
+                            """In the next video we will see the picture formed by all the linear combinations of some vectors.""")) as tracker:
     pass
 
 self.pausa_media()

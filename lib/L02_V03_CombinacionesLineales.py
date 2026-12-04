@@ -417,8 +417,9 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
                       *[GrowArrow(f) for f in flechas], run_time=0.6)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""En el próximo vídeo escribiremos las combinaciones lineales de forma compacta: como el producto de una matriz por un vector.""",
-                                    """In the next video we will write linear combinations in a compact form: as the product of a matrix and a vector.""")) as tracker:
+        # anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
+        with self.voiceover(text=tr("""En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
+                                    """In the next video we will see the picture formed by all the linear combinations of some vectors.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -782,8 +783,9 @@ class L02_V03_E05_Resumen(MiEscenaConVoz):
                       *[GrowArrow(f) for f in flechas], run_time=0.6)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""En el próximo vídeo escribiremos las combinaciones lineales de forma compacta: como el producto de una matriz por un vector.""",
-                                    """In the next video we will write linear combinations in a compact form: as the product of a matrix and a vector.""")) as tracker:
+        # anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
+        with self.voiceover(text=tr("""En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
+                                    """In the next video we will see the picture formed by all the linear combinations of some vectors.""")) as tracker:
             pass
         
         self.pausa_media()

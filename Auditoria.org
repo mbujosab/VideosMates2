@@ -162,3 +162,19 @@ puntos iguales no se puede aplicar.
   «dos cosas con la misma palabra».
 - 2026-12-02, L02-V02: rótulo que repite la cabecera → pregunta 6, texto en pantalla.
 - 2026-12-02, L02-V02: arranque de escena con la pantalla vacía → pregunta 5.
+- 2026-12-03, L02-V04 (Matriz por vector, hoy V05): frases que «se siguen mal» y que dos auditorías dejaron
+  pasar → pregunta 4, *seguir cada frase de oído*: leer la narración en voz alta, tramo a tramo, y marcar
+  (a) un pronombre o «correspondiente» cuyo referente está a más de una frase o solo en pantalla, (b) la
+  misma palabra tres veces en veinte segundos («columnas», «escribir»), (c) un conector de contraste («en
+  cambio», «pero») que no sigue a aquello con lo que contrasta, (d) dos o más frases seguidas que dicen lo
+  mismo que acaba de enseñar el ejemplo. Si un tramo necesita más de dos frases para una idea, proponer
+  la versión corta.
+- 2026-12-03, L02-V04: la condición de órdenes repetida en la voz al generalizar → pregunta 6, regla de
+  =CLAUDE.md= «La condición de órdenes se dice una vez».
+- 2026-12-03, L02-V03 a V05: recetas con cantidades irreales (un litro de aceite por tortilla) → pregunta
+  2, *¿los datos del ejemplo son creíbles?* Un dato absurdo distrae aunque la cuenta sea correcta.
+- 2026-12-03, L02-V04: al generalizar, el ejemplo se encoge y la fórmula general queda ilegible → pregunta
+  8, medir el tamaño *después* de cada recolocación, no solo al nacer la fórmula.
+- 2026-12-04, L02-V01 en: se pidió auditar el inglés sin que existiera el vídeo con Ollie → antes de
+  empezar, comprobar que el fichero a auditar existe y es posterior al último cambio del org; si no,
+  auditar el guion y decirlo en la primera línea del informe.
