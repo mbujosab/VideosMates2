@@ -966,7 +966,7 @@ Se van poniendo en orden desde V02 (V02-V13 es/en hechas el 2026-11-24; V13 espe
   «obtenemos», tres finales con un pico de tono al acabar) en `tmp/escucha_L02V03/`. Flechas de los coeficientes separadas de la
   fórmula (escenas 2 y 5). **Auditoría 1 (`tmp/auditoria_L02V03_1.md`), H1, H2 y H5 aplicados el 2026-12-02, solo código**: ejemplo
   de la escena 2 con otras letras (3u + v − 7w + 2z), enteros sin decimales en la escena 4 (un decimal solo en las paradas con medios
-  y en movimiento), rótulos a 34-36 pt, plano mayor y resumen a 60 pt centrado; sin tomas nuevas. Falta: escucha de Marcos, lectura en frío, inglés con Azure.
+  y en movimiento), rótulos a 34-36 pt, plano mayor y resumen a 60 pt centrado; sin tomas nuevas. **Auditoría 2 (`tmp/auditoria_L02V03_2.md`), H1-H4 y H6 aplicados el 2026-12-04, solo código**: segunda cuenta 3t + 1e = (7,4,11) con lo de la derecha del igual al 30 % hasta que cambian los vectores (sin igualdad falsa), tres paradas de 1,3 s con las letras en las flechas, sin la locución «Más adelante...» ni su tarjeta, cuenta del ejercicio centrada; sin tomas nuevas, Azure 480p 2:55 (encargo `tmp/HANDOFF_L02V03_auditoria2_opus.md`, apartado «Hecho»). Falta: escucha de Marcos, lectura en frío, inglés con Azure.
 - L02-V04 (`L02-V04-RectasYPlanos.org`; inglés `L02_V04_LinesAndPlanes`): «Rectas y planos», vídeo nuevo del 2026-12-03
   (guion aprobado por Marcos ese día, encargo `tmp/HANDOFF_L02V04_rectas_y_planos_opus.md`; fuente: transparencias de clase
   `../MatematicasII-SRC/clases/lecciones/L02.tex`, 175-310; el libro no lo tiene en la Lección 2). Ilustra, no demuestra: las

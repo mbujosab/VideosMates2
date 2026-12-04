@@ -89,11 +89,11 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         por_r.move_to([ley.get_right()[0] - por_r.width/2, rot_t.get_y(), 0])   # sobre la leyenda, a la altura de los nombres
         om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
         c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
-        c11 = cuenta_vectores(1, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)
-        c11.shift(c23[5].get_center() - c11[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
+        c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
+        c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
         cesta = Tex(tr("cesta", "basket"), font_size=36).next_to(c23[10], UP, buff=0.2)
         cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
-        llave = Brace(VGroup(*c11[0:5]), DOWN, color=COLOR_ESCALAR)
+        llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
         cl.next_to(llave, DOWN, buff=0.15)
         
         with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
@@ -139,27 +139,32 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         # y el 0 de la ensalada se quedan
         with self.voiceover(text=tr("""Con otros números <bookmark mark='o'/> obtenemos otra cesta.""",
                                     """With other numbers <bookmark mark='o'/> we get another basket.""")) as tracker:
-            self.play(FadeTransform(c23[0], c11[0]), FadeTransform(c23[3], c11[3]), run_time=0.6)
+            # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
+            # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
+            self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
+                      *[c23[k].animate.set_opacity(0.3) for k in range(5, 11)], run_time=0.6)
             self.wait_until_bookmark("o")
-            anims = []
+            anims, quedan = [], [c23[5], c23[7], c23[9]] + [c23[k].get_brackets() for k in (6, 8, 10)]
             for k in (6, 8, 10):
-                for x, y in zip(c23[k].get_entries(), c11[k].get_entries()):
+                for x, y in zip(c23[k].get_entries(), c31[k].get_entries()):
                     if x.get_value() != y.get_value():
                         anims.append(FadeTransform(x, y))
-            self.play(*anims, run_time=0.9)
-        # la cuenta en pantalla pasa a ser c11 (sin que nada se mueva: mismas posiciones)
+                    else:
+                        quedan.append(x)
+            self.play(*anims, *[m.animate.set_opacity(1) for m in quedan], run_time=0.9)
+        # la cuenta en pantalla pasa a ser c31 (sin que nada se mueva: mismas posiciones)
         familia = set(c23.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c23
         self.remove(*[m for m in self.mobjects if any(x in familia for x in m.get_family())])
-        self.add(c11)
+        self.add(c31)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Hemos multiplicado <bookmark mark='d'/> cada vector por un número y <bookmark mark='h'/> hemos sumado los resultados. <bookmark mark='n'/> Esta operación es una combinación lineal de los dos vectores.""",
                                     """We have multiplied <bookmark mark='d'/> each vector by a number and <bookmark mark='h'/> added the results. <bookmark mark='n'/> This operation is a linear combination of the two vectors.""")) as tracker:
             self.wait_until_bookmark("d")
-            m1, m2 = marco(VGroup(c11[0], c11[1])), marco(VGroup(c11[3], c11[4]))
+            m1, m2 = marco(VGroup(c31[0], c31[1])), marco(VGroup(c31[3], c31[4]))
             self.play(Create(m1), Create(m2), run_time=0.4)
             self.wait_until_bookmark("h")
-            m3, m4 = marco(c11[2]), marco(c11[10])
+            m3, m4 = marco(c31[2]), marco(c31[10])
             self.play(FadeOut(m1), FadeOut(m2), Create(m3), Create(m4), run_time=0.4)
             self.wait_until_bookmark("n")
             self.play(FadeOut(m3), FadeOut(m4), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
@@ -269,7 +274,7 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
                   vector_col([2*v for v in X_EJ]), tx("+"), vector_col([2*v for v in Y_EJ]), tx("+"), vector_col([2*v for v in Z_EJ]),
                   tx("="), vector_col([0, 0, 0]), tx("="), tx(r"\Vect{0}")]
         cuenta = fila(piezas, pegados=(0, 3, 6), buff=0.18)
-        cuenta.scale_to_fit_width(min(cuenta.width, 12.4)).move_to([0, -1.0, 0])
+        cuenta.scale_to_fit_width(min(cuenta.width, 12.4)).move_to([-0.3, -1.0, 0])   # H6, auditoría 2: margen a la derecha
         
         with self.voiceover(text=tr("""Tomemos estos tres vectores.""",
                                     """Take these three vectors.""")) as tracker:
@@ -356,7 +361,17 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         def tramos():
             sa = [s.get_value()*v for v in A_PL]
             fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_PL)]
-            return (flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B), flecha(O, p(fin), COLOR_RESULTADO, 6))
+            fa_, fb_ = flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B)
+            # H3, auditoría 2: cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el
+            # resultado (a un lado u otro según el sentido del recorrido)
+            letras = []
+            lado = 1 if s.get_value()*t.get_value() >= 0 else -1
+            for f_, l_, c_ in ((fa_, r"\Vect{a}", COLOR_A), (fb_, r"\Vect{b}", COLOR_B)):
+                d = f_.get_end() - f_.get_start()
+                if np.linalg.norm(d) > 0.15:
+                    u = d/np.linalg.norm(d)
+                    letras.append(tx(l_, c_, 40).move_to(f_.get_end() - 0.25*u + lado*0.3*np.array([u[1], -u[0], 0])))
+            return (fa_, fb_, flecha(O, p(fin), COLOR_RESULTADO, 6), *letras)
         
         F = formula(); R = resultado_tex()
         f2b = flecha(p(A_PL), p([a_ + 2*b_ for a_, b_ in zip(A_PL, B_PL)]), COLOR_B)
@@ -381,17 +396,10 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
                                     """As the coefficients change, the linear combination reaches other points of the plane.""")) as tracker:
-            for s_, t_ in ((1, 1), (1, -1), (-0.5, 1), (0.5, 0.5)):
+            # H3, auditoría 2: tres paradas de 1,3 s (sin (1, 1)); H4 (b): sin la locución «Más adelante...» ni su tarjeta
+            for s_, t_ in ((1, -1), (-0.5, 1), (0.5, 0.5)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
-                self.wait(0.6)
-        self.wait(0.6)
-        
-        pregunta = aviso("pregunta", tr("¿A qué vectores\\\\podemos llegar?", "Which vectors\\\\can we reach?"), font_size=32)
-        pregunta.move_to([4.3, -2.3, 0])
-        
-        with self.voiceover(text=tr("""Más adelante estudiaremos a qué vectores se puede llegar con las combinaciones lineales de unos vectores dados.""",
-                                    """Later on we will study which vectors can be reached with the linear combinations of some given vectors.""")) as tracker:
-            self.play(FadeIn(pregunta), run_time=0.8)
+                self.wait(1.3)
         self.wait(1.5)
         
         self.pausa_media()
@@ -455,11 +463,11 @@ class L02_V03_E01_Cena(MiEscenaConVoz):
         por_r.move_to([ley.get_right()[0] - por_r.width/2, rot_t.get_y(), 0])   # sobre la leyenda, a la altura de los nombres
         om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
         c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
-        c11 = cuenta_vectores(1, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)
-        c11.shift(c23[5].get_center() - c11[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
+        c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
+        c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
         cesta = Tex(tr("cesta", "basket"), font_size=36).next_to(c23[10], UP, buff=0.2)
         cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
-        llave = Brace(VGroup(*c11[0:5]), DOWN, color=COLOR_ESCALAR)
+        llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
         cl.next_to(llave, DOWN, buff=0.15)
         
         with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
@@ -505,27 +513,32 @@ class L02_V03_E01_Cena(MiEscenaConVoz):
         # y el 0 de la ensalada se quedan
         with self.voiceover(text=tr("""Con otros números <bookmark mark='o'/> obtenemos otra cesta.""",
                                     """With other numbers <bookmark mark='o'/> we get another basket.""")) as tracker:
-            self.play(FadeTransform(c23[0], c11[0]), FadeTransform(c23[3], c11[3]), run_time=0.6)
+            # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
+            # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
+            self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
+                      *[c23[k].animate.set_opacity(0.3) for k in range(5, 11)], run_time=0.6)
             self.wait_until_bookmark("o")
-            anims = []
+            anims, quedan = [], [c23[5], c23[7], c23[9]] + [c23[k].get_brackets() for k in (6, 8, 10)]
             for k in (6, 8, 10):
-                for x, y in zip(c23[k].get_entries(), c11[k].get_entries()):
+                for x, y in zip(c23[k].get_entries(), c31[k].get_entries()):
                     if x.get_value() != y.get_value():
                         anims.append(FadeTransform(x, y))
-            self.play(*anims, run_time=0.9)
-        # la cuenta en pantalla pasa a ser c11 (sin que nada se mueva: mismas posiciones)
+                    else:
+                        quedan.append(x)
+            self.play(*anims, *[m.animate.set_opacity(1) for m in quedan], run_time=0.9)
+        # la cuenta en pantalla pasa a ser c31 (sin que nada se mueva: mismas posiciones)
         familia = set(c23.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c23
         self.remove(*[m for m in self.mobjects if any(x in familia for x in m.get_family())])
-        self.add(c11)
+        self.add(c31)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Hemos multiplicado <bookmark mark='d'/> cada vector por un número y <bookmark mark='h'/> hemos sumado los resultados. <bookmark mark='n'/> Esta operación es una combinación lineal de los dos vectores.""",
                                     """We have multiplied <bookmark mark='d'/> each vector by a number and <bookmark mark='h'/> added the results. <bookmark mark='n'/> This operation is a linear combination of the two vectors.""")) as tracker:
             self.wait_until_bookmark("d")
-            m1, m2 = marco(VGroup(c11[0], c11[1])), marco(VGroup(c11[3], c11[4]))
+            m1, m2 = marco(VGroup(c31[0], c31[1])), marco(VGroup(c31[3], c31[4]))
             self.play(Create(m1), Create(m2), run_time=0.4)
             self.wait_until_bookmark("h")
-            m3, m4 = marco(c11[2]), marco(c11[10])
+            m3, m4 = marco(c31[2]), marco(c31[10])
             self.play(FadeOut(m1), FadeOut(m2), Create(m3), Create(m4), run_time=0.4)
             self.wait_until_bookmark("n")
             self.play(FadeOut(m3), FadeOut(m4), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
@@ -635,7 +648,7 @@ class L02_V03_E03_Ejercicio(MiEscenaConVoz):
                   vector_col([2*v for v in X_EJ]), tx("+"), vector_col([2*v for v in Y_EJ]), tx("+"), vector_col([2*v for v in Z_EJ]),
                   tx("="), vector_col([0, 0, 0]), tx("="), tx(r"\Vect{0}")]
         cuenta = fila(piezas, pegados=(0, 3, 6), buff=0.18)
-        cuenta.scale_to_fit_width(min(cuenta.width, 12.4)).move_to([0, -1.0, 0])
+        cuenta.scale_to_fit_width(min(cuenta.width, 12.4)).move_to([-0.3, -1.0, 0])   # H6, auditoría 2: margen a la derecha
         
         with self.voiceover(text=tr("""Tomemos estos tres vectores.""",
                                     """Take these three vectors.""")) as tracker:
@@ -722,7 +735,17 @@ class L02_V03_E04_Plano(MiEscenaConVoz):
         def tramos():
             sa = [s.get_value()*v for v in A_PL]
             fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_PL)]
-            return (flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B), flecha(O, p(fin), COLOR_RESULTADO, 6))
+            fa_, fb_ = flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B)
+            # H3, auditoría 2: cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el
+            # resultado (a un lado u otro según el sentido del recorrido)
+            letras = []
+            lado = 1 if s.get_value()*t.get_value() >= 0 else -1
+            for f_, l_, c_ in ((fa_, r"\Vect{a}", COLOR_A), (fb_, r"\Vect{b}", COLOR_B)):
+                d = f_.get_end() - f_.get_start()
+                if np.linalg.norm(d) > 0.15:
+                    u = d/np.linalg.norm(d)
+                    letras.append(tx(l_, c_, 40).move_to(f_.get_end() - 0.25*u + lado*0.3*np.array([u[1], -u[0], 0])))
+            return (fa_, fb_, flecha(O, p(fin), COLOR_RESULTADO, 6), *letras)
         
         F = formula(); R = resultado_tex()
         f2b = flecha(p(A_PL), p([a_ + 2*b_ for a_, b_ in zip(A_PL, B_PL)]), COLOR_B)
@@ -747,17 +770,10 @@ class L02_V03_E04_Plano(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
                                     """As the coefficients change, the linear combination reaches other points of the plane.""")) as tracker:
-            for s_, t_ in ((1, 1), (1, -1), (-0.5, 1), (0.5, 0.5)):
+            # H3, auditoría 2: tres paradas de 1,3 s (sin (1, 1)); H4 (b): sin la locución «Más adelante...» ni su tarjeta
+            for s_, t_ in ((1, -1), (-0.5, 1), (0.5, 0.5)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
-                self.wait(0.6)
-        self.wait(0.6)
-        
-        pregunta = aviso("pregunta", tr("¿A qué vectores\\\\podemos llegar?", "Which vectors\\\\can we reach?"), font_size=32)
-        pregunta.move_to([4.3, -2.3, 0])
-        
-        with self.voiceover(text=tr("""Más adelante estudiaremos a qué vectores se puede llegar con las combinaciones lineales de unos vectores dados.""",
-                                    """Later on we will study which vectors can be reached with the linear combinations of some given vectors.""")) as tracker:
-            self.play(FadeIn(pregunta), run_time=0.8)
+                self.wait(1.3)
         self.wait(1.5)
         
         self.pausa_media()

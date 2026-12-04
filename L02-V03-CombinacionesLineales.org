@@ -33,7 +33,8 @@ Decisiones (Marcos, 2026-12-02):
    linealidad en el vector (V07, donde se usa L02-V02).
 2. *Recetas de una ración* $\Vect{t}=(2,1,3)$ (tortilla) y $\Vect{e}=(1,1,2)$ (ensalada campera): patatas y huevos en
    unidades y aceite en cucharadas (Marcos, 2026-12-03; antes kilos, docenas y litros, que llamaban la atención por
-   irreales). Una de cada da $(3,2,5)$, que ya no es la cesta de L02-V01 (la voz nunca lo dijo).
+   irreales). La segunda cuenta, tres de tortilla y una de ensalada, da $(7,4,11)$ (desde la auditoría 2, 2026-12-04;
+   antes una de cada, $(3,2,5)$, y multiplicar por uno no se veía).
 3. *Sin «múltiplo»* (criterio de V13): «cada vector multiplicado por un número», como V08, que ya nombró la combinación
    lineal con la cesta de recetas.
 4. Los coeficientes van *a la izquierda* de los vectores (Definición del libro). A la derecha pasan en L02-V05 (matriz por vector).
@@ -42,7 +43,7 @@ Decisiones (Marcos, 2026-12-02):
 *Recetas realistas (Marcos, 2026-12-03; parte D de =tmp/HANDOFF_L02V04_rectas_y_planos_opus.md=)*: cada columna es la
 receta de una ración, con patatas y huevos en unidades y aceite en cucharadas: tortilla $(2,1,3)$, ensalada campera
 $(1,1,2)$; con dos raciones de tortilla y tres de ensalada, $(7,5,12)$. Rótulo «por ración» en pantalla, y la voz dice
-«ración de tortilla» / «de ensalada» donde cuenta ingredientes. La presentación de las recetas dice ya que son por ración (las cucharadas, solo en pantalla: Marcos) (la misma locución que V04). Una de cada da $(3,2,5)$, que ya no es la cesta de L02-V01. Tomas nuevas (tres tiradas, elegidas por medida) en
+«ración de tortilla» / «de ensalada» donde cuenta ingredientes. La presentación de las recetas dice ya que son por ración (las cucharadas, solo en pantalla: Marcos) (la misma locución que V04). La segunda cuenta es $3\Vect{t}+1\Vect{e}=(7,4,11)$ (auditoría 2). Tomas nuevas (tres tiradas, elegidas por medida) en
 =tmp/escucha_recetas_20261203/=; copia de la caché en =cache.json.antes_recetas_20261203=.
 
 Colores: $\Vect{t}$ y $\Vect{a}$ en =COLOR_A=, $\Vect{e}$ y $\Vect{b}$ en =COLOR_B=, un tercer vector en =COLOR_C=;
@@ -86,8 +87,9 @@ Título arriba (=Title(TITULO)=). Omega en la esquina inferior derecha, como en 
    s: $=(7,5,12)$, cada componente nace de las dos de su fila; c: rótulo «cesta» sobre el resultado y alegría breve de
    Omega]
 4. Voz: «Con otros números obtenemos otra cesta.»
-   [el 2 y el 3 pasan a 1 y 1 y toda la cuenta cambia a $(2,1,3)+(1,1,2)=(3,2,5)$; una =MathTex= por estado y
-   =FadeTransform= solo de lo que cambia]
+   [al empezar: el 2 y el 3 pasan a 3 y 1 y lo que hay a la derecha del primer igual baja al 30 % (sin igualdad falsa);
+   o: la cuenta cambia a $(6,3,9)+(1,1,2)=(7,4,11)$ y todo vuelve al 100 %; una cuenta por estado y =FadeTransform= solo
+   de lo que cambia (auditoría 2, H1 y H2)]
 5. Voz: «Hemos multiplicado [d] cada vector por un número y [h] hemos sumado los resultados. [n] Esta operación es una
    combinación lineal de los dos vectores.»
    [d: se resaltan los dos productos; h: el signo más y el resultado; n: rótulo «combinación lineal» en amarillo]
@@ -140,11 +142,9 @@ clase). La fórmula $x\,\Vect{a}+y\,\Vect{b}$ con los valores de los coeficiente
    [c: $1\Vect{a}+2\Vect{b}$; la flecha $2\Vect{b}$ se coloca en la punta de $\Vect{a}$; r: flecha resultado hasta $(2,6)$,
    en =COLOR_RESULTADO=, con sus coordenadas]
 3. Voz: «Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.»
-   [los dos coeficientes varían de forma continua (=ValueTracker=) por tres o cuatro valores que quepan en el encuadre,
-   alguno negativo; las flechas y el resultado los siguen; los números de la fórmula cambian a la vez]
-4. Voz: «Más adelante estudiaremos a qué vectores se puede llegar con las combinaciones lineales de unos vectores
-   dados.»
-   [=aviso("pregunta")= con «¿A qué vectores podemos llegar?»; la pregunta va en pantalla y la voz la dice en afirmativo]
+   [los dos coeficientes varían de forma continua (=ValueTracker=) por tres paradas de 1,3 s, alguna con coeficiente
+   negativo; las flechas, con sus letras, y el resultado los siguen; los números de la fórmula cambian a la vez. La
+   escena acaba ahí (auditoría 2, H3 y H4: sin la locución «Más adelante...» ni la tarjeta de pregunta)]
 
 *** Escena 5 - Resumen y anuncio
 
@@ -155,13 +155,12 @@ Cabecera «Resumen».
    [s: $a_1\Vect{b}_1+a_2\Vect{b}_2+\cdots+a_p\Vect{b}_p$ con el rótulo «combinación lineal»; c: los coeficientes en amarillo y
    el rótulo «coeficientes»]
 2. Voz: «En el próximo vídeo veremos el dibujo que forman todas las combinaciones lineales de unos vectores.» (desde el
-   2026-12-03: el vídeo siguiente es «Rectas y planos»; la frase de la escena 4, «Más adelante...», se queda)
+   2026-12-03: el vídeo siguiente es «Rectas y planos»)
 
 ** Notas para la voz (Azure)
 
 - Ninguna letra suelta en la narración: los vectores se nombran por lo que son («cada receta», «el primer vector»).
 - «dos veces el segundo» y no «dos b». «el vector nulo», no «cero».
-- Sin preguntas en la voz. La única pregunta va en pantalla (escena 4).
 
 ** Inglés
 
@@ -381,11 +380,11 @@ por_r = Tex(tr("por ración", "per serving"), font_size=36)
 por_r.move_to([ley.get_right()[0] - por_r.width/2, rot_t.get_y(), 0])   # sobre la leyenda, a la altura de los nombres
 om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
 c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
-c11 = cuenta_vectores(1, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)
-c11.shift(c23[5].get_center() - c11[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
+c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
+c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
 cesta = Tex(tr("cesta", "basket"), font_size=36).next_to(c23[10], UP, buff=0.2)
 cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
-llave = Brace(VGroup(*c11[0:5]), DOWN, color=COLOR_ESCALAR)
+llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
 cl.next_to(llave, DOWN, buff=0.15)
 
 with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
@@ -431,27 +430,32 @@ self.wait(1.0)
 # y el 0 de la ensalada se quedan
 with self.voiceover(text=tr("""Con otros números <bookmark mark='o'/> obtenemos otra cesta.""",
                             """With other numbers <bookmark mark='o'/> we get another basket.""")) as tracker:
-    self.play(FadeTransform(c23[0], c11[0]), FadeTransform(c23[3], c11[3]), run_time=0.6)
+    # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
+    # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
+    self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
+              *[c23[k].animate.set_opacity(0.3) for k in range(5, 11)], run_time=0.6)
     self.wait_until_bookmark("o")
-    anims = []
+    anims, quedan = [], [c23[5], c23[7], c23[9]] + [c23[k].get_brackets() for k in (6, 8, 10)]
     for k in (6, 8, 10):
-        for x, y in zip(c23[k].get_entries(), c11[k].get_entries()):
+        for x, y in zip(c23[k].get_entries(), c31[k].get_entries()):
             if x.get_value() != y.get_value():
                 anims.append(FadeTransform(x, y))
-    self.play(*anims, run_time=0.9)
-# la cuenta en pantalla pasa a ser c11 (sin que nada se mueva: mismas posiciones)
+            else:
+                quedan.append(x)
+    self.play(*anims, *[m.animate.set_opacity(1) for m in quedan], run_time=0.9)
+# la cuenta en pantalla pasa a ser c31 (sin que nada se mueva: mismas posiciones)
 familia = set(c23.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c23
 self.remove(*[m for m in self.mobjects if any(x in familia for x in m.get_family())])
-self.add(c11)
+self.add(c31)
 self.wait(1.0)
 
 with self.voiceover(text=tr("""Hemos multiplicado <bookmark mark='d'/> cada vector por un número y <bookmark mark='h'/> hemos sumado los resultados. <bookmark mark='n'/> Esta operación es una combinación lineal de los dos vectores.""",
                             """We have multiplied <bookmark mark='d'/> each vector by a number and <bookmark mark='h'/> added the results. <bookmark mark='n'/> This operation is a linear combination of the two vectors.""")) as tracker:
     self.wait_until_bookmark("d")
-    m1, m2 = marco(VGroup(c11[0], c11[1])), marco(VGroup(c11[3], c11[4]))
+    m1, m2 = marco(VGroup(c31[0], c31[1])), marco(VGroup(c31[3], c31[4]))
     self.play(Create(m1), Create(m2), run_time=0.4)
     self.wait_until_bookmark("h")
-    m3, m4 = marco(c11[2]), marco(c11[10])
+    m3, m4 = marco(c31[2]), marco(c31[10])
     self.play(FadeOut(m1), FadeOut(m2), Create(m3), Create(m4), run_time=0.4)
     self.wait_until_bookmark("n")
     self.play(FadeOut(m3), FadeOut(m4), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
@@ -575,7 +579,7 @@ piezas = [dos[0], tx(VX, COLOR_A), tx("+"), dos[1], tx(VY, COLOR_B), tx("+"), do
           vector_col([2*v for v in X_EJ]), tx("+"), vector_col([2*v for v in Y_EJ]), tx("+"), vector_col([2*v for v in Z_EJ]),
           tx("="), vector_col([0, 0, 0]), tx("="), tx(r"\Vect{0}")]
 cuenta = fila(piezas, pegados=(0, 3, 6), buff=0.18)
-cuenta.scale_to_fit_width(min(cuenta.width, 12.4)).move_to([0, -1.0, 0])
+cuenta.scale_to_fit_width(min(cuenta.width, 12.4)).move_to([-0.3, -1.0, 0])   # H6, auditoría 2: margen a la derecha
 
 with self.voiceover(text=tr("""Tomemos estos tres vectores.""",
                             """Take these three vectors.""")) as tracker:
@@ -616,9 +620,9 @@ self.pausa_media()
 Cuadrícula y ejes como en L01-V03 y L01-V04 (=NumberPlane= con coordenadas); =a = (4, 2)= y =b = (−1, 2)= de la
 transparencia de clase. Primero se recuerdan las dos operaciones con la animación de entonces (=b= se estira hasta
 =2b= y vuelve; una copia de =b= viaja a la punta de =a= y vuelve). Después =1a + 2b= llega a (2, 6), y los coeficientes
-varían de forma continua (=ValueTracker=, flechas y números con =always_redraw=) por cuatro paradas que caben en el
-encuadre, dos con algún coeficiente negativo: (1, 1) → (3, 4); (1, −1) → (5, 0); (−0,5, 1) → (−3, 1); (0,5, 0,5) →
-(1,5, 2). La flecha de =b= va siempre colocada en la punta de la de =a=.
+varían de forma continua (=ValueTracker=, flechas y números con =always_redraw=) por tres paradas que caben en el
+encuadre, dos con algún coeficiente negativo: (1, −1) → (5, 0); (−0,5, 1) → (−3, 1); (0,5, 0,5) → (1,5, 2), de 1,3 s
+cada una (auditoría 2; antes también (1, 1), y 0,6 s). La flecha de =b= va siempre colocada en la punta de la de =a=.
 
 #+name: En el plano
 #+BEGIN_SRC python :eval no
@@ -672,7 +676,17 @@ def resultado_tex():
 def tramos():
     sa = [s.get_value()*v for v in A_PL]
     fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_PL)]
-    return (flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B), flecha(O, p(fin), COLOR_RESULTADO, 6))
+    fa_, fb_ = flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B)
+    # H3, auditoría 2: cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el
+    # resultado (a un lado u otro según el sentido del recorrido)
+    letras = []
+    lado = 1 if s.get_value()*t.get_value() >= 0 else -1
+    for f_, l_, c_ in ((fa_, r"\Vect{a}", COLOR_A), (fb_, r"\Vect{b}", COLOR_B)):
+        d = f_.get_end() - f_.get_start()
+        if np.linalg.norm(d) > 0.15:
+            u = d/np.linalg.norm(d)
+            letras.append(tx(l_, c_, 40).move_to(f_.get_end() - 0.25*u + lado*0.3*np.array([u[1], -u[0], 0])))
+    return (fa_, fb_, flecha(O, p(fin), COLOR_RESULTADO, 6), *letras)
 
 F = formula(); R = resultado_tex()
 f2b = flecha(p(A_PL), p([a_ + 2*b_ for a_, b_ in zip(A_PL, B_PL)]), COLOR_B)
@@ -697,17 +711,10 @@ self.add(sigue, F_v, R_v)
 
 with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
                             """As the coefficients change, the linear combination reaches other points of the plane.""")) as tracker:
-    for s_, t_ in ((1, 1), (1, -1), (-0.5, 1), (0.5, 0.5)):
+    # H3, auditoría 2: tres paradas de 1,3 s (sin (1, 1)); H4 (b): sin la locución «Más adelante...» ni su tarjeta
+    for s_, t_ in ((1, -1), (-0.5, 1), (0.5, 0.5)):
         self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
-        self.wait(0.6)
-self.wait(0.6)
-
-pregunta = aviso("pregunta", tr("¿A qué vectores\\\\podemos llegar?", "Which vectors\\\\can we reach?"), font_size=32)
-pregunta.move_to([4.3, -2.3, 0])
-
-with self.voiceover(text=tr("""Más adelante estudiaremos a qué vectores se puede llegar con las combinaciones lineales de unos vectores dados.""",
-                            """Later on we will study which vectors can be reached with the linear combinations of some given vectors.""")) as tracker:
-    self.play(FadeIn(pregunta), run_time=0.8)
+        self.wait(1.3)
 self.wait(1.5)
 
 self.pausa_media()
