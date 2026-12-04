@@ -178,3 +178,47 @@ puntos iguales no se puede aplicar.
 - 2026-12-04, L02-V01 en: se pidió auditar el inglés sin que existiera el vídeo con Ollie → antes de
   empezar, comprobar que el fichero a auditar existe y es posterior al último cambio del org; si no,
   auditar el guion y decirlo en la primera línea del informe.
+- 2026-12-04, L02-V03: «cesta de la compra» para un vector con cucharadas de aceite (nadie compra
+  cucharadas) → pregunta 2, *¿el nombre que se da al resultado corresponde a lo que miden sus números?*
+  Mirar las unidades de cada componente antes de aceptar el nombre.
+- 2026-12-04, L02-V04: la narración evitaba «múltiplo» y decía «está en la misma recta» con rodeos; el
+  libro y la clase lo dicen con «múltiplo» → pregunta 3, *para cada idea, ¿qué recurso usan el libro y las
+  transparencias?* Si el vídeo usa otro, tiene que haber un motivo escrito y vigente (una nota de otro
+  vídeo, «allí no hacía falta», no lo es).
+- 2026-12-04, L02-V04: no se decía dónde se dibuja («el plano» aparecía sin presentar) → pregunta 4, *¿el
+  arranque dice en qué escenario estamos* (vectores de dos componentes, el plano; de tres, el espacio)
+  antes de dibujar nada?
+- 2026-12-04, L02-V04: «A este punto, por ejemplo, llegamos con...» sugería que hay otras formas de llegar,
+  y solo hay una → pregunta 2, *¿la posición de «por ejemplo», «también», «solo» afirma algo de más?* Leer
+  qué palabra modifican.
+- 2026-12-04, L02-V04: al decir «este punto» la pantalla aún enseñaba la suma anterior, que se tomaba por
+  el punto → pregunta 8, *cada «este/esta» de la voz, ¿tiene en pantalla un solo candidato?* Lo anterior se
+  retira o se atenúa antes del demostrativo.
+- 2026-12-04, L02-V04: desde el ángulo elegido no se veía que el tercer vector saliera del plano → pregunta
+  8, en 3D, *¿lo que la voz afirma se puede comprobar con la vista desde esa cámara?* (de canto para «está
+  o no está en el plano», con vaivén para dar relieve; ejes y puntas más discretos que los vectores).
+- 2026-12-04, L02-V04: en ℝ³ no se enseñaba la suma, que en ℝ² sí → pregunta 7 (dentro), *dos casos
+  paralelos se construyen con los mismos pasos en pantalla*; y un vector se dibuja desde el origen: la
+  cadena punta con cola, solo mientras se suma.
+- 2026-12-04, L02-V03: «podemos dibujarlo» sin antecedente, y 3 s de silencio entre la última parada y el
+  resumen → ya estaban en las preguntas 4 (a) y 5: aplicarlas también a la *primera* frase de cada escena y
+  al *último* silencio de cada escena, que es donde se escaparon.
+- 2026-12-04, L02-V04 (del auditor): una objeción a un rótulo («el espacio tridimensional» junto a un
+  vector de ℝ⁵) que valía igual para los rótulos vecinos → antes de escribir un hallazgo, *¿se aplica igual
+  a los casos paralelos?* Si sí, o es de todos o no es hallazgo; decir solo lo que los distingue.
+
+* Comprobación tras un encargo (añadido el 2026-12-04)
+
+Cuando otra sesión aplica los hallazgos y Marcos pide «comprueba el vídeo final», no es otra auditoría:
+
+1. Fichero exacto, hora de montaje y duración; que sea posterior al último cambio del org.
+2. El py corresponde al org (copiar el py, tangle, =diff -q=) y el número de mp3 de la caché es el que
+   dice el apartado «Hecho» del encargo.
+3. El =.srt= entero: la narración es la acordada, frase a frase.
+4. Hoja de fotogramas de todo el vídeo cada 2 s y tiras a 2 fps de cada punto del encargo. Con =-ss N=
+   la hora sobreimpresa empieza en cero: sumar N en el =drawtext=.
+5. Informe en pantalla, corto: cada punto del encargo, hecho o no; lo que quedó sin hacer y si su motivo
+   convence; lo nuevo que se vea; qué queda para el oído de Marcos y en qué carpeta.
+
+Los informes llevan el nombre corto del vídeo además del número cuando ha habido renumeración
+(=auditoria_L02V04_rectas_1.md=): =auditoria_L02V04_1.md= a =_3.md= son de «Matriz por vector», hoy V05.
