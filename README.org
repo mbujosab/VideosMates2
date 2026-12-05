@@ -51,7 +51,7 @@ Cada fila enlaza el vídeo en español y en inglés, la sección del libro que e
 
 | N.º | Vídeo | In English | Libro | Fuente |
 |-----+-------+------------+-------+--------|
-| 2.1 | [[https://youtu.be/PQo3GPQ1TPc][El producto punto]] | — | [[https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1][2.1]] | [[file:L02-V01-ProductoPunto.html][org]] · [[file:lib/L02_V01_ProductoPunto.py][python]] |
+| 2.1 | [[https://youtu.be/PQo3GPQ1TPc][El producto punto]] | [[https://youtu.be/gcULJkUWARo][English]] | [[https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1][2.1]] | [[file:L02-V01-ProductoPunto.html][org]] · [[file:lib/L02_V01_ProductoPunto.py][python]] |
 
 ** Cómo están hechos
    :PROPERTIES:

@@ -72,6 +72,9 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | L02-V01 | es   | 2:12   | V05 es (nfftYHyi0hU) | Propiedades de los reales | Propiedades: vídeo 1.5   | «…la propiedad conmutativa de los números reales» | 2026-12-03 |
 | L02-V01 | es   | 3:51   | V12 es (zKef0mF4YHQ) | La matriz identidad      | Identidad: vídeo 1.12     | «Tomemos ahora la matriz identidad de orden tres» | 2026-12-03 |
 | V15   | es     | 3:18   | L02-V01 es (PQo3GPQ1TPc) | El producto punto     | Siguiente: vídeo 2.1      | «…En el próximo empieza la segunda, con el producto punto» | 2026-12-03 |
+| L02-V01 | en   | 2:14   | V05 en (gAWXJVMWO7M) | Properties of the reals  | Properties: video 1.5     | «…and the commutative property of real numbers» | 2026-12-05 |
+| L02-V01 | en   | 3:53   | V12 en (OqIOSLtdpyo) | The identity matrix      | Identity: video 1.12      | «Now take the identity matrix of order three» | 2026-12-05 |
+| V15   | en     | 3:16   | L02-V01 en (gcULJkUWARo) | The dot product       | Next: video 2.1           | «…The next one starts the second lecture, with the dot product» | 2026-12-05 |
 
 * Pantallas finales
 
@@ -126,6 +129,8 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | V15   | en     | sin vídeo siguiente: lista y suscribirse desde 3:21:30 (créditos a las 3:21,25) | 2026-12-02 |
 | L02-V01 | es   | sin vídeo siguiente: lista y suscribirse desde 5:27:06 (créditos a las 5:27,05; a 5:27:00 aún se ve el resumen) | 2026-12-03 |
 | V15   | es     | L02-V01 es añadido (3:23, arriba en el centro) | 2026-12-03 |
+| L02-V01 | en   | sin vídeo siguiente: lista y suscribirse desde 5:28:00 (créditos a las 5:27,77; a 5:27:59 ya se ven) | 2026-12-05 |
+| V15   | en     | L02-V01 en añadido (3:21:30, arriba en el centro) | 2026-12-05 |
 
 * Revisados sin tarjeta
 
@@ -137,8 +142,7 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 
 * Pendientes
 
-- V15 en: L02-V01 en en la pantalla final y tarjeta al siguiente (3:16, «The next one starts the second lecture») cuando
-  se publique. (V15 es hecho el 2026-12-03, tarjeta en 3:18 según el srt.)
+- L02-V01 en: tarjeta al siguiente (5:19, «In the next video we will see…») y L02-V02 en en la pantalla final cuando se publique.
 - L02-V01 es: tarjeta al siguiente (5:18, «En el próximo vídeo veremos…») y L02-V02 en la pantalla final cuando se publique.
 - **Segunda pasada (Marcos, 2026-11-24)**: en cada vídeo, (a) tarjeta al siguiente donde la voz lo anuncia
   («En el próximo vídeo...») y (b) pantalla final con el vídeo siguiente (vídeo específico), la lista del curso

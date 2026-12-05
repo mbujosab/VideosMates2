@@ -51,7 +51,8 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
-# capítulos del Azure 480p inglés (2026-12-05); revisarlos con el montaje HD
+youtube = "gcULJkUWARo"   # subido por la API el 2026-12-05
+# capítulos del montaje HD inglés (2026-12-05)
 video = "../videoMath2/L02_V01_DotProduct.mp4"
 subtitulos = "../videoMath2/L02_V01_DotProduct.srt"
 idioma = "en"
@@ -68,13 +69,13 @@ First video of the second lecture of the linear algebra course.
 
 00:00 Title
 00:06 The cost of some shopping
-00:50 Another example
+00:51 Another example
 01:22 Definition
 01:50 Symmetry
-03:06 A vector times itself
+03:07 A vector times itself
 03:45 The columns of the identity
-04:44 Key takeaways
-05:26 Closing credits
+04:45 Key takeaways
+05:27 Closing credits
 
 We start with the cost of some shopping: quantities times prices. That operation is the dot product, and it works for any two vectors with the same number of components. We define it with the selector operator, prove that it is symmetric with the commutative property of real numbers, see that the dot product of a vector with itself is a sum of squares, which is zero only when the vector is a zero vector, and that the dot product with a column of the identity matrix selects the corresponding component of the other vector.
 
