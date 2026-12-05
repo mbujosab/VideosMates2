@@ -188,7 +188,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         globo = bocadillo(tr(r"¿Cuánto cuesta\\ la compra?", r"How much does\\ the shopping cost?"), om, ancho=3.2)
         
         with self.voiceover(text=tr("""En este vídeo veremos una operación entre dos vectores cuyo resultado es un número: <bookmark mark='pp'/> el producto punto.""",
-                                    """In this video we will look at an operation between two vectors whose result is a number: <bookmark mark='pp'/> the dot product.""")) as tracker:
+                                    """In this video we will look at an operation that takes two vectors and returns a number: <bookmark mark='pp'/> the dot product.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
             self.wait_until_bookmark("pp")
             self.play(FadeIn(intro, scale=0.9), run_time=0.6)
@@ -216,7 +216,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Para calcular el coste, multiplicamos <bookmark mark='p1'/> la cantidad de patatas por su precio, <bookmark mark='p2'/> la de huevos por el suyo <bookmark mark='p3'/> y la de aceite por el suyo.""",
-                                    """To work out the cost, we multiply <bookmark mark='p1'/> the quantity of potatoes by its price, <bookmark mark='p2'/> the quantity of eggs by their price, <bookmark mark='p3'/> and the quantity of oil by its price.""")) as tracker:
+                                    """To calculate the cost, we multiply <bookmark mark='p1'/> the quantity of potatoes by their price, <bookmark mark='p2'/> the quantity of eggs by their price, <bookmark mark='p3'/> and the quantity of oil by its price.""")) as tracker:
             actual = None
             for k, marca in enumerate(["p1", "p2", "p3"]):
                 self.wait_until_bookmark(marca)
@@ -287,14 +287,14 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         # «otros vectores», no «dos vectores cualesquiera»: han de tener el mismo número de componentes, y la escena lo dice al final
         # (Marcos, 2026-11-29); tirada v2
         with self.voiceover(text=tr("""No solo cantidades y precios: del mismo modo podemos multiplicar <bookmark mark='v'/> otros vectores.<bookmark mark='v2'/>""",
-                                    """This does not work only for quantities and prices: we can multiply <bookmark mark='v'/> other vectors in the same way.""")) as tracker:
+                                    """This is not just for quantities and prices: we can multiply <bookmark mark='v'/> other vectors in the same way.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("v")
             self.play(FadeIn(na), FadeIn(nb), run_time=0.8)
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Tomemos estos dos vectores. Para calcular <bookmark mark='pp'/> su producto punto, multiplicamos <bookmark mark='p1'/> las primeras componentes, <bookmark mark='p2'/> las segundas <bookmark mark='p3'/> y las terceras.""",
-                                    """Take these two vectors. To compute <bookmark mark='pp'/> their dot product, we multiply <bookmark mark='p1'/> the first components, <bookmark mark='p2'/> the second ones <bookmark mark='p3'/> and the third ones.""")) as tracker:
+                                    """Take these two vectors. To calculate <bookmark mark='pp'/> their dot product, we multiply <bookmark mark='p1'/> the first components together, <bookmark mark='p2'/> then the second, <bookmark mark='p3'/> and then the third.""")) as tracker:
             self.wait_until_bookmark("pp")
             self.play(FadeIn(cuenta[0]), FadeIn(cuenta[1]), run_time=0.6)
             actual = None
@@ -318,7 +318,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Cada componente de un vector se multiplica por la que ocupa la misma posición en el otro. <bookmark mark='m'/> Por eso los dos vectores han de tener el mismo número de componentes.""",
-                                    """Each component of one vector is multiplied by the one in the same position in the other. <bookmark mark='m'/> That is why the two vectors must have the same number of components.""")) as tracker:
+                                    """Each component of one vector is multiplied by the component in the same position of the other vector. <bookmark mark='m'/> That is why the two vectors must have the same number of components.""")) as tracker:
             apaga(self, [cuenta[12]], factor=1.3)
             # las parejas una tras otra: el marco recorre las posiciones (Marcos, 2026-11-23: no todas a la vez)
             actual = None
@@ -358,7 +358,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Cada sumando multiplica dos de ellas: <bookmark mark='p1'/> las primeras, <bookmark mark='p2'/> las segundas, <bookmark mark='pn'/> y así hasta las últimas.""",
-                                    """Each term multiplies two of them: <bookmark mark='p1'/> the first ones, <bookmark mark='p2'/> the second ones, <bookmark mark='pn'/> and so on up to the last ones.""")) as tracker:
+                                    """Each term is the product of two of them: <bookmark mark='p1'/> the first components, <bookmark mark='p2'/> the second components, <bookmark mark='pn'/> and so on, up to the last.<bookmark mark='v2'/>""")) as tracker:
             actual = None
             for k, j, marca in zip((2, 4, 8), (2, 4, 6), ["p1", "p2", "pn"]):
                 self.wait_until_bookmark(marca)
@@ -371,7 +371,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""El resultado <bookmark mark='r'/> es un número, no un vector. <bookmark mark='p'/> Se escribe con un punto entre los dos vectores, y de ahí su nombre.""",
-                                    """The result <bookmark mark='r'/> is a number, not a vector. <bookmark mark='p'/> It is written with a dot between the two vectors, and that is where its name comes from.""")) as tracker:
+                                    """The result <bookmark mark='r'/> is a number, not a vector. <bookmark mark='p'/> The dot product is written with a dot between the two vectors, and that is where its name comes from.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("r")
             self.play(Create(marco(deff[0])), Indicate(ejemplo[12], color=COLOR_ESCALAR, scale_factor=1.5), run_time=0.8)
             self.wait_until_bookmark("p")
@@ -431,7 +431,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         rot_sim = Tex(tr("simétrico", "symmetric"), font_size=38).set_color(COLOR_ESCALAR).next_to(enunciado, DOWN, buff=0.3)
         
         with self.voiceover(text=tr("""Volvamos al último ejemplo.""",
-                                    """Let us go back to the last example.""")) as tracker:
+                                    """Let us go back to the previous example.""")) as tracker:
             self.play(Write(cabecera), FadeIn(na), FadeIn(nb), FadeIn(ab), run_time=1)
         self.wait(0.6)
         
@@ -460,13 +460,13 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         # la segunda locución nombra la propiedad que se usa, la conmutativa: «las propiedades de los números reales» anunciaba
         # varias y solo hay una, la del panel (Marcos, 2026-11-29). La primera es un trozo de la toma que había
         with self.voiceover(text=tr("""Cuando el resultado no depende de cuál de los dos va primero, <bookmark mark='s'/> decimos que el producto es simétrico.""",
-                                    """When the result does not depend on which of the two comes first, <bookmark mark='s'/> we say that the product is symmetric.""")) as tracker:
+                                    """When the result does not depend on which of the two vectors comes first, <bookmark mark='s'/> we say that the product is symmetric.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(Indicate(enunciado, color=COLOR_ESCALAR, scale_factor=1.1), FadeIn(rot_sim, shift=0.1*UP), run_time=1.0)   # la palabra, escrita (auditoría 3)
         
         # antes «las propiedades de los números reales»: solo se usa una, la del panel (Marcos, 2026-11-29)
         with self.voiceover(text=tr("""Para demostrarlo contamos con la definición y con la propiedad conmutativa de los números reales.""",
-                                    """To prove it we can use the definition and the commutative property of real numbers.""")) as tracker:
+                                    """To prove it, we can use the definition and the commutative property of real numbers.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeOut(rot_sim), FadeIn(panel.todo), run_time=1)
         self.wait(0.8)
         
@@ -539,7 +539,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         # «Reservamos ese nombre...»: es un convenio del curso, no una norma general (muchos manuales dicen que el producto
         # escalar es conmutativo; auditoría 3, B5, aplicada por Marcos el 2026-12-02)
         with self.voiceover(text=tr("""No decimos que es conmutativo. Reservamos ese nombre para las operaciones cuyo resultado es del mismo tipo que los objetos que se operan, <bookmark mark='n'/> como el producto de dos números.""",
-                                    """We do not say that it is commutative. We keep that name for operations whose result is of the same kind as the objects they combine, <bookmark mark='n'/> such as the product of two numbers.""")) as tracker:
+                                    """We do not say that it is commutative. We reserve that name for operations whose result is of the same type as the objects they combine, <bookmark mark='n'/> such as the product of two numbers.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("n")
             self.play(FadeIn(tipos_n), FadeIn(nom_n), run_time=0.6)
         # «En cambio, ... toma dos vectores pero devuelve un número» (Marcos, 2026-12-03: «En cambio» lo opone al producto de números; el «pero» marca el cambio de tipo; antes, el 2026-12-02, con coma, tirada v4 elegida de oído entre nueve); la locución anterior es un trozo de la toma que había
@@ -612,7 +612,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Los cuadrados <bookmark mark='q'/> nunca son negativos, <bookmark mark='n'/> aunque el número lo sea.""",
-                                    """Squares <bookmark mark='q'/> are never negative, <bookmark mark='n'/> even when the number is.""")) as tracker:
+                                    """The square of a number <bookmark mark='q'/> is never negative, <bookmark mark='n'/> even when the number itself is negative.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("q")
             resalta(self, cuadrados, factor=1.3)
             self.wait_until_bookmark("n")
@@ -640,7 +640,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         # punto»; y la equivalencia aparece en «solo es cero cuando el vector es nulo». Marcas injertadas en la toma v2.
         suma_x = g2[4:21]
         with self.voiceover(text=tr("""Además, <bookmark mark='a'/> una suma de números que no son negativos solo es cero si <bookmark mark='t'/> todos ellos son cero, <bookmark mark='u'/> y el cuadrado de un número solo es cero cuando <bookmark mark='n'/> el número es cero. Por eso, <bookmark mark='p'/> el producto punto de un vector por sí mismo <bookmark mark='c'/> solo es cero cuando el vector es nulo.<bookmark mark='v2'/>""",
-                                    """Moreover, <bookmark mark='a'/> a sum of numbers that are not negative is zero only if <bookmark mark='t'/> all of them are zero, <bookmark mark='u'/> and the square of a number is zero only when <bookmark mark='n'/> the number is zero. That is why <bookmark mark='p'/> the dot product of a vector with itself <bookmark mark='c'/> is zero only when the vector is a zero vector.<bookmark mark='v2'/>""")) as tracker:
+                                    """Moreover, <bookmark mark='a'/> a sum of numbers that are not negative is zero only if <bookmark mark='t'/> all of them are zero, <bookmark mark='u'/> and the square of a number is zero only when <bookmark mark='n'/> the number is zero. That is why <bookmark mark='p'/> the dot product of a vector with itself <bookmark mark='c'/> is zero only for a zero vector.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(suma_x.animate.set_color(COLOR_ESCALAR), run_time=0.25)
             self.wait_until_bookmark("t")
@@ -780,7 +780,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Así pues, seleccionar una componente de un vector es lo mismo que multiplicarlo por una columna de la identidad.""",
-                                    """So selecting a component of a vector is the same as multiplying it by a column of the identity.""")) as tracker:
+                                    """Therefore, selecting a component of a vector is the same as multiplying it by a column of the identity.<bookmark mark='v3'/>""")) as tracker:
             self.play(Indicate(ambos, color=COLOR_ESCALAR, scale_factor=1.08), run_time=1.5)
         self.wait(1.0)
         
@@ -795,7 +795,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
                     [r"\Vect{a}\cdot\VectCpE{I}{i}=\eleVR{a}{i}"]]
         rotulos = [tr("suma de productos, posición a posición (un número)", "sum of products, position by position (a number)"),
                    tr("simétrico", "symmetric"),
-                   tr("nunca negativo; cero solo si el vector es nulo", "never negative; zero only if the vector is a zero vector"),
+                   tr("nunca negativo; cero solo si el vector es nulo", "never negative; zero only for a zero vector"),
                    tr(r"la columna i-ésima de $\Mat{I}$ selecciona la componente i-ésima", r"the i-th column of $\Mat{I}$ selects the i-th component")]
         filas = VGroup(*[VGroup(MathTex(*f, tex_template=myTemplate, font_size=42), Tex(r, tex_template=myTemplate, font_size=36, color=GRAY_A)).arrange(DOWN, buff=0.15)
                          for f, r in zip(formulas, rotulos)]).arrange(DOWN, buff=0.55).next_to(cabecera, DOWN, buff=0.45)   # más aire: la mitad de abajo quedaba vacía (auditoría 3)
@@ -811,7 +811,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         f3[0][2:7].set_color(COLOR_COLUMNA)
         
         with self.voiceover(text=tr("""Resumamos. El producto punto de dos vectores multiplica las componentes que ocupan la misma posición y suma los productos. Da un número. <bookmark mark='s'/> Además, es simétrico: da igual cuál de los dos vectores va primero.""",
-                                    """Let us sum up. The dot product of two vectors multiplies the components in the same position and adds the products. The result is a number. <bookmark mark='s'/> Moreover, it is symmetric: it does not matter which of the two vectors comes first.<bookmark mark='v3'/>""")) as tracker:
+                                    """Let us sum up. The dot product of two vectors multiplies the components in the same position and adds the products. The result is a number. <bookmark mark='s'/> Also, the dot product is symmetric: it does not matter which of the two vectors comes first.<bookmark mark='v2'/>""")) as tracker:
             self.play(Write(cabecera), FadeIn(filas[0]), run_time=1)
             self.wait_until_bookmark("s")
             self.play(FadeIn(filas[1]), run_time=0.8)
@@ -820,7 +820,7 @@ class L02_V01_ProductoPunto(MiEscenaConVoz):
         # «cuando el vector es nulo», no «para el vector nulo», que parece único (hay uno en cada Rⁿ; Marcos, 2026-11-23). La
         # segunda frase es el final de la toma anterior (tmp/parte_toma.py)
         with self.voiceover(text=tr("""El producto punto de un vector por sí mismo nunca es negativo, y solo es cero cuando el vector es nulo.""",
-                                    """The dot product of a vector with itself is never negative, and it is zero only when the vector is a zero vector.""")) as tracker:
+                                    """The dot product of a vector with itself is never negative, and it is zero only for a zero vector.""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.8)
         self.wait(0.7)   # respiro: los dos resultados iban pegados (auditoría del 2026-11-29)
         # «el producto punto por», no «multiplicar por»: en esta lección habrá otros productos por columnas (auditoría 3)
@@ -884,7 +884,7 @@ class L02_V01_E01_Coste(MiEscenaConVoz):
         globo = bocadillo(tr(r"¿Cuánto cuesta\\ la compra?", r"How much does\\ the shopping cost?"), om, ancho=3.2)
         
         with self.voiceover(text=tr("""En este vídeo veremos una operación entre dos vectores cuyo resultado es un número: <bookmark mark='pp'/> el producto punto.""",
-                                    """In this video we will look at an operation between two vectors whose result is a number: <bookmark mark='pp'/> the dot product.""")) as tracker:
+                                    """In this video we will look at an operation that takes two vectors and returns a number: <bookmark mark='pp'/> the dot product.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
             self.wait_until_bookmark("pp")
             self.play(FadeIn(intro, scale=0.9), run_time=0.6)
@@ -912,7 +912,7 @@ class L02_V01_E01_Coste(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Para calcular el coste, multiplicamos <bookmark mark='p1'/> la cantidad de patatas por su precio, <bookmark mark='p2'/> la de huevos por el suyo <bookmark mark='p3'/> y la de aceite por el suyo.""",
-                                    """To work out the cost, we multiply <bookmark mark='p1'/> the quantity of potatoes by its price, <bookmark mark='p2'/> the quantity of eggs by their price, <bookmark mark='p3'/> and the quantity of oil by its price.""")) as tracker:
+                                    """To calculate the cost, we multiply <bookmark mark='p1'/> the quantity of potatoes by their price, <bookmark mark='p2'/> the quantity of eggs by their price, <bookmark mark='p3'/> and the quantity of oil by its price.""")) as tracker:
             actual = None
             for k, marca in enumerate(["p1", "p2", "p3"]):
                 self.wait_until_bookmark(marca)
@@ -983,14 +983,14 @@ class L02_V01_E02_Ejemplo(MiEscenaConVoz):
         # «otros vectores», no «dos vectores cualesquiera»: han de tener el mismo número de componentes, y la escena lo dice al final
         # (Marcos, 2026-11-29); tirada v2
         with self.voiceover(text=tr("""No solo cantidades y precios: del mismo modo podemos multiplicar <bookmark mark='v'/> otros vectores.<bookmark mark='v2'/>""",
-                                    """This does not work only for quantities and prices: we can multiply <bookmark mark='v'/> other vectors in the same way.""")) as tracker:
+                                    """This is not just for quantities and prices: we can multiply <bookmark mark='v'/> other vectors in the same way.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("v")
             self.play(FadeIn(na), FadeIn(nb), run_time=0.8)
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Tomemos estos dos vectores. Para calcular <bookmark mark='pp'/> su producto punto, multiplicamos <bookmark mark='p1'/> las primeras componentes, <bookmark mark='p2'/> las segundas <bookmark mark='p3'/> y las terceras.""",
-                                    """Take these two vectors. To compute <bookmark mark='pp'/> their dot product, we multiply <bookmark mark='p1'/> the first components, <bookmark mark='p2'/> the second ones <bookmark mark='p3'/> and the third ones.""")) as tracker:
+                                    """Take these two vectors. To calculate <bookmark mark='pp'/> their dot product, we multiply <bookmark mark='p1'/> the first components together, <bookmark mark='p2'/> then the second, <bookmark mark='p3'/> and then the third.""")) as tracker:
             self.wait_until_bookmark("pp")
             self.play(FadeIn(cuenta[0]), FadeIn(cuenta[1]), run_time=0.6)
             actual = None
@@ -1014,7 +1014,7 @@ class L02_V01_E02_Ejemplo(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Cada componente de un vector se multiplica por la que ocupa la misma posición en el otro. <bookmark mark='m'/> Por eso los dos vectores han de tener el mismo número de componentes.""",
-                                    """Each component of one vector is multiplied by the one in the same position in the other. <bookmark mark='m'/> That is why the two vectors must have the same number of components.""")) as tracker:
+                                    """Each component of one vector is multiplied by the component in the same position of the other vector. <bookmark mark='m'/> That is why the two vectors must have the same number of components.""")) as tracker:
             apaga(self, [cuenta[12]], factor=1.3)
             # las parejas una tras otra: el marco recorre las posiciones (Marcos, 2026-11-23: no todas a la vez)
             actual = None
@@ -1054,7 +1054,7 @@ class L02_V01_E03_Definicion(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Cada sumando multiplica dos de ellas: <bookmark mark='p1'/> las primeras, <bookmark mark='p2'/> las segundas, <bookmark mark='pn'/> y así hasta las últimas.""",
-                                    """Each term multiplies two of them: <bookmark mark='p1'/> the first ones, <bookmark mark='p2'/> the second ones, <bookmark mark='pn'/> and so on up to the last ones.""")) as tracker:
+                                    """Each term is the product of two of them: <bookmark mark='p1'/> the first components, <bookmark mark='p2'/> the second components, <bookmark mark='pn'/> and so on, up to the last.<bookmark mark='v2'/>""")) as tracker:
             actual = None
             for k, j, marca in zip((2, 4, 8), (2, 4, 6), ["p1", "p2", "pn"]):
                 self.wait_until_bookmark(marca)
@@ -1067,7 +1067,7 @@ class L02_V01_E03_Definicion(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""El resultado <bookmark mark='r'/> es un número, no un vector. <bookmark mark='p'/> Se escribe con un punto entre los dos vectores, y de ahí su nombre.""",
-                                    """The result <bookmark mark='r'/> is a number, not a vector. <bookmark mark='p'/> It is written with a dot between the two vectors, and that is where its name comes from.""")) as tracker:
+                                    """The result <bookmark mark='r'/> is a number, not a vector. <bookmark mark='p'/> The dot product is written with a dot between the two vectors, and that is where its name comes from.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("r")
             self.play(Create(marco(deff[0])), Indicate(ejemplo[12], color=COLOR_ESCALAR, scale_factor=1.5), run_time=0.8)
             self.wait_until_bookmark("p")
@@ -1127,7 +1127,7 @@ class L02_V01_E04_Simetria(MiEscenaConVoz):
         rot_sim = Tex(tr("simétrico", "symmetric"), font_size=38).set_color(COLOR_ESCALAR).next_to(enunciado, DOWN, buff=0.3)
         
         with self.voiceover(text=tr("""Volvamos al último ejemplo.""",
-                                    """Let us go back to the last example.""")) as tracker:
+                                    """Let us go back to the previous example.""")) as tracker:
             self.play(Write(cabecera), FadeIn(na), FadeIn(nb), FadeIn(ab), run_time=1)
         self.wait(0.6)
         
@@ -1156,13 +1156,13 @@ class L02_V01_E04_Simetria(MiEscenaConVoz):
         # la segunda locución nombra la propiedad que se usa, la conmutativa: «las propiedades de los números reales» anunciaba
         # varias y solo hay una, la del panel (Marcos, 2026-11-29). La primera es un trozo de la toma que había
         with self.voiceover(text=tr("""Cuando el resultado no depende de cuál de los dos va primero, <bookmark mark='s'/> decimos que el producto es simétrico.""",
-                                    """When the result does not depend on which of the two comes first, <bookmark mark='s'/> we say that the product is symmetric.""")) as tracker:
+                                    """When the result does not depend on which of the two vectors comes first, <bookmark mark='s'/> we say that the product is symmetric.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(Indicate(enunciado, color=COLOR_ESCALAR, scale_factor=1.1), FadeIn(rot_sim, shift=0.1*UP), run_time=1.0)   # la palabra, escrita (auditoría 3)
         
         # antes «las propiedades de los números reales»: solo se usa una, la del panel (Marcos, 2026-11-29)
         with self.voiceover(text=tr("""Para demostrarlo contamos con la definición y con la propiedad conmutativa de los números reales.""",
-                                    """To prove it we can use the definition and the commutative property of real numbers.""")) as tracker:
+                                    """To prove it, we can use the definition and the commutative property of real numbers.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeOut(rot_sim), FadeIn(panel.todo), run_time=1)
         self.wait(0.8)
         
@@ -1235,7 +1235,7 @@ class L02_V01_E04_Simetria(MiEscenaConVoz):
         # «Reservamos ese nombre...»: es un convenio del curso, no una norma general (muchos manuales dicen que el producto
         # escalar es conmutativo; auditoría 3, B5, aplicada por Marcos el 2026-12-02)
         with self.voiceover(text=tr("""No decimos que es conmutativo. Reservamos ese nombre para las operaciones cuyo resultado es del mismo tipo que los objetos que se operan, <bookmark mark='n'/> como el producto de dos números.""",
-                                    """We do not say that it is commutative. We keep that name for operations whose result is of the same kind as the objects they combine, <bookmark mark='n'/> such as the product of two numbers.""")) as tracker:
+                                    """We do not say that it is commutative. We reserve that name for operations whose result is of the same type as the objects they combine, <bookmark mark='n'/> such as the product of two numbers.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("n")
             self.play(FadeIn(tipos_n), FadeIn(nom_n), run_time=0.6)
         # «En cambio, ... toma dos vectores pero devuelve un número» (Marcos, 2026-12-03: «En cambio» lo opone al producto de números; el «pero» marca el cambio de tipo; antes, el 2026-12-02, con coma, tirada v4 elegida de oído entre nueve); la locución anterior es un trozo de la toma que había
@@ -1308,7 +1308,7 @@ class L02_V01_E05_PorSiMismo(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Los cuadrados <bookmark mark='q'/> nunca son negativos, <bookmark mark='n'/> aunque el número lo sea.""",
-                                    """Squares <bookmark mark='q'/> are never negative, <bookmark mark='n'/> even when the number is.""")) as tracker:
+                                    """The square of a number <bookmark mark='q'/> is never negative, <bookmark mark='n'/> even when the number itself is negative.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("q")
             resalta(self, cuadrados, factor=1.3)
             self.wait_until_bookmark("n")
@@ -1336,7 +1336,7 @@ class L02_V01_E05_PorSiMismo(MiEscenaConVoz):
         # punto»; y la equivalencia aparece en «solo es cero cuando el vector es nulo». Marcas injertadas en la toma v2.
         suma_x = g2[4:21]
         with self.voiceover(text=tr("""Además, <bookmark mark='a'/> una suma de números que no son negativos solo es cero si <bookmark mark='t'/> todos ellos son cero, <bookmark mark='u'/> y el cuadrado de un número solo es cero cuando <bookmark mark='n'/> el número es cero. Por eso, <bookmark mark='p'/> el producto punto de un vector por sí mismo <bookmark mark='c'/> solo es cero cuando el vector es nulo.<bookmark mark='v2'/>""",
-                                    """Moreover, <bookmark mark='a'/> a sum of numbers that are not negative is zero only if <bookmark mark='t'/> all of them are zero, <bookmark mark='u'/> and the square of a number is zero only when <bookmark mark='n'/> the number is zero. That is why <bookmark mark='p'/> the dot product of a vector with itself <bookmark mark='c'/> is zero only when the vector is a zero vector.<bookmark mark='v2'/>""")) as tracker:
+                                    """Moreover, <bookmark mark='a'/> a sum of numbers that are not negative is zero only if <bookmark mark='t'/> all of them are zero, <bookmark mark='u'/> and the square of a number is zero only when <bookmark mark='n'/> the number is zero. That is why <bookmark mark='p'/> the dot product of a vector with itself <bookmark mark='c'/> is zero only for a zero vector.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(suma_x.animate.set_color(COLOR_ESCALAR), run_time=0.25)
             self.wait_until_bookmark("t")
@@ -1476,7 +1476,7 @@ class L02_V01_E06_Identidad(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Así pues, seleccionar una componente de un vector es lo mismo que multiplicarlo por una columna de la identidad.""",
-                                    """So selecting a component of a vector is the same as multiplying it by a column of the identity.""")) as tracker:
+                                    """Therefore, selecting a component of a vector is the same as multiplying it by a column of the identity.<bookmark mark='v3'/>""")) as tracker:
             self.play(Indicate(ambos, color=COLOR_ESCALAR, scale_factor=1.08), run_time=1.5)
         self.wait(1.0)
         
@@ -1491,7 +1491,7 @@ class L02_V01_E07_Resumen(MiEscenaConVoz):
                     [r"\Vect{a}\cdot\VectCpE{I}{i}=\eleVR{a}{i}"]]
         rotulos = [tr("suma de productos, posición a posición (un número)", "sum of products, position by position (a number)"),
                    tr("simétrico", "symmetric"),
-                   tr("nunca negativo; cero solo si el vector es nulo", "never negative; zero only if the vector is a zero vector"),
+                   tr("nunca negativo; cero solo si el vector es nulo", "never negative; zero only for a zero vector"),
                    tr(r"la columna i-ésima de $\Mat{I}$ selecciona la componente i-ésima", r"the i-th column of $\Mat{I}$ selects the i-th component")]
         filas = VGroup(*[VGroup(MathTex(*f, tex_template=myTemplate, font_size=42), Tex(r, tex_template=myTemplate, font_size=36, color=GRAY_A)).arrange(DOWN, buff=0.15)
                          for f, r in zip(formulas, rotulos)]).arrange(DOWN, buff=0.55).next_to(cabecera, DOWN, buff=0.45)   # más aire: la mitad de abajo quedaba vacía (auditoría 3)
@@ -1507,7 +1507,7 @@ class L02_V01_E07_Resumen(MiEscenaConVoz):
         f3[0][2:7].set_color(COLOR_COLUMNA)
         
         with self.voiceover(text=tr("""Resumamos. El producto punto de dos vectores multiplica las componentes que ocupan la misma posición y suma los productos. Da un número. <bookmark mark='s'/> Además, es simétrico: da igual cuál de los dos vectores va primero.""",
-                                    """Let us sum up. The dot product of two vectors multiplies the components in the same position and adds the products. The result is a number. <bookmark mark='s'/> Moreover, it is symmetric: it does not matter which of the two vectors comes first.<bookmark mark='v3'/>""")) as tracker:
+                                    """Let us sum up. The dot product of two vectors multiplies the components in the same position and adds the products. The result is a number. <bookmark mark='s'/> Also, the dot product is symmetric: it does not matter which of the two vectors comes first.<bookmark mark='v2'/>""")) as tracker:
             self.play(Write(cabecera), FadeIn(filas[0]), run_time=1)
             self.wait_until_bookmark("s")
             self.play(FadeIn(filas[1]), run_time=0.8)
@@ -1516,7 +1516,7 @@ class L02_V01_E07_Resumen(MiEscenaConVoz):
         # «cuando el vector es nulo», no «para el vector nulo», que parece único (hay uno en cada Rⁿ; Marcos, 2026-11-23). La
         # segunda frase es el final de la toma anterior (tmp/parte_toma.py)
         with self.voiceover(text=tr("""El producto punto de un vector por sí mismo nunca es negativo, y solo es cero cuando el vector es nulo.""",
-                                    """The dot product of a vector with itself is never negative, and it is zero only when the vector is a zero vector.""")) as tracker:
+                                    """The dot product of a vector with itself is never negative, and it is zero only for a zero vector.""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.8)
         self.wait(0.7)   # respiro: los dos resultados iban pegados (auditoría del 2026-11-29)
         # «el producto punto por», no «multiplicar por»: en esta lección habrá otros productos por columnas (auditoría 3)

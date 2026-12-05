@@ -137,6 +137,30 @@ apunta para el español *y* el inglés, aparte. Aquí se mira solo:
 
 Informe aparte, con la misma forma. Modelo: =tmp/auditoria_V15_en.md=.
 
+*Calcos del español* (añadido el 2026-12-05, L02-V01 en: la primera auditoría del inglés los dejó pasar; modelo de
+informe idiomático, =tmp/auditoria_L02V01_en_2.md=). Leer el inglés solo, sin el español al lado, frase a frase:
+
+- *Sujeto omitido → «it»*: el español calla el sujeto; el inglés pone «it», que recoge el sujeto de la frase anterior
+  («The result is a number. It is written with a dot»: lo que se escribe con un punto es el resultado). En cada «it»,
+  «its», «them», ¿a qué apunta para quien solo oye? Si no es lo que se quiere, repetir el nombre.
+- *«el suyo», «la suya»*: «its» o «their» según el poseedor sea singular o plural, y el mismo criterio en toda la
+  enumeración («potatoes by their price, eggs by their price, oil by its price»).
+- *«las segundas», «las terceras», «la que», «el otro»*: no «the second ones», «the one», «the other» encadenados; se
+  repite el sustantivo o se dice «then the second, and then the third».
+- *Verbo con sujeto impropio*: «cada sumando multiplica» no es «each term multiplies» (un sumando no multiplica): «each
+  term is the product of».
+- *Negación y «solo»*: «no solo sirve para» no es «does not work only for» (se oye «no funciona»): «is not just for».
+- *Elipsis al final*: «aunque el número lo sea» no es «even when the number is.»; al final de frase se dice la palabra
+  entera («is negative»). Lo mismo con «lo es», «lo hace».
+- *Preposiciones*: operación «entre» vectores es «on» (tabla: «operations on vectors»); «del mismo tipo» es «of the
+  same type».
+- *Verbos*: uno solo por acción en todo el vídeo («calculate», no «work out» aquí y «compute» allí) y sin verbos con
+  partícula si hay uno llano («calculate», «reserve», «remove»); «reservar un nombre» es «reserve», no «keep».
+- *«el último ejemplo»* es «the previous example» («last» es también el último de todos).
+- *Dos conclusiones seguidas* («Así que», «Así pues») no se traducen las dos por «So»: alternar con «Therefore».
+- *Sencillez para quien no es angloparlante*: frases de menos de 25 palabras, verbo pronto, palabras de nivel B1-B2;
+  ante dos palabras correctas, la más corriente («also» antes que «moreover», salvo donde el registro matemático la pida).
+
 * Forma del informe
 
 Fichero =tmp/auditoria_<vídeo>_<n>.md=, y en pantalla solo el resumen.
