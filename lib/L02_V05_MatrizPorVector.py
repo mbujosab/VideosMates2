@@ -138,6 +138,8 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         VGroup(*P).move_to([-0.95, -1.75, 0])
         llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
         rot_cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
+        # nombre del resultado, como en V03 (auditoría 4, H4); separado para que el vector crecido al final no lo toque
+        rot_ing = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(P[9], UP, buff=0.35)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                                     """In this video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
@@ -165,7 +167,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
                                     """To make two servings of tortilla and three of salad <bookmark mark='c'/> they need the first recipe twice and the second one three times. <bookmark mark='l'/> It is a linear combination of the two recipes, <bookmark mark='k'/> and the two and the three are its coefficients.""")) as tracker:
             self.wait_until_bookmark("c")
             self.play(FadeIn(P[3]), TransformFromCopy(t, P[4]), FadeIn(P[5]), FadeIn(P[6]),
-                      TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), run_time=1.0)
+                      TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), FadeIn(rot_ing), run_time=1.0)
             self.wait_until_bookmark("l")
             self.play(GrowFromCenter(llave), FadeIn(rot_cl), run_time=0.6)
             self.wait_until_bookmark("k")
@@ -192,7 +194,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
             suelta(self, rv_, a1)
             cl_ = [VGroup(*P[3:8])]
             self.play(FadeIn(P[2]), run_time=0.5)   # la combinación ya está escrita: solo falta el igual
-            a2 = senala(self, cl_, factor=1.1)
+            a2 = senala(self, cl_, factor=1.0)   # solo color: crecida, el «2» tocaba el igual (auditoría 4, H6)
         self.wait(0.8)
         suelta(self, cl_, a2)
         
@@ -206,11 +208,11 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
             # la columna y su componente, enmarcadas; su sumando, con la indicación habitual (Marcos, 2026-12-03)
             cajas = [marco(x) for x in parejas[0][:2]]
             self.play(*[Create(c_) for c_ in cajas], run_time=0.4)
-            a1 = senala(self, [sumandos[0]], factor=1.15)
+            a1 = senala(self, [sumandos[0]], factor=1.08)   # 1.15 rozaba los signos (auditoría 4, H6)
             self.wait_until_bookmark("p")
             nuevas = [marco(x) for x in parejas[1][:2]]
             self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.4)
-            suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.15)
+            suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.08)
             cajas = nuevas
             self.wait_until_bookmark("s")
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
@@ -241,6 +243,9 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
             ALT[k].set_color(COLOR_ESCALAR)
         # la definición baja un poco: la escena acaba en la igualdad de los dos lados (la condición está en la escena siguiente)
         VGroup(DEF).shift(0.3*DOWN); VGroup(ALT).shift(0.3*DOWN)
+        # recuerdo de la regla del escalar a la derecha (L01-V15), bajo la línea de la forma habitual (auditoría 4, H3)
+        REC = MathTex(r"\Vect{b}", r"\lambda", "=", r"\lambda", r"\Vect{b}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
+        REC[1].set_color(COLOR_ESCALAR); REC[3].set_color(COLOR_ESCALAR)
         
         with self.voiceover(text=tr("""Tomemos una matriz <bookmark mark='b'/> y un vector.""",
                                     """Take a matrix <bookmark mark='b'/> and a vector.""")) as tracker:
@@ -277,20 +282,28 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         
         # la razón y la forma habitual, en dos locuciones (propuesta que pasó Marcos el 2026-12-03); la forma de la izquierda
         # nace en «a la izquierda»
-        with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
-                                    """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. This way of writing will be convenient in some proofs.""")) as tracker:
-            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = senala(self, k_, factor=1.3)
+        with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. <bookmark mark='w'/> Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
+                                    """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. <bookmark mark='w'/> This way of writing will be convenient in some proofs.""")) as tracker:
+            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = senala(self, k_, factor=1.15)
             self.wait_until_bookmark("c")
-            c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.15)
+            c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.08)   # factores menores: no se pisan (auditoría 4, H6)
             self.wait_until_bookmark("o")
             suelta(self, k_ + c_, a1 + a2)
             ab_ = [DEF[0]]; a3 = senala(self, ab_, factor=1.25)
+            # «Esta escritura» es el lado derecho de la definición (auditoría 4, H3); Ab, solo en «en el producto»
+            self.wait_until_bookmark("w")
+            suelta(self, ab_, a3)
+            der_ = [VGroup(*DEF[2:])]; a4 = [der_[0].copy()]
+            # crece desde su borde izquierdo: crecido desde el centro tocaba el igual
+            self.play(der_[0].animate.set_color(COLOR_ESCALAR).scale(1.08, about_edge=LEFT), run_time=0.25)
         self.wait(0.6)
-        suelta(self, ab_, a3)
+        suelta(self, der_, a4)
         self.wait(0.4)
         
-        with self.voiceover(text=tr("""Pero como el escalar puede escribirse a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
-                                    """But since the scalar may be written on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+        with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
+                                    """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+            self.wait_until_bookmark("a")
+            self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
             self.wait_until_bookmark("l")
             # las columnas y los signos bajan; los coeficientes pasan a la izquierda por arriba de su columna
             self.play(FadeIn(ALT[0]), *[TransformFromCopy(DEF[o], ALT[d]) for o, d in ((2, 2), (5, 5), (10, 10), (4, 3), (7, 6), (8, 7), (9, 8))],
@@ -349,20 +362,30 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
             sobra_ = [cv.get_entries()[2]]; a2 = senala(self, sobra_, factor=1.4)   # el tercer coeficiente, sin columna
             self.wait_until_bookmark("x")
             suelta(self, sobra_, a2)
-            self.play(Create(Cross(CX, stroke_color=RED, stroke_width=6)), FadeIn(no_def), run_time=0.6)
+            aspa = Cross(CX, stroke_color=RED, stroke_width=6)
+            self.play(Create(aspa), FadeIn(no_def), run_time=0.6)
         self.wait(1.5)
         self.wait(0.5)   # el contraejemplo, justo tras la condición (auditoría 3, H2)
         
-        with self.voiceover(text=tr("""El resultado es un vector con tantas componentes como filas tiene la matriz.""",
-                                    """The result is a vector with as many components as the matrix has rows.""")) as tracker:
+        # el contraejemplo se suelta antes de hablar del resultado: si no, «el resultado» tiene dos candidatos (auditoría 4, H2)
+        self.play(*[x.animate.set_opacity(0.3) for x in (CM, cv, aspa, no_def)], run_time=0.4)
+        
+        # las filas, una tras otra con su componente del resultado, enmarcadas como las parejas columna-coeficiente (auditoría 4, H2;
+        # marcas n y f injertadas en la toma que había)
+        with self.voiceover(text=tr("""El resultado es un vector <bookmark mark='n'/> con tantas componentes <bookmark mark='f'/> como filas tiene la matriz.""",
+                                    """The result is a vector <bookmark mark='n'/> with as many components <bookmark mark='f'/> as the matrix has rows.""")) as tracker:
             r_ = [res]; a1 = senala(self, r_, factor=1.15)
-            self.wait(0.6)
-            fl_ = list(R.get_rows()); a2 = senala(self, fl_, factor=1.15)
-            self.play(FadeIn(ORD[2]), run_time=0.4)
+            self.wait_until_bookmark("f")
+            suelta(self, r_, a1)
+            cajas = []
+            for i in range(3):
+                nuevas = [marco(R.get_rows()[i]), marco(res.get_entries()[i])]
+                self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.3)
+                cajas = nuevas
+                self.wait(0.25)
+            self.play(*[FadeOut(c_) for c_ in cajas], FadeIn(ORD[2]), run_time=0.4)
             resalta(self, [ORD[0][0][3], ORD[2][0][4]], factor=1.4)
-        self.wait(0.8)
-        suelta(self, r_ + fl_, a1 + a2)
-        self.wait(0.5)
+        self.wait(1.0)
         
         self.pausa_media()
 
@@ -427,11 +450,13 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         L1 = [I3, v, tx("="), e_[0], kv[0], tx("+"), e_[1], kv[1], tx("+"), e_[2], kv[2]]
         fila(L1, pegados=(0, 3, 6, 9)).move_to([0, 1.45, 0])
         pv = [vector_col([x*kk for x in col]) for col, kk in zip(IDENT, V_ID)]
-        rv = vector_col(V_ID)
+        rv = vector_col(V_ID, COLOR_ESCALAR)   # el mismo vector que v, del mismo color (auditoría 4, H6)
         L2 = [tx("="), pv[0], tx("+"), pv[1], tx("+"), pv[2], tx("="), rv]
         fila(L2); bajo(L2, L1[2], -0.5)
         VGroup(*L1, *L2).set_x(0)   # el caso entero centrado (auditoría H2)
-        G1 = tx(r"\MV{I}{a}=\Vect{a}", font_size=56).move_to([0, -2.45, 0])
+        G1 = tx(r"\MV{I}{a}=\Vect{a}", font_size=56).move_to([0, -2.0, 0])   # más arriba: la condición cabe debajo (auditoría 4, H1)
+        cond1 = Tex(tr(r"$\Mat{I}$ de orden $n$, \quad $\Vect{a}\in\R[n]$", r"$\Mat{I}$ of order $n$, \quad $\Vect{a}\in\R[n]$"),
+                    tex_template=myTemplate, font_size=40).move_to([0, -2.9, 0])
         
         # transición a los dos casos (Marcos, 2026-12-03)
         with self.voiceover(text=tr("""Veamos ahora dos casos sencillos: <bookmark mark='i'/> la matriz identidad por un vector, y una matriz por una columna de la identidad.<bookmark mark='v2'/>""",
@@ -477,10 +502,12 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         suelta(self, vv_, a3)
         
-        # reducida a la conclusión (Marcos, 2026-12-03): un trozo de la toma anterior
-        with self.voiceover(text=tr("""La matriz identidad por un vector da ese mismo vector.""",
-                                    """The identity matrix times a vector gives that same vector.""")) as tracker:
-            self.play(FadeIn(G1), run_time=0.8)
+        # «En general» marca el paso del ejemplo a la regla, como en el segundo caso; la condición, solo en pantalla (auditoría 4,
+        # H1; tirada 1 de tres, en tmp/escucha_L02V05/auditoria4/, con la marca g injertada)
+        with self.voiceover(text=tr("""En general, <bookmark mark='g'/> la matriz identidad por un vector da ese mismo vector.""",
+                                    """In general, <bookmark mark='g'/> the identity matrix times a vector gives that same vector.""")) as tracker:
+            self.wait_until_bookmark("g")
+            self.play(FadeIn(G1), FadeIn(cond1), run_time=0.8)
         self.wait(1.0)
         
         # fuera «Dicho de otro modo, todo vector...» (auditoría 3, H4)
@@ -637,6 +664,8 @@ class L02_V05_E01_Cena(MiEscenaConVoz):
         VGroup(*P).move_to([-0.95, -1.75, 0])
         llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
         rot_cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
+        # nombre del resultado, como en V03 (auditoría 4, H4); separado para que el vector crecido al final no lo toque
+        rot_ing = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(P[9], UP, buff=0.35)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                                     """In this video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
@@ -664,7 +693,7 @@ class L02_V05_E01_Cena(MiEscenaConVoz):
                                     """To make two servings of tortilla and three of salad <bookmark mark='c'/> they need the first recipe twice and the second one three times. <bookmark mark='l'/> It is a linear combination of the two recipes, <bookmark mark='k'/> and the two and the three are its coefficients.""")) as tracker:
             self.wait_until_bookmark("c")
             self.play(FadeIn(P[3]), TransformFromCopy(t, P[4]), FadeIn(P[5]), FadeIn(P[6]),
-                      TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), run_time=1.0)
+                      TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), FadeIn(rot_ing), run_time=1.0)
             self.wait_until_bookmark("l")
             self.play(GrowFromCenter(llave), FadeIn(rot_cl), run_time=0.6)
             self.wait_until_bookmark("k")
@@ -691,7 +720,7 @@ class L02_V05_E01_Cena(MiEscenaConVoz):
             suelta(self, rv_, a1)
             cl_ = [VGroup(*P[3:8])]
             self.play(FadeIn(P[2]), run_time=0.5)   # la combinación ya está escrita: solo falta el igual
-            a2 = senala(self, cl_, factor=1.1)
+            a2 = senala(self, cl_, factor=1.0)   # solo color: crecida, el «2» tocaba el igual (auditoría 4, H6)
         self.wait(0.8)
         suelta(self, cl_, a2)
         
@@ -705,11 +734,11 @@ class L02_V05_E01_Cena(MiEscenaConVoz):
             # la columna y su componente, enmarcadas; su sumando, con la indicación habitual (Marcos, 2026-12-03)
             cajas = [marco(x) for x in parejas[0][:2]]
             self.play(*[Create(c_) for c_ in cajas], run_time=0.4)
-            a1 = senala(self, [sumandos[0]], factor=1.15)
+            a1 = senala(self, [sumandos[0]], factor=1.08)   # 1.15 rozaba los signos (auditoría 4, H6)
             self.wait_until_bookmark("p")
             nuevas = [marco(x) for x in parejas[1][:2]]
             self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.4)
-            suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.15)
+            suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.08)
             cajas = nuevas
             self.wait_until_bookmark("s")
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
@@ -740,6 +769,9 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
             ALT[k].set_color(COLOR_ESCALAR)
         # la definición baja un poco: la escena acaba en la igualdad de los dos lados (la condición está en la escena siguiente)
         VGroup(DEF).shift(0.3*DOWN); VGroup(ALT).shift(0.3*DOWN)
+        # recuerdo de la regla del escalar a la derecha (L01-V15), bajo la línea de la forma habitual (auditoría 4, H3)
+        REC = MathTex(r"\Vect{b}", r"\lambda", "=", r"\lambda", r"\Vect{b}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
+        REC[1].set_color(COLOR_ESCALAR); REC[3].set_color(COLOR_ESCALAR)
         
         with self.voiceover(text=tr("""Tomemos una matriz <bookmark mark='b'/> y un vector.""",
                                     """Take a matrix <bookmark mark='b'/> and a vector.""")) as tracker:
@@ -776,20 +808,28 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         
         # la razón y la forma habitual, en dos locuciones (propuesta que pasó Marcos el 2026-12-03); la forma de la izquierda
         # nace en «a la izquierda»
-        with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
-                                    """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. This way of writing will be convenient in some proofs.""")) as tracker:
-            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = senala(self, k_, factor=1.3)
+        with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. <bookmark mark='w'/> Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
+                                    """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. <bookmark mark='w'/> This way of writing will be convenient in some proofs.""")) as tracker:
+            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = senala(self, k_, factor=1.15)
             self.wait_until_bookmark("c")
-            c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.15)
+            c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.08)   # factores menores: no se pisan (auditoría 4, H6)
             self.wait_until_bookmark("o")
             suelta(self, k_ + c_, a1 + a2)
             ab_ = [DEF[0]]; a3 = senala(self, ab_, factor=1.25)
+            # «Esta escritura» es el lado derecho de la definición (auditoría 4, H3); Ab, solo en «en el producto»
+            self.wait_until_bookmark("w")
+            suelta(self, ab_, a3)
+            der_ = [VGroup(*DEF[2:])]; a4 = [der_[0].copy()]
+            # crece desde su borde izquierdo: crecido desde el centro tocaba el igual
+            self.play(der_[0].animate.set_color(COLOR_ESCALAR).scale(1.08, about_edge=LEFT), run_time=0.25)
         self.wait(0.6)
-        suelta(self, ab_, a3)
+        suelta(self, der_, a4)
         self.wait(0.4)
         
-        with self.voiceover(text=tr("""Pero como el escalar puede escribirse a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
-                                    """But since the scalar may be written on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+        with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
+                                    """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+            self.wait_until_bookmark("a")
+            self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
             self.wait_until_bookmark("l")
             # las columnas y los signos bajan; los coeficientes pasan a la izquierda por arriba de su columna
             self.play(FadeIn(ALT[0]), *[TransformFromCopy(DEF[o], ALT[d]) for o, d in ((2, 2), (5, 5), (10, 10), (4, 3), (7, 6), (8, 7), (9, 8))],
@@ -848,20 +888,30 @@ class L02_V05_E03_Condicion(MiEscenaConVoz):
             sobra_ = [cv.get_entries()[2]]; a2 = senala(self, sobra_, factor=1.4)   # el tercer coeficiente, sin columna
             self.wait_until_bookmark("x")
             suelta(self, sobra_, a2)
-            self.play(Create(Cross(CX, stroke_color=RED, stroke_width=6)), FadeIn(no_def), run_time=0.6)
+            aspa = Cross(CX, stroke_color=RED, stroke_width=6)
+            self.play(Create(aspa), FadeIn(no_def), run_time=0.6)
         self.wait(1.5)
         self.wait(0.5)   # el contraejemplo, justo tras la condición (auditoría 3, H2)
         
-        with self.voiceover(text=tr("""El resultado es un vector con tantas componentes como filas tiene la matriz.""",
-                                    """The result is a vector with as many components as the matrix has rows.""")) as tracker:
+        # el contraejemplo se suelta antes de hablar del resultado: si no, «el resultado» tiene dos candidatos (auditoría 4, H2)
+        self.play(*[x.animate.set_opacity(0.3) for x in (CM, cv, aspa, no_def)], run_time=0.4)
+        
+        # las filas, una tras otra con su componente del resultado, enmarcadas como las parejas columna-coeficiente (auditoría 4, H2;
+        # marcas n y f injertadas en la toma que había)
+        with self.voiceover(text=tr("""El resultado es un vector <bookmark mark='n'/> con tantas componentes <bookmark mark='f'/> como filas tiene la matriz.""",
+                                    """The result is a vector <bookmark mark='n'/> with as many components <bookmark mark='f'/> as the matrix has rows.""")) as tracker:
             r_ = [res]; a1 = senala(self, r_, factor=1.15)
-            self.wait(0.6)
-            fl_ = list(R.get_rows()); a2 = senala(self, fl_, factor=1.15)
-            self.play(FadeIn(ORD[2]), run_time=0.4)
+            self.wait_until_bookmark("f")
+            suelta(self, r_, a1)
+            cajas = []
+            for i in range(3):
+                nuevas = [marco(R.get_rows()[i]), marco(res.get_entries()[i])]
+                self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.3)
+                cajas = nuevas
+                self.wait(0.25)
+            self.play(*[FadeOut(c_) for c_ in cajas], FadeIn(ORD[2]), run_time=0.4)
             resalta(self, [ORD[0][0][3], ORD[2][0][4]], factor=1.4)
-        self.wait(0.8)
-        suelta(self, r_ + fl_, a1 + a2)
-        self.wait(0.5)
+        self.wait(1.0)
         
         self.pausa_media()
 
@@ -926,11 +976,13 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         L1 = [I3, v, tx("="), e_[0], kv[0], tx("+"), e_[1], kv[1], tx("+"), e_[2], kv[2]]
         fila(L1, pegados=(0, 3, 6, 9)).move_to([0, 1.45, 0])
         pv = [vector_col([x*kk for x in col]) for col, kk in zip(IDENT, V_ID)]
-        rv = vector_col(V_ID)
+        rv = vector_col(V_ID, COLOR_ESCALAR)   # el mismo vector que v, del mismo color (auditoría 4, H6)
         L2 = [tx("="), pv[0], tx("+"), pv[1], tx("+"), pv[2], tx("="), rv]
         fila(L2); bajo(L2, L1[2], -0.5)
         VGroup(*L1, *L2).set_x(0)   # el caso entero centrado (auditoría H2)
-        G1 = tx(r"\MV{I}{a}=\Vect{a}", font_size=56).move_to([0, -2.45, 0])
+        G1 = tx(r"\MV{I}{a}=\Vect{a}", font_size=56).move_to([0, -2.0, 0])   # más arriba: la condición cabe debajo (auditoría 4, H1)
+        cond1 = Tex(tr(r"$\Mat{I}$ de orden $n$, \quad $\Vect{a}\in\R[n]$", r"$\Mat{I}$ of order $n$, \quad $\Vect{a}\in\R[n]$"),
+                    tex_template=myTemplate, font_size=40).move_to([0, -2.9, 0])
         
         # transición a los dos casos (Marcos, 2026-12-03)
         with self.voiceover(text=tr("""Veamos ahora dos casos sencillos: <bookmark mark='i'/> la matriz identidad por un vector, y una matriz por una columna de la identidad.<bookmark mark='v2'/>""",
@@ -976,10 +1028,12 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         self.wait(0.8)
         suelta(self, vv_, a3)
         
-        # reducida a la conclusión (Marcos, 2026-12-03): un trozo de la toma anterior
-        with self.voiceover(text=tr("""La matriz identidad por un vector da ese mismo vector.""",
-                                    """The identity matrix times a vector gives that same vector.""")) as tracker:
-            self.play(FadeIn(G1), run_time=0.8)
+        # «En general» marca el paso del ejemplo a la regla, como en el segundo caso; la condición, solo en pantalla (auditoría 4,
+        # H1; tirada 1 de tres, en tmp/escucha_L02V05/auditoria4/, con la marca g injertada)
+        with self.voiceover(text=tr("""En general, <bookmark mark='g'/> la matriz identidad por un vector da ese mismo vector.""",
+                                    """In general, <bookmark mark='g'/> the identity matrix times a vector gives that same vector.""")) as tracker:
+            self.wait_until_bookmark("g")
+            self.play(FadeIn(G1), FadeIn(cond1), run_time=0.8)
         self.wait(1.0)
         
         # fuera «Dicho de otro modo, todo vector...» (auditoría 3, H4)

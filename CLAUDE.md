@@ -1036,7 +1036,7 @@ Se van poniendo en orden desde V02 (V02-V13 es/en hechas el 2026-11-24; V13 espe
   coeficiente va también...»; fuera «Dicho de otro modo»; «el número de raciones de cada plato»; línea de la cena sin «= 2t + 3e»;
   resumen mayor. Cinco tomas nuevas elegidas por medida entre tres tiradas (`tmp/tiradas_reales.py` las sintetiza directamente en
   la caché real: la elegida se usa poniendo su marca en el org), en `tmp/escucha_L02V05/auditoria3/`; copia de la caché en
-  `cache.json.antes_v04_auditoria3_20261203`. Azure 480p 4:37.
+  `cache.json.antes_v04_auditoria3_20261203`. Azure 480p 4:37. **Auditoría 4 (`tmp/auditoria_L02V05_matriz_por_vector_4.md`), H1-H4 y H6 aplicados el 2026-12-04** (encargo `tmp/HANDOFF_L02V05_auditoria4_opus.md`, «Hecho»): «En general, la matriz identidad por un vector...» (t1 de tres, en `tmp/escucha_L02V05/auditoria4/`) con «I de orden n, a ∈ ℝⁿ» bajo Ia = a; contraejemplo al 30 % antes de «El resultado...» y las filas recorridas con su componente; «Esta escritura» señala el lado derecho de la definición y bλ = λb aparece en «a cualquier lado»; rótulo «ingredientes»; resaltados sin roces; marcas injertadas sin sintetizar; H5 para el oído de Marcos. Azure 480p 4:38.
 - L02-V06 (renumerado el 2026-12-03, era L02-V05; `L02-V06-ComponentesDeAb.org`, final de la Sección 2.2.2; inglés `L02_V06_ComponentsOfAb`): «Matriz por vector, fila a
   fila» (título propuesto). Guion de Fable (`tmp/HANDOFF_L02V05_opus.md`), **sin aprobar**; código y Azure el 2026-12-02:
   `L02_V06_ComponentesDeAb_azure480p.mp4` (3:44); 26 tomas nuevas, ninguna cortada («...seleccionamos primero la fila» elegida
