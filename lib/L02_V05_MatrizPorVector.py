@@ -26,7 +26,7 @@ def matriz(columnas, colores=None, escala=0.8, h_buff=0.95):
 
 
 def vector_sim(textos, color=WHITE, escala=0.8):
-    """Un vector de componentes simbólicas (b_1, ..., b_n) en vertical, entre paréntesis."""
+    """Un vector de componentes simbólicas (b|1, ..., b|n, con el selector) en vertical, entre paréntesis."""
     v = Matrix([[t] for t in textos], v_buff=0.62, left_bracket="(", right_bracket=")",
                element_to_mobject=lambda t: MathTex(t, tex_template=myTemplate))
     v.get_entries().set_color(color)
@@ -229,12 +229,12 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
                      tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
+        vb = vector_sim([r"\eleVR{b}{1}", r"\eleVR{b}{2}", r"\vdots", r"\eleVR{b}{n}"], COLOR_ESCALAR, escala=0.85)
         TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
         VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", "b_1", "+", r"\VectCpE{A}{2}", "b_2", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
-        ALT = MathTex("=", "b_1", r"\VectCpE{A}{1}", "+", "b_2", r"\VectCpE{A}{2}", "+", r"\cdots", "+", "b_n",
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
+                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
+        ALT = MathTex("=", r"\eleVRpE{b}{1}", r"\VectCpE{A}{1}", "+", r"\eleVRpE{b}{2}", r"\VectCpE{A}{2}", "+", r"\cdots", "+", r"\eleVRpE{b}{n}",
                       r"\VectCpE{A}{n}", tex_template=myTemplate, font_size=50)
         bajo(list(ALT), DEF[1], -1.0)
         for k in (3, 6, 11):
@@ -585,8 +585,8 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
 
         self.creditos()
         cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", "b_1", "+", r"\VectCpE{A}{2}", "b_2", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
+                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=56).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6); 56 con el selector (60 tocaba los bordes)
         for k in (3, 6, 11):
             DEF[k].set_color(COLOR_ESCALAR)
         rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
@@ -755,12 +755,12 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
                      tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
+        vb = vector_sim([r"\eleVR{b}{1}", r"\eleVR{b}{2}", r"\vdots", r"\eleVR{b}{n}"], COLOR_ESCALAR, escala=0.85)
         TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
         VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", "b_1", "+", r"\VectCpE{A}{2}", "b_2", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
-        ALT = MathTex("=", "b_1", r"\VectCpE{A}{1}", "+", "b_2", r"\VectCpE{A}{2}", "+", r"\cdots", "+", "b_n",
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
+                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
+        ALT = MathTex("=", r"\eleVRpE{b}{1}", r"\VectCpE{A}{1}", "+", r"\eleVRpE{b}{2}", r"\VectCpE{A}{2}", "+", r"\cdots", "+", r"\eleVRpE{b}{n}",
                       r"\VectCpE{A}{n}", tex_template=myTemplate, font_size=50)
         bajo(list(ALT), DEF[1], -1.0)
         for k in (3, 6, 11):
@@ -1111,8 +1111,8 @@ class L02_V05_E06_Resumen(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", "b_1", "+", r"\VectCpE{A}{2}", "b_2", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
+                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=56).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6); 56 con el selector (60 tocaba los bordes)
         for k in (3, 6, 11):
             DEF[k].set_color(COLOR_ESCALAR)
         rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
