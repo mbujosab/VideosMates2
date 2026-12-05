@@ -947,8 +947,8 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
         apaga(self, [uno[1], dos[1]], factor=1.2)
         
         # H6 (auditoría del 2026-12-02): la causa entera, sin «por eso»: el número multiplica después al vector que queda
-        with self.voiceover(text=tr("""El producto punto toma dos vectores <bookmark mark='u'/> y devuelve un número, <bookmark mark='m'/> que después multiplica al vector que queda. <bookmark mark='p'/> Así pues, con tres vectores, los paréntesis no se pueden quitar: indican el producto punto que se calcula primero.<bookmark mark='v3'/>""",
-                                    """The dot product takes two vectors <bookmark mark='u'/> and returns a number, <bookmark mark='m'/> which then multiplies the remaining vector. <bookmark mark='p'/> So, with three vectors, the parentheses cannot be removed: they show which dot product is computed first.""")) as tracker:
+        with self.voiceover(text=tr("""El producto punto toma dos vectores <bookmark mark='u'/> y devuelve un número, <bookmark mark='m'/> que después multiplica al vector que queda. <bookmark mark='p'/> Así pues, con tres vectores, <bookmark mark='q'/> los paréntesis no se pueden quitar: indican <bookmark mark='d'/> los dos vectores del producto punto.""",
+                                    """The dot product takes two vectors <bookmark mark='u'/> and returns a number, <bookmark mark='m'/> which then multiplies the remaining vector. <bookmark mark='p'/> So, with three vectors, <bookmark mark='q'/> the parentheses cannot be removed: they show <bookmark mark='d'/> which two vectors the dot product takes.""")) as tracker:
             self.wait_until_bookmark("u")
             resalta(self, [u[7], d_[8]], factor=1.4)
             self.wait_until_bookmark("m")
@@ -958,8 +958,13 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
             apaga(self, [VGroup(u[7], u[8]), VGroup(d_[7], d_[8])], factor=1.15)
             for m_, col in ((u[8], COLOR_C), (d_[7], COLOR_A)):   # los vectores recuperan su color
                 m_.set_color(col)
+            # 2026-12-05: cada cosa en su palabra (marcas q, d injertadas): los paréntesis y, después, los dos vectores de dentro
             parentesis = [QA[0][0], QA[0][4], QB[0][1], QB[0][5]]
+            self.wait_until_bookmark("q")
             self.play(*[Indicate(x, color=COLOR_ESCALAR, scale_factor=1.6) for x in parentesis], run_time=1.2)
+            self.wait_until_bookmark("d")
+            self.play(*[x.animate.scale(1.3) for x in (QA[0][1], QA[0][3], QB[0][2], QB[0][4])],
+                      rate_func=there_and_back_with_pause, run_time=1.6)
         self.wait(1.2)
         
         self.pausa_media()
@@ -993,8 +998,8 @@ class L02_V02_LinealidadProductoPunto(MiEscenaConVoz):
             self.play(GrowFromCenter(llave), run_time=0.5)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Con tres vectores, en cambio, los paréntesis no se pueden quitar.""",
-                                    """With three vectors, on the other hand, the parentheses cannot be removed.""")) as tracker:
+        with self.voiceover(text=tr("""Con tres vectores, los paréntesis no se pueden quitar.""",
+                                    """With three vectors, the parentheses cannot be removed.""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.8)
         self.wait(1.0)
         
@@ -1675,8 +1680,8 @@ class L02_V02_E06_TresVectores(MiEscenaConVoz):
         apaga(self, [uno[1], dos[1]], factor=1.2)
         
         # H6 (auditoría del 2026-12-02): la causa entera, sin «por eso»: el número multiplica después al vector que queda
-        with self.voiceover(text=tr("""El producto punto toma dos vectores <bookmark mark='u'/> y devuelve un número, <bookmark mark='m'/> que después multiplica al vector que queda. <bookmark mark='p'/> Así pues, con tres vectores, los paréntesis no se pueden quitar: indican el producto punto que se calcula primero.<bookmark mark='v3'/>""",
-                                    """The dot product takes two vectors <bookmark mark='u'/> and returns a number, <bookmark mark='m'/> which then multiplies the remaining vector. <bookmark mark='p'/> So, with three vectors, the parentheses cannot be removed: they show which dot product is computed first.""")) as tracker:
+        with self.voiceover(text=tr("""El producto punto toma dos vectores <bookmark mark='u'/> y devuelve un número, <bookmark mark='m'/> que después multiplica al vector que queda. <bookmark mark='p'/> Así pues, con tres vectores, <bookmark mark='q'/> los paréntesis no se pueden quitar: indican <bookmark mark='d'/> los dos vectores del producto punto.""",
+                                    """The dot product takes two vectors <bookmark mark='u'/> and returns a number, <bookmark mark='m'/> which then multiplies the remaining vector. <bookmark mark='p'/> So, with three vectors, <bookmark mark='q'/> the parentheses cannot be removed: they show <bookmark mark='d'/> which two vectors the dot product takes.""")) as tracker:
             self.wait_until_bookmark("u")
             resalta(self, [u[7], d_[8]], factor=1.4)
             self.wait_until_bookmark("m")
@@ -1686,8 +1691,13 @@ class L02_V02_E06_TresVectores(MiEscenaConVoz):
             apaga(self, [VGroup(u[7], u[8]), VGroup(d_[7], d_[8])], factor=1.15)
             for m_, col in ((u[8], COLOR_C), (d_[7], COLOR_A)):   # los vectores recuperan su color
                 m_.set_color(col)
+            # 2026-12-05: cada cosa en su palabra (marcas q, d injertadas): los paréntesis y, después, los dos vectores de dentro
             parentesis = [QA[0][0], QA[0][4], QB[0][1], QB[0][5]]
+            self.wait_until_bookmark("q")
             self.play(*[Indicate(x, color=COLOR_ESCALAR, scale_factor=1.6) for x in parentesis], run_time=1.2)
+            self.wait_until_bookmark("d")
+            self.play(*[x.animate.scale(1.3) for x in (QA[0][1], QA[0][3], QB[0][2], QB[0][4])],
+                      rate_func=there_and_back_with_pause, run_time=1.6)
         self.wait(1.2)
         
         self.pausa_media()
@@ -1721,8 +1731,8 @@ class L02_V02_E07_Resumen(MiEscenaConVoz):
             self.play(GrowFromCenter(llave), run_time=0.5)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Con tres vectores, en cambio, los paréntesis no se pueden quitar.""",
-                                    """With three vectors, on the other hand, the parentheses cannot be removed.""")) as tracker:
+        with self.voiceover(text=tr("""Con tres vectores, los paréntesis no se pueden quitar.""",
+                                    """With three vectors, the parentheses cannot be removed.""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.8)
         self.wait(1.0)
         
