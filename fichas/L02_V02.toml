@@ -1,0 +1,50 @@
+# Ficha de YouTube del vídeo L02 V02 (una sección por idioma).
+# Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
+#   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V02.toml es
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es, 2026-12-06).
+
+[comun]
+erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+categoria = "27"        # Educación
+privacidad = "public"   # public | unlisted | private
+
+[es]
+video = "L02_V02_LinealidadProductoPunto.mp4"
+subtitulos = "L02_V02_LinealidadProductoPunto.srt"
+idioma = "es"
+titulo = "Linealidad del producto punto | Álgebra lineal 2.2"
+titulo_miniatura = "Linealidad del\nproducto punto"
+miniatura = "miniaturas/L02_V02_es.png"
+lista = "Curso de Álgebra Lineal"
+etiquetas = ["álgebra lineal", "vectores", "producto punto", "producto escalar", "linealidad", "operador lineal", "simetría",
+             "operador selector", "notación", "matemáticas", "GECO", "UCM"]
+descripcion = """
+El producto punto es lineal en cada argumento: es asociativo respecto al producto por un escalar y se distribuye en las sumas. Con tres vectores, los paréntesis no se pueden quitar.
+
+Segundo vídeo de la lección segunda del curso de álgebra lineal.
+
+00:00 Título
+00:06 La compra de dos días
+01:26 Dos reglas
+01:56 Asociativo respecto al producto por un escalar
+03:09 Se distribuye en las sumas
+04:30 Lineal en el segundo argumento
+05:25 Tres vectores
+06:09 Resumen
+06:32 Créditos finales
+
+Empezamos con la compra de dos días: el coste de las dos cestas juntas es la suma de los costes, y el de comprar el doble es el doble. Demostramos las dos reglas en el primer vector con las definiciones de las operaciones con vectores y la propiedad distributiva de los números reales; el segundo argumento sale de la simetría del producto punto. Al final vemos que (a·b)c y a(b·c) son vectores distintos: con tres vectores hay que saber qué vectores se multiplican entre sí.
+
+Sección correspondiente del libro (Sección 2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1
+
+Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc02-Secc2.1.ipynb
+Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Vídeo anterior: https://youtu.be/PQo3GPQ1TPc
+Siguiente vídeo: (se añade al publicarlo)
+Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
+
+Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
+Música: Zeta, de Vincent Rubinetti.
+Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+"""

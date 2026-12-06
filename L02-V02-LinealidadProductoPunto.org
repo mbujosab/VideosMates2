@@ -608,7 +608,7 @@ self.wait(0.8)   # respiro tras el arranque
 
 # (la primera locución es un trozo de la toma anterior, que acababa en «Los precios no cambian.»; 2026-12-02)
 with self.voiceover(text=tr("""Omega y sus amigos hacen la compra dos días seguidos. <bookmark mark='q'/> El sábado compran esta cesta, <bookmark mark='r'/> y el domingo, esta otra.""",
-                            """Omega and friends do the shopping on two days in a row. <bookmark mark='q'/> On Saturday they buy this basket, <bookmark mark='r'/> and on Sunday, this other one.""")) as tracker:
+                            """Omega and friends go shopping two days in a row. <bookmark mark='q'/> On Saturday they buy this basket, <bookmark mark='r'/> and on Sunday, this second basket.""")) as tracker:
     entra(self, om)
     self.wait_until_bookmark("q")
     self.play(FadeIn(ley), FadeIn(nq), FadeIn(rot[0]), run_time=0.8)
@@ -634,7 +634,7 @@ self.wait(1.0)
 
 # la cesta total nace de las dos (cada componente, de las dos de su fila); su coste, de la suma y los precios
 with self.voiceover(text=tr("""Si hubieran comprado todo de una vez, <bookmark mark='s'/> la cesta sería la suma de las dos. <bookmark mark='t'/> Su coste sería veintitrés euros: <bookmark mark='u'/> lo mismo que la suma de los costes de las dos cestas.""",
-                            """Had they bought everything at once, <bookmark mark='s'/> the basket would be the sum of the two. <bookmark mark='t'/> Its cost would be twenty-three euros: <bookmark mark='u'/> the same as the sum of the costs of the two baskets.""")) as tracker:
+                            """If they had bought everything at once, <bookmark mark='s'/> the basket would be the sum of the two baskets. <bookmark mark='t'/> Its cost would be twenty-three euros: <bookmark mark='u'/> the same as the sum of the two costs.""")) as tracker:
     self.wait_until_bookmark("s")
     eq_, er_, eqr = q.get_entries(), r.get_entries(), qr.get_entries()
     self.play(FadeIn(nqr[0]), FadeIn(qr.get_brackets()),
@@ -651,13 +651,13 @@ self.wait(1.0)
 # la cantinela de V14: en cada verbo, la operación que nombra. La voz dice de vez en cuando de qué cesta es el coste, no
 # «el coste» a secas (Marcos, 2026-12-01)
 with self.voiceover(text=tr("""Da igual <bookmark mark='a1'/> sumar primero las cestas y <bookmark mark='a2'/> calcular después el coste de la cesta total, que <bookmark mark='a3'/> calcular primero el coste de cada cesta y <bookmark mark='a4'/> sumar después los dos costes.""",
-                            """It makes no difference whether we <bookmark mark='a1'/> add the baskets first and <bookmark mark='a2'/> work out the cost of the total basket afterwards, or <bookmark mark='a3'/> work out the cost of each basket first and <bookmark mark='a4'/> add the two costs afterwards.""")) as tracker:
+                            """It makes no difference whether we <bookmark mark='a1'/> add the baskets first and <bookmark mark='a2'/> then calculate the cost of the total basket, or <bookmark mark='a3'/> calculate the cost of each basket first and <bookmark mark='a4'/> then add the two costs.""")) as tracker:
     # en cada verbo, la expresión entera que nombra (revisión del 2026-12-02): q+r, (q+r)·p, q·p y r·p, 15+8
     cantinela(self, (("a1", [cqr[1:4]]), ("a2", [cqr[0:7]]), ("a3", [cq[0:3], cr[0:3]]), ("a4", [cqr[10:13]])))
 self.wait(1.0)
 
 with self.voiceover(text=tr("""Ahora, si el sábado <bookmark mark='d'/> compraran el doble de cada ingrediente, <bookmark mark='e'/> el coste de la cesta también sería el doble: treinta euros.""",
-                            """Now, if on Saturday <bookmark mark='d'/> they bought twice as much of each ingredient, <bookmark mark='e'/> the cost of the basket would be twice as much too: thirty euros.""")) as tracker:
+                            """Now, if on Saturday <bookmark mark='d'/> they bought twice as much of each ingredient, <bookmark mark='e'/> the cost of the basket would also double: thirty euros.<bookmark mark='v2'/>""")) as tracker:
     self.play(*[FadeOut(x) for x in (nr, rot[1], nqr, cr, cqr)], run_time=0.6)
     self.wait_until_bookmark("d")
     edq = dosq.get_entries()
@@ -670,7 +670,7 @@ with self.voiceover(text=tr("""Ahora, si el sábado <bookmark mark='d'/> comprar
 self.wait(1.0)
 
 with self.voiceover(text=tr("""Da igual <bookmark mark='b1'/> multiplicar primero la cesta por dos y <bookmark mark='b2'/> calcular después el coste de la nueva cesta, que <bookmark mark='b3'/> calcular primero el coste de la cesta del sábado y <bookmark mark='b4'/> multiplicarlo después por dos.""",
-                            """It makes no difference whether we <bookmark mark='b1'/> multiply the basket by two first and <bookmark mark='b2'/> work out the cost of the new basket afterwards, or <bookmark mark='b3'/> work out the cost of Saturday's basket first and <bookmark mark='b4'/> multiply it by two afterwards.""")) as tracker:
+                            """It makes no difference whether we <bookmark mark='b1'/> multiply the basket by two first and <bookmark mark='b2'/> then calculate the cost of the new basket, or <bookmark mark='b3'/> calculate the cost of Saturday's basket first and <bookmark mark='b4'/> then multiply that cost by two.""")) as tracker:
     # 2q, (2q)·p, q·p, 2·15
     cantinela(self, (("b1", [c2q[1:3]]), ("b2", [c2q[0:6]]), ("b3", [cq[0:3]]), ("b4", [c2q[9:12]])))
 self.wait(1.0)
@@ -739,7 +739,7 @@ def generaliza(escena, lo, ld, cambian):
 # H1 de la cuarta auditoría (2026-12-04): la frase de 34 palabras, partida; «dice que» describe lo que se va a demostrar
 # (el «Vamos a demostrar» queda solo al final de la escena 1) y desplazar los paréntesis es la manera de sacar el escalar
 with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Dejemos fijo el segundo vector. <bookmark mark='s'/> La primera igualdad dice que el producto punto se distribuye en las sumas. <bookmark mark='p'/> La segunda, que es asociativo respecto al producto por un escalar: <bookmark mark='d'/> al desplazar los paréntesis, <bookmark mark='e'/> sacamos el escalar.<bookmark mark='v3'/>""",
-                            """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> Let us keep the second vector fixed. <bookmark mark='s'/> The first equality says that the dot product distributes over sums. <bookmark mark='p'/> The second, that it is associative with respect to scalar multiplication: <bookmark mark='d'/> by moving the parentheses, <bookmark mark='e'/> we factor out the scalar.""")) as tracker:
+                            """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> Let us keep the second vector fixed. <bookmark mark='s'/> The first equality says that the dot product distributes over sums. <bookmark mark='p'/> The second equality says that it is associative with respect to scalar multiplication: <bookmark mark='d'/> by moving the parentheses, <bookmark mark='e'/> we factor out the scalar.""")) as tracker:
     # (Marcos, 2026-12-02) los precios se señalan mientras la voz dice que estaban fijos, y las cestas (la suma y la
     # doble) mientras dice que cambiaba la cesta; con el segundo vector fijo, las dos igualdades pasan a ser generales y
     # se señala z; cada regla se escenifica en su palabra
@@ -877,7 +877,7 @@ self.wait(0.8)
 
 # cómo se escriben las componentes de cada vector (Marcos, 2026-12-06)
 with self.voiceover(text=tr("""El primer vector es un producto, <bookmark mark='s'/> así que escribimos sus componentes con el selector; <bookmark mark='z'/> las del segundo, con subíndice.""",
-                            """The first vector is a product, <bookmark mark='s'/> so we write its components with the selector; <bookmark mark='z'/> those of the second, with a subscript.""")) as tracker:
+                            """The first vector is a product, <bookmark mark='s'/> so we write its components with the selector; <bookmark mark='z'/> the components of the second vector, with a subscript.""")) as tracker:
     self.wait_until_bookmark("s")
     sel_ = [A1.g[A1(p, k)] for p in (1, 6) for k in (4, 5)]
     self.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.4) for x in sel_], run_time=0.25)
@@ -896,14 +896,14 @@ with self.voiceover(text=tr("""Por la definición del producto de un vector por 
 self.wait(0.8)
 
 with self.voiceover(text=tr("""El escalar multiplica a todos los sumandos, <bookmark mark='k'/> así que por la distributiva <bookmark mark='l4'/> podemos sacarlo como factor común.""",
-                            """The scalar multiplies every term, <bookmark mark='k'/> so by the distributive property <bookmark mark='l4'/> we can take it out as a common factor.""")) as tracker:
+                            """The scalar multiplies every term, <bookmark mark='k'/> so by the distributive property <bookmark mark='l4'/> we can factor it out.<bookmark mark='v2'/>""")) as tracker:
     self.play(*[Indicate(A2.g[A2(t, 0)], color=COLOR_ESCALAR, scale_factor=1.6) for t in (1, 7)], run_time=0.9)
     self.wait_until_bookmark("k")
     paso(self, panel, [6], A2, A3, f23, m23, a23, marca="l4", t_moviles=1.2)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Y por la definición del producto punto, <bookmark mark='l5'/> la suma entre paréntesis es el producto punto de x por z.""",
-                            """And by the definition of the dot product, <bookmark mark='l5'/> the sum in parentheses is the dot product of x and z.""")) as tracker:
+                            """And by the definition of the dot product, <bookmark mark='l5'/> the sum in parentheses is the dot product of x and z.<bookmark mark='v3'/>""")) as tracker:
     paso(self, panel, ["punto"], A3, A4, f34, m34, [A4(4, 0)], marca="l5", t_moviles=1.2)
 self.wait(1.0)
 
@@ -989,7 +989,7 @@ lineal = Tex(tr("lineal en el primer argumento", "linear in the first argument")
 lineal.next_to(GE.tex, DOWN, buff=0.7).set_x(0)
 
 with self.voiceover(text=tr("""Ahora, la suma. <bookmark mark='e'/> Queremos demostrar que el producto punto <bookmark mark='r'/> se distribuye en ella.""",
-                            """Now, the sum. <bookmark mark='e'/> We want to prove that the dot product <bookmark mark='r'/> distributes over it.""")) as tracker:
+                            """Now, the sum. <bookmark mark='e'/> We want to prove that the dot product <bookmark mark='r'/> distributes over the sum.""")) as tracker:
     self.play(Write(cabecera), run_time=1)
     self.wait_until_bookmark("e")
     self.play(FadeIn(E.tex), run_time=0.8)
@@ -998,8 +998,8 @@ with self.voiceover(text=tr("""Ahora, la suma. <bookmark mark='e'/> Queremos dem
 self.wait(0.8)
 
 # las cuatro propiedades de los números reales, una tras otra y sin nombrarlas (la voz las cuenta)
-with self.voiceover(text=tr("""Esta vez contamos con las definiciones <bookmark mark='d1'/> del producto punto <bookmark mark='d2'/> y de la suma, <bookmark mark='r'/> y con cuatro propiedades de los números reales.""",
-                            """This time we can use the definitions <bookmark mark='d1'/> of the dot product <bookmark mark='d2'/> and of addition, <bookmark mark='r'/> and four properties of real numbers.""")) as tracker:
+with self.voiceover(text=tr("""Esta vez contamos con las definiciones <bookmark mark='d1'/> del producto punto <bookmark mark='d2'/> y de la suma de vectores, <bookmark mark='r'/> y con cuatro propiedades de los números reales.""",
+                            """This time we can use the definitions <bookmark mark='d1'/> of the dot product <bookmark mark='d2'/> and of vector addition, <bookmark mark='r'/> and four properties of real numbers.""")) as tracker:
     self.play(FadeIn(panel.todo), run_time=0.8)
     for marca, clave in (("d1", "punto"), ("d2", "suma")):
         self.wait_until_bookmark(marca)
@@ -1039,7 +1039,7 @@ self.wait(0.8)
 # qué hay que mirar en la reagrupación (Marcos, 2026-12-02): los productos de x con z, y los de y con z; las letras,
 # escritas con su nombre («equis», «íes», «zetas»), que con la letra suelta Tristan no las articulaba bien
 with self.voiceover(text=tr("""Por las propiedades conmutativa y asociativa de la suma <bookmark mark='l4'/> podemos reagrupar los productos: <bookmark mark='lx'/> por un lado, los de las equis con las zetas, <bookmark mark='ly'/> y por otro, los de las íes con las zetas.<bookmark mark='v3'/>""",
-                            """By the commutative and associative properties of addition <bookmark mark='l4'/> we can regroup the products: <bookmark mark='lx'/> on one side, those of the x's with the z's, <bookmark mark='ly'/> and on the other, those of the y's with the z's.""")) as tracker:
+                            """By the commutative and associative properties of addition <bookmark mark='l4'/> we can regroup the products: <bookmark mark='lx'/> first, the products of the x's and the z's, <bookmark mark='ly'/> and then, the products of the y's and the z's.""")) as tracker:
     paso(self, panel, [1, 2], B3, B4, [], m34x, a34, marca="lx", t_moviles=1.2, moviles2=m34y, marca2="ly")
 self.wait(1.8)   # el paso más difícil de ver: un segundo más de respiro
 
@@ -1050,7 +1050,7 @@ self.wait(1.0)
 
 # (la primera frase es un trozo de la toma «Así pues, ... Es lineal en el primer argumento.», tirada v3, 2026-12-02)
 with self.voiceover(text=tr("""Así pues, el producto punto se distribuye en la suma.""",
-                            """So the dot product distributes over the sum.""")) as tracker:
+                            """Therefore, the dot product distributes over the sum.""")) as tracker:
     self.play(Indicate(B0.tex, color=COLOR_ESCALAR), Indicate(B5.tex, color=COLOR_ESCALAR),
               Create(marco(E.tex)), run_time=1.4)
 self.wait(0.8)
@@ -1059,7 +1059,7 @@ self.wait(0.8)
 # H4 de la cuarta auditoría (2026-12-04): sin repetir los nombres de las dos reglas (la frase anterior acaba de decir
 # «se distribuye en la suma»); las dos igualdades entran una tras otra en «las dos reglas»
 with self.voiceover(text=tr("""Ya hemos demostrado <bookmark mark='a'/> las dos reglas en el primer vector. <bookmark mark='l'/> Por tanto, el producto punto es lineal en el primer argumento.<bookmark mark='v2'/>""",
-                            """We have now proved <bookmark mark='a'/> both rules in the first vector. <bookmark mark='l'/> Therefore, the dot product is linear in the first argument.""")) as tracker:
+                            """We have now proved <bookmark mark='a'/> both rules in the first vector. <bookmark mark='l'/> So the dot product is linear in the first argument.""")) as tracker:
     self.play(*[FadeOut(m) for m in self.mobjects if m is not cabecera and m not in sello], run_time=0.6)
     self.wait_until_bookmark("a")
     self.play(FadeIn(GE.tex), run_time=0.5)
@@ -1117,7 +1117,7 @@ F.tex.move_to([0, -2.75, 0])
 # H4 de la cuarta auditoría (2026-12-04): una sola locución («...a su simetría. El producto punto es simétrico: ...»
 # decía lo mismo dos veces); x·y entra en «su simetría» y los vectores se cruzan en «da igual»
 with self.voiceover(text=tr("""Veamos ahora el segundo argumento. <bookmark mark='t'/> El producto punto también es lineal en él, <bookmark mark='m'/> y esto se debe a su simetría: <bookmark mark='s'/> da igual cuál de los dos vectores va primero.""",
-                            """Now let us look at the second argument. <bookmark mark='t'/> The dot product is linear in it too, <bookmark mark='m'/> and this is due to its symmetry: <bookmark mark='s'/> it does not matter which of the two vectors comes first.""")) as tracker:
+                            """Now let us look at the second argument. <bookmark mark='t'/> The dot product is also linear in the second argument, <bookmark mark='m'/> and this follows from the symmetry of the dot product: <bookmark mark='s'/> it does not matter which of the two vectors comes first.<bookmark mark='v2'/>""")) as tracker:
     self.play(Write(cabecera), run_time=1)
     self.wait_until_bookmark("t")   # H1: el escalar y la suma, ahora en el segundo vector, ya en su sitio
     self.play(*[FadeIn(C.g[i]) for t in range(6) for i in C(t)], *[FadeIn(D.g[i]) for t in range(7) for i in D(t)], run_time=0.8)
@@ -1166,7 +1166,7 @@ with self.voiceover(text=tr("""Con la suma hacemos lo mismo: <bookmark mark='s1'
 self.wait(1.0)
 
 with self.voiceover(text=tr("""Así pues, el producto punto es lineal en sus dos argumentos. <bookmark mark='e'/> En particular, podemos sacar un escalar de cualquiera de los dos vectores.""",
-                            """So the dot product is linear in both arguments. <bookmark mark='e'/> In particular, we can factor a scalar out of either of the two vectors.""")) as tracker:
+                            """So the dot product is linear in both arguments. <bookmark mark='e'/> In particular, we can factor a scalar out of either vector.""")) as tracker:
     self.wait_until_bookmark("e")
     # λ(x·z) y x·(λz) vienen de la primera fila; (λx)·z, de la escena 3
     self.play(FadeIn(F.g[F.ini[6]]), *[TransformFromCopy(C.g[C.ini[20 + k]], F.g[F.ini[6 + k]]) for k in range(1, 7)],
@@ -1188,7 +1188,7 @@ S3.tex.move_to([0, -0.6, 0])   # F ya está en su sitio final (y = 0,6): 1,2 por
 S3.tex.shift((F.g[F.ini[14]].get_left()[0] - S3.g[S3.ini[0]].get_left()[0])*RIGHT)   # bajo x·(λz)
 S1.tex.shift(S3.g[S3.ini[0]].get_center() - S1.g[S1.ini[0]].get_center())
 with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector. <bookmark mark='d'/> Si lo escribimos a la derecha del segundo vector, <bookmark mark='p'/> basta desplazar los paréntesis.""",
-                            """Recall that the scalar may be written on either side of the vector. <bookmark mark='d'/> If we write it on the right of the second vector, <bookmark mark='p'/> we only need to move the parentheses.""")) as tracker:
+                            """Remember that the scalar may be written on either side of the vector. <bookmark mark='d'/> If we write it on the right of the second vector, <bookmark mark='p'/> we only need to move the parentheses.<bookmark mark='v2'/>""")) as tracker:
     self.play(*[TransformFromCopy(F.g[F.ini[14 + k]], S1.g[S1.ini[k]]) for k in range(6)], run_time=0.9)
     self.wait_until_bookmark("d")
     # λ pasa al otro lado de z (por encima) y z ocupa su sitio; x, el punto y los paréntesis se ajustan a S3
@@ -1272,7 +1272,7 @@ self.wait(0.6)
 
 # tiradas v2 de las dos frases (la 'a' salía corta en la primera tirada; 2026-12-02)
 with self.voiceover(text=tr("""Si calculamos primero el producto punto del vector 'a' por b, <bookmark mark='ab'/> obtenemos dos, <bookmark mark='c'/> y dos por c es este vector.<bookmark mark='v2'/>""",
-                            """If we first compute the dot product of the vector 'a' and b, <bookmark mark='ab'/> we get two, <bookmark mark='c'/> and two times c is this vector.""")) as tracker:
+                            """If we first calculate the dot product of the vector 'a' and b, <bookmark mark='ab'/> we get two, <bookmark mark='c'/> and two times c is this vector.""")) as tracker:
     self.play(*[FadeIn(u[k]) for k in range(5)], run_time=0.6)
     self.wait_until_bookmark("ab")
     self.play(FadeIn(u[5]), FadeIn(u[6]), TransformFromCopy(VGroup(*u[0:5]), u[7]), run_time=0.7)
@@ -1282,7 +1282,7 @@ with self.voiceover(text=tr("""Si calculamos primero el producto punto del vecto
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Si calculamos primero el de b por c, <bookmark mark='bc'/> obtenemos tres, <bookmark mark='a'/> y el producto del vector 'a' por tres es este otro.<bookmark mark='v2'/>""",
-                            """If we first compute the one of b and c, <bookmark mark='bc'/> we get three, <bookmark mark='a'/> and the product of the vector 'a' and three is this other one.""")) as tracker:
+                            """If we first calculate the dot product of b and c, <bookmark mark='bc'/> we get three, <bookmark mark='a'/> and the product of the vector 'a' and three is this other vector.""")) as tracker:
     self.play(*[FadeIn(d_[k]) for k in range(1, 6)], run_time=0.6)
     self.wait_until_bookmark("bc")
     self.play(FadeIn(d_[0]), FadeIn(d_[6]), TransformFromCopy(VGroup(*d_[1:6]), d_[8]), run_time=0.7)

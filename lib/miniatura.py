@@ -243,10 +243,23 @@ def motivo_l02_v01(idioma):      # el producto punto: (1,2,3)·(1,−1,2) = 1·1
         s[k].set_color(c)
     return VGroup(ab, s).arrange(DOWN, buff=0.5)
 
+def motivo_l02_v02(idioma):      # las dos reglas de la linealidad en el primer argumento, con los colores del vídeo
+    X, Y, Z, L = COLOR_A, COLOR_C, COLOR_B, COLOR_ESCALAR
+    r1 = MathTex("(", r"\lambda", r"\Vect{x}", ")", r"\cdot", r"\Vect{z}", "=", r"\lambda", "(", r"\Vect{x}", r"\cdot", r"\Vect{z}", ")",
+                 tex_template=myTemplate, font_size=84)
+    for i, c in ((1, L), (2, X), (5, Z), (7, L), (9, X), (11, Z)):
+        r1[i].set_color(c)
+    r2 = MathTex("(", r"\Vect{x}", "+", r"\Vect{y}", ")", r"\cdot", r"\Vect{z}", "=", r"\Vect{x}", r"\cdot", r"\Vect{z}", "+", r"\Vect{y}", r"\cdot", r"\Vect{z}",
+                 tex_template=myTemplate, font_size=84)
+    for i, c in ((1, X), (3, Y), (6, Z), (8, X), (10, Z), (12, Y), (14, Z)):
+        r2[i].set_color(c)
+    return VGroup(r1, r2).arrange(DOWN, buff=0.7)
+
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
      motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
 MOTIVOS["L02_V01"] = motivo_l02_v01
+MOTIVOS["L02_V02"] = motivo_l02_v02
 ESCALA_EXTRA = {"L01_V11": 0.9}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 
