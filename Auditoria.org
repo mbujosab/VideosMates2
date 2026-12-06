@@ -58,6 +58,11 @@ una toma y repetir las pasadas 1 y 2.
 - ¿Se distingue lo que ilustra de lo que demuestra? ¿Algo se afirma antes de demostrarlo sin decir
   que se va a demostrar?
 - ¿La pantalla muestra en algún instante una igualdad falsa o a medias que se lea como cierta?
+- *Criterio de escritura de las demostraciones* (añadido el 2026-12-06, L02-V02; regla del mismo nombre en
+  =CLAUDE.md=, Sección 1.6 y Apéndice B del libro): cada línea de cada cadena y del panel, contra los siete puntos.
+  ¿Se omite algún paréntesis antes de que su regla esté demostrada? ¿Queda alguno que no muestre una regla, no separe
+  grupos ni evite una mala lectura? ¿Selector donde el vector es una expresión y subíndice donde tiene nombre? ¿Una
+  definición o regla de reescritura por paso?
 
 ** 3. ¿Cubre lo que se fijó del libro?
 - Lista de lo que la sección del libro contiene; al lado, dónde está en el vídeo o por qué se dejó
@@ -89,6 +94,15 @@ una toma y repetir las pasadas 1 y 2.
 - Vocabulario del curso (=NotacionNacal.org=, =vocabulario-es-en.org=, «Términos acordados» de la
   coordinación): una sola forma para cada cosa en todo el vídeo, en la voz, en las cabeceras y en los
   rótulos. Lista de las palabras que nombran lo mismo de dos maneras, o dos cosas con la misma palabra.
+- *Operaciones con el mismo nombre* (añadido el 2026-12-06, L02-V02: «las definiciones del producto punto y de la
+  suma» pasó cuatro auditorías; era «la suma de vectores»): cuando conviven la suma de vectores y la de números, o el
+  producto por un escalar, el de números y el producto punto, listar cada «suma», «producto», «multiplicar» y
+  «distribuir» sin apellido, en la voz y en los rótulos, y decir si el contexto basta. En inglés, igual. Y en inglés, «scalar
+  multiplication» es el nombre correcto de la operación, pero quien no es angloparlante puede oír «multiplicación de
+  escalares»: al nombrar la definición que usa una demostración se dice entera, «the product of a vector by a
+  scalar», como el español «el producto de un vector por un escalar» (Marcos, 2026-12-07, L02-V02 en; la auditoría
+  del inglés lo dio por bueno por ser el término de los manuales). En cabeceras y nombres de reglas, «scalar
+  multiplication».
 - Reglas de la voz: sin preguntas, sin leer fórmulas, usted, letras sueltas en posición segura
   (=CLAUDE.md=). Los avisos de =revisa_guion.py=, uno por uno.
 - Texto en pantalla: ortografía, mayúsculas, que el rótulo diga lo mismo que la voz y no repita la
@@ -139,6 +153,11 @@ Informe aparte, con la misma forma. Modelo: =tmp/auditoria_V15_en.md=.
 
 *Calcos del español* (añadido el 2026-12-05, L02-V01 en: la primera auditoría del inglés los dejó pasar; modelo de
 informe idiomático, =tmp/auditoria_L02V01_en_2.md=). Leer el inglés solo, sin el español al lado, frase a frase:
+
+*Orden de lectura* (añadido el 2026-12-06, L02-V02 en): tres pasadas, en este orden. (1) El inglés solo y *de oído*:
+una pasada por escena a la velocidad de Ollie (tiempos del =.srt=), como quien no ve el texto; lo que no se entiende a
+la primera es un hallazgo, aunque escrito sea correcto. (2) Con la pantalla: cada frase con el fotograma de su segundo.
+(3) Solo al final, junto al español, para la fidelidad. Empezar por la comparación hace dar por bueno el calco.
 
 - *Sujeto omitido → «it»*: el español calla el sujeto; el inglés pone «it», que recoge el sujeto de la frase anterior
   («The result is a number. It is written with a dot»: lo que se escribe con un punto es el resultado). En cada «it»,
