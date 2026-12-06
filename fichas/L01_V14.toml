@@ -11,7 +11,7 @@ privacidad = "public"   # public | unlisted | private
 # miniatura: en cada idioma (lib/miniatura.py)
 
 [es]
-youtube = "Y1Fgr43z_cw"   # subido por la API el 2026-11-25 (adelantado por Marcos del jueves 26)
+youtube = "FsV2U01RHmM"   # versión corregida, subida el 2026-12-06 («respecto al»); sustituye a Y1Fgr43z_cw (publicado el 2026-11-25), que pasa a la lista de vídeos sustituidos
 video = "L01_V14_FilasYTransposicion.mp4"
 subtitulos = "L01_V14_FilasYTransposicion.srt"
 idioma = "es"
@@ -32,10 +32,10 @@ Decimocuarto vídeo de la lección primera del curso de álgebra lineal.
 01:57 Operadores lineales
 02:37 La transpuesta de una suma
 03:51 La transpuesta de un producto por un escalar
-04:42 Resumen
-05:02 Créditos finales
+04:43 Resumen
+05:03 Créditos finales
 
-En un ejemplo, cada fila de la suma de dos matrices es la suma de sus filas, y cada fila del producto por un escalar es el producto del escalar por la fila. Lo demostramos para cualquier matriz con las definiciones de suma de matrices y de vectores: el selector de filas, como el de columnas, se distribuye en las sumas y es asociativo con el producto por un escalar; es decir, es un operador lineal. Después demostramos que la transposición también lo es: da igual sumar primero y transponer después, que transponer primero y sumar después, y lo mismo con el producto por un escalar.
+En un ejemplo, cada fila de la suma de dos matrices es la suma de sus filas, y cada fila del producto por un escalar es el producto del escalar por la fila. Lo demostramos para cualquier matriz con las definiciones de suma de matrices y de vectores: el selector de filas, como el de columnas, se distribuye en las sumas y es asociativo respecto al producto por un escalar; es decir, es un operador lineal. Después demostramos que la transposición también lo es: da igual sumar primero y transponer después, que transponer primero y sumar después, y lo mismo con el producto por un escalar.
 
 Correspondientes secciones del libro (Secciones 1.5.3 y 1.5.4): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.1.5.3
 
@@ -43,7 +43,7 @@ Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.o
 Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
 
 Vídeo anterior: https://youtu.be/njXt9S3kfWU
-Siguiente vídeo: https://youtu.be/TzMJx2767EI
+Siguiente vídeo: https://youtu.be/Kpxu5AfbA40
 Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
 
 Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
@@ -84,7 +84,7 @@ Notebook for this section (Binder; it takes a moment to start): https://mybinder
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
 
 Previous video: https://youtu.be/dgQOm-e1StY
-Next video: https://youtu.be/4pREKEpa7Qc
+Next video: https://youtu.be/k-xW1ubd06Y
 Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
 
 This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc

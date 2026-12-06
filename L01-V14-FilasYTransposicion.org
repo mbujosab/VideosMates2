@@ -695,7 +695,7 @@ def columna(formulas, x):
 cols, fils = columna([COLS_SUMA, COLS_PROD], -3.4), columna([FILAS_SUMA, FILAS_PROD], 3.4)
 r_cols = Tex(tr("Selector de columnas", "Column selector"), font_size=34).set_color(COLOR_COLUMNA).move_to([-3.4, 2.0, 0])
 r_fils = Tex(tr("Selector de filas", "Row selector"), font_size=34).set_color(COLOR_FILA).move_to([3.4, 2.0, 0])
-idea = aviso("idea", tr(r"Operador lineal: se distribuye en las sumas\\ y es asociativo con el producto por un escalar",   # en dos líneas y con las palabras de la voz
+idea = aviso("idea", tr(r"Operador lineal: se distribuye en las sumas\\ y es asociativo respecto al producto por un escalar",   # en dos líneas y con las palabras de la voz
                         r"Linear operator: it distributes over sums\\ and is associative with scalar multiplication"), font_size=34).to_edge(DOWN, buff=0.4)
 
 def distribuye(formula, origen, destinos, color):
@@ -1011,7 +1011,7 @@ self.wait(0.8)
 # retira y quedan la regla de la suma (escena 4) y la del producto, cada una señalada en su frase: la transposición
 # (morado) y la operación (amarillo). Marcas s y p injertadas en la toma que ya había.
 self.play(FadeOut(*[m for m in self.mobjects if m not in de_fondo]), run_time=0.6)
-with self.voiceover(text=tr("""La transposición <bookmark mark='s'/> se distribuye en las sumas y <bookmark mark='p'/> es asociativa con el producto por un escalar: <bookmark mark='i'/> también es un operador lineal.""",
+with self.voiceover(text=tr("""La transposición <bookmark mark='s'/> se distribuye en las sumas y <bookmark mark='p'/> es asociativa respecto al producto por un escalar: <bookmark mark='i'/> también es un operador lineal.""",
                             """Transposition <bookmark mark='s'/> distributes over sums and <bookmark mark='p'/> is associative with scalar multiplication: <bookmark mark='i'/> it is a linear operator too.""")) as tracker:
     rs, rp = regla_suma[0], regla_prod[0]
     de_suma = [(rs[5], COLOR_TRANSP), (rs[8], COLOR_TRANSP), (rs[11], COLOR_TRANSP), (rs[2], COLOR_ESCALAR), (rs[9], COLOR_ESCALAR)]

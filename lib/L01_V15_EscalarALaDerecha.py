@@ -369,16 +369,26 @@ class L01_V15_EscalarALaDerecha(MiEscenaConVoz):
         # el nombre que V14 dio a esta propiedad (auditoría 2026-11-21): aquí se ve, porque basta desplazar los paréntesis
         # inglés distinto del español publicado (Marcos, 2026-12-02): «Por eso decimos» invierte la causa; el selector es asociativo
         # porque da igual operar antes o después de seleccionar (V14), y desplazar los paréntesis es la consecuencia
-        with self.voiceover(text=tr("""Por eso decimos que el selector es asociativo con el producto por un escalar.""",
+        with self.voiceover(text=tr("""Las dos reglas dicen lo mismo: el selector es asociativo respecto al producto por un escalar.""",
                                     """Both rules say the same thing: the selector is associative with respect to scalar multiplication.""")) as tracker:
             self.play(Indicate(col_r, color=COLOR_ESCALAR, scale_factor=1.08), Indicate(fil_r, color=COLOR_ESCALAR, scale_factor=1.08), run_time=1.5)
         
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""Como el resultado no depende de la colocación de los paréntesis, <bookmark mark='o'/> muchas veces podremos omitirlos. En las demostraciones los seguiremos escribiendo, porque muestran la regla que se aplica en cada paso.""",
-                                    """Since the result does not depend on where the parentheses are, <bookmark mark='o'/> we can often omit them. In proofs we will keep writing them, because they show the rule applied at each step.""")) as tracker:
+        # criterio del libro (Sección 1.6, 2026-12-06): en la Lección 1, todos los paréntesis; desde la 2, se omiten los que
+        # una regla ya demostrada hace innecesarios. Sustituye a «En las demostraciones los seguiremos escribiendo...»
+        with self.voiceover(text=tr("""Como el resultado no depende de la colocación de los paréntesis, <bookmark mark='o'/> podemos escribir estas expresiones sin ellos.<bookmark mark='v2'/>""",
+                                    """Since the result does not depend on where the parentheses are, <bookmark mark='o'/> we can write these expressions without them.""")) as tracker:
             self.wait_until_bookmark("o")
             self.play(FadeIn(sin), FadeIn(r_sin), run_time=0.8)
+        
+        self.wait(0.8)
+        
+        with self.voiceover(text=tr("""En esta lección hemos escrito todos los paréntesis, porque estábamos demostrando las reglas. A partir de la siguiente omitiremos los paréntesis cuya posición no cambia el resultado, <bookmark mark='n'/> como hacemos al sumar tres números. Los mantendremos cuando el paso aplique una regla que convenga ver.<bookmark mark='v2'/>""",
+                                    """In this lecture we have written all the parentheses, because we were proving the rules. From the next lecture on, we will omit the parentheses whose position does not change the result, <bookmark mark='n'/> as we do when we add three numbers. We will keep them when the step applies a rule worth seeing.<bookmark mark='v3'/>""")) as tracker:
+            self.wait_until_bookmark("n")
+            tres = MathTex(r"(a+b)+c=a+(b+c)=a+b+c", tex_template=myTemplate, font_size=40).next_to(r_sin, DOWN, buff=0.55)
+            self.play(FadeIn(tres), run_time=0.6)
         
         self.wait(1.0)
         
@@ -691,16 +701,26 @@ class L01_V15_E05_Resumen(MiEscenaConVoz):
         # el nombre que V14 dio a esta propiedad (auditoría 2026-11-21): aquí se ve, porque basta desplazar los paréntesis
         # inglés distinto del español publicado (Marcos, 2026-12-02): «Por eso decimos» invierte la causa; el selector es asociativo
         # porque da igual operar antes o después de seleccionar (V14), y desplazar los paréntesis es la consecuencia
-        with self.voiceover(text=tr("""Por eso decimos que el selector es asociativo con el producto por un escalar.""",
+        with self.voiceover(text=tr("""Las dos reglas dicen lo mismo: el selector es asociativo respecto al producto por un escalar.""",
                                     """Both rules say the same thing: the selector is associative with respect to scalar multiplication.""")) as tracker:
             self.play(Indicate(col_r, color=COLOR_ESCALAR, scale_factor=1.08), Indicate(fil_r, color=COLOR_ESCALAR, scale_factor=1.08), run_time=1.5)
         
         self.wait(0.5)
         
-        with self.voiceover(text=tr("""Como el resultado no depende de la colocación de los paréntesis, <bookmark mark='o'/> muchas veces podremos omitirlos. En las demostraciones los seguiremos escribiendo, porque muestran la regla que se aplica en cada paso.""",
-                                    """Since the result does not depend on where the parentheses are, <bookmark mark='o'/> we can often omit them. In proofs we will keep writing them, because they show the rule applied at each step.""")) as tracker:
+        # criterio del libro (Sección 1.6, 2026-12-06): en la Lección 1, todos los paréntesis; desde la 2, se omiten los que
+        # una regla ya demostrada hace innecesarios. Sustituye a «En las demostraciones los seguiremos escribiendo...»
+        with self.voiceover(text=tr("""Como el resultado no depende de la colocación de los paréntesis, <bookmark mark='o'/> podemos escribir estas expresiones sin ellos.<bookmark mark='v2'/>""",
+                                    """Since the result does not depend on where the parentheses are, <bookmark mark='o'/> we can write these expressions without them.""")) as tracker:
             self.wait_until_bookmark("o")
             self.play(FadeIn(sin), FadeIn(r_sin), run_time=0.8)
+        
+        self.wait(0.8)
+        
+        with self.voiceover(text=tr("""En esta lección hemos escrito todos los paréntesis, porque estábamos demostrando las reglas. A partir de la siguiente omitiremos los paréntesis cuya posición no cambia el resultado, <bookmark mark='n'/> como hacemos al sumar tres números. Los mantendremos cuando el paso aplique una regla que convenga ver.<bookmark mark='v2'/>""",
+                                    """In this lecture we have written all the parentheses, because we were proving the rules. From the next lecture on, we will omit the parentheses whose position does not change the result, <bookmark mark='n'/> as we do when we add three numbers. We will keep them when the step applies a rule worth seeing.<bookmark mark='v3'/>""")) as tracker:
+            self.wait_until_bookmark("n")
+            tres = MathTex(r"(a+b)+c=a+(b+c)=a+b+c", tex_template=myTemplate, font_size=40).next_to(r_sin, DOWN, buff=0.55)
+            self.play(FadeIn(tres), run_time=0.6)
         
         self.wait(1.0)
         

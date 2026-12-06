@@ -10,7 +10,7 @@ privacidad = "public"   # public | unlisted | private
 # miniatura: en cada idioma (lib/miniatura.py)
 
 [es]
-youtube = "TzMJx2767EI"   # subido por la API el 2026-12-01 (adelantado por Marcos del jueves 3)
+youtube = "Kpxu5AfbA40"   # versión corregida, subida el 2026-12-06 (resumen con el criterio del libro); sustituye a TzMJx2767EI (publicado el 2026-12-01), que pasa a la lista de vídeos sustituidos
 video = "L01_V15_EscalarALaDerecha.mp4"
 subtitulos = "L01_V15_EscalarALaDerecha.srt"
 idioma = "es"
@@ -21,7 +21,7 @@ lista = "Curso de Álgebra Lineal"   # título exacto de la lista (o su identifi
 etiquetas = ["álgebra lineal", "vectores", "matrices", "producto por un escalar", "operador selector", "notación",
              "convenio de notación", "asociatividad", "transposición", "matemáticas", "GECO", "UCM"]
 descripcion = """
-Aceptamos escribir el escalar a la derecha de un vector o de una matriz, y así el selector es asociativo con el producto por un escalar.
+Aceptamos escribir el escalar a la derecha de un vector o de una matriz, y así el selector es asociativo respecto al producto por un escalar.
 
 Decimoquinto y último vídeo de la lección primera del curso de álgebra lineal.
 
@@ -31,16 +31,16 @@ Decimoquinto y último vídeo de la lección primera del curso de álgebra linea
 01:19 Con el escalar a la derecha
 01:58 Lo mismo con matrices
 02:44 Resumen
-03:22 Créditos finales
+03:36 Créditos finales
 
-Con el selector a la derecha, la definición de producto por un escalar permite desplazar los paréntesis; con el selector a la izquierda, el escalar y el selector intercambian sus posiciones. Para que también baste con desplazar los paréntesis, adoptamos un convenio: el escalar a la derecha significa, por definición, lo mismo que a la izquierda. Demostramos que, con ese convenio, vuelve a bastar con desplazar los paréntesis, y lo extendemos a las matrices: el selector de filas y la transposición. Por eso decimos que el selector es asociativo con el producto por un escalar.
+Con el selector a la derecha, la definición de producto por un escalar permite desplazar los paréntesis; con el selector a la izquierda, el escalar y el selector intercambian sus posiciones. Para que también baste con desplazar los paréntesis, adoptamos un convenio: el escalar a la derecha significa, por definición, lo mismo que a la izquierda. Demostramos que, con ese convenio, vuelve a bastar con desplazar los paréntesis, y lo extendemos a las matrices: el selector de filas y la transposición. Las dos reglas dicen lo mismo: el selector es asociativo respecto al producto por un escalar.
 
 Correspondientes secciones del libro (Secciones 1.4.4 y 1.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.6
 
 Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc01-Secc1.5.ipynb
 Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
 
-Vídeo anterior: https://youtu.be/Y1Fgr43z_cw
+Vídeo anterior: https://youtu.be/FsV2U01RHmM
 Siguiente vídeo: https://youtu.be/PQo3GPQ1TPc
 Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
 
@@ -50,7 +50,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
-youtube = "4pREKEpa7Qc"   # subido por la API el 2026-12-02 (adelantado por Marcos del sábado 5)
+youtube = "k-xW1ubd06Y"   # versión corregida, subida el 2026-12-06; sustituye a 4pREKEpa7Qc (publicado el 2026-12-02), que pasa a la lista de vídeos sustituidos
 video = "../videoMath2/L01_V15_ScalarOnTheRight.mp4"
 subtitulos = "../videoMath2/L01_V15_ScalarOnTheRight.srt"
 idioma = "en"
@@ -71,7 +71,7 @@ Fifteenth and last video of the first lecture of the linear algebra course.
 01:21 With the scalar on the right
 01:59 The same with matrices
 02:44 Key takeaways
-03:21 Closing credits
+03:33 Closing credits
 
 With the selector on the right, by the definition of the product by a scalar we can move the parentheses; with the selector on the left, the scalar and the selector interchange their positions. We want moving the parentheses to be enough in that case too, so we adopt a convention: the scalar on the right means, by definition, the same as on the left. We prove that, with this convention, moving the parentheses is enough again, and we extend it to matrices: the row selector and transposition. These rules express that the selector is associative with respect to scalar multiplication.
 

@@ -592,7 +592,7 @@ class P00_E07_Producto(EscenaP00):
         cab = cabecera("Cuarta decisión: definir por lo que es", "Fourth decision: defining by what it is")
         larson = M(r"AB=[c_{ij}],\qquad c_{ij}=\sum_{k=1}^n a_{ik}b_{kj}", 38).move_to([0, 1.9, 0])
         larson_n = T(r"Larson, \emph{Álgebra lineal}, p. 49", r"Larson, \emph{Elementary Linear Algebra}", 24, GRAY_B).next_to(larson, DOWN, buff=0.25)
-        mv = M(r"\MV{A}{b} = b_1\VectCpE*{A}{1}+\cdots+b_n\VectCpE*{A}{n}", 40).move_to([0, 0.3, 0])
+        mv = M(r"\MV{A}{b} = \VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n", 40)  # como la Introducción del libro (2026-12-06).move_to([0, 0.3, 0])
         mv_n = T(r"Strang, \emph{Introduction to Linear Algebra}, p. 23", None, 24, GRAY_B).next_to(mv, DOWN, buff=0.25)
         defAB = M(r"\VectCp{AB}{j}=\Mat{A}\VectCpE{B}{j}", 44).move_to([-2.4, -1.5, 0])
         asoc = M(r"(\Mat{A}\Mat{B})\mathbf{e}_j=\Mat{A}(\Mat{B}\mathbf{e}_j)", 34, GRAY_B).move_to([3.4, -1.5, 0])

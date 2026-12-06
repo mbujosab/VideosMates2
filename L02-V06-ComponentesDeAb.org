@@ -62,13 +62,20 @@ $(1,1,2)$; con dos raciones de tortilla y tres de ensalada, $(7,5,12)$. Rótulo 
 «ración de tortilla» / «de ensalada» donde cuenta ingredientes. «Las recetas de una ración son las columnas de esta matriz»; «Cada ración de tortilla lleva dos patatas, y cada ración de ensalada, una... siete patatas»; «por ración» debajo de la matriz. La voz no dice las cucharadas (se leen en la leyenda). Tomas nuevas (tres tiradas, elegidas por medida) en
 =tmp/escucha_recetas_20261203/=; copia de la caché en =cache.json.antes_recetas_20261203=.
 
+*Componentes otra vez con subíndice (Marcos, 2026-12-05 por la tarde)*: vistas en la demostración de L02-V06, las componentes
+con selector llenaban la cadena de paréntesis; vuelven $b_1$, ..., $b_n$ (regla del estilo en =CLAUDE.md=). Copia del org con
+el selector en =tmp/L02-V06-ComponentesDeAb.antes_sin_selector_20261205.org=.
+
+Ese día también: rótulo del resumen «...de la fila correspondiente por el vector», pieza «punto» del panel con $x_1y_1$,
+=\Big= solo en los paréntesis exteriores del primer paso de la cadena y líneas más separadas (=salto=0.70=).
+
 *Auditoría 3 (=tmp/auditoria_L02V06_fila_a_fila_3.md=), aplicada el 2026-12-05 (encargo
 =tmp/HANDOFF_L02V06_auditoria3_opus.md=; Marcos aceptó H1-H8)*: H1, el anuncio dice «las propiedades del producto de una
 matriz por un vector» (tirada v3 de tres); H2, el paso 2 de la cadena baja atenuado y sin el igual (=tenue=, como en L02-V02);
 los pasos 3 y 4 no lo necesitan; H3, en la escena 5 «Ab =» llega con los coeficientes; H4, rótulo «ingredientes» sobre
 $(7,5,12)$; H5, $\Mat{A}\in\R[m\times n],\ \Vect{b}\in\R[n],\ i=1:m$ bajo el enunciado de la escena 2 y en el resumen;
 H6, resumen con el lado izquierdo en «La componente» (marca i injertada) y el derecho en «es el producto punto», repartido en
-altura y con el rótulo «cada componente: el producto punto de una fila por el vector»; H7, el recuadro amarillo del paso 5
+altura y con el rótulo «cada componente: el producto punto de la fila correspondiente por el vector» (así desde la comprobación del 2026-12-05; antes «de una fila»); H7, el recuadro amarillo del paso 5
 incluye el selector, en «Esa única componente» se señala solo el 7 (crece y amarillo), leyenda y rótulos de la escena 1 a 36
 pt, la fila de la escena 2 algo mayor (ancho 12,4 → 13,4) y el 2 y el 1 de la fila señalados en «dos patatas» y «una» (marcas
 d y u injertadas); H8, «de la fila correspondiente» en la conclusión de la escena 3 (tirada 1) y en «Por filas...» (tirada 1).
@@ -388,18 +395,20 @@ CAMPANITA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonidos", 
 # trozos de la cadena de la demostración (glifos contados con una imagen numerada, 2026-12-02)
 LI = r"\elemLp{\MV{A}{b}}{i}"                                        # i|(Ab): i | ( A b )
 FI = r"\VectFpE{A}{i}"                                               # (i|A): ( i | A )
-# componentes del vector con el selector, (b|j), no b_j (convenio del 2026-12-05; glifos contados de nuevo ese día)
-T1 = r"\elemL{\big(\VectCpE*{A}{1}\eleVRpE{b}{1}+\cdots+\VectCpE*{A}{n}\eleVRpE{b}{n}\big)}{i}"
-#    i | ( ( A | 1 ) ( b | 1 ) + ⋯ + ( A | n ) ( b | n ) ): 29 glifos; (b|1) = 8-12, (b|n) = 23-27
-def S2(j): return rf"\elemL{{\big(\VectCpE*{{A}}{{{j}}}\eleVRpE{{b}}{{{j}}}\big)}}{{i}}"   # i | ( ( A | j ) ( b | j ) )
-def S3(j): return rf"\big(\elemL{{\VectCpE*{{A}}{{{j}}}}}{{i}}\big)\eleVRpE{{b}}{{{j}}}"    # ( i | ( A | j ) ) ( b | j )
-def S4(j): return rf"\big(\elemR{{\VectFpE*{{A}}{{i}}}}{{{j}}}\big)\eleVRpE{{b}}{{{j}}}"    # ( ( i | A ) | j ) ( b | j )
+# componentes del vector con subíndice, b_j (Marcos, 2026-12-05 por la tarde: con el selector la cadena tenía demasiados
+# paréntesis; vuelve la escritura del libro). Solo los paréntesis exteriores del primer paso van con \Big.
+T1 = r"\elemL{\big(\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n\big)}{i}"   # i | ( A | 1 b 1 + ... + A | n b n ): 19 glifos; definición sin paréntesis (Marcos, 2026-12-05)
+def S2(j): return rf"\elemL{{\big(\VectCpE*{{A}}{{{j}}}b_{j}\big)}}{{i}}"   # i | ( ( A | j ) b j )
+def S3(j): return rf"\big(\elemL{{\VectCpE*{{A}}{{{j}}}}}{{i}}\big)b_{j}"    # ( i | ( A | j ) ) b j
+def S4(j): return rf"\big(\elemR{{\VectFpE*{{A}}{{i}}}}{{{j}}}\big)b_{j}"    # ( ( i | A ) | j ) b j
+def S5(j): return rf"\eleM{{A}}{{i}}{{{j}}}b_{j}"                               # i | A | j b j, sin paréntesis
+def S6(j): return rf"\elemR{{\VectFpE*{{A}}{{i}}}}{{{j}}}b_{j}"                    # ( i | A ) | j b j: los paréntesis, en la fila
 PUNTO, CD, VB = r"\cdot", r"\cdots", r"\Vect{b}"
 
-COLORES = {T1: {k: COLOR_ESCALAR for k in list(range(8, 13)) + list(range(23, 28))}}
+COLORES = {T1: {6: COLOR_ESCALAR, 7: COLOR_ESCALAR, 16: COLOR_ESCALAR, 17: COLOR_ESCALAR}}
 for j in ("1", "n"):
-    COLORES.update({S2(j): {k: COLOR_ESCALAR for k in range(8, 13)}, S3(j): {k: COLOR_ESCALAR for k in range(9, 14)},
-                    S4(j): {k: COLOR_ESCALAR for k in range(9, 14)}})
+    COLORES.update({S2(j): {8: COLOR_ESCALAR, 9: COLOR_ESCALAR}, S3(j): {9: COLOR_ESCALAR, 10: COLOR_ESCALAR},
+                    S4(j): {9: COLOR_ESCALAR, 10: COLOR_ESCALAR}, S5(j): {5: COLOR_ESCALAR, 6: COLOR_ESCALAR}, S6(j): {7: COLOR_ESCALAR, 8: COLOR_ESCALAR}})
 
 
 class Linea:
@@ -474,9 +483,9 @@ def coloca_cadena(lineas, y_sup=0.15, salto=0.66, sangria=0.6, ancho_max=12.6):
         l.tex.move_to([0, y_sup - k*salto, 0]).align_to([-ancho/2 + (sangria if k else 0), 0, 0], LEFT)
 
 
-PIEZAS = {"mv":      r"\MV{A}{b}=\VectCpE{A}{1}\eleVRpE{b}{1}+\cdots+\VectCpE{A}{n}\eleVRpE{b}{n}",
+PIEZAS = {"mv":      r"\MV{A}{b}=\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n",
           "suma":    r"\elemLp{\Vect{x}+\Vect{y}}{i}=\eleVL{x}{i}+\eleVL{y}{i}",
-          "punto":   r"\Vect{x}\cdot\Vect{y}=\eleVRpE{x}{1}\eleVRpE{y}{1}+\cdots+\eleVRpE{x}{n}\eleVRpE{y}{n}",
+          "punto":   r"\Vect{x}\cdot\Vect{y}=x_1y_1+\cdots+x_ny_n",
           "escalar": r"\elemLp{\Vect{x}\lambda}{i}=\eleVLpE{x}{i}\lambda",
           "orden":   r"\elemL{\VectCpE{A}{j}}{i}=\elemR{\VectFpE{A}{i}}{j}"}
 
@@ -487,7 +496,7 @@ class Panel:
     def __init__(self, escena, izquierda, derecha, y_sup=2.95, font_size=28):
         self.escena, self.piezas, self.usos, self.contadores, self.cajas = escena, {}, {}, {}, {}
         cols = []
-        for claves, titulo in ((izquierda, tr("Definiciones", "Definitions")), (derecha, tr("Reglas del selector", "Selector rules"))):
+        for claves, titulo in ((izquierda, tr("Definiciones", "Definitions")), (derecha, tr("Regla del selector", "Selector rule"))):
             g = VGroup(*[MathTex(PIEZAS[c], tex_template=myTemplate, font_size=font_size) for c in claves])
             g.arrange(DOWN, aligned_edge=LEFT, buff=0.22)
             for c, m in zip(claves, g):
@@ -728,50 +737,46 @@ self.pausa_media()
 
 *** Escena 3 - Demostración
 
-Panel con las tres definiciones (matriz por vector, suma con el selector por la izquierda, producto punto) y las dos
-reglas del selector (escalar a la derecha, orden de selección). La cadena es la del libro; cada línea nace de la
-anterior (=nace_l=: primero lo que no cambia, en la marca lo que el paso mueve) y cada uso sube su contador con la
-campanita. Índices de los glifos de cada trozo en los comentarios de =Utilidades=.
+Panel con las tres definiciones (matriz por vector, suma con el selector por la izquierda, producto punto) y una regla
+del selector (orden de selección). *Cadena con la notación aprovechada (Marcos, 2026-12-05)*: cuatro pasos. Al distribuir
+el selector, la línea nace ya sin los paréntesis de fuera, $\elemL{\VectCpE*{A}{1}}{i}b_1+\cdots$ (con el escalar a la
+derecha no hacen falta: L01-V15; no es un paso ni está en el panel); después los paréntesis se desplazan de la columna a
+la fila, $\elemR{\VectFpE*{A}{i}}{1}b_1+\cdots$ (orden de selección), y por último el producto punto. La cadena de cinco
+pasos (la del libro) está en =tmp/L02-V06-ComponentesDeAb.antes_sin_parentesis_20261205.org=. Cada línea nace de la
+anterior (=nace_l=) y cada uso sube su contador con la campanita.
 
 #+name: Demostración
 #+BEGIN_SRC python :eval no
 self.creditos()
 cabecera = Tex(tr("Demostración", "Proof"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-panel = Panel(self, ["mv", "suma", "punto"], ["escalar", "orden"])
+panel = Panel(self, ["mv", "suma", "punto"], ["orden"])   # de las reglas del selector, solo el orden de selección es un paso
 E = Linea([LI, "=", FI, PUNTO, VB], 42)
 E.tex.move_to([1.3, 0.75, 0])   # a la derecha: el contador del producto punto queda a su izquierda
-B0 = Linea([LI])
-B1 = Linea(["=", T1])
-B2 = Linea(["=", S2(1), "+", CD, "+", S2("n")])
-B3 = Linea(["=", S3(1), "+", CD, "+", S3("n")])
-B4 = Linea(["=", S4(1), "+", CD, "+", S4("n")])
-B5 = Linea(["=", FI, PUNTO, VB])
-coloca_cadena([B0, B1, B2, B3, B4, B5], y_sup=-0.15, salto=0.62)
+B0 = Linea([LI], 44)   # cadena a 44 pt (2026-12-05)
+B1 = Linea(["=", T1], 44)
+B2 = Linea(["=", S5(1), "+", CD, "+", S5("n")], 44)   # i|A|1 b_1 + ... : sin paréntesis
+B3 = Linea(["=", S6(1), "+", CD, "+", S6("n")], 44)   # (i|A)|1 b_1 + ... : los paréntesis, en la fila
+B5 = Linea(["=", FI, PUNTO, VB], 44)
+coloca_cadena([B0, B1, B2, B3, B5], y_sup=-0.15, salto=0.78)
 
 # B0 -> B1 (matriz por vector): i, | y los paréntesis se quedan; A y b viajan a los dos sumandos
-f01 = [(0, B1(1, 0)), (1, B1(1, 1)), (2, B1(1, 2)), (5, B1(1, 28))]
-m01 = [(3, B1(1, 4)), (3, B1(1, 19)), (4, B1(1, 9)), (4, B1(1, 24))]
-a01 = [B1(1, k) for k in range(29) if k not in (0, 1, 2, 28, 4, 19, 9, 24)]
-# B1 -> B2 (suma: distribuir el selector): i, la barra y los paréntesis grandes viajan a cada sumando
-f12 = ([(B1(1, k), B2(1, k)) for k in range(3, 13)] + [(B1(1, 18 + k), B2(5, 3 + k)) for k in range(10)] +
-       [(B1(1, 13), B2(2, 0))] + [(B1(1, 14 + k), B2(3, k)) for k in range(3)] + [(B1(1, 17), B2(4, 0))])
-m12 = [(B1(1, o), B2(t, d)) for t in (1, 5) for o, d in ((0, 0), (1, 1), (2, 2), (28, 13))]
-# B2 -> B3 (escalar a la derecha: desplazar los paréntesis): en cada sumando, los paréntesis grandes cambian de sitio
-f23 = [(B2(t, o), B3(t, d)) for t in (1, 5) for o, d in ((0, 1), (1, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7))]
-f23 += [(B2(t, 8 + k), B3(t, 9 + k)) for t in (1, 5) for k in range(5)]   # (b|j)
+f01 = [(0, B1(1, 0)), (1, B1(1, 1)), (2, B1(1, 2)), (5, B1(1, 18))]
+m01 = [(3, B1(1, 3)), (3, B1(1, 13)), (4, B1(1, 6)), (4, B1(1, 16))]
+a01 = [B1(1, k) for k in (4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 17)]
+# B1 -> B2 (suma: distribuir el selector): i y la barra viajan a cada sumando; no queda ningún paréntesis
+f12 = ([(B1(1, 3 + k), B2(1, 2 + k)) for k in range(5)] + [(B1(1, 13 + k), B2(5, 2 + k)) for k in range(5)] +
+       [(B1(1, 8), B2(2, 0))] + [(B1(1, 9 + k), B2(3, k)) for k in range(3)] + [(B1(1, 12), B2(4, 0))])
+m12 = [(B1(1, o), B2(t, o)) for t in (1, 5) for o in (0, 1)]
+# B2 -> B3 (orden de selección): nada se mueve salvo para hacer sitio; aparecen los paréntesis de la fila (i|A)
+f23 = [(B2(t, o), B3(t, d)) for t in (1, 5) for o, d in ((0, 1), (1, 2), (2, 3), (3, 5), (4, 6), (5, 7), (6, 8))]
 f23 += igual_trozo(B2, 2, B3, 2) + igual_trozo(B2, 3, B3, 3) + igual_trozo(B2, 4, B3, 4)
-m23 = [(B2(t, o), B3(t, d)) for t in (1, 5) for o, d in ((2, 0), (13, 8))]
-# B3 -> B4 (orden de selección): los paréntesis pequeños pasan a rodear i|A
-f34 = [(B3(t, o), B4(t, d)) for t in (1, 5) for o, d in ((0, 0), (1, 2), (2, 3), (4, 4), (5, 6), (6, 7), (8, 8))]
-f34 += [(B3(t, 9 + k), B4(t, 9 + k)) for t in (1, 5) for k in range(5)]   # (b|j)
-f34 += igual_trozo(B3, 2, B4, 2) + igual_trozo(B3, 3, B4, 3) + igual_trozo(B3, 4, B4, 4)
-m34 = [(B3(t, o), B4(t, d)) for t in (1, 5) for o, d in ((3, 1), (7, 5))]
-# B4 -> B5 (producto punto): la fila (i|A) y el vector b se reúnen
-m45 = [(B4(t, 1 + k), B5(1, k)) for t in (1, 5) for k in range(5)] + [(B4(t, 10), B5(3, 0)) for t in (1, 5)]
+a23 = [B3(t, k) for t in (1, 5) for k in (0, 4)]
+# B3 -> B5 (producto punto): la fila (i|A) y las componentes b_j se reúnen
+m45 = [(B3(t, k), B5(1, k)) for t in (1, 5) for k in range(5)] + [(B3(t, 7), B5(3, 0)) for t in (1, 5)]
 a45 = [B5(2, 0)]
 
-with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='d'/> Contamos con tres definiciones: <bookmark mark='d1'/> la del producto de una matriz por un vector, <bookmark mark='d2'/> la de la suma <bookmark mark='d3'/> y la del producto punto.""",
-                            """Let us prove it. <bookmark mark='d'/> We can use three definitions: <bookmark mark='d1'/> that of the product of a matrix and a vector, <bookmark mark='d2'/> that of addition <bookmark mark='d3'/> and that of the dot product.""")) as tracker:
+with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='d'/> Contamos con tres definiciones: <bookmark mark='d1'/> la del producto de una matriz por un vector, <bookmark mark='d2'/> la de la suma de vectores <bookmark mark='d3'/> y la del producto punto.""",
+                            """Let us prove it. <bookmark mark='d'/> We can use three definitions: <bookmark mark='d1'/> that of the product of a matrix and a vector, <bookmark mark='d2'/> that of vector addition <bookmark mark='d3'/> and that of the dot product.""")) as tracker:
     self.play(Write(cabecera), FadeIn(E.tex), run_time=1)
     self.wait_until_bookmark("d")
     self.play(FadeIn(panel.izq), run_time=0.6)
@@ -780,19 +785,18 @@ with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='d'/> Contamo
         self.play(panel.enciende(clave))
 self.wait(0.6)
 
-with self.voiceover(text=tr("""Y con dos reglas del selector: <bookmark mark='r1'/> con el escalar a la derecha basta desplazar los paréntesis, <bookmark mark='r2'/> y da igual seleccionar primero la fila o la columna.""",
-                            """And with two selector rules: <bookmark mark='r1'/> with the scalar on the right we only need to move the parentheses, <bookmark mark='r2'/> and it does not matter whether we select the row or the column first.""")) as tracker:
+with self.voiceover(text=tr("""Y con una regla del selector: <bookmark mark='r'/> da igual seleccionar primero la fila o la columna.""",
+                            """And with one selector rule: <bookmark mark='r'/> it does not matter whether we select the row or the column first.""")) as tracker:
     self.play(FadeIn(panel.der), run_time=0.6)
-    for marca, clave in (("r1", "escalar"), ("r2", "orden")):
-        self.wait_until_bookmark(marca)
-        self.play(panel.enciende(clave))
+    self.wait_until_bookmark("r")
+    self.play(panel.enciende("orden"))
 self.wait(0.8)
 
 self.pausa_para_pensar(invitacion=tr(r"Demuestre que $\elemLp{\MV{A}{b}}{i}=\VectFpE{A}{i}\cdot\Vect{b}$.",
                                      r"Prove that $\elemLp{\MV{A}{b}}{i}=\VectFpE{A}{i}\cdot\Vect{b}$."),
                        invitacion_voz=tr("Pause el vídeo e intente demostrar que la componente i-ésima del producto es el producto punto de la fila correspondiente de la matriz por el vector.",
                                          "Pause the video and try to prove that the i-th component of the product is the dot product of the corresponding row of the matrix and the vector."),
-                       al_invitar=lambda: panel.pista("mv", "suma", "punto", "escalar", "orden"))
+                       al_invitar=lambda: panel.pista("mv", "suma", "punto", "orden"))
 panel.quita_pista()
 
 with self.voiceover(text=tr("""Partimos del lado izquierdo. Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de las columnas de la matriz.""",
@@ -802,36 +806,52 @@ with self.voiceover(text=tr("""Partimos del lado izquierdo. Por la definición d
     paso(self, panel, ["mv"], B0, B1, f01, m01, a01, marca="l1")
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Por la definición de suma <bookmark mark='l2'/> podemos distribuir el selector.""",
-                            """By the definition of addition <bookmark mark='l2'/> we can distribute the selector.""")) as tracker:
+with self.voiceover(text=tr("""Por la definición de la suma de vectores <bookmark mark='l2'/> podemos distribuir el selector.<bookmark mark='v3'/>""",
+                            """By the definition of vector addition <bookmark mark='l2'/> we can distribute the selector.""")) as tracker:
     paso(self, panel, ["suma"], B1, B2, f12, m12, marca="l2", tenue=True)   # sin igualdad falsa (auditoría 3, H2)
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Como los escalares están a la derecha, <bookmark mark='l3'/> en cada sumando podemos desplazar los paréntesis.""",
-                            """Since the scalars are on the right, <bookmark mark='l3'/> in each term we can move the parentheses.""")) as tracker:
-    paso(self, panel, ["escalar"], B2, B3, f23, m23, marca="l3")
-self.wait(0.8)
-
-with self.voiceover(text=tr("""Y como da igual el orden de selección, <bookmark mark='l4'/> podemos desplazarlos otra vez: seleccionamos primero la fila.""",
-                            """And since the order of selection does not matter, <bookmark mark='l4'/> we can move them again: we select the row first.""")) as tracker:
-    paso(self, panel, ["orden"], B3, B4, f34, m34, marca="l4")
+with self.voiceover(text=tr("""Y como da igual el orden de selección, <bookmark mark='l3'/> seleccionamos primero la fila.<bookmark mark='v2'/>""",
+                            """And since the order of selection does not matter, <bookmark mark='l3'/> we select the row first.""")) as tracker:
+    paso(self, panel, ["orden"], B2, B3, f23, [], a23, marca="l3")
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Lo que queda es una suma de productos de componentes: <bookmark mark='c'/> las de esa fila de la matriz por las del vector. Por la definición, <bookmark mark='l5'/> es su producto punto.""",
-                            """What is left is a sum of products of components: <bookmark mark='c'/> those of that row of the matrix times those of the vector. By the definition, <bookmark mark='l5'/> it is their dot product.""")) as tracker:
+with self.voiceover(text=tr("""Lo que queda es una suma de productos de componentes: <bookmark mark='c'/> las de esa fila de la matriz <bookmark mark='v'/> por las del vector. Por la definición, <bookmark mark='l5'/> es su producto punto.""",
+                            """What is left is a sum of products of components: <bookmark mark='c'/> those of that row of the matrix <bookmark mark='v'/> times those of the vector. By the definition, <bookmark mark='l5'/> it is their dot product.""")) as tracker:
     self.wait_until_bookmark("c")
-    # ((i|A)|j) entero, con su selector, en amarillo (auditoría 3, H7); (b|j) en verde
-    cajas = [marco(VGroup(*[B4.g[i] for i in B4(t)[0:9]])) for t in (1, 5)]
-    cajas += [marco(VGroup(*[B4.g[i] for i in B4(t)[9:14]]), color=COLOR_C) for t in (1, 5)]
-    self.play(*[Create(c_) for c_ in cajas], run_time=0.5)
+    # sin recuadros, que se pisaban (Marcos, 2026-12-05): cada grupo crece en su palabra, a la manera habitual
+    fila_ = [VGroup(*[B3.g[i] for i in B3(t)[0:7]]) for t in (1, 5)]
+    vec_ = [VGroup(*[B3.g[i] for i in B3(t)[7:9]]) for t in (1, 5)]
+    self.play(*[g_.animate.set_color(COLOR_ESCALAR).scale(1.12) for g_ in fila_], run_time=0.25)
+    self.wait_until_bookmark("v")
+    self.play(*[g_.animate.set_color(WHITE).scale(1 / 1.12) for g_ in fila_], *[g_.animate.scale(1.35) for g_ in vec_], run_time=0.25)
     self.wait_until_bookmark("l5")
-    self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
-    paso(self, panel, ["punto"], B4, B5, [], m45, a45)
+    self.play(*[g_.animate.scale(1 / 1.35) for g_ in vec_], run_time=0.25)
+    paso(self, panel, ["punto"], B3, B5, [], m45, a45)
 self.wait(1.0)
 
 with self.voiceover(text=tr("""Así pues, cada componente del producto es el producto punto de la fila correspondiente de la matriz por el vector.""",
                             """So each component of the product is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
     self.play(Indicate(B0.tex, color=COLOR_ESCALAR), Indicate(B5.tex, color=COLOR_ESCALAR), Create(marco(E.tex)), run_time=1.4)
+self.wait(1.0)
+
+# la igualdad como regla asociativa nueva (Marcos, 2026-12-05): los paréntesis se desplazan y aparece el punto
+with self.voiceover(text=tr("""Es una nueva regla asociativa: <bookmark mark='p'/> podemos desplazar los paréntesis, y <bookmark mark='d'/> escribimos el punto para indicar el producto punto de los dos vectores.<bookmark mark='v3'/>""",
+                            """It is a new associative rule: <bookmark mark='p'/> we can move the parentheses, and <bookmark mark='d'/> we write the dot to indicate the dot product of the two vectors.""")) as tracker:
+    # la cadena se retira y, bajo el enunciado, una copia del lado izquierdo: los paréntesis viajan y aparece el punto
+    R0 = Linea([LI], 60); R1 = Linea([FI, PUNTO, VB], 60)
+    R0.tex.move_to([0, -1.3, 0]); R1.tex.move_to([0, -1.3, 0])
+    self.play(*[FadeOut(B_.tex) for B_ in (B0, B1, B2, B3, B5)], run_time=0.5)
+    self.play(*[TransformFromCopy(E.g[E(0, k)], R0.g[k]) for k in range(6)], run_time=0.8)
+    self.wait_until_bookmark("p")
+    viaje = [(0, 1), (1, 2), (3, 3), (4, R1(2, 0)), (2, 0), (5, 4)]   # i, |, A, b; ( y ) pasan a rodear i|A
+    for k in (2, 5): R0.g[k].set_color(COLOR_ESCALAR)
+    self.play(*[Transform(R0.g[o], R1.g[d].copy().set_color(COLOR_ESCALAR if o in (2, 5) else WHITE)) for o, d in viaje], run_time=1.2)
+    self.wait_until_bookmark("d")
+    pt_ = R1.g[R1(1, 0)].copy().set_color(COLOR_ESCALAR).scale(2.2)
+    self.play(FadeIn(pt_, scale=3), run_time=0.4)
+    self.wait(max(0.1, tracker.get_remaining_duration()))
+    self.play(pt_.animate.scale(1 / 2.2).set_color(WHITE), *[R0.g[k].animate.set_color(WHITE) for k in (2, 5)], run_time=0.3)
 self.wait(1.5)
 
 self.pausa_media()
@@ -1013,8 +1033,8 @@ cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TIT
 # repartido en altura, como el resumen de L02-V02 (auditoría 3, H6)
 GL = Linea([LI, "=", FI, PUNTO, VB], 52); G = GL.tex.move_to([0, 1.85, 0])
 ORD = tx(r"\Mat{A}\in\R[m\times n],\ \Vect{b}\in\R[n],\ i=1:m", font_size=38).next_to(G, DOWN, buff=0.4)
-rot = Tex(tr("cada componente: el producto punto de una fila por el vector",
-             "each component: the dot product of a row and the vector"), font_size=36)
+rot = Tex(tr("cada componente: el producto punto de la fila correspondiente por el vector",
+             "each component: the dot product of the corresponding row and the vector"), font_size=36)
 rot.set_color(COLOR_ESCALAR).next_to(ORD, DOWN, buff=0.4)
 G1 = tx(r"\elemLp{\MV{A}{b}}{1}=\VectFpE{A}{1}\cdot\Vect{b}", font_size=52).move_to([0, -1.75, 0])
 rot1 = Tex(tr("una sola fila: un vector de una componente", "a single row: a vector with one component"), font_size=36)
@@ -1029,6 +1049,19 @@ with self.voiceover(text=tr("""Resumamos. <bookmark mark='i'/> La componente i-�
     self.wait_until_bookmark("d")
     self.play(FadeIn(VGroup(*[GL.g[k] for t in range(1, 5) for k in GL(t)])), FadeIn(ORD), FadeIn(rot), run_time=0.8)
 self.wait(1.0)
+
+# la regla asociativa, también en el resumen (Marcos, 2026-12-05)
+with self.voiceover(text=tr("""Es una regla asociativa: <bookmark mark='p'/> al desplazar los paréntesis, <bookmark mark='d'/> escribimos el punto para indicar el producto punto de los dos vectores.<bookmark mark='v3'/>""",
+                            """It is an associative rule: <bookmark mark='p'/> when we move the parentheses, <bookmark mark='d'/> we write the dot to indicate the dot product of the two vectors.""")) as tracker:
+    self.wait_until_bookmark("p")
+    par_ = [GL.g[GL(0, 2)], GL.g[GL(0, 5)], GL.g[GL(2, 0)], GL.g[GL(2, 4)]]
+    self.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.25) for x in par_], run_time=0.25)
+    self.wait_until_bookmark("d")
+    pt_ = GL.g[GL(3, 0)]
+    self.play(*[x.animate.set_color(WHITE).scale(1 / 1.25) for x in par_], pt_.animate.set_color(COLOR_ESCALAR).scale(2.2), run_time=0.25)
+    self.wait(max(0.1, tracker.get_remaining_duration()))
+    self.play(pt_.animate.set_color(WHITE).scale(1 / 2.2), run_time=0.25)
+self.wait(0.8)
 
 with self.voiceover(text=tr("""Con una sola fila, <bookmark mark='u'/> el producto es un vector de una componente, y esa componente es el producto punto.""",
                             """With a single row, <bookmark mark='u'/> the product is a vector with one component, and that component is the dot product.""")) as tracker:

@@ -75,6 +75,19 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | L02-V01 | en   | 2:14   | V05 en (gAWXJVMWO7M) | Properties of the reals  | Properties: video 1.5     | «…and the commutative property of real numbers» | 2026-12-05 |
 | L02-V01 | en   | 3:53   | V12 en (OqIOSLtdpyo) | The identity matrix      | Identity: video 1.12      | «Now take the identity matrix of order three» | 2026-12-05 |
 | V15   | en     | 3:16   | L02-V01 en (gcULJkUWARo) | The dot product       | Next: video 2.1           | «…The next one starts the second lecture, with the dot product» | 2026-12-05 |
+| V14 nuevo | es | 0:16   | V13 es (njXt9S3kfWU) | Operaciones con matrices | Definición: vídeo 1.13    | (vídeo sustituto FsV2U01RHmM; misma tarjeta que el antiguo) | 2026-12-06 |
+| V14 nuevo | es | 4:55   | V15 es nuevo (Kpxu5AfbA40) | El escalar a la derecha | Siguiente: vídeo 1.15 | «En el próximo vídeo veremos una última extensión de la notación» | 2026-12-06 |
+| V15 nuevo | es | 0:18   | V04 es (SG4ZwRAIQLY) | Producto por un escalar  | Definición: vídeo 1.4     | (vídeo sustituto Kpxu5AfbA40) | 2026-12-06 |
+| V15 nuevo | es | 2:26   | V14 es nuevo (FsV2U01RHmM) | Transpuesta de un producto | Demostración: vídeo 1.14 | (transposición) | 2026-12-06 |
+| V15 nuevo | es | 3:31   | L02-V01 es (PQo3GPQ1TPc) | El producto punto     | Siguiente: vídeo 2.1      | «…En el próximo empieza la segunda, con el producto punto» | 2026-12-06 |
+| V15 nuevo | en | 0:18   | V04 en (SHu1-X0MWk0) | Product by a scalar      | Definition: video 1.4     | (vídeo sustituto k-xW1ubd06Y) | 2026-12-06 |
+| V15 nuevo | en | 2:26   | V14 en (qB6fE-WuoAU) | Transpose of a product   | Proof: video 1.14         | (transposición) | 2026-12-06 |
+| V15 nuevo | en | 3:29   | L02-V01 en (gcULJkUWARo) | The dot product       | Next: video 2.1           | «…The next one starts the second lecture...» | 2026-12-06 |
+| V13   | es     | 6:21   | V14 es nuevo (FsV2U01RHmM) | (sin cambios)      | (sin cambios)             | destino cambiado del antiguo Y1Fgr43z_cw | 2026-12-06 |
+| V14   | en     | 4:50   | V15 en nuevo (k-xW1ubd06Y) | (sin cambios)      | (sin cambios)             | destino cambiado del antiguo 4pREKEpa7Qc | 2026-12-06 |
+| V14 antiguo | es | 0:02 | V14 es nuevo (FsV2U01RHmM) | Versión corregida      | Vídeo actualizado         | única tarjeta (quitadas las de 0:16 y 4:54) | 2026-12-06 |
+| V15 antiguo | es | 0:02 | V15 es nuevo (Kpxu5AfbA40) | Versión corregida      | Vídeo actualizado         | única tarjeta (quitadas las de 0:18, 2:26 y 3:18) | 2026-12-06 |
+| V15 antiguo | en | 0:02 | V15 en nuevo (k-xW1ubd06Y) | Corrected version      | Updated video             | única tarjeta (quitadas las de 0:18, 2:26 y 3:16) | 2026-12-06 |
 
 * Pantallas finales
 
@@ -131,6 +144,19 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | V15   | es     | L02-V01 es añadido (3:23, arriba en el centro) | 2026-12-03 |
 | L02-V01 | en   | sin vídeo siguiente: lista y suscribirse desde 5:28:00 (créditos a las 5:27,77; a 5:27:59 ya se ven) | 2026-12-05 |
 | V15   | en     | L02-V01 en añadido (3:21:30, arriba en el centro) | 2026-12-05 |
+| V14 nuevo | es | V15 es nuevo (Kpxu5AfbA40), lista y suscribirse desde 5:04 (créditos a las 5:03,3) | 2026-12-06 |
+| V15 nuevo | es | L02-V01 es, lista y suscribirse desde 3:37 (créditos a las 3:36,3) | 2026-12-06 |
+| V15 nuevo | en | L02-V01 en, lista y suscribirse desde 3:34 (créditos a las 3:33,6) | 2026-12-06 |
+| V13   | es     | vídeo cambiado a V14 es nuevo (FsV2U01RHmM) | 2026-12-06 |
+| V14   | en     | vídeo cambiado a V15 en nuevo (k-xW1ubd06Y) | 2026-12-06 |
+| V14 antiguo | es | vídeo cambiado a la versión corregida (FsV2U01RHmM) | 2026-12-06 |
+| V15 antiguo | es | vídeo cambiado a la versión corregida (Kpxu5AfbA40) | 2026-12-06 |
+| V15 antiguo | en | vídeo cambiado a la versión corregida (k-xW1ubd06Y) | 2026-12-06 |
+
+Sustituciones del 2026-12-06 (V14 es, V15 es, V15 en): en los tres antiguos, comentario fijado «Este vídeo ha sido
+sustituido por una versión corregida: https://youtu.be/ID» / «This video has been replaced by a corrected version:
+https://youtu.be/ID». Las listas «Curso de Álgebra Lineal» y «Linear Algebra Course» quedan en orden 1.1…1.15, 2.1
+(comprobado ese día; no hizo falta ordenar a mano).
 
 * Revisados sin tarjeta
 

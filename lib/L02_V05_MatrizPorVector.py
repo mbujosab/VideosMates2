@@ -26,7 +26,7 @@ def matriz(columnas, colores=None, escala=0.8, h_buff=0.95):
 
 
 def vector_sim(textos, color=WHITE, escala=0.8):
-    """Un vector de componentes simbólicas (b|1, ..., b|n, con el selector) en vertical, entre paréntesis."""
+    """Un vector de componentes simbólicas (b_1, ..., b_n) en vertical, entre paréntesis."""
     v = Matrix([[t] for t in textos], v_buff=0.62, left_bracket="(", right_bracket=")",
                element_to_mobject=lambda t: MathTex(t, tex_template=myTemplate))
     v.get_entries().set_color(color)
@@ -229,13 +229,13 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
                      tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-        vb = vector_sim([r"\eleVR{b}{1}", r"\eleVR{b}{2}", r"\vdots", r"\eleVR{b}{n}"], COLOR_ESCALAR, escala=0.85)
+        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
         TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
         VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
-        ALT = MathTex("=", r"\eleVRpE{b}{1}", r"\VectCpE{A}{1}", "+", r"\eleVRpE{b}{2}", r"\VectCpE{A}{2}", "+", r"\cdots", "+", r"\eleVRpE{b}{n}",
-                      r"\VectCpE{A}{n}", tex_template=myTemplate, font_size=50)
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
+                      r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
+        ALT = MathTex("=", "b_1", r"\VectC{A}{1}", "+", "b_2", r"\VectC{A}{2}", "+", r"\cdots", "+", "b_n",
+                      r"\VectC{A}{n}", tex_template=myTemplate, font_size=50)
         bajo(list(ALT), DEF[1], -1.0)
         for k in (3, 6, 11):
             DEF[k].set_color(COLOR_ESCALAR)
@@ -300,8 +300,8 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         suelta(self, der_, a4)
         self.wait(0.4)
         
-        with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
-                                    """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+        with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma habitual.""",
+                                    """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the usual form.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
             self.wait_until_bookmark("l")
@@ -569,8 +569,8 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         suelta(self, aj_, a1)
         
-        with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por esa columna de la identidad.<bookmark mark='v2'/>""",
-                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by that column of the identity.""")) as tracker:
+        with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
+                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by the corresponding column of the identity.""")) as tracker:
             self.wait_until_bookmark("s")
             sel_ = [G2[3]]; a1 = senala(self, sel_, factor=1.25)
             self.wait_until_bookmark("m")
@@ -585,8 +585,8 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
 
         self.creditos()
         cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=56).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6); 56 con el selector (60 tocaba los bordes)
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
+                      r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
         for k in (3, 6, 11):
             DEF[k].set_color(COLOR_ESCALAR)
         rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
@@ -755,13 +755,13 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
                      tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-        vb = vector_sim([r"\eleVR{b}{1}", r"\eleVR{b}{2}", r"\vdots", r"\eleVR{b}{n}"], COLOR_ESCALAR, escala=0.85)
+        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
         TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
         VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
-        ALT = MathTex("=", r"\eleVRpE{b}{1}", r"\VectCpE{A}{1}", "+", r"\eleVRpE{b}{2}", r"\VectCpE{A}{2}", "+", r"\cdots", "+", r"\eleVRpE{b}{n}",
-                      r"\VectCpE{A}{n}", tex_template=myTemplate, font_size=50)
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
+                      r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
+        ALT = MathTex("=", "b_1", r"\VectC{A}{1}", "+", "b_2", r"\VectC{A}{2}", "+", r"\cdots", "+", "b_n",
+                      r"\VectC{A}{n}", tex_template=myTemplate, font_size=50)
         bajo(list(ALT), DEF[1], -1.0)
         for k in (3, 6, 11):
             DEF[k].set_color(COLOR_ESCALAR)
@@ -826,8 +826,8 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         suelta(self, der_, a4)
         self.wait(0.4)
         
-        with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
-                                    """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+        with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma habitual.""",
+                                    """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the usual form.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
             self.wait_until_bookmark("l")
@@ -1095,8 +1095,8 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         self.wait(0.8)
         suelta(self, aj_, a1)
         
-        with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por esa columna de la identidad.<bookmark mark='v2'/>""",
-                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by that column of the identity.""")) as tracker:
+        with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
+                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by the corresponding column of the identity.""")) as tracker:
             self.wait_until_bookmark("s")
             sel_ = [G2[3]]; a1 = senala(self, sel_, factor=1.25)
             self.wait_until_bookmark("m")
@@ -1111,8 +1111,8 @@ class L02_V05_E06_Resumen(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
-                      r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=56).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6); 56 con el selector (60 tocaba los bordes)
+        DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
+                      r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
         for k in (3, 6, 11):
             DEF[k].set_color(COLOR_ESCALAR)
         rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)

@@ -23,6 +23,8 @@
 #+END_SRC
 
 
+*Cadenas sin paréntesis donde la notación es asociativa (Marcos, 2026-12-06)*, como la de L02-V06: el selector solo en el vector que la cadena transforma y las componentes del vector fijo con subíndice, $\elemRp{\lambda\Vect{x}}{1}z_1+\cdots$; panel con $a_1b_1+\cdots+a_nb_n$. La del escalar queda en cinco líneas (sin el paso de la asociativa de los reales: «en cada sumando da igual la colocación de los paréntesis, así que no los escribimos»); la de la suma conserva sus pasos y su voz. Copia anterior en =tmp/L02-V02-LinealidadProductoPunto.antes_sin_parentesis_20261206.org=. La prosa de la narración de más abajo no está al día en la escena 3.
+
 * La linealidad del producto punto - L02 V02
 
 Segundo vídeo de la lección 2 («Combinaciones lineales»). Cubre la segunda parte de la Sección 2.1 del libro
@@ -44,6 +46,13 @@ pantalla vacía. Sin frase de «para qué» en el resumen. El anuncio final se q
 (antes «indican el producto punto que se calcula primero», que suponía un segundo producto punto: el otro producto es de
 un número por un vector), y en el resumen «Con tres vectores, los paréntesis no se pueden quitar» (sin «en cambio», que
 parecía oponerse a la linealidad). Dos tomas nuevas (tirada 1 de tres en cada una, en =tmp/escucha_L02V02/parentesis/=).
+Después (Marcos), «...indican los dos vectores que forman el producto punto» (con «los dos vectores del producto punto»,
+«punto» se alargaba y la frase parecía inacabada en las tres tiradas): tirada v2, elegida de oído entre nueve de tres
+redacciones (=tmp/escucha_L02V02/punto_final/=).
+Y en la escena 3, «Por la definición del producto de un vector por un escalar, en cada sumando...» (antes «del producto por
+un escalar»; Marcos): tirada v3 de tres, en =tmp/escucha_L02V02/vector_por_escalar/=.
+Lo mismo en la escena 4: «Por la definición de la suma de vectores podemos distribuir el selector» (antes «de suma»);
+tirada v3 de tres, en =tmp/escucha_L02V02/suma_de_vectores/=.
 
 *Cuarta auditoría (2026-12-04, =tmp/auditoria_L02V02_4.md=)*. Aplicados H1 y H4 (narración, tres tomas nuevas de Tristan,
 tiradas en =tmp/escucha_L02V02/auditoria4/=): la escena 2 enuncia las dos reglas en frases cortas («Dejemos fijo el
@@ -298,6 +307,13 @@ def Zs(i): return rf"\eleVRpE*{{z}}{{{i}}}"
 BL, BR = r"\big(", r"\big)"                                                   # paréntesis de fuera
 def PL(i): return rf"\parentesis{{\elemRp*{{\lambda\Vect{{x}}}}{{{i}}}}}"    # ((λx)|i): 8 glifos
 def PXY(i): return rf"\parentesis{{\elemRp*{{\Vect{{x}}+\Vect{{y}}}}{{{i}}}}}" # ((x+y)|i): 9 glifos
+# sin paréntesis donde la notación es asociativa (Marcos, 2026-12-06): el selector solo en el vector que la cadena
+# transforma; las componentes del vector fijo, con subíndice
+def PL0(i): return rf"\elemRp{{\lambda\Vect{{x}}}}{{{i}}}"                    # ( λ x ) | i: 6 glifos
+def PXY0(i): return rf"\elemRp{{\Vect{{x}}+\Vect{{y}}}}{{{i}}}"               # ( x + y ) | i: 7 glifos
+def xs(i): return rf"{{x}}_{i}"                                                   # x i: 2 glifos (subíndice en cuanto es natural: Marcos, 2026-12-06)
+def ys(i): return rf"y_{i}"
+def zi(i): return rf"z_{i}"                                                   # z i: 2 glifos
 LAM, VX, VY, VZ, PUNTO, CD = r"\lambda", r"\Vect{x}", r"\Vect{y}", r"\Vect{z}", r"\cdot", r"\cdots"
 VA, VB, VC = r"\Vect{a}", r"\Vect{b}", r"\Vect{c}"
 
@@ -309,7 +325,16 @@ COLORES = {VX: {0: COLOR_A}, VY: {0: COLOR_C}, VZ: {0: COLOR_B}, LAM: {0: COLOR_
 for i in ("1", "n"):
     COLORES.update({Xs(i): {1: COLOR_A}, Ys(i): {1: COLOR_C}, Zs(i): {1: COLOR_B}})
     COLORES.update({X(i): {1: COLOR_A}, Y(i): {1: COLOR_C}, Z(i): {1: COLOR_B}, xb(i): {0: COLOR_A}, yb(i): {0: COLOR_C},
-                    PL(i): {2: COLOR_LAMBDA, 3: COLOR_A}, PXY(i): {2: COLOR_A, 4: COLOR_C}})
+                    PL(i): {2: COLOR_LAMBDA, 3: COLOR_A}, PXY(i): {2: COLOR_A, 4: COLOR_C},
+                    PL0(i): {1: COLOR_LAMBDA, 2: COLOR_A}, PXY0(i): {1: COLOR_A, 3: COLOR_C}, zi(i): {0: COLOR_B}, xs(i): {0: COLOR_A}, ys(i): {0: COLOR_C}})
+
+
+def funde(escena, la, lb, pares, fuera, run_time=1.0):
+    """Dos tiempos en la misma línea (Marcos, 2026-12-06): la línea la, ya en pantalla, pasa a lb en su sitio; los
+    glifos de fuera se desvanecen y los demás van a su sitio (lb no ha sido origen de nada: destino limpio)."""
+    escena.remove(la.tex); escena.add(*la.g)
+    escena.play(*[FadeOut(la.g[i]) for i in fuera], *[Transform(la.g[o], lb.g[d]) for o, d in pares], run_time=run_time)
+    escena.remove(*la.g); escena.add(lb.tex)
 
 
 class Linea:
@@ -410,7 +435,7 @@ def coloca_cadena(lineas, y_sup=0.15, salto=0.66, sangria=0.6, ancho_max=12.6):
         l.tex.move_to([0, y_sup - k*salto, 0]).align_to([x_izq + (sangria if k else 0), 0, 0], LEFT)
 
 
-DEFINICIONES = {"punto":    r"\Vect{a}\cdot\Vect{b}=\eleVRpE{a}{1}\eleVRpE{b}{1}+\cdots+\eleVRpE{a}{n}\eleVRpE{b}{n}",
+DEFINICIONES = {"punto":    r"\Vect{a}\cdot\Vect{b}=a_1b_1+\cdots+a_nb_n",
                 "producto": r"\elemRp{\lambda\Vect{a}}{i}=\lambda\eleVRpE{a}{i}",
                 "suma":     r"\elemRp{\Vect{a}+\Vect{b}}{i}=\eleVR{a}{i}+\eleVR{b}{i}"}
 REALES = {1: r"a+b=b+a", 2: r"a+(b+c)=(a+b)+c", 5: r"ab=ba", 6: r"a(b+c)=ab+ac", 7: r"a(bc)=(ab)c"}   # numeración de V05 y V07
@@ -713,7 +738,7 @@ def generaliza(escena, lo, ld, cambian):
 
 # H1 de la cuarta auditoría (2026-12-04): la frase de 34 palabras, partida; «dice que» describe lo que se va a demostrar
 # (el «Vamos a demostrar» queda solo al final de la escena 1) y desplazar los paréntesis es la manera de sacar el escalar
-with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Dejemos fijo el segundo vector. <bookmark mark='s'/> La primera igualdad dice que el producto punto se distribuye en las sumas. <bookmark mark='p'/> La segunda, que es asociativo con el producto por un escalar: <bookmark mark='d'/> al desplazar los paréntesis, <bookmark mark='e'/> sacamos el escalar.""",
+with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> los precios estaban fijos <bookmark mark='cc'/> y cambiaba la cesta. <bookmark mark='f'/> Dejemos fijo el segundo vector. <bookmark mark='s'/> La primera igualdad dice que el producto punto se distribuye en las sumas. <bookmark mark='p'/> La segunda, que es asociativo respecto al producto por un escalar: <bookmark mark='d'/> al desplazar los paréntesis, <bookmark mark='e'/> sacamos el escalar.<bookmark mark='v3'/>""",
                             """In the example, <bookmark mark='pp'/> the prices were fixed <bookmark mark='cc'/> and the basket changed. <bookmark mark='f'/> Let us keep the second vector fixed. <bookmark mark='s'/> The first equality says that the dot product distributes over sums. <bookmark mark='p'/> The second, that it is associative with respect to scalar multiplication: <bookmark mark='d'/> by moving the parentheses, <bookmark mark='e'/> we factor out the scalar.""")) as tracker:
     # (Marcos, 2026-12-02) los precios se señalan mientras la voz dice que estaban fijos, y las cestas (la suma y la
     # doble) mientras dice que cambiaba la cesta; con el segundo vector fijo, las dos igualdades pasan a ser generales y
@@ -781,41 +806,44 @@ números reales el igual va en =COLOR_REGLA=.
 #+name: El escalar
 #+BEGIN_SRC python :eval no
 self.creditos()
-cabecera = Tex(tr("Asociativo con el producto por un escalar", "Associative with respect to scalar multiplication"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-panel = Panel(self, ["punto", "producto"], [6, 7])
+cabecera = Tex(tr("Asociativo respecto al producto por un escalar", "Associative with respect to scalar multiplication"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+panel = Panel(self, ["punto", "producto"], [6])
 E = Linea(["(", LAM, VX, ")", PUNTO, VZ, "=", LAM, "(", VX, PUNTO, VZ, ")"], 42)
 E.tex.move_to([0, 1.0, 0])
+# cadena sin paréntesis donde no hacen falta (Marcos, 2026-12-06); la de seis líneas, en
+# tmp/L02-V02-LinealidadProductoPunto.antes_sin_parentesis_20261206.org
 A0 = Linea(["(", LAM, VX, ")", PUNTO, VZ])
-A1 = Linea(["=", PL(1), Z(1), "+", CD, "+", PL("n"), Z("n")])
-A2 = Linea(["=", BL, LAM, Xs(1), BR, Z(1), "+", CD, "+", BL, LAM, Xs("n"), BR, Z("n")])
-A3 = Linea(["=", LAM, BL, Xs(1), Zs(1), BR, "+", CD, "+", LAM, BL, Xs("n"), Zs("n"), BR])
-A4 = Linea(["=", LAM, BL, Xs(1), Zs(1), "+", CD, "+", Xs("n"), Zs("n"), BR])
-A5 = Linea(["=", LAM, "(", VX, PUNTO, VZ, ")"])
-cadena = [A0, A1, A2, A3, A4, A5]
+A1 = Linea(["=", PL0(1), zi(1), "+", CD, "+", PL0("n"), zi("n")])
+A2 = Linea(["=", LAM, xs(1), zi(1), "+", CD, "+", LAM, xs("n"), zi("n")])
+A3 = Linea(["=", LAM, BL, xs(1), zi(1), "+", CD, "+", xs("n"), zi("n"), BR])
+A4 = Linea(["=", LAM, "(", VX, PUNTO, VZ, ")"])
+cadena = [A0, A1, A2, A3, A4]
 coloca_cadena(cadena)
-for L in (A3, A4):
-    L.g[0].set_color(COLOR_REGLA)   # pasos con números reales
+# el segundo paso, en dos tiempos en la misma línea: primero λ(x|i) (desplazar los paréntesis), después λx_i
+A2a = Linea(["=", LAM, Xs(1), zi(1), "+", CD, "+", LAM, Xs("n"), zi("n")])
+A2a.tex.shift(A2.g[0].get_center() - A2a.g[0].get_center())
+A3.g[0].set_color(COLOR_REGLA)   # paso con números reales
 
-# A0 -> A1 (definición del producto punto): (λx) va a cada ((λx)|i) y z a cada (z|i)
-a01 = [A1(p, k) for p in (1, 6) for k in (0, 5, 6, 7)] + [A1(p, k) for p in (2, 7) for k in (0, 2, 3, 4)] + A1(3) + A1(4) + A1(5)
-m01 = [(A0.ini[t], A1(p, t + 1)) for p in (1, 6) for t in range(4)] + [(A0.ini[5], A1(p, 1)) for p in (2, 7)]
-# A1 -> A2 (definición del producto por un escalar: desplazar los paréntesis)
-f12 = sum([igual_trozo(A1, o, A2, d) for o, d in ((2, 5), (3, 6), (4, 7), (5, 8), (7, 13))], [])
+# A0 -> A1 (definición del producto punto): (λx) va a cada (λx)|i y z a cada z_i
+a01 = [A1(p, k) for p in (1, 6) for k in (4, 5)] + [A1(p, 1) for p in (2, 7)] + A1(3) + A1(4) + A1(5)
+m01 = [(A0.ini[t], A1(p, t)) for p in (1, 6) for t in range(4)] + [(A0.ini[5], A1(p, 0)) for p in (2, 7)]
+# A1 -> A2a (definición del producto por un escalar: desplazar los paréntesis)
+f12 = sum([igual_trozo(A1, o, A2a, d) for o, d in ((2, 3), (3, 4), (4, 5), (5, 6), (7, 9))], [])
 m12 = []
-for p, b in ((1, 1), (6, 9)):
-    m12 += [(A1(p, 0), A2(b, 0)), (A1(p, 1), A2(b + 2, 0)), (A1(p, 2), A2(b + 1, 0)), (A1(p, 3), A2(b + 2, 1)),
-            (A1(p, 4), A2(b + 2, 4)), (A1(p, 5), A2(b + 2, 2)), (A1(p, 6), A2(b + 2, 3)), (A1(p, 7), A2(b + 3, 0))]
-# A2 -> A3 (asociativa: desplazar los paréntesis)
-f23 = sum([igual_trozo(A2, o, A3, d) for o, d in ((3, 3), (5, 4), (6, 6), (7, 7), (8, 8), (11, 11), (13, 12))], [])
-m23 = []
-for b2, b3 in ((1, 1), (9, 9)):
-    m23 += [(A2(b2, 0), A3(b3 + 1, 0)), (A2(b2 + 1, 0), A3(b3, 0)), (A2(b2 + 3, 0), A3(b3 + 4, 0))]
-# A3 -> A4 (distributiva: el escalar, factor común)
-f34 = sum([igual_trozo(A3, o, A4, d) for o, d in ((3, 3), (4, 4), (6, 5), (7, 6), (8, 7), (11, 8), (12, 9))], [])
-m34 = [(A3(1, 0), A4(1, 0)), (A3(9, 0), A4(1, 0)), (A3(2, 0), A4(2, 0)), (A3(13, 0), A4(10, 0))]
-# A4 -> A5 (definición del producto punto, de derecha a izquierda)
-f45 = [(A4(1, 0), A5(1, 0)), (A4(2, 0), A5(2, 0)), (A4(10, 0), A5(6, 0))]
-m45 = [(A4(3, 1), A5(3, 0)), (A4(8, 1), A5(3, 0)), (A4(4, 1), A5(5, 0)), (A4(9, 1), A5(5, 0))]
+for p, b in ((1, 1), (6, 7)):
+    m12 += [(A1(p, 0), A2a(b + 1, 0)), (A1(p, 1), A2a(b, 0)), (A1(p, 2), A2a(b + 1, 1)), (A1(p, 3), A2a(b + 1, 4)),
+            (A1(p, 4), A2a(b + 1, 2)), (A1(p, 5), A2a(b + 1, 3))]
+# A2a -> A2, en la misma línea: (x|i) se funde en x_i
+p22 = [(0, 0)] + sum([igual_trozo(A2a, t, A2, t) for t in (1, 3, 4, 5, 6, 7, 9)], [])
+p22 += [(A2a(t, o), A2(t, d)) for t in (2, 8) for o, d in ((1, 0), (3, 1))]
+q22 = [A2a(t, k) for t in (2, 8) for k in (0, 2, 4)]
+# A2 -> A3 (distributiva: el escalar, factor común)
+f23 = sum([igual_trozo(A2, o, A3, d) for o, d in ((2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (8, 8), (9, 9))], [])
+m23 = [(A2(1, 0), A3(1, 0)), (A2(7, 0), A3(1, 0))]
+a23 = [A3(2, 0), A3(10, 0)]
+# A3 -> A4 (definición del producto punto, de derecha a izquierda)
+f34 = [(A3(1, 0), A4(1, 0)), (A3(2, 0), A4(2, 0)), (A3(10, 0), A4(6, 0))]
+m34 = [(A3(3, 0), A4(3, 0)), (A3(8, 0), A4(3, 0)), (A3(4, 0), A4(5, 0)), (A3(9, 0), A4(5, 0))]
 
 with self.voiceover(text=tr("""Empecemos por el escalar. <bookmark mark='e'/> Queremos demostrar que podemos sacarlo del producto punto.""",
                             """Let us start with the scalar. <bookmark mark='e'/> We want to prove that we can factor it out of the dot product.""")) as tracker:
@@ -824,10 +852,10 @@ with self.voiceover(text=tr("""Empecemos por el escalar. <bookmark mark='e'/> Qu
     self.play(FadeIn(E.tex), run_time=0.8)
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Para demostrarlo contamos con las definiciones <bookmark mark='d1'/> del producto punto <bookmark mark='d2'/> y del producto por un escalar, y con dos propiedades de los números reales: <bookmark mark='r6'/> la distributiva <bookmark mark='r7'/> y la asociativa.""",
-                            """To prove it we can use the definitions <bookmark mark='d1'/> of the dot product <bookmark mark='d2'/> and of scalar multiplication, and two properties of real numbers: <bookmark mark='r6'/> the distributive property <bookmark mark='r7'/> and the associative property.""")) as tracker:
+with self.voiceover(text=tr("""Para demostrarlo contamos con las definiciones <bookmark mark='d1'/> del producto punto <bookmark mark='d2'/> y del producto de un vector por un escalar, y con una propiedad de los números reales: <bookmark mark='r6'/> la distributiva.""",
+                            """To prove it we can use the definitions <bookmark mark='d1'/> of the dot product <bookmark mark='d2'/> and of scalar multiplication, and one property of real numbers: <bookmark mark='r6'/> the distributive property.""")) as tracker:
     self.play(FadeIn(panel.todo), run_time=0.8)
-    for marca, clave in (("d1", "punto"), ("d2", "producto"), ("r6", 6), ("r7", 7)):
+    for marca, clave in (("d1", "punto"), ("d2", "producto"), ("r6", 6)):
         self.wait_until_bookmark(marca)
         self.play(panel.enciende(clave))
 self.wait(0.8)
@@ -836,7 +864,7 @@ self.pausa_para_pensar(invitacion=tr(r"Demuestre que $(\lambda\Vect{x})\cdot\Vec
                                      r"Prove that $(\lambda\Vect{x})\cdot\Vect{z}=\lambda(\Vect{x}\cdot\Vect{z})$."),
                        invitacion_voz=tr("Pause el vídeo e intente demostrar que podemos sacar el escalar del producto punto.",
                                          "Pause the video and try to prove that we can factor the scalar out of the dot product."),
-                       al_invitar=lambda: panel.pista("punto", "producto", 6, 7))
+                       al_invitar=lambda: panel.pista("punto", "producto", 6))
 panel.quita_pista()
 
 with self.voiceover(text=tr("""Partimos del lado izquierdo. <bookmark mark='k'/> Por la definición del producto punto <bookmark mark='l1'/> podemos escribirlo como una suma de productos de componentes.""",
@@ -847,32 +875,41 @@ with self.voiceover(text=tr("""Partimos del lado izquierdo. <bookmark mark='k'/>
     paso(self, panel, ["punto"], A0, A1, [], m01, a01, marca="l1", t_moviles=1.2)
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Por la definición del producto por un escalar, <bookmark mark='l2'/> en cada sumando podemos desplazar los paréntesis.""",
-                            """By the definition of scalar multiplication, <bookmark mark='l2'/> in each term we can move the parentheses.""")) as tracker:
-    paso(self, panel, ["producto"], A1, A2, f12, m12, marca="l2", t_moviles=1.2, tenue=True)   # H6, cuarta auditoría
-self.wait(0.8)
+# cómo se escriben las componentes de cada vector (Marcos, 2026-12-06)
+with self.voiceover(text=tr("""El primer vector es un producto, <bookmark mark='s'/> así que escribimos sus componentes con el selector; <bookmark mark='z'/> las del segundo, con subíndice.""",
+                            """The first vector is a product, <bookmark mark='s'/> so we write its components with the selector; <bookmark mark='z'/> those of the second, with a subscript.""")) as tracker:
+    self.wait_until_bookmark("s")
+    sel_ = [A1.g[A1(p, k)] for p in (1, 6) for k in (4, 5)]
+    self.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.4) for x in sel_], run_time=0.25)
+    self.wait_until_bookmark("z")
+    sub_ = [A1.g[A1(p, 1)] for p in (2, 7)]
+    self.play(*[x.animate.set_color(WHITE).scale(1 / 1.4) for x in sel_], *[x.animate.set_color(COLOR_ESCALAR).scale(1.4) for x in sub_], run_time=0.25)
+    self.wait(max(0.1, tracker.get_remaining_duration()))
+    self.play(*[x.animate.set_color(WHITE).scale(1 / 1.4) for x in sub_], run_time=0.25)
+self.wait(0.6)
 
-with self.voiceover(text=tr("""Ya todo son números reales. <bookmark mark='k'/> Por la asociativa <bookmark mark='l3'/> podemos desplazar otra vez los paréntesis.""",
-                            """Now everything is a real number. <bookmark mark='k'/> By the associative property <bookmark mark='l3'/> we can move the parentheses again.""")) as tracker:
-    self.wait_until_bookmark("k")
-    paso(self, panel, [7], A2, A3, f23, m23, marca="l3", t_moviles=1.2)
+with self.voiceover(text=tr("""Por la definición del producto de un vector por un escalar, <bookmark mark='l2'/> podemos desplazar los paréntesis, <bookmark mark='s'/> y ya podemos escribir esas componentes con subíndice.""",
+                            """By the definition of scalar multiplication, <bookmark mark='l2'/> we can move the parentheses, <bookmark mark='s'/> and now we can write those components with a subscript.""")) as tracker:
+    paso(self, panel, ["producto"], A1, A2a, f12, m12, marca="l2", t_moviles=1.2, tenue=True)
+    self.wait_until_bookmark("s")
+    funde(self, A2a, A2, p22, q22)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""El escalar multiplica a todos los sumandos, <bookmark mark='k'/> así que por la distributiva <bookmark mark='l4'/> podemos sacarlo como factor común.""",
                             """The scalar multiplies every term, <bookmark mark='k'/> so by the distributive property <bookmark mark='l4'/> we can take it out as a common factor.""")) as tracker:
-    self.play(*[Indicate(A3.g[A3(t, 0)], color=COLOR_ESCALAR, scale_factor=1.6) for t in (1, 9)], run_time=0.9)
+    self.play(*[Indicate(A2.g[A2(t, 0)], color=COLOR_ESCALAR, scale_factor=1.6) for t in (1, 7)], run_time=0.9)
     self.wait_until_bookmark("k")
-    paso(self, panel, [6], A3, A4, f34, m34, marca="l4", t_moviles=1.2)
+    paso(self, panel, [6], A2, A3, f23, m23, a23, marca="l4", t_moviles=1.2)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Y por la definición del producto punto, <bookmark mark='l5'/> la suma entre paréntesis es el producto punto de x por z.""",
                             """And by the definition of the dot product, <bookmark mark='l5'/> the sum in parentheses is the dot product of x and z.""")) as tracker:
-    paso(self, panel, ["punto"], A4, A5, f45, m45, [A5(4, 0)], marca="l5", t_moviles=1.2)
+    paso(self, panel, ["punto"], A3, A4, f34, m34, [A4(4, 0)], marca="l5", t_moviles=1.2)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Así pues, el producto punto es asociativo con el producto por un escalar.<bookmark mark='v3'/>""",
+with self.voiceover(text=tr("""Así pues, el producto punto es asociativo respecto al producto por un escalar.""",
                             """So the dot product is associative with respect to scalar multiplication.""")) as tracker:
-    self.play(Indicate(A0.tex, color=COLOR_ESCALAR), Indicate(A5.tex, color=COLOR_ESCALAR),
+    self.play(Indicate(A0.tex, color=COLOR_ESCALAR), Indicate(A4.tex, color=COLOR_ESCALAR),
               Create(marco(E.tex)), run_time=1.4)
 self.wait(1.0)
 
@@ -900,44 +937,48 @@ panel = Panel(self, ["punto", "suma"], [1, 2, 5, 6])
 E = Linea(["(", VX, "+", VY, ")", PUNTO, VZ, "=", VX, PUNTO, VZ, "+", VY, PUNTO, VZ], 42)
 E.tex.move_to([0, 0.35, 0])   # bajo el panel: la columna de los números reales tiene cuatro propiedades
 B0 = Linea(["(", VX, "+", VY, ")", PUNTO, VZ])
-B1 = Linea(["=", PXY(1), Z(1), "+", CD, "+", PXY("n"), Z("n")])
-B2 = Linea(["=", BL, xb(1), "+", yb(1), BR, Z(1), "+", CD, "+", BL, xb("n"), "+", yb("n"), BR, Z("n")])
-B3 = Linea(["=", BL, Xs(1), Zs(1), "+", Ys(1), Zs(1), BR, "+", CD, "+", BL, Xs("n"), Zs("n"), "+", Ys("n"), Zs("n"), BR])
-B4 = Linea(["=", BL, Xs(1), Zs(1), "+", CD, "+", Xs("n"), Zs("n"), BR, "+", BL, Ys(1), Zs(1), "+", CD, "+", Ys("n"), Zs("n"), BR])
+B1 = Linea(["=", PXY0(1), zi(1), "+", CD, "+", PXY0("n"), zi("n")])
+B2 = Linea(["=", BL, xs(1), "+", ys(1), BR, zi(1), "+", CD, "+", BL, xs("n"), "+", ys("n"), BR, zi("n")])
+B3 = Linea(["=", xs(1), zi(1), "+", ys(1), zi(1), "+", CD, "+", xs("n"), zi("n"), "+", ys("n"), zi("n")])
+B4 = Linea(["=", BL, xs(1), zi(1), "+", CD, "+", xs("n"), zi("n"), BR, "+", BL, ys(1), zi(1), "+", CD, "+", ys("n"), zi("n"), BR])
 B5 = Linea(["=", VX, PUNTO, VZ, "+", VY, PUNTO, VZ])
 cadena = [B0, B1, B2, B3, B4, B5]
 coloca_cadena(cadena, y_sup=-0.35, salto=0.62)
+# el segundo paso, en dos tiempos en la misma línea: primero (x|i + y|i) (distribuir el selector), después (x_i + y_i)
+B2a = Linea(["=", BL, xb(1), "+", yb(1), BR, zi(1), "+", CD, "+", BL, xb("n"), "+", yb("n"), BR, zi("n")])
+B2a.tex.shift(B2.g[0].get_center() - B2a.g[0].get_center())
 for L in (B3, B4):
     L.g[0].set_color(COLOR_REGLA)   # pasos con números reales
 
-# B0 -> B1 (definición del producto punto): (x+y) va a cada ((x+y)|i) y z a cada (z|i)
-m01 = [(B0.ini[t], B1(p, 1 + t)) for p in (1, 6) for t in range(5)] + [(B0.ini[6], B1(p, 1)) for p in (2, 7)]
-a01 = [B1(p, k) for p in (1, 6) for k in (0, 6, 7, 8)] + [B1(p, k) for p in (2, 7) for k in (0, 2, 3, 4)] + B1(3) + B1(4) + B1(5)
-# B1 -> B2 (definición de suma: distribuir el selector; la barra y el índice viajan a los dos sumandos)
-f12 = sum([igual_trozo(B1, o, B2, d) for o, d in ((2, 6), (3, 7), (4, 8), (5, 9), (7, 15))], [])
+# B0 -> B1 (definición del producto punto): (x+y) va a cada (x+y)|i y z a cada z_i
+m01 = [(B0.ini[t], B1(p, t)) for p in (1, 6) for t in range(5)] + [(B0.ini[6], B1(p, 0)) for p in (2, 7)]
+a01 = [B1(p, k) for p in (1, 6) for k in (5, 6)] + [B1(p, 1) for p in (2, 7)] + B1(3) + B1(4) + B1(5)
+# B1 -> B2a (definición de suma: distribuir el selector; la barra y el índice viajan a los dos sumandos)
+f12 = sum([igual_trozo(B1, o, B2a, d) for o, d in ((2, 6), (3, 7), (4, 8), (5, 9), (7, 15))], [])
 m12 = []
 for p, b in ((1, 1), (6, 10)):
-    m12 += [(B1(p, 0), B2(b, 0)), (B1(p, 2), B2(b + 1, 0)), (B1(p, 3), B2(b + 2, 0)), (B1(p, 4), B2(b + 3, 0)),
-            (B1(p, 6), B2(b + 1, 1)), (B1(p, 6), B2(b + 3, 1)), (B1(p, 7), B2(b + 1, 2)), (B1(p, 7), B2(b + 3, 2)),
-            (B1(p, 8), B2(b + 4, 0))]
-# B2 -> B3 (conmutativa del producto y distributiva: la componente de z se reparte entre los dos sumandos)
-f23 = sum([igual_trozo(B2, o, B3, d) for o, d in ((7, 8), (8, 9), (9, 10))], [])
-# primero el sumando de los índices 1 y después el de los índices n (Marcos, 2026-12-02)
+    m12 += [(B1(p, 0), B2a(b, 0)), (B1(p, 1), B2a(b + 1, 0)), (B1(p, 2), B2a(b + 2, 0)), (B1(p, 3), B2a(b + 3, 0)),
+            (B1(p, 5), B2a(b + 1, 1)), (B1(p, 5), B2a(b + 3, 1)), (B1(p, 6), B2a(b + 1, 2)), (B1(p, 6), B2a(b + 3, 2)),
+            (B1(p, 4), B2a(b + 4, 0))]
+# B2a -> B2, en la misma línea: x|i e y|i se funden en x_i e y_i
+p22 = [(0, 0)] + sum([igual_trozo(B2a, t, B2, t) for t in (1, 3, 5, 6, 7, 8, 9, 10, 12, 14, 15)], [])
+p22 += [(B2a(t, o), B2(t, d)) for t in (2, 4, 11, 13) for o, d in ((0, 0), (2, 1))]
+q22 = [B2a(t, 1) for t in (2, 4, 11, 13)]
+# B2 -> B3 (conmutativa del producto y distributiva: la componente de z se reparte; los paréntesis no bajan)
+f23 = sum([igual_trozo(B2, o, B3, d) for o, d in ((7, 6), (8, 7), (9, 8))], [])
 m23, a23 = [[], []], [[], []]
-for g, (b2, b3) in enumerate(((1, 1), (10, 11))):
-    m23[g] += igual_trozo(B2, b2 + 5, B3, b3 + 2) + igual_trozo(B2, b2 + 5, B3, b3 + 5)
-    m23[g] += [(B2(b2, 0), B3(b3, 0)), (B2(b2 + 2, 0), B3(b3 + 3, 0)), (B2(b2 + 4, 0), B3(b3 + 6, 0))]
-    m23[g] += [(B2(b2 + 1, k), B3(b3 + 1, k + 1)) for k in range(3)] + [(B2(b2 + 3, k), B3(b3 + 4, k + 1)) for k in range(3)]
-    a23[g] += [B3(t, k) for t in (b3 + 1, b3 + 4) for k in (0, 4)]
+for g, (b2, b3) in enumerate(((1, 1), (10, 9))):
+    m23[g] += igual_trozo(B2, b2 + 5, B3, b3 + 1) + igual_trozo(B2, b2 + 5, B3, b3 + 4)
+    m23[g] += igual_trozo(B2, b2 + 1, B3, b3) + [(B2(b2 + 2, 0), B3(b3 + 2, 0))] + igual_trozo(B2, b2 + 3, B3, b3 + 3)
 # B3 -> B4 (conmutativa y asociativa de la suma): primero viajan los sumandos de x y después los de y
-m34x = sum([igual_trozo(B3, o, B4, d) for o, d in ((2, 2), (3, 3), (12, 7), (13, 8), (9, 5))], [])
-m34x += [(B3(1, 0), B4(1, 0)), (B3(8, 0), B4(4, 0)), (B3(10, 0), B4(6, 0)), (B3(7, 0), B4(9, 0))]
-m34y = sum([igual_trozo(B3, o, B4, d) for o, d in ((5, 12), (6, 13), (15, 17), (16, 18), (9, 15))], [])
-m34y += [(B3(11, 0), B4(11, 0)), (B3(4, 0), B4(14, 0)), (B3(14, 0), B4(16, 0)), (B3(17, 0), B4(19, 0))]
-a34 = [B4(10, 0)]
+m34x = sum([igual_trozo(B3, o, B4, d) for o, d in ((1, 2), (2, 3), (9, 7), (10, 8), (7, 5))], [])
+m34x += [(B3(6, 0), B4(4, 0)), (B3(8, 0), B4(6, 0))]
+m34y = sum([igual_trozo(B3, o, B4, d) for o, d in ((4, 12), (5, 13), (12, 17), (13, 18), (7, 15))], [])
+m34y += [(B3(3, 0), B4(14, 0)), (B3(11, 0), B4(16, 0))]
+a34 = [B4(10, 0), B4(1, 0), B4(9, 0), B4(11, 0), B4(19, 0)]
 # B4 -> B5 (definición del producto punto, de derecha a izquierda)
-m45 = [(B4(2, 1), B5(1, 0)), (B4(7, 1), B5(1, 0)), (B4(3, 1), B5(3, 0)), (B4(8, 1), B5(3, 0)), (B4(10, 0), B5(4, 0)),
-       (B4(12, 1), B5(5, 0)), (B4(17, 1), B5(5, 0)), (B4(13, 1), B5(7, 0)), (B4(18, 1), B5(7, 0))]
+m45 = [(B4(2, 0), B5(1, 0)), (B4(7, 0), B5(1, 0)), (B4(3, 0), B5(3, 0)), (B4(8, 0), B5(3, 0)), (B4(10, 0), B5(4, 0)),
+       (B4(12, 0), B5(5, 0)), (B4(17, 0), B5(5, 0)), (B4(13, 0), B5(7, 0)), (B4(18, 0), B5(7, 0))]
 a45 = [B5(2, 0), B5(6, 0)]
 # al final vuelven las dos reglas de la escena 2, con su nombre
 GS = Linea(["(", VX, "+", VY, ")", PUNTO, VZ, "=", VX, PUNTO, VZ, "+", VY, PUNTO, VZ], 44)
@@ -982,9 +1023,11 @@ with self.voiceover(text=tr("""Como antes, por la definición del producto punto
     paso(self, panel, ["punto"], B0, B1, [], m01, a01, marca="l1", t_moviles=1.2)
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Por la definición de suma <bookmark mark='l2'/> podemos distribuir el selector.""",
-                            """By the definition of addition <bookmark mark='l2'/> we can distribute the selector.""")) as tracker:
-    paso(self, panel, ["suma"], B1, B2, f12, m12, marca="l2", t_moviles=1.2)
+with self.voiceover(text=tr("""Por la definición de la suma de vectores <bookmark mark='l2'/> podemos distribuir el selector, <bookmark mark='s'/> y escribimos esas componentes con subíndice.<bookmark mark='v2'/>""",
+                            """By the definition of vector addition <bookmark mark='l2'/> we can distribute the selector, <bookmark mark='s'/> and we write those components with a subscript.""")) as tracker:
+    paso(self, panel, ["suma"], B1, B2a, f12, m12, marca="l2", t_moviles=1.2)
+    self.wait_until_bookmark("s")
+    funde(self, B2a, B2, p22, q22)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Ya todo son números reales. <bookmark mark='k'/> Como da igual el orden de los factores, por la distributiva <bookmark mark='l3'/> podemos repartir el segundo factor en cada sumando.""",
@@ -1257,8 +1300,8 @@ self.wait(0.8)
 apaga(self, [uno[1], dos[1]], factor=1.2)
 
 # H6 (auditoría del 2026-12-02): la causa entera, sin «por eso»: el número multiplica después al vector que queda
-with self.voiceover(text=tr("""El producto punto toma dos vectores <bookmark mark='u'/> y devuelve un número, <bookmark mark='m'/> que después multiplica al vector que queda. <bookmark mark='p'/> Así pues, con tres vectores, <bookmark mark='q'/> los paréntesis no se pueden quitar: indican <bookmark mark='d'/> los dos vectores del producto punto.""",
-                            """The dot product takes two vectors <bookmark mark='u'/> and returns a number, <bookmark mark='m'/> which then multiplies the remaining vector. <bookmark mark='p'/> So, with three vectors, <bookmark mark='q'/> the parentheses cannot be removed: they show <bookmark mark='d'/> which two vectors the dot product takes.""")) as tracker:
+with self.voiceover(text=tr("""El producto punto toma dos vectores <bookmark mark='u'/> y devuelve un número, <bookmark mark='m'/> que después multiplica al vector que queda. <bookmark mark='p'/> Así pues, con tres vectores, <bookmark mark='q'/> los paréntesis no se pueden quitar: indican <bookmark mark='d'/> los dos vectores que se multiplican entre sí.""",
+                            """The dot product takes two vectors <bookmark mark='u'/> and returns a number, <bookmark mark='m'/> which then multiplies the remaining vector. <bookmark mark='p'/> So, with three vectors, <bookmark mark='q'/> the parentheses cannot be removed: they show <bookmark mark='d'/> the two vectors that are multiplied together.""")) as tracker:
     self.wait_until_bookmark("u")
     resalta(self, [u[7], d_[8]], factor=1.4)
     self.wait_until_bookmark("m")
@@ -1313,8 +1356,8 @@ with self.voiceover(text=tr("""Resumamos. El producto punto es lineal en sus dos
     self.play(GrowFromCenter(llave), run_time=0.5)
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Con tres vectores, los paréntesis no se pueden quitar.""",
-                            """With three vectors, the parentheses cannot be removed.""")) as tracker:
+with self.voiceover(text=tr("""Con tres vectores, los paréntesis no se pueden quitar: necesitamos saber qué vectores se multiplican entre sí.""",
+                            """With three vectors, the parentheses cannot be removed: we need to know which vectors are multiplied together.""")) as tracker:
     self.play(FadeIn(filas[2]), run_time=0.8)
 self.wait(1.0)
 

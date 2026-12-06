@@ -10,6 +10,8 @@
 #+PROPERTY: header-args :eval never-export
 #+PROPERTY: header-args:emacs-lisp :eval export :results silent
 
+*Definición sin paréntesis (Marcos, 2026-12-06)*: $\MV{A}{b}=\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n$, en la escena 2 y en el resumen, como en L02-V06, cuya demostración aprovecha así la notación (los paréntesis no hacen falta: escalar a la derecha). Solo pantalla. Copia anterior en =tmp/L02-V05-MatrizPorVector.antes_def_sin_parentesis_20261206.org=.
+
 * Matriz por vector - L02 V05
 
 Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 348-532:
@@ -108,6 +110,10 @@ derecho de la definición (marca w), y en «a cualquier lado» aparece $\Vect{b}
 escenas 1 y 2) y $(5,7,9)$ en =COLOR_ESCALAR= en el primer caso. H5 (última frase de la escena 5) queda para el oído de Marcos.
 Una toma nueva; copia de la caché en =cache.json.antes_v05_auditoria4_20261204=.
 
+*Componentes otra vez con subíndice (Marcos, 2026-12-05 por la tarde)*: vistas en la demostración de L02-V06, las componentes
+con selector llenaban la cadena de paréntesis; vuelven $b_1$, ..., $b_n$ (regla del estilo en =CLAUDE.md=). Copia del org con
+el selector en =tmp/L02-V05-MatrizPorVector.antes_sin_selector_20261205.org=.
+
 *Componentes con el selector (Marcos, 2026-12-05; convenio de la serie en =CLAUDE.md=, encargo
 =tmp/HANDOFF_L02V06_auditoria3_opus.md=, punto 9)*: en la definición, la forma habitual y el resumen, las componentes de
 $\Vect{b}$ se escriben $\eleVRpE{b}{1}$, ..., $\eleVRpE{b}{n}$ (antes $b_1$, ..., $b_n$, como el libro), y el vector simbólico de
@@ -156,7 +162,7 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
 4. «Cada coeficiente va también [los coeficientes; sus columnas] a la derecha de su columna, [Ab] en el mismo
    orden que en el producto. [el lado derecho de la definición] Esta escritura nos convendrá en algunas demostraciones.»
 5. «Pero como el escalar puede escribirse [bλ = λb] a cualquier lado del vector, también podemos escribir los coeficientes [los
-   coeficientes pasan a la izquierda, en una línea nueva] a la izquierda, que es la forma más habitual.» (las dos, propuesta que pasó Marcos el 2026-12-03; «Es la misma
+   coeficientes pasan a la izquierda, en una línea nueva] a la izquierda, que es la forma habitual.» (las dos, propuesta que pasó Marcos el 2026-12-03; «Es la misma
    combinación lineal», fuera: Marcos, 2026-12-03)
 
 *** Escena 3 - Cuándo está definido el producto
@@ -349,7 +355,7 @@ def matriz(columnas, colores=None, escala=0.8, h_buff=0.95):
 
 
 def vector_sim(textos, color=WHITE, escala=0.8):
-    """Un vector de componentes simbólicas (b|1, ..., b|n, con el selector) en vertical, entre paréntesis."""
+    """Un vector de componentes simbólicas (b_1, ..., b_n) en vertical, entre paréntesis."""
     v = Matrix([[t] for t in textos], v_buff=0.62, left_bracket="(", right_bracket=")",
                element_to_mobject=lambda t: MathTex(t, tex_template=myTemplate))
     v.get_entries().set_color(color)
@@ -572,13 +578,13 @@ self.creditos()
 cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
 TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
              tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-vb = vector_sim([r"\eleVR{b}{1}", r"\eleVR{b}{2}", r"\vdots", r"\eleVR{b}{n}"], COLOR_ESCALAR, escala=0.85)
+vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
 TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
 VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
-DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
-              r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
-ALT = MathTex("=", r"\eleVRpE{b}{1}", r"\VectCpE{A}{1}", "+", r"\eleVRpE{b}{2}", r"\VectCpE{A}{2}", "+", r"\cdots", "+", r"\eleVRpE{b}{n}",
-              r"\VectCpE{A}{n}", tex_template=myTemplate, font_size=50)
+DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
+              r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
+ALT = MathTex("=", "b_1", r"\VectC{A}{1}", "+", "b_2", r"\VectC{A}{2}", "+", r"\cdots", "+", "b_n",
+              r"\VectC{A}{n}", tex_template=myTemplate, font_size=50)
 bajo(list(ALT), DEF[1], -1.0)
 for k in (3, 6, 11):
     DEF[k].set_color(COLOR_ESCALAR)
@@ -643,8 +649,8 @@ self.wait(0.6)
 suelta(self, der_, a4)
 self.wait(0.4)
 
-with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma más habitual.<bookmark mark='v2'/>""",
-                            """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the more usual form.""")) as tracker:
+with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma habitual.""",
+                            """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the usual form.""")) as tracker:
     self.wait_until_bookmark("a")
     self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
     self.wait_until_bookmark("l")
@@ -935,8 +941,8 @@ with self.voiceover(text=tr("""En general, <bookmark mark='g'/> una matriz por u
 self.wait(0.8)
 suelta(self, aj_, a1)
 
-with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por esa columna de la identidad.<bookmark mark='v2'/>""",
-                            """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by that column of the identity.""")) as tracker:
+with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
+                            """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by the corresponding column of the identity.""")) as tracker:
     self.wait_until_bookmark("s")
     sel_ = [G2[3]]; a1 = senala(self, sel_, factor=1.25)
     self.wait_until_bookmark("m")
@@ -954,8 +960,8 @@ self.pausa_media()
 #+BEGIN_SRC python :eval no
 self.creditos()
 cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-DEF = MathTex(r"\MV{A}{b}", "=", r"\VectCpE{A}{1}", r"\eleVRpE{b}{1}", "+", r"\VectCpE{A}{2}", r"\eleVRpE{b}{2}", "+", r"\cdots", "+",
-              r"\VectCpE{A}{n}", r"\eleVRpE{b}{n}", tex_template=myTemplate, font_size=56).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6); 56 con el selector (60 tocaba los bordes)
+DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
+              r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
 for k in (3, 6, 11):
     DEF[k].set_color(COLOR_ESCALAR)
 rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
