@@ -68,6 +68,9 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | V15   | es     | 2:26   | V14 es (Y1Fgr43z_cw) | Transpuesta de un producto | Demostración: vídeo 1.14 | «Con el escalar a la izquierda, basta con desplazar los paréntesis» (transposición) | 2026-12-01 |
 | V15   | en     | 0:18   | V04 en (SHu1-X0MWk0) | Product by a scalar      | Definition: video 1.4     | «With the selector on the right, by the definition of the product by a scalar we can move the parentheses» | 2026-12-02 |
 | V15   | en     | 2:26   | V14 en (qB6fE-WuoAU) | Transpose of a product   | Proof: video 1.14         | «With the scalar on the left, moving the parentheses is enough» (transposición) | 2026-12-02 |
+| L02-V01 | es   | 5:18   | L02-V02 es (7ny6z_KdxXQ) | Linealidad del producto punto | Siguiente: vídeo 2.2 | «En el próximo vídeo veremos lo que ocurre al combinar el producto punto...» | 2026-12-07 |
+| L02-V02 | es   | 4:36   | L02-V01 es (PQo3GPQ1TPc) | El producto punto        | Simetría: vídeo 2.1       | «...y esto se debe a su simetría» | 2026-12-07 |
+| L02-V02 | es   | 5:16   | V15 es nuevo (Kpxu5AfbA40) | El escalar a la derecha | Convenio: vídeo 1.15     | «Recuerde que el escalar puede escribirse a cualquier lado del vector» | 2026-12-07 |
 | V14   | en     | 4:50   | V15 en (4pREKEpa7Qc) | The scalar on the right  | Next: video 1.15          | «In the next video we will see one last extension of...» | 2026-12-02 |
 | L02-V01 | es   | 2:12   | V05 es (nfftYHyi0hU) | Propiedades de los reales | Propiedades: vídeo 1.5   | «…la propiedad conmutativa de los números reales» | 2026-12-03 |
 | L02-V01 | es   | 3:51   | V12 es (zKef0mF4YHQ) | La matriz identidad      | Identidad: vídeo 1.12     | «Tomemos ahora la matriz identidad de orden tres» | 2026-12-03 |
@@ -152,6 +155,8 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | V14 antiguo | es | vídeo cambiado a la versión corregida (FsV2U01RHmM) | 2026-12-06 |
 | V15 antiguo | es | vídeo cambiado a la versión corregida (Kpxu5AfbA40) | 2026-12-06 |
 | V15 antiguo | en | vídeo cambiado a la versión corregida (k-xW1ubd06Y) | 2026-12-06 |
+| L02-V01 | es   | L02-V02 es añadido (5:27:06, arriba en el centro) | 2026-12-07 |
+| L02-V02 | es   | sin vídeo siguiente: lista y suscribirse desde 6:35 (créditos a las 6:34,2; a 6:34,5 ya se ven en el HD) | 2026-12-07 |
 
 Sustituciones del 2026-12-06 (V14 es, V15 es, V15 en): en los tres antiguos, comentario fijado «Este vídeo ha sido
 sustituido por una versión corregida: https://youtu.be/ID» / «This video has been replaced by a corrected version:
@@ -169,7 +174,6 @@ https://youtu.be/ID». Las listas «Curso de Álgebra Lineal» y «Linear Algebr
 * Pendientes
 
 - L02-V01 en: tarjeta al siguiente (5:19, «In the next video we will see…») y L02-V02 en en la pantalla final cuando se publique.
-- L02-V01 es: tarjeta al siguiente (5:18, «En el próximo vídeo veremos…») y L02-V02 en la pantalla final cuando se publique.
 - **Segunda pasada (Marcos, 2026-11-24)**: en cada vídeo, (a) tarjeta al siguiente donde la voz lo anuncia
   («En el próximo vídeo...») y (b) pantalla final con el vídeo siguiente (vídeo específico), la lista del curso
   y suscribirse. V01-V12 hechos el 2026-11-24 (es y en). El último publicado apunta a

@@ -49,3 +49,45 @@ Este curso usa la notación del libro (listas y operador selector), presentada e
 Música: Zeta, de Vincent Rubinetti.
 Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 """
+
+[en]
+# capítulos del montaje HD inglés (2026-12-07)
+video = "../videoMath2/L02_V02_DotProductLinearity.mp4"
+subtitulos = "../videoMath2/L02_V02_DotProductLinearity.srt"
+idioma = "en"
+titulo = "Linearity of the dot product | Linear algebra 2.2"
+titulo_miniatura = "Linearity of the\ndot product"
+miniatura = "miniaturas/L02_V02_en.png"
+lista = "Linear Algebra Course"
+etiquetas = ["linear algebra", "vectors", "dot product", "scalar product", "inner product", "linearity", "linear operator", "symmetry",
+             "selector operator", "notation", "mathematics", "GECO", "UCM"]
+descripcion = """
+The dot product is linear in each argument: it is associative with respect to scalar multiplication and it distributes over sums. With three vectors, the parentheses cannot be dropped.
+
+Second video of the second lecture of the linear algebra course.
+
+00:00 Title
+00:06 Two days of shopping
+01:33 Two rules
+02:05 Associative with respect to scalar multiplication
+03:17 Distributive over addition
+04:36 Linear in the second argument
+05:32 Three vectors
+06:15 Key takeaways
+06:38 Closing credits
+
+We start with the shopping of two days: the cost of the two baskets together is the sum of the two costs, and buying twice as much costs twice as much. We prove the two rules for the first vector with the definitions of the operations on vectors and properties of real numbers; the second argument follows from the symmetry of the dot product. Finally we see that (a·b)c and a(b·c) are, in general, different vectors: with three vectors we need to know which vectors are multiplied together.
+
+Corresponding book section (Section 2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1 (the book is in Spanish)
+
+Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.1-Eng.ipynb
+All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Previous video: https://youtu.be/gcULJkUWARo
+Next video: (added when published)
+Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
+
+This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc
+Music: Zeta, by Vincent Rubinetti.
+License: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+"""
