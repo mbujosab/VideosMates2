@@ -1,0 +1,88 @@
+# Ficha de YouTube del vídeo L02 V03 (una sección por idioma).
+# Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
+#   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V03.toml es
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es, 2026-12-07).
+
+[comun]
+erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+categoria = "27"        # Educación
+privacidad = "public"   # public | unlisted | private
+
+[es]
+video = "L02_V03_CombinacionesLineales.mp4"
+subtitulos = "L02_V03_CombinacionesLineales.srt"
+idioma = "es"
+titulo = "Combinaciones lineales | Álgebra lineal 2.3"
+titulo_miniatura = "Combinaciones\nlineales"
+miniatura = "miniaturas/L02_V03_es.png"
+lista = "Curso de Álgebra Lineal"
+etiquetas = ["álgebra lineal", "vectores", "combinación lineal", "combinaciones lineales", "coeficientes", "producto por un escalar",
+             "suma de vectores", "vector nulo", "matemáticas", "GECO", "UCM"]
+descripcion = """
+Una combinación lineal de varios vectores es la suma de esos vectores, cada uno multiplicado por un número. Esos números son sus coeficientes. Es la operación más importante del curso.
+
+Tercer vídeo de la lección segunda del curso de álgebra lineal.
+
+00:00 Título
+00:06 La cena de Omega
+00:51 Definición
+01:28 Un ejercicio
+01:54 En el plano
+02:23 Resumen
+02:42 Créditos finales
+
+Empezamos con la cena de Omega: cada receta es un vector, y los ingredientes de la cena se obtienen multiplicando cada receta por su número de raciones y sumando los resultados. Después damos la definición general, con los coeficientes, y proponemos un ejercicio: una combinación lineal que da el vector nulo sin que sus coeficientes sean cero. Al final construimos una combinación lineal de dos vectores del plano con flechas y vemos cómo cambia al cambiar los coeficientes.
+
+Sección correspondiente del libro (Sección 2.2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.2.2.1
+
+Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc02-Secc2.2.ipynb
+Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Vídeo anterior: https://youtu.be/7ny6z_KdxXQ
+Siguiente vídeo: (se añade al publicarlo)
+Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
+
+Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
+Música: Zeta, de Vincent Rubinetti.
+Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+"""
+
+[en]
+# capítulos del montaje HD inglés (2026-12-07); «Previous video» se pone al subir L02-V02 en (sábado 12)
+video = "../videoMath2/L02_V03_LinearCombinations.mp4"
+subtitulos = "../videoMath2/L02_V03_LinearCombinations.srt"
+idioma = "en"
+titulo = "Linear combinations | Linear algebra 2.3"
+titulo_miniatura = "Linear\ncombinations"
+miniatura = "miniaturas/L02_V03_en.png"
+lista = "Linear Algebra Course"
+etiquetas = ["linear algebra", "vectors", "linear combination", "linear combinations", "coefficients", "scalar multiplication",
+             "vector addition", "zero vector", "mathematics", "GECO", "UCM"]
+descripcion = """
+A linear combination of several vectors is the sum of those vectors, each one multiplied by a number. Those numbers are its coefficients. It is the most important operation in the course.
+
+Third video of the second lecture of the linear algebra course.
+
+00:00 Title
+00:06 Omega's dinner
+00:51 Definition
+01:29 An exercise
+01:55 In the plane
+02:23 Key takeaways
+02:41 Closing credits
+
+We start with Omega's dinner: each recipe is a vector, and the ingredients for the dinner are obtained by multiplying each recipe by its number of servings and adding the results. Then we give the general definition, with the coefficients, and set an exercise: a linear combination that gives the zero vector even though its coefficients are not zero. Finally we build a linear combination of two vectors in the plane with arrows and watch it change as the coefficients change.
+
+Corresponding book section (Section 2.2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.2.2.1 (the book is in Spanish)
+
+Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.2-Eng.ipynb
+All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Previous video: (added when L02-V02 en is published)
+Next video: (added when published)
+Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
+
+This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc
+Music: Zeta, by Vincent Rubinetti.
+License: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+"""

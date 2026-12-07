@@ -255,11 +255,22 @@ def motivo_l02_v02(idioma):      # las dos reglas de la linealidad en el primer 
         r2[i].set_color(c)
     return VGroup(r1, r2).arrange(DOWN, buff=0.7)
 
+def motivo_l02_v03(idioma):      # la combinación lineal general y la de la cena, con los coeficientes en amarillo
+    g = MathTex("a_1", r"\Vect[1]{b}", "+", "a_2", r"\Vect[2]{b}", "+", r"\cdots", "+", "a_p", r"\Vect[p]{b}",
+                tex_template=myTemplate, font_size=84)
+    for i in (0, 3, 8):
+        g[i].set_color(COLOR_ESCALAR)
+    col = lambda v: r"\begin{pmatrix}" + r"\\".join(str(x) for x in v) + r"\end{pmatrix}"
+    n = MathTex("3", col((2, 1, 3)), "+", "1", col((1, 1, 2)), "=", col((7, 4, 11)), tex_template=myTemplate, font_size=64)
+    n[0].set_color(COLOR_ESCALAR); n[3].set_color(COLOR_ESCALAR); n[1].set_color(COLOR_A); n[4].set_color(COLOR_B)
+    return VGroup(g, n).arrange(DOWN, buff=0.6)
+
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
      motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
 MOTIVOS["L02_V01"] = motivo_l02_v01
 MOTIVOS["L02_V02"] = motivo_l02_v02
+MOTIVOS["L02_V03"] = motivo_l02_v03
 ESCALA_EXTRA = {"L01_V11": 0.9}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 

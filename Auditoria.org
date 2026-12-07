@@ -189,6 +189,12 @@ Fichero =tmp/auditoria_<vídeo>_<n>.md=, y en pantalla solo el resumen.
 3. *Hallazgos por orden de importancia*, no por escena. Cada uno con: minuto, frase o fotograma
    exacto, por qué es un problema para el espectador, propuesta concreta y *coste* (solo código /
    marca injertada / toma nueva / rehacer escena).
+   *Qué mirar* (2026-12-07): en una frase, qué se ve ahora en pantalla en ese segundo y qué se vería con
+   el cambio; quien lea el hallazgo tiene que saber en qué fijarse sin abrir el código.
+   *Una redacción propuesta se prueba en su sitio* (2026-12-07): se lee en voz alta con la frase anterior
+   y la siguiente, no sola; no deja un inciso acabado en una palabra corta delante de una coma («Con
+   todos los coeficientes cero,»), que es donde Tristan pausa; y lleva la advertencia «probar de oído; si
+   no mejora, queda la original».
 4. *Lo que está bien y no hay que tocar* (para que un retoque no lo rompa).
 5. *Para el oído de Marcos*: tomas a escuchar, con su fichero.
 6. *Qué haría*, en orden.
@@ -249,6 +255,30 @@ puntos iguales no se puede aplicar.
 - 2026-12-04, L02-V04 (del auditor): una objeción a un rótulo («el espacio tridimensional» junto a un
   vector de ℝ⁵) que valía igual para los rótulos vecinos → antes de escribir un hallazgo, *¿se aplica igual
   a los casos paralelos?* Si sí, o es de todos o no es hallazgo; decir solo lo que los distingue.
+
+- 2026-12-07, L02-V03: «solo usa las dos operaciones con vectores que conocemos» era falso (ya se conocía
+  el producto punto) y pasó tres auditorías → pregunta 2, *cada «solo», «todos», «siempre», «las que
+  conocemos» se comprueba contra lo que la serie ha enseñado hasta ese vídeo*, no contra el vídeo solo.
+- 2026-12-07, L02-V03: «el mismo número de componentes» y, en la misma frase, «un número para cada uno»
+  (una cuenta y un escalar); lo vio el auditor del inglés, no los del español → pregunta 6, *la misma
+  palabra con dos sentidos en frases cercanas* (es el caso inverso de «dos cosas con la misma palabra»:
+  aquí son dos usos corrientes, y por eso se escapa).
+- 2026-12-07, L02-V03: en la escena de las flechas la voz hablaba de los coeficientes y la vista se iba a
+  las flechas que se movían → pregunta 8, *cuando cambian dos cosas a la vez, ¿la que nombra la voz es la
+  que atrae la mirada?* Si no, falta un rótulo o una señal sobre ella. Lo mismo con un personaje: si está
+  en pantalla mientras se habla de él, hace algo.
+- 2026-12-07, L02-V03: la auditoría propuso una frase que se leía bien sola y, dicha en su sitio, hilaba mal
+  y se entonaba mal; hubo que volver a la original → forma del informe, «Una redacción propuesta se prueba
+  en su sitio».
+- 2026-12-07, L02-V03: un hallazgo («pantalla casi vacía») que Marcos no supo dónde mirar → forma del
+  informe, «Qué mirar».
+- 2026-12-07, L02-V03: se pidió cambiar el recuadro de un «+» por crecer en amarillo, siguiendo la regla, y
+  se veía peor → pregunta 8, *aplicar una regla de estilo no exime de mirar el resultado*: en glifos
+  pequeños (+, ·, =) el recuadro se admite; proponer el cambio solo tras comparar las dos formas en un
+  fotograma.
+- 2026-12-07, L02-V03 en: la locución de la cena, idéntica en español en V03 y V05, difería en inglés →
+  auditoría del inglés (y pregunta 7 del español), *una locución que se repite entre vídeos es la misma,
+  palabra por palabra, en cada idioma*; buscarla en los py de los vídeos vecinos.
 
 * Comprobación tras un encargo (añadido el 2026-12-04)
 
