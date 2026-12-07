@@ -1,0 +1,258 @@
+#+title: Descartes de L02-V07
+
+Escenas 1 (la cena, dos días) y 2 (las igualdades del ejemplo pasan a generales) de la primera versión. Marcos, 2026-12-07:
+el ejemplo de Omega sobra también aquí; la escena 5 pasa a ser solo simbólica («con el ejemplo no se entiende bien»).
+El org completo de esa versión: =tmp/L02-V07-LinealidadMatrizPorVector.antes_sin_cena_20261207.org=.
+
+*** Escena 1 - La cena, dos días
+
+La cena de V03 y V05 (misma locución), ahora dos días. Las recetas aparecen ya en su sitio, cada una con sus paréntesis
+(«cada receta es un vector»), y al decir «las columnas de esta matriz» los paréntesis de fuera pasan a ser los
+corchetes y los de dentro se van: nada se recoloca. Con la matriz fija, los ingredientes de las dos cenas juntas son la
+suma de los de cada una, y con el doble de raciones, el doble. La cantinela de V14 y de L02-V02 se escenifica señalando
+en cada verbo la expresión que nombra. La escena ilustra; la voz lo dice al final.
+
+#+name: Las cenas
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+R = matriz([T_EJ, E_EJ], COLOR_M, h_buff=1.5)
+nR = con_nombre(MR + "=", R); nR[0].set_color(COLOR_M)
+b, c, bc, dosb = vector_col(B_EJ, COLOR_A), vector_col(C_EJ, COLOR_C), vector_col(BC_EJ), vector_col(DOS_B, COLOR_A)
+nb, nc, nbc = con_nombre(VB + "=", b), con_nombre(VC + "=", c), con_nombre(VB + "+" + VC + "=", bc)
+ndosb = con_nombre("2" + VB + "=", dosb)
+nb[0].set_color(COLOR_A); nc[0].set_color(COLOR_C)
+nbc[0][0][0].set_color(COLOR_A); nbc[0][0][2].set_color(COLOR_C)
+ndosb[0][0][0].set_color(COLOR_LAMBDA); ndosb[0][0][1].set_color(COLOR_A)
+arriba = VGroup(nR, nb, nc, nbc).arrange(RIGHT, buff=0.5)
+ley = leyenda([tr("patatas", "potatoes"), tr("huevos", "eggs"), tr("aceite (cucharadas)", "oil (tablespoons)")],
+              R.get_columns()[0], nR.get_left()[0] - 0.25)
+todo = VGroup(ley, arriba)
+esc = min(1, 13.0/todo.width)
+todo.scale(esc).move_to([-0.2, 1.0, 0])
+ndosb.scale(esc).move_to(nc).align_to(nc, LEFT)
+# cada receta, con sus paréntesis de vector, en el sitio que ocupa en la matriz
+pars = []
+for col in R.get_columns():
+    v = vector_col([0, 0, 0]); v.scale(col.height/v.get_entries().height)
+    v.shift(col.get_center() - v.get_entries().get_center())
+    pars.append(v.get_brackets())
+rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=32).next_to(R.get_columns()[0], UP, buff=0.3)
+rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=32).next_to(R.get_columns()[1], UP, buff=0.3)
+rot_t.set_y(R.get_top()[1] + 0.3); rot_e.set_y(rot_t.get_y() + 0.45)
+por_r = Tex(tr("por ración", "per serving"), font_size=32).next_to(R, DOWN, buff=0.25)
+rot_b = Tex(tr("sábado", "Saturday"), font_size=32).set_color(COLOR_A).next_to(b, UP, buff=0.25)
+rot_c = Tex(tr("domingo", "Sunday"), font_size=32).set_color(COLOR_C).next_to(c, UP, buff=0.25)
+om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
+COL = {MR: COLOR_M, VB: COLOR_A, VC: COLOR_C, "2": COLOR_LAMBDA}
+
+
+def letras(*trozos, font_size=44):
+    m = MathTex(*trozos, tex_template=myTemplate, font_size=font_size)
+    for k, t in enumerate(trozos):
+        m[k].set_color(COL.get(t, WHITE))
+    return m
+
+
+E7 = 0.7   # escala de los vectores de ingredientes
+# fila de arriba: R b = (7, 5, 12) y R c = (3, 2, 5); fila de abajo: R(b + c) = (10, 7, 17) = (7, 5, 12) + (3, 2, 5)
+F1 = [letras(MR, VB), tx("="), vector_col(RB, escala=E7)]
+F2 = [letras(MR, VC), tx("="), vector_col(RC, escala=E7)]
+fila(F1); fila(F2)
+VGroup(VGroup(*F1), VGroup(*F2)).arrange(RIGHT, buff=1.3).move_to([-0.3, -1.3, 0])
+rot_ing = Tex(tr("ingredientes", "ingredients"), font_size=32).set_color(GRAY_A).next_to(F1[0], LEFT, buff=0.5)
+FS = [letras(MR, "(", VB, "+", VC, ")"), tx("="), vector_col(RBC, escala=E7), tx("="), vector_col(RB, escala=E7), tx("+"),
+      vector_col(RC, escala=E7)]
+fila(FS); VGroup(*FS).move_to([-1.0, -2.95, 0])
+# el doble: R(2b) = (14, 10, 24) = 2 (7, 5, 12)
+F2B = [letras(MR, "(", "2", VB, ")"), tx("="), vector_col(R2B, escala=E7), tx("="), coef(2), vector_col(RB, escala=E7)]
+fila(F2B, pegados=(4,)); VGroup(*F2B).move_to([-1.0, -2.95, 0])
+# las dos igualdades con letras del cierre (puente a la escena 2), con los iguales en columna
+LS, L2 = ley_suma(MR), ley_escalar(MR, "2")
+LS.tex.move_to([-0.6, -1.5, 0]); L2.tex.move_to([-0.6, -2.6, 0])
+L2.tex.shift((LS.g[LS.ini[6]].get_x() - L2.g[L2.ini[5]].get_x())*RIGHT)
+
+# en el arranque, las dos expresiones que el vídeo estudia, cada una en su palabra
+A1, A2 = Linea([MA, "(", VB, "+", VC, ")"], 56), Linea([MA, "(", LAM, VB, ")"], 56)
+VGroup(A1.tex, A2.tex).arrange(RIGHT, buff=2.0).move_to([0, 0.3, 0])
+with self.voiceover(text=tr("""En este vídeo veremos lo que ocurre al combinar el producto de una matriz por un vector <bookmark mark='s'/> con la suma de vectores <bookmark mark='p'/> y con el producto por un escalar.""",
+                            """In this video we will see what happens when we combine the product of a matrix and a vector <bookmark mark='s'/> with vector addition <bookmark mark='p'/> and with scalar multiplication.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+    entra(self, om)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(A1.tex), run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(A2.tex), run_time=0.6)
+self.wait(0.8)   # respiro tras el arranque
+self.play(FadeOut(A1.tex), FadeOut(A2.tex), run_time=0.5)
+
+# la misma locución que en L02-V03 y L02-V05, palabra por palabra (reutiliza su toma)
+with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos platos: <bookmark mark='t'/> tortilla de patatas <bookmark mark='e'/> y ensalada campera. <bookmark mark='v'/> Cada receta es un vector, con la cantidad de cada ingrediente <bookmark mark='r'/> para una ración.<bookmark mark='v2'/>""",
+                            """Omega and friends are cooking a dinner with two dishes: <bookmark mark='t'/> Spanish tortilla <bookmark mark='e'/> and potato salad. <bookmark mark='v'/> Each recipe is a vector, with the quantity of each ingredient <bookmark mark='r'/> for one serving.""")) as tracker:
+    cambia(self, om, "alegria")   # se alegra de la cena al nombrarla
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(R.get_columns()[0]), FadeIn(pars[0]), FadeIn(rot_t), run_time=0.8)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(R.get_columns()[1]), FadeIn(pars[1]), FadeIn(rot_e), run_time=0.8)
+    self.wait_until_bookmark("v")
+    cambia(self, om, "normal", mira=UL)
+    self.play(FadeIn(ley), run_time=0.8)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(por_r), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Las dos recetas son <bookmark mark='m'/> las columnas de esta matriz.""",
+                            """The two recipes are <bookmark mark='m'/> the columns of this matrix.""")) as tracker:
+    self.wait_until_bookmark("m")
+    # los paréntesis de fuera pasan a ser los corchetes; los de dentro se van
+    self.play(FadeOut(pars[0][1]), FadeOut(pars[1][0]), ReplacementTransform(pars[0][0], R.get_brackets()[0]),
+              ReplacementTransform(pars[1][1], R.get_brackets()[1]), FadeIn(nR[0]), run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El sábado preparan <bookmark mark='b'/> dos raciones de tortilla y tres de ensalada, <bookmark mark='c'/> y el domingo, una ración de cada plato.""",
+                            """On Saturday they make <bookmark mark='b'/> two servings of tortilla and three of salad, <bookmark mark='c'/> and on Sunday, one serving of each dish.""")) as tracker:
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(nb), FadeIn(rot_b), run_time=0.8)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(nc), FadeIn(rot_c), run_time=0.8)
+self.wait(0.8)
+
+# la definición del producto, recordada en una frase (V05): cada columna con su componente, por parejas
+with self.voiceover(text=tr("""Los ingredientes de una cena son el producto de la matriz por el vector de raciones: <bookmark mark='p'/> cada receta se multiplica <bookmark mark='q'/> por su número de raciones, y se suman los resultados.""",
+                            """The ingredients for a dinner are the product of the matrix and the vector of servings: <bookmark mark='p'/> each recipe is multiplied <bookmark mark='q'/> by its number of servings, and the results are added.""")) as tracker:
+    self.wait_until_bookmark("p")
+    cajas = [marco(R.get_columns()[0]), marco(b.get_entries()[0])]
+    self.play(*[Create(x) for x in cajas], run_time=0.4)
+    self.wait_until_bookmark("q")
+    nuevas = [marco(R.get_columns()[1]), marco(b.get_entries()[1])]
+    self.play(*[FadeOut(x) for x in cajas], *[Create(x) for x in nuevas], run_time=0.4)
+    self.wait(1.0)
+    self.play(*[FadeOut(x) for x in nuevas], run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""El sábado necesitan estos ingredientes, <bookmark mark='c'/> y el domingo, estos otros.""",
+                            """On Saturday they need these ingredients, <bookmark mark='c'/> and on Sunday, these other ingredients.""")) as tracker:
+    self.play(TransformFromCopy(nR[0][0][0], F1[0][0]), TransformFromCopy(nb[0][0][0], F1[0][1]), FadeIn(F1[1]), run_time=0.6)
+    self.play(FadeIn(F1[2]), FadeIn(rot_ing), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(TransformFromCopy(nR[0][0][0], F2[0][0]), TransformFromCopy(nc[0][0][0], F2[0][1]), FadeIn(F2[1]), run_time=0.6)
+    self.play(FadeIn(F2[2]), run_time=0.5)
+self.wait(1.0)
+
+# la cena total: el vector de raciones nace de los dos; sus ingredientes, de los de cada cena
+with self.voiceover(text=tr("""Si prepararan las dos cenas de una vez, <bookmark mark='s'/> el vector de raciones sería la suma de los dos. <bookmark mark='t'/> Necesitarían estos ingredientes: <bookmark mark='u'/> los mismos que al sumar los de las dos cenas.""",
+                            """If they made both dinners at once, <bookmark mark='s'/> the vector of servings would be the sum of the two vectors. <bookmark mark='t'/> They would need these ingredients: <bookmark mark='u'/> the same as the sum of the ingredients for the two dinners.""")) as tracker:
+    self.wait_until_bookmark("s")
+    eb, ec, ebc = b.get_entries(), c.get_entries(), bc.get_entries()
+    self.play(FadeIn(nbc[0]), FadeIn(bc.get_brackets()),
+              *[TransformFromCopy(VGroup(eb[k], ec[k]), ebc[k]) for k in range(2)], run_time=1.0)
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(FS[0]), run_time=0.6)
+    self.play(FadeIn(FS[1]), FadeIn(FS[2]), run_time=0.5)
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(FS[3]), TransformFromCopy(F1[2], FS[4]), FadeIn(FS[5]), TransformFromCopy(F2[2], FS[6]), run_time=0.9)
+self.wait(1.0)
+
+# la cantinela de V14 y L02-V02: en cada verbo, la expresión que nombra
+with self.voiceover(text=tr("""Da igual <bookmark mark='a1'/> sumar primero las raciones y <bookmark mark='a2'/> calcular después los ingredientes, que <bookmark mark='a3'/> calcular primero los ingredientes de cada cena y <bookmark mark='a4'/> sumarlos después.<bookmark mark='v2'/>""",
+                            """We can <bookmark mark='a1'/> add the servings first and <bookmark mark='a2'/> then calculate the ingredients. Or we can <bookmark mark='a3'/> calculate the ingredients for each dinner first and <bookmark mark='a4'/> then add them. The result is the same.""")) as tracker:
+    cantinela(self, (("a1", [FS[0][2:5]]), ("a2", [FS[0]]), ("a3", [F1[0], F2[0]]), ("a4", [VGroup(FS[4], FS[5], FS[6])])))
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Ahora, si el sábado <bookmark mark='d'/> prepararan el doble de raciones de cada plato, <bookmark mark='e'/> necesitarían el doble de cada ingrediente.""",
+                            """Now, if on Saturday <bookmark mark='d'/> they made twice as many servings of each dish, <bookmark mark='e'/> they would need twice as much of each ingredient.""")) as tracker:
+    self.play(*[FadeOut(x) for x in (nc, rot_c, nbc, *F2, *FS)], run_time=0.6)
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(ndosb[0]), FadeIn(dosb.get_brackets()),
+              *[TransformFromCopy(b.get_entries()[k], dosb.get_entries()[k]) for k in range(2)], run_time=1.0)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(F2B[0]), run_time=0.5)
+    self.play(FadeIn(F2B[1]), FadeIn(F2B[2]), run_time=0.5)
+    self.play(FadeIn(F2B[3]), FadeIn(F2B[4]), TransformFromCopy(F1[2], F2B[5]), run_time=0.8)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Da igual <bookmark mark='b1'/> multiplicar primero las raciones por dos y <bookmark mark='b2'/> calcular después los ingredientes, que <bookmark mark='b3'/> calcular primero los ingredientes y <bookmark mark='b4'/> multiplicarlos después por dos.""",
+                            """We can <bookmark mark='b1'/> multiply the servings by two first and <bookmark mark='b2'/> then calculate the ingredients. Or we can <bookmark mark='b3'/> calculate the ingredients first and <bookmark mark='b4'/> then multiply them by two. The result is the same.""")) as tracker:
+    cantinela(self, (("b1", [F2B[0][2:4]]), ("b2", [F2B[0]]), ("b3", [F1[0]]), ("b4", [VGroup(F2B[4], F2B[5])])))
+self.wait(1.0)
+
+# «estas dos igualdades»: las dos, juntas y con letras; las cuentas numéricas se retiran
+with self.voiceover(text=tr("""Este ejemplo ilustra que el producto de una matriz por un vector cumple <bookmark mark='i'/> estas dos igualdades. <bookmark mark='e'/> Son dos reglas generales, que vamos a demostrar.""",
+                            """This example illustrates that the product of a matrix and a vector satisfies <bookmark mark='i'/> these two equalities. <bookmark mark='e'/> They are two general rules, and we are going to prove them.""")) as tracker:
+    self.wait_until_bookmark("i")
+    self.play(*[FadeOut(x) for x in (*F1, *F2B, rot_ing)], run_time=0.5)
+    self.play(FadeIn(LS.tex), FadeIn(L2.tex), run_time=0.7)
+    self.wait_until_bookmark("e")
+    self.play(Create(marco(VGroup(LS.tex, L2.tex))), run_time=0.5)
+self.wait(0.6)
+
+self.pausa_media()
+#+END_SRC
+
+*** Escena 2 - Lineal en el vector
+
+Abre con las dos igualdades del ejemplo (las del cierre de la escena 1). Con la matriz fija pasan a generales
+($\Mat{R}\to\Mat{A}$, $2\to\lambda$) y aparecen los órdenes; cada regla se escenifica en su palabra (=rehace=) y los
+escalar se señala en «sacar el escalar». Aquí no se dice «desplazar los paréntesis» (Marcos, 2026-12-07): con el
+escalar a la izquierda, el escalar cambia de lado; basta desplazar los paréntesis solo con el escalar a la derecha
+(final de la escena 4). Después, el nombre.
+
+#+name: Lineal
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Dos reglas", "Two rules"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+cab_lineal = Tex(tr("Lineal en el vector", "Linear in the vector"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+ES, E2 = ley_suma(MR), ley_escalar(MR, "2")     # del ejemplo
+GS, GE = ley_suma(), ley_escalar()              # generales
+for L, y in ((ES, 1.1), (GS, 1.1), (E2, -0.2), (GE, -0.2)):
+    L.tex.move_to([0, y, 0])
+for a_ in (GS, E2, GE):   # los iguales en columna
+    a_.tex.shift((ES.g[ES.ini[6]].get_x() - a_.g[a_.ini[6 if a_ is GS else 5]].get_x())*RIGHT)
+fijo = Tex(tr("la matriz, fija", "the matrix fixed"), font_size=32).set_color(COLOR_M).next_to(E2.tex, DOWN, buff=0.6).set_x(0)
+ORD = tx(r"\Mat{A}\in\R[m\times n],\quad\Vect{b},\,\Vect{c}\in\R[n]", font_size=36).next_to(fijo, DOWN, buff=0.45)
+
+with self.voiceover(text=tr("""En el ejemplo, <bookmark mark='pp'/> la matriz de recetas estaba fija <bookmark mark='cc'/> y cambiaba el vector de raciones. <bookmark mark='f'/> Dejemos fija la matriz. <bookmark mark='s'/> La primera igualdad dice que el producto de una matriz por un vector se distribuye en las sumas de vectores. <bookmark mark='p'/> La segunda, que es asociativo respecto al producto por un escalar: <bookmark mark='e'/> podemos sacar el escalar.<bookmark mark='v3'/>""",
+                            """In the example, <bookmark mark='pp'/> the matrix of recipes was fixed <bookmark mark='cc'/> and the vector of servings changed. <bookmark mark='f'/> Let us keep the matrix fixed. <bookmark mark='s'/> The first equality says that the product of a matrix and a vector distributes over sums of vectors. <bookmark mark='p'/> The second equality says that it is associative with respect to scalar multiplication: <bookmark mark='e'/> we can factor out the scalar.""")) as tracker:
+    ms = [ES.g[ES.ini[t]] for t in (0, 7, 10)] + [E2.g[E2.ini[t]] for t in (0, 8)]
+    vecs = [ES.tex[0][1:6], E2.tex[0][1:5]]
+    guarda = [m.copy() for m in vecs]
+    self.play(Write(cabecera), FadeIn(ES.tex), FadeIn(E2.tex), run_time=1)
+    self.wait_until_bookmark("pp")
+    resalta(self, ms, color=COLOR_M, factor=1.3, run_time=0.25)
+    self.wait_until_bookmark("cc")
+    apaga(self, ms, color=COLOR_M, factor=1.3, run_time=0.2)
+    self.play(*[m.animate.set_color(COLOR_ESCALAR).scale(1.12) for m in vecs], run_time=0.25)
+    self.wait_until_bookmark("f")
+    self.play(*[Transform(m, g) for m, g in zip(vecs, guarda)], run_time=0.25)
+    # las dos igualdades pasan a generales: solo cambian la matriz y el escalar
+    self.play(*[FadeTransform(ES.g[i], GS.g[j]) if t in (0, 7, 10) else Transform(ES.g[i], GS.g[j].copy())
+                for t in range(len(ES.trozos)) for i, j in zip(ES(t), GS(t))],
+              *[FadeTransform(E2.g[i], GE.g[j]) if t in (0, 2, 6, 8) else Transform(E2.g[i], GE.g[j].copy())
+                for t in range(len(E2.trozos)) for i, j in zip(E2(t), GE(t))], run_time=0.9)
+    self.remove(ES.tex, *ES.g, E2.tex, *E2.g); self.add(GS.tex, GE.tex)
+    As = [GS.g[GS.ini[t]] for t in (0, 7, 10)] + [GE.g[GE.ini[t]] for t in (0, 8)]
+    self.play(FadeIn(fijo), FadeIn(ORD), *[z.animate.scale(1.3) for z in As], run_time=0.3)
+    self.wait_until_bookmark("s")
+    self.play(*[z.animate.scale(1/1.3) for z in As], run_time=0.2)
+    rehace(self, GS, REPARTE)
+    self.wait_until_bookmark("p")
+    rehace(self, GE, SACA)
+    self.wait_until_bookmark("e")
+    resalta(self, [GE.g[GE.ini[6]]], factor=1.5)
+self.wait(0.8)
+apaga(self, [GE.g[GE.ini[6]]], color=COLOR_LAMBDA, factor=1.5)
+
+with self.voiceover(text=tr("""De una operación que cumple estas dos reglas se dice que es lineal. <bookmark mark='n'/> Vamos a demostrar que este producto es lineal en el vector.""",
+                            """An operation that satisfies these two rules is said to be linear. <bookmark mark='n'/> We are going to prove that this product is linear in the vector.""")) as tracker:
+    self.wait_until_bookmark("n")
+    self.play(FadeTransform(cabecera, cab_lineal), run_time=0.6)
+    # (b+c) y (λb), el vector de cada igualdad, en un recuadro blanco
+    cajas = [marco(GS.tex[0][1:6], color=WHITE), marco(GE.tex[0][1:5], color=WHITE)]
+    self.play(*[Create(c_) for c_ in cajas], run_time=0.4)
+self.wait(1.2)
+self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
+self.wait(0.3)
+
+self.pausa_media()
+#+END_SRC
+

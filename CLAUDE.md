@@ -281,7 +281,7 @@ Escribir las frases nuevas ya en la forma buena.
   idioma para 1.250 mp3), y tras un injerto queda además la toma sobrante con el mismo texto: la «buena» es la
   **primera en orden** con ese texto, nunca la más reciente. **Deduplicadas el 2026-11-03** con
   `tmp/dedup_cache.py CACHE --escribe` (es 7.015 → 1.268 entradas, 33 → 5,6 MB; en 7.575 → 1.259, 34 → 4,9 MB;
-  copias en `tmp/cache_{es,en}_antes_dedup.json`, borradas el 2026-11-05; **repetida el 2026-11-05**: es 1.791 → 1.386, en 1.827 → 1.398, copias junto a cada caché en `cache.json.antes_dedup_20261105`): conserva la primera entrada de cada `input_data` (la que gana
+  copias en `tmp/cache_{es,en}_antes_dedup.json`, borradas el 2026-11-05; **repetida el 2026-11-05**: es 1.791 → 1.386, en 1.827 → 1.398, copias junto a cada caché en `cache.json.antes_dedup_20261105`; **y el 2026-12-07**: es 3.598 → 2.701, en 2.283 → 2.067, copias `cache.json.antes_dedup_20261207`; ese día se borraron también 15 copias `cache.json.antes_*` de vídeos publicados y las dedup anteriores; render de prueba de `L02_V03_E05_Resumen` en los dos idiomas sin ningún mp3 nuevo): conserva la primera entrada de cada `input_data` (la que gana
   la búsqueda) y la primera de cada mp3, comprueba que ninguna búsqueda cambia y que todo mp3 sigue con entrada.
   Repetirlo cuando la caché vuelva a crecer (sin renders en marcha); una prueba de render no debe crear mp3.
 - **Una marca al principio del texto se dispara al final.** manim-voiceover
@@ -1093,6 +1093,76 @@ Se van poniendo en orden desde V02 (V02-V13 es/en hechas el 2026-11-24; V13 espe
   en la matriz (resto de la Sección 2.2.3: `(A+B)c = Ac + Bc`, `(λA)b = λ(Ab)`), que L02-V07 ya anuncia («lo que ocurre al
   sumar matrices, o al multiplicarlas por un escalar, antes de multiplicar por el vector»); después, la Sección 2.3, sin
   planificar.
+- L02-V08 (`L02-V08-LinealidadEnLaMatriz.org`, final de la Sección 2.2.3; inglés `L02_V08_MatrixLinearity`): «Matriz por
+  vector: lineal en la matriz» (título de YouTube previsto «Matriz por vector: lineal en la matriz | Álgebra lineal 2.8»).
+  **Primera versión el 2026-12-07** (encargo `tmp/HANDOFF_L02V08_fable.md`): guion, código y voz de una sesión, **nada
+  aprobado** (hereda de L02-V04 a V07, tampoco aprobados). Siete escenas (0-6) con el molde de L02-V07: la cena con
+  suplementos (matriz S; R+S, «raciones grandes») y con raciones dobles (2R), que ilustra; las dos reglas y «lineal en la
+  matriz»; la suma, `(A+B)b = Ab + Bb` (panel con tres reglas ya demostradas, las componentes de `Ab` de L02-V06, las filas
+  de una suma de L01-V14 y el producto punto de L02-V02, y la definición; tarjeta de pausa; cinco pasos); el escalar,
+  `(λA)b = λ(Ab)` («con los mismos pasos»; «desplazar los paréntesis» en el enunciado, «el escalar y el selector
+  intercambian sus posiciones» en los pasos 2 y 5); «Sin paréntesis» (`(2R)b = R(2b) = 2(Rb)`, `(λA)b = A(λb) = λ(Ab)` y
+  `λAb = Aλb = Abλ`, con la voz «desde ahora escribiremos estas expresiones sin paréntesis»); resumen. Decisiones y dudas al
+  principio del org: el vector fijo se llama **b** en las dos reglas (el libro usa c en la suma), enunciado del escalar como
+  el recuadro del libro, colores (A azul, B verde, vector naranja), ejemplo de los suplementos inventado, y el anuncio final
+  («el producto de un vector por una matriz, con el vector a la izquierda», Sección 2.3, sin planificar). Azure es 480p
+  `L02_V08_LinealidadEnLaMatriz_azure480p.mp4` (7:05; empieza en: E01 6,0, E02 106,9, E03 135,9, E04 243,3, E05 328,5,
+  E06 382,0, créditos 410,0); 37 tomas nuevas, ninguna cortada, cinco elegidas por medida entre tres tiradas; tomas a
+  escuchar en `tmp/escucha_L02V08/`; copia de la caché en `cache.json.antes_l02v08_20261207`; montaje
+  `tmp/montaje_l02v08_{es,en}.sh`. Inglés: solo los `tr()`. Encargo de auditoría externa escrito, sin lanzar:
+  `tmp/HANDOFF_L02V08_auditoria1_es.md`; diferencias con el libro en
+  `../coordinacion/para-el-libro/encargo-letras-y-nombres-de-los-pasos-en-la-linealidad-en-la-matriz-desde-los-videos.md`.
+  **Segunda versión el mismo día (Marcos, tras verla)**: sin la escena de la cena de Omega («es ya prescindible»), sin el
+  ejemplo de las raciones dobles en «Sin paréntesis» y sin la coletilla final de las demostraciones; seis escenas (0-5:
+  `E01_Lineal`, `E02_Suma`, `E03_Escalar`, `E04_SinParentesis`, `E05_Resumen`), **5:06** (empieza en: E01 6,0, E02 41,2,
+  E03 141,6, E04 219,5, E05 263,1, créditos 291,1); dos tomas nuevas; lo retirado, en `descartes/ZZ_Basura_L02_V08.org`;
+  primera versión en `tmp/L02-V08-LinealidadEnLaMatriz.antes_sin_cena_20261207.org`. **Regla para los vídeos siguientes
+  (Marcos, 2026-12-07)**: la coletilla «Hemos llegado a la misma componente del lado derecho. Como esto es cierto para
+  cualquier componente, los dos vectores son iguales» ya no se dice (el espectador ya sabe que si los dos lados son
+  iguales componente a componente la demostración ha acabado; «repetir tantas veces lo mismo aburre y cansa»): la pantalla
+  señala la llegada y la voz enuncia la conclusión. Y el ejemplo de la cena de Omega no se repite en cada vídeo: solo
+  cuando aporte algo nuevo. Antes de copiar una escena o una frase del vídeo anterior, preguntarse si el espectador ya la
+  ha oído bastante. **Título de L02-V07** cambiado ese día al modelo de este: «Matriz por vector: lineal en el vector»
+  («Matrix times vector: linear in the vector»; YouTube: «Matriz por vector: lineal en el vector | Álgebra lineal 2.7»,
+  59 caracteres); portada y escena 1 de L02-V07 renderizadas de nuevo y Azure 480p rehecho (7:06, mismos «empieza en»,
+  sin tomas nuevas). L02-V07 conserva la cena y la coletilla: Marcos no ha dicho que se quiten allí.
+  **Escena 1, tercera versión (idea de Marcos, mismo día)**: recuerda la linealidad en el vector («En el vídeo anterior
+  vimos que el producto de una matriz por un vector es lineal en el vector: ...», con `A(b+c) = Ab + Ac` y `A(λb) = λ(Ab)`
+  a la izquierda) y anuncia «En este vídeo veremos que también es lineal en la matriz: ...» (las dos reglas nuevas a la
+  derecha); dos tomas nuevas, que cierran bien; vídeo **4:56** (empieza en: E01 6,0, E02 30,7, E03 131,1, E04 208,9,
+  E05 252,6, créditos 280,6). Los tiempos de 5:06 de arriba ya no valen.
+  **L02-V07 rehecho igual ese día (Marcos: «también sobra el ejemplo de Omega»; arranque aprobado por él)**: seis escenas
+  (0-5: `E01_Lineal`, `E02_Suma`, `E03_Escalar`, `E04_Combinacion`, `E05_Resumen`), **4:49** (empieza en: E01 6,0,
+  E02 28,4, E03 114,3, E04 189,3, E05 245,3, créditos 274,5; **lo que la entrada de L02-V07 dice de siete escenas, 7:06 y
+  las cenas ya no vale**). Escena 1: «Ya vimos que el producto punto es lineal en cada uno de sus dos vectores: se
+  distribuye en las sumas, y podemos sacar el escalar» (sus dos reglas a la izquierda) y «En este vídeo veremos que el
+  producto de una matriz por un vector también es lineal en el vector: ...» (las dos reglas a la derecha); sin coletilla
+  en las dos demostraciones; la escena del corolario, solo simbólica (Marcos: «con el ejemplo no se entiende bien»),
+  abre con «Veamos ahora el producto de una matriz por una combinación lineal de vectores. Escribimos la combinación
+  lineal como el producto de una matriz por un vector, y la multiplicamos por otra matriz». Tres tomas nuevas; copia de la
+  caché en `cache.json.antes_l02v07_sin_cena_20261207`; lo retirado en `descartes/ZZ_Basura_L02_V07.org`; versión anterior
+  en `tmp/L02-V07-LinealidadMatrizPorVector.antes_sin_cena_20261207.org`. **Los tres vídeos encadenan el arranque**: L02-V02
+  demuestra la linealidad del producto punto, L02-V07 la recuerda y la hereda para el vector, L02-V08 recuerda la de
+  L02-V07. El encargo `tmp/HANDOFF_L02V07_auditoria1_es.md` describe la versión antigua: reescribirlo antes de lanzarlo.
+  **Tercera versión de L02-V07 y retoque de L02-V08, mismo día (Marcos)**: (1) quitar la coletilla no es quitar la frase
+  que dice lo demostrado: cada demostración acaba con «Así pues, el producto de una matriz por un vector...» (repuesta en
+  las dos demostraciones del escalar; L02-V08 4:58, empieza en: E01 6,0, E02 30,7, E03 131,1, E04 214,9, E05 258,5,
+  créditos 286,5). (2) L02-V07, demostración del escalar **con el escalar a la derecha** desde el enunciado («Recuerde
+  que el escalar puede escribirse a cualquier lado del vector. Lo escribimos a la derecha.»): `A(bλ) = (Ab)λ`, cadena
+  `i|(A(bλ)) = (i|A)·(bλ) = ((i|A)·b)λ = (i|(Ab))λ = i|((Ab)λ)`, en la que solo se desplazan los paréntesis; panel con
+  `x·(zλ) = (x·z)λ` y `i|(xλ) = (i|x)λ`; al final, «Con el escalar a la izquierda, la regla dice que podemos sacar el
+  escalar». (3) «Matriz por una combinación lineal» con preámbulo: `B|1 c_1 + ⋯ + B|n c_n = Bc` («los vectores son las
+  columnas de la matriz, y los coeficientes son las componentes del vector»), el resultado en pantalla antes de
+  demostrarlo («...obtenemos otra combinación lineal con el mismo vector de coeficientes. Solo cambian los vectores que
+  se combinan: cada uno queda multiplicado por la matriz»), «Veamos por qué» y la cadena. (4) Resumen: «...es otra
+  combinación lineal, con el mismo vector de coeficientes: cada vector queda multiplicado por la matriz» (v2) y anuncio
+  «En el próximo vídeo veremos que este producto también es lineal en la matriz». L02-V07 **5:15** (empieza en: E01 6,0,
+  E02 28,4, E03 114,3, E04 196,1, E05 271,9, créditos 300,2; los 4:49 de arriba ya no valen). Copias:
+  `cache.json.antes_l02v07_escalar_derecha_20261207`, `tmp/L02-V07-...antes_escalar_derecha_20261207.org`,
+  `tmp/L02-V08-...antes_conclusion_20261207.org`. **Regla**: en una demostración con escalares, escribir el escalar a la
+  derecha cuando así basta desplazar los paréntesis; y antes de una cadena cuyo resultado no se ha enunciado, un
+  preámbulo que diga qué se va a ver, con el resultado en pantalla.
+  Falta: visionado de Marcos, auditoría, inglés con Azure, HD, ficha, miniatura.
 - **Libro revisado y publicado, lecciones 3 a 5 (avisos del 22 y 23 de noviembre de 2026, `respuesta-desde-el-libro.md`)**, para
   cuando se escriban esos vídeos; la numeración y las anclas de las lecciones 1 a 3 no cambian. Introducción: apartado «El escalar a
   la derecha» (página xxv), con las ideas de la escena 9 de P00. Lección 3: la Sección 3.2 no omite el punto del producto punto;
