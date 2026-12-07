@@ -100,7 +100,7 @@ La escena ilustra con un caso; no hay nada que demostrar en el vídeo, así que 
 
 Cabecera «Definición».
 
-1. Voz: «En general, tomemos [v] varios vectores con el mismo número de componentes, [k] y un número para cada uno.»
+1. Voz: «En general, tomemos [v] varios vectores con la misma cantidad de componentes, [k] y un número para cada uno.»
    [v: $\Vect{b}_1,\ \Vect{b}_2,\ \ldots,\ \Vect{b}_p$ (notación del libro: =\Vect[1]{b}=); k: debajo de cada uno,
    $a_1,\ a_2,\ \ldots,\ a_p$ en amarillo]
 2. Voz: «Multiplicamos [m] cada vector por su número [s] y sumamos los resultados. [r] El vector que obtenemos es una
@@ -377,7 +377,7 @@ rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=36).set_color(COLOR_A)
 rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=36).set_color(COLOR_B).next_to(e, UP, buff=0.25)
 rot_e.align_to(rot_t, DOWN)
 por_r = Tex(tr("por ración", "per serving"), font_size=36)
-por_r.move_to([ley.get_right()[0] - por_r.width/2, rot_t.get_y(), 0])   # sobre la leyenda, a la altura de los nombres
+por_r.move_to([ley.get_left()[0] + por_r.width/2, rot_t.get_y(), 0])   # a la izquierda: pegado a «tortilla» se leía seguido (2026-12-07)   # sobre la leyenda, a la altura de los nombres
 om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
 c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
 c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
@@ -388,16 +388,18 @@ llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
 cl.next_to(llave, DOWN, buff=0.15)
 
 with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
-                            """In this video we will see the most important operation in this course: the linear combination of vectors.""")) as tracker:
+                            """In this video we will look at the most important operation in this course: the linear combination of vectors.""")) as tracker:
     self.play(Write(titulo), run_time=1.2)
+    entra(self, om)   # H5 de la auditoría 3: Omega entra con el arranque (la pantalla solo tenía el título)
 self.wait(0.8)   # respiro tras el arranque
 
 # recetas de una ración, con unidades realistas (Marcos, 2026-12-03): se dice que son por ración; las cucharadas solo
 # en pantalla (decirlas distraía; misma locución en V03 y V04)
 with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos platos: <bookmark mark='t'/> tortilla de patatas <bookmark mark='e'/> y ensalada campera. <bookmark mark='v'/> Cada receta es un vector, con la cantidad de cada ingrediente <bookmark mark='r'/> para una ración.<bookmark mark='v2'/>""",
                             """Omega and friends are cooking a dinner with two dishes: <bookmark mark='t'/> Spanish tortilla <bookmark mark='e'/> and potato salad. <bookmark mark='v'/> Each recipe is a vector, with the quantity of each ingredient <bookmark mark='r'/> for one serving.""")) as tracker:
-    entra(self, om)
+    cambia(self, om, "alegria")   # Marcos, 2026-12-07: Omega ya está; se alegra de la cena al nombrarla
     self.wait_until_bookmark("t")
+    cambia(self, om, "normal")
     self.play(FadeIn(nt), FadeIn(rot_t), run_time=0.8)
     self.wait_until_bookmark("e")
     self.play(FadeIn(ne), FadeIn(rot_e), run_time=0.8)
@@ -408,7 +410,7 @@ with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos plat
 self.wait(1.0)
 
 with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector da los ingredientes que necesitan para la cena.""",
-                            """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector gives the ingredients they need for the dinner.""")) as tracker:
+                            """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number of servings <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector gives the ingredients they need for the dinner.""")) as tracker:
     self.play(FadeIn(c23[0]), TransformFromCopy(nt[0][0][0], c23[1]), FadeIn(c23[2]),
               FadeIn(c23[3]), TransformFromCopy(ne[0][0][0], c23[4]), run_time=0.9)
     self.wait_until_bookmark("m")
@@ -429,7 +431,7 @@ self.wait(1.0)
 # una cuenta por estado: cambian los coeficientes y las componentes que no coinciden; signos, letras, paréntesis
 # y el 0 de la ensalada se quedan
 with self.voiceover(text=tr("""Con otro número de raciones, <bookmark mark='o'/> necesitan otras cantidades.<bookmark mark='v2'/>""",
-                            """With another number of servings, <bookmark mark='o'/> they need other quantities.""")) as tracker:
+                            """With a different number of servings, <bookmark mark='o'/> they need different quantities.""")) as tracker:
     # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
     # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
     self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
@@ -455,10 +457,13 @@ with self.voiceover(text=tr("""Hemos multiplicado <bookmark mark='d'/> cada vect
     m1, m2 = marco(VGroup(c31[0], c31[1])), marco(VGroup(c31[3], c31[4]))
     self.play(Create(m1), Create(m2), run_time=0.4)
     self.wait_until_bookmark("h")
-    m3, m4 = marco(c31[2]), marco(c31[10])
-    self.play(FadeOut(m1), FadeOut(m2), Create(m3), Create(m4), run_time=0.4)
+    # H3 de la auditoría 3: el más y el resultado no son parejas; crecen en amarillo, sin recuadro
+    for x in (c31[2], c31[10]):
+        x.save_state()
+    self.play(FadeOut(m1), FadeOut(m2), c31[2].animate.set_color(COLOR_ESCALAR).scale(1.4),
+              c31[10].animate.set_color(COLOR_ESCALAR).scale(1.12), run_time=0.4)
     self.wait_until_bookmark("n")
-    self.play(FadeOut(m3), FadeOut(m4), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
+    self.play(Restore(c31[2]), Restore(c31[10]), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
 self.wait(1.5)
 
 self.pausa_media()
@@ -492,8 +497,8 @@ rot_co = Tex(tr("coeficientes", "coefficients"), font_size=36).set_color(COLOR_E
 flechas = VGroup(*[Arrow(rot_co.get_bottom() + 0.08*DOWN, CL[k].get_top() + 0.15*UP, buff=0, color=COLOR_ESCALAR,
                          stroke_width=3, tip_length=0.18, max_tip_length_to_length_ratio=0.3) for k in (0, 3, 8)])
 
-with self.voiceover(text=tr("""En general, tomemos <bookmark mark='v'/> varios vectores con el mismo número de componentes, <bookmark mark='k'/> y un número para cada uno.""",
-                            """In general, take <bookmark mark='v'/> several vectors with the same number of components, <bookmark mark='k'/> and a number for each one.""")) as tracker:
+with self.voiceover(text=tr("""En general, tomemos <bookmark mark='v'/> varios vectores con la misma cantidad de componentes, <bookmark mark='k'/> y un número para cada uno.""",
+                            """In general, take <bookmark mark='v'/> several vectors with the same number of components, <bookmark mark='k'/> and a number for each vector.<bookmark mark='v2'/>""")) as tracker:
     self.play(Write(cabecera), run_time=1)
     self.wait_until_bookmark("v")
     self.play(FadeIn(VGroup(*vs)), run_time=0.8)
@@ -521,13 +526,15 @@ self.wait(0.6)
 self.play(*[CL[k].animate.scale(1/1.25) for k in (0, 3, 8)], run_time=0.3)
 self.wait(0.4)
 
-with self.voiceover(text=tr("""Solo usa las dos operaciones con vectores que conocemos: <bookmark mark='p'/> el producto por un escalar <bookmark mark='s'/> y la suma.""",
-                            """It only uses the two vector operations we know: <bookmark mark='p'/> scalar multiplication <bookmark mark='s'/> and addition.""")) as tracker:
+with self.voiceover(text=tr("""Una combinación lineal solo usa dos operaciones: <bookmark mark='p'/> el producto de un vector por un escalar <bookmark mark='s'/> y la suma de vectores.<bookmark mark='v2'/>""",
+                            """A linear combination uses only two operations: <bookmark mark='p'/> multiplying a vector by a scalar, <bookmark mark='s'/> and adding vectors.""")) as tracker:
     self.wait_until_bookmark("p")
-    m1 = marco(VGroup(CL[0], CL[1]))
+    # Marcos, 2026-12-07: recuadros en los tres productos y después en los tres signos más (el más crecido en
+    # amarillo, H3 de la auditoría 3, se veía peor que el recuadro de los productos)
+    m1 = VGroup(*[marco(VGroup(CL[i], CL[i + 1])) for i in (0, 3, 8)])
     self.play(Create(m1), run_time=0.4)
     self.wait_until_bookmark("s")
-    m2 = marco(CL[2])
+    m2 = VGroup(*[marco(CL[i]) for i in (2, 5, 7)])
     self.play(FadeOut(m1), Create(m2), run_time=0.4)
 self.wait(0.8)
 self.play(FadeOut(m2), run_time=0.3)
@@ -543,17 +550,20 @@ for k, m in coef.items():
 coef[6].next_to(VGroup(EJ[5], EJ[6]), DOWN, buff=0.35)
 for m in coef.values():
     m.align_to(coef[1], DOWN)
+rot_co2 = Tex(tr("coeficientes", "coefficients"), font_size=36).set_color(COLOR_ESCALAR)   # H4 de la auditoría 3
+rot_co2.next_to(coef[1], LEFT, buff=0.7)
 
-with self.voiceover(text=tr("""Un vector sin número delante <bookmark mark='u'/> tiene coeficiente uno, y un vector que se resta, <bookmark mark='n'/> coeficiente negativo.""",
-                            """A vector with no number in front <bookmark mark='u'/> has coefficient one, and a vector that is subtracted, <bookmark mark='n'/> a negative coefficient.""")) as tracker:
+with self.voiceover(text=tr("""Un vector sin número delante <bookmark mark='u'/> tiene coeficiente uno, <bookmark mark='r'/> y un vector que se resta, <bookmark mark='n'/> coeficiente negativo.""",
+                            """A vector with no number in front <bookmark mark='u'/> has coefficient one, <bookmark mark='r'/> and a vector that is subtracted <bookmark mark='n'/> has a negative coefficient.""")) as tracker:
     self.play(FadeOut(VGroup(*vs, *ks)), FadeOut(rot_co), FadeOut(flechas), FadeIn(EJ), run_time=0.8)
     self.wait_until_bookmark("u")
     resalta(self, [EJ[3]], color=COLOR_B, factor=1.25)
-    self.play(FadeIn(coef[3], shift=0.2*DOWN), run_time=0.4)
-    self.wait_until_bookmark("n")
+    self.play(FadeIn(coef[3], shift=0.2*DOWN), FadeIn(rot_co2), run_time=0.4)
+    self.wait_until_bookmark("r")   # auditoría del inglés, 2026-12-07: el recuadro, en «un vector que se resta»
     apaga(self, [EJ[3]], color=COLOR_B, factor=1.25)
-    self.play(FadeIn(coef[6], shift=0.2*DOWN), Create(marco(VGroup(EJ[4], EJ[5], EJ[6]))),
-              FadeIn(coef[1]), FadeIn(coef[9]), run_time=0.6)
+    self.play(Create(marco(VGroup(EJ[4], EJ[5], EJ[6]))), run_time=0.4)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(coef[6], shift=0.2*DOWN), FadeIn(coef[1]), FadeIn(coef[9]), run_time=0.6)
 self.wait(1.5)
 
 self.pausa_media()
@@ -586,9 +596,9 @@ with self.voiceover(text=tr("""Tomemos estos tres vectores.""",
     self.play(Write(cabecera), FadeIn(nx), FadeIn(ny), FadeIn(nz), run_time=1)
 self.wait(0.6)
 
-self.pausa_para_pensar(invitacion=tr(r"Calcule $2\Vect{x}+2\Vect{y}+2\Vect{z}$.", r"Compute $2\Vect{x}+2\Vect{y}+2\Vect{z}$."),
+self.pausa_para_pensar(invitacion=tr(r"Calcule $2\Vect{x}+2\Vect{y}+2\Vect{z}$.", r"Calculate $2\Vect{x}+2\Vect{y}+2\Vect{z}$."),
                        invitacion_voz=tr("Pause el vídeo y calcule esta combinación lineal.",
-                                         "Pause the video and compute this linear combination."),
+                                         "Pause the video and calculate this linear combination."),
                        al_invitar=lambda: self.play(*[FadeIn(piezas[k]) for k in range(8)], run_time=0.6))
 
 with self.voiceover(text=tr("""Multiplicamos <bookmark mark='m'/> cada vector por dos <bookmark mark='s'/> y sumamos componente a componente. <bookmark mark='r'/> El resultado es el vector nulo.""",
@@ -606,10 +616,13 @@ with self.voiceover(text=tr("""Multiplicamos <bookmark mark='m'/> cada vector po
     self.play(FadeIn(piezas[16]), FadeIn(piezas[17]), run_time=0.5)
 self.wait(1.0)
 
+# H2 de la auditoría 3 («Con todos los coeficientes cero, cualquier combinación lineal da el vector nulo. Esta lo da
+# con coeficientes distintos de cero.») probada y descartada por Marcos el 2026-12-07: pausa antes de «cero», que
+# sonaba suelto, y la narración quedaba mal hilada. Vuelve la frase anterior, con su toma.
 with self.voiceover(text=tr("""Una combinación lineal puede dar el vector nulo sin que sus coeficientes sean cero.""",
-                            """A linear combination can give the zero vector without its coefficients being zero.""")) as tracker:
-    resalta(self, dos, factor=1.3)
-    self.play(Create(marco(piezas[17])), run_time=0.4)
+                            """A linear combination can give the zero vector even when its coefficients are not zero.""")) as tracker:
+    resalta(self, dos, factor=1.15)   # 1,3 pisaba las letras (auditoría 3)
+    self.play(piezas[17].animate.set_color(COLOR_ESCALAR).scale(1.15), run_time=0.4)   # H3 de la auditoría 3: sin recuadro
 self.wait(1.5)
 
 self.pausa_media()
@@ -642,7 +655,7 @@ lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
 s, t = ValueTracker(1), ValueTracker(2)
 
 with self.voiceover(text=tr("""Con vectores de dos componentes podemos construir una combinación lineal con flechas. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.<bookmark mark='v3'/>""",
-                            """With vectors of two components we can build a linear combination with arrows. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
+                            """When the vectors have two components, we can build a linear combination with arrows. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
     self.play(Write(cabecera), FadeIn(ejes), run_time=1)
     self.play(GrowArrow(fa), GrowArrow(fb), FadeIn(la), FadeIn(lb), run_time=0.8)
     self.wait_until_bookmark("e")
@@ -708,11 +721,19 @@ sigue = always_redraw(lambda: VGroup(*tramos()))
 F_v = always_redraw(formula)
 R_v = always_redraw(resultado_tex)
 self.add(sigue, F_v, R_v)
+# Marcos, 2026-12-07: «coeficientes» con flechas a los dos números, para que la vista vaya también a ellos
+rot_cf = Tex(tr("coeficientes", "coefficients"), font_size=36).set_color(COLOR_ESCALAR).move_to([4.3, 2.85, 0])
+def flechas_cf():
+    g = formula()
+    return VGroup(*[Arrow(rot_cf.get_bottom() + 0.08*DOWN, g[k].get_top() + 0.12*UP, buff=0, color=COLOR_ESCALAR,
+                          stroke_width=3, tip_length=0.16, max_tip_length_to_length_ratio=0.35) for k in (0, 3)])
+fl_cf = always_redraw(flechas_cf)
 
 with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
-                            """As the coefficients change, the linear combination reaches other points of the plane.""")) as tracker:
+                            """As the coefficients change, the linear combination reaches other points in the plane.""")) as tracker:
     # H3, auditoría 2: tres paradas de 1,3 s (sin (1, 1)); H4 (b): sin la locución «Más adelante...» ni su tarjeta
-    for s_, t_ in ((1, -1), (-0.5, 1), (0.5, 0.5)):
+    self.play(FadeIn(rot_cf), FadeIn(fl_cf), run_time=0.5)
+    for s_, t_ in ((0.5, -1), (-0.5, 1), (0.5, 0.5)):   # H1 de la auditoría 3: (1, -1) daba (5, 0), sobre el eje
         self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
         self.wait(1.3)
 # sin pausa al final (Marcos, 2026-12-04): la voz acabó durante las paradas y el resumen sigue sin más
@@ -731,19 +752,25 @@ rot_co = Tex(tr("coeficientes", "coefficients"), font_size=36).set_color(COLOR_E
 flechas = VGroup(*[Arrow(rot_co.get_bottom() + 0.08*DOWN, CL[k].get_top() + 0.15*UP, buff=0, color=COLOR_ESCALAR,
                          stroke_width=3, tip_length=0.18, max_tip_length_to_length_ratio=0.3) for k in (0, 3, 8)])
 
-with self.voiceover(text=tr("""Resumamos. Una combinación lineal de varios vectores es <bookmark mark='s'/> la suma de esos vectores, cada uno multiplicado por un número. <bookmark mark='c'/> Esos números son sus coeficientes.""",
-                            """Let us sum up. A linear combination of several vectors is <bookmark mark='s'/> the sum of those vectors, each one multiplied by a number. <bookmark mark='c'/> Those numbers are its coefficients.""")) as tracker:
+with self.voiceover(text=tr("""Resumamos. <bookmark mark='k'/> Una combinación lineal de varios vectores es <bookmark mark='s'/> la suma de esos vectores, cada uno multiplicado por un número. <bookmark mark='c'/> Esos números son sus coeficientes.""",
+                            """Let us sum up. <bookmark mark='k'/> A linear combination of several vectors is <bookmark mark='s'/> the sum of those vectors, each one multiplied by a number. <bookmark mark='c'/> Those numbers are its coefficients.""")) as tracker:
     self.play(Write(cabecera), run_time=1)
+    # H5 de la auditoría 3: la fórmula entra al nombrarla (marca k injertada); en «la suma», los signos más
+    self.wait_until_bookmark("k")
+    self.play(FadeIn(CL), FadeIn(rot_cl), run_time=0.6)
     self.wait_until_bookmark("s")
-    self.play(FadeIn(CL), FadeIn(rot_cl), run_time=0.8)
+    mas = [CL[k] for k in (2, 5, 7)]
+    for x in mas:
+        x.save_state()
+    self.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.25) for x in mas], run_time=0.25)
     self.wait_until_bookmark("c")
-    self.play(*[CL[k].animate.set_color(COLOR_ESCALAR) for k in (0, 3, 8)], FadeIn(rot_co),
+    self.play(*[Restore(x) for x in mas], *[CL[k].animate.set_color(COLOR_ESCALAR) for k in (0, 3, 8)], FadeIn(rot_co),
               *[GrowArrow(f) for f in flechas], run_time=0.6)
 self.wait(1.0)
 
 # anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
 with self.voiceover(text=tr("""En el próximo vídeo veremos la figura que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
-                            """In the next video we will see the figure formed by all the linear combinations of some vectors.""")) as tracker:
+                            """In the next video we will see the shape formed by all the linear combinations of some vectors.""")) as tracker:
     pass
 
 self.pausa_media()

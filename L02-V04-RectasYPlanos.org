@@ -439,14 +439,14 @@ multiplos_fondo = VGroup(BackgroundRectangle(multiplos, fill_opacity=0.9, buff=0
 r2 = rotulo_r2(ejes)
 
 with self.voiceover(text=tr("""En este vídeo veremos la figura que forman todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v2'/>""",
-                            """In this video we will see the figure formed by all the linear combinations of one, two and three vectors.""")) as tracker:
+                            """In this video we will see the shape formed by all the linear combinations of one, two and three vectors.""")) as tracker:
     self.play(Write(titulo), run_time=1.2)
     self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)
 self.wait(0.8)
 
 # dónde empezamos: ℝ² (Marcos, 2026-12-04), con las palabras de la escena 3 («Con vectores de tres componentes...»)
 with self.voiceover(text=tr("""Empecemos con <bookmark mark='d'/> vectores de dos componentes, que se dibujan en el plano.""",
-                            """Let us start with <bookmark mark='d'/> vectors of two components, which are drawn in the plane.""")) as tracker:
+                            """Let us start with <bookmark mark='d'/> vectors with two components, which are drawn in the plane.""")) as tracker:
     self.wait_until_bookmark("d")
     self.play(FadeIn(r2), run_time=0.6)
 self.wait(0.6)
@@ -558,7 +558,7 @@ with self.voiceover(text=tr("""Tomemos ahora dos vectores, <bookmark mark='d'/> 
 self.wait(0.6)
 
 with self.voiceover(text=tr("""Con sus combinaciones lineales <bookmark mark='l'/> llegamos a cualquier punto del plano.<bookmark mark='v3'/>""",
-                            """With their linear combinations <bookmark mark='l'/> we can reach any point of the plane.""")) as tracker:
+                            """With their linear combinations <bookmark mark='l'/> we can reach any point in the plane.""")) as tracker:
     self.remove(fa, fb); self.play(FadeOut(la), FadeOut(lb), run_time=0.3)
     dib = always_redraw(tramos); F = always_redraw(formula)
     # barrido en zigzag por filas del resultado (x, y), que así no sale de la cuadrícula:
