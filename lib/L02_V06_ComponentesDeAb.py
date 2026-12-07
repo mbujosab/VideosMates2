@@ -634,8 +634,8 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         val_d = VGroup(tx("7", font_size=44), Tex(tr("número", "number"), font_size=38).set_color(GRAY_B)).arrange(RIGHT, buff=0.3)
         val_i.next_to(izq, DOWN, buff=0.3); val_d.next_to(der, DOWN, buff=0.3)
         
-        with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila.""",
-                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row.""")) as tracker:
+        with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila. Su producto por un vector se parece mucho al producto punto, y conviene no confundirlos.<bookmark mark='v2'/>""",
+                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product with a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
             self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
             self.wait_until_bookmark("u")
             caja = marco(A.get_rows()[0])
@@ -1119,8 +1119,8 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
         val_d = VGroup(tx("7", font_size=44), Tex(tr("número", "number"), font_size=38).set_color(GRAY_B)).arrange(RIGHT, buff=0.3)
         val_i.next_to(izq, DOWN, buff=0.3); val_d.next_to(der, DOWN, buff=0.3)
         
-        with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila.""",
-                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row.""")) as tracker:
+        with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila. Su producto por un vector se parece mucho al producto punto, y conviene no confundirlos.<bookmark mark='v2'/>""",
+                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product with a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
             self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
             self.wait_until_bookmark("u")
             caja = marco(A.get_rows()[0])

@@ -151,7 +151,8 @@ Duración prevista: 4-5 minutos.
    forma alternativa, en la que cada componente se calcula con un producto punto.»
 
 *** Escena 5 - Una sola fila
-1. «Veamos un caso particular: [el orden] una matriz con una sola fila.»
+1. «Veamos un caso particular: [el orden] una matriz con una sola fila. Su producto por un vector se parece mucho al
+   producto punto, y conviene no confundirlos.» (preámbulo añadido el 2026-12-07, Marcos: que la escena no sorprenda)
 2. «Sus columnas son vectores de una sola componente, [coeficientes y resultado] así que la combinación lineal también lo
    es.»
 3. «Esa única componente [la fila] es el producto punto de la fila de la matriz [el vector] por el vector.»
@@ -962,8 +963,8 @@ val_i = VGroup(tx(r"(7,)", font_size=44), Tex(tr("vector", "vector"), font_size=
 val_d = VGroup(tx("7", font_size=44), Tex(tr("número", "number"), font_size=38).set_color(GRAY_B)).arrange(RIGHT, buff=0.3)
 val_i.next_to(izq, DOWN, buff=0.3); val_d.next_to(der, DOWN, buff=0.3)
 
-with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila.""",
-                            """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row.""")) as tracker:
+with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila. Su producto por un vector se parece mucho al producto punto, y conviene no confundirlos.<bookmark mark='v2'/>""",
+                            """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product with a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
     self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
     self.wait_until_bookmark("u")
     caja = marco(A.get_rows()[0])
