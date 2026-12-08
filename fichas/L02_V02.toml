@@ -52,6 +52,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 
 [en]
 # capítulos del montaje HD inglés (2026-12-07)
+youtube = "E8wsvGDd7ew"   # subido por la API el 2026-12-08
 video = "../videoMath2/L02_V02_DotProductLinearity.mp4"
 subtitulos = "../videoMath2/L02_V02_DotProductLinearity.srt"
 idioma = "en"
