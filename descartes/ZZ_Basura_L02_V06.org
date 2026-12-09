@@ -1,0 +1,120 @@
+#+title: Descartes de L02-V06 (Matriz por vector, fila a fila)
+
+* Escena 1, «La cena, ingrediente a ingrediente» (sustituida el 2026-12-09 por «Las notas del curso»; encargo tmp/HANDOFF_L02_notas_personajes_V03_opus.md)
+
+** Narración
+*** Escena 1 - La cena, ingrediente a ingrediente
+1. «En este vídeo veremos otra manera de calcular el producto de una matriz por un vector: fila a fila, con el producto
+   punto.»
+2. «Omega y sus amigos preparan dos raciones de tortilla y tres de ensalada. [matriz, ingredientes y vector] Las recetas de una ración son las
+   columnas de esta matriz, [desarrollo y resultado] y su producto por el vector de raciones da los ingredientes
+   necesarios.»
+3. «Fijémonos solo en las patatas.» [la primera fila y el siete, enmarcados]
+4. «Cada ración de tortilla lleva [el 2] dos patatas, y cada ración de ensalada, [el 1] una. [2·2 + 1·3] Para dos raciones de tortilla y
+   tres de ensalada hacen falta dos por dos, más uno por tres: [= 7] siete patatas.»
+5. «Es el producto punto de la primera fila de la matriz [el vector] por el vector de raciones.»
+6. «Con los huevos y el aceite ocurre lo mismo, [segunda fila] cada uno con su fila.» [tercera fila]
+7. «Este ejemplo ilustra una regla general, que vamos a demostrar.»
+
+
+** Código
+*** Escena 1 - La cena, ingrediente a ingrediente
+
+La matriz de las recetas (columnas de V03 y V04) con los ingredientes a la izquierda de sus filas, el vector de
+raciones y el producto como combinación lineal de las columnas, construidos en pantalla. Después, fila a fila: cada
+producto punto nace de su fila, del vector y de su componente del resultado. La escena ilustra.
+
+#+name: La cena
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+R = matriz([T_EJ, E_EJ], [COLOR_A, COLOR_B]); v23 = vector_col(RAC, COLOR_ESCALAR)
+ct, ce = vector_col(T_EJ, COLOR_A), vector_col(E_EJ, COLOR_B)
+res = vector_col([a*RAC[0] + b_*RAC[1] for a, b_ in zip(T_EJ, E_EJ)])
+P = [R, v23, tx("="), ct, coef(2), tx("+"), ce, coef(3), tx("="), res]
+fila(P, pegados=(0, 3, 6)).move_to([1.0, 0.8, 0])   # más abajo: sitio para los nombres de las recetas
+ley = leyenda([tr("patatas", "potatoes"), tr("huevos", "eggs"), tr("aceite (cucharadas)", "oil (tablespoons)")],
+              R.get_columns()[0], R.get_left()[0] - 0.25, font_size=36)   # 36 (auditoría 3, H7)
+# el nombre de cada receta sobre su columna, en dos alturas para que no se pisen (auditoría H1)
+rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=36).set_color(COLOR_A).next_to(R.get_columns()[0], UP, buff=0.3)
+rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=36).set_color(COLOR_B).next_to(R.get_columns()[1], UP, buff=0.3)
+rot_t.set_y(R.get_top()[1] + 0.3); rot_e.set_y(rot_t.get_y() + 0.45)
+por_r = Tex(tr("por ración", "per serving"), font_size=36)
+por_r.next_to(R, DOWN, buff=0.3)   # debajo de la matriz: arriba se leía junto a «tortilla»
+rot_ing = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(P[9], UP, buff=0.35)   # como en L02-V05 (auditoría 3, H4)
+om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
+filas = [[T_EJ[i], E_EJ[i]] for i in range(3)]
+D = VGroup(*[punto_fila(f, RAC, colores=[COLOR_A, COLOR_B]) for f in filas]).arrange(DOWN, buff=0.38, aligned_edge=LEFT)
+D.move_to([0.3, -1.95, 0])
+
+def nace_punto(i):
+    fila_R = R.get_rows()[i]
+    return [TransformFromCopy(fila_R[0], D[i][0]), TransformFromCopy(v23.get_entries()[0], D[i][2]),
+            TransformFromCopy(fila_R[1], D[i][4]), TransformFromCopy(v23.get_entries()[1], D[i][6]),
+            FadeIn(D[i][1]), FadeIn(D[i][3]), FadeIn(D[i][5])]
+
+with self.voiceover(text=tr("""En este vídeo veremos otra manera de calcular el producto de una matriz por un vector: fila a fila, con el producto punto.""",
+                            """In this video we will see another way of computing the product of a matrix and a vector: row by row, with the dot product.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)   # respiro tras el arranque
+
+with self.voiceover(text=tr("""Omega y sus amigos preparan dos raciones de tortilla y tres de ensalada. <bookmark mark='m'/> Las recetas de una ración son las columnas de esta matriz, <bookmark mark='p'/> y su producto por el vector de raciones da los ingredientes necesarios.""",
+                            """Omega and friends are making two servings of tortilla and three of salad. <bookmark mark='m'/> The recipes for one serving are the columns of this matrix, <bookmark mark='p'/> and its product by the vector of servings gives the ingredients they need.""")) as tracker:
+    entra(self, om)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(R), FadeIn(ley), FadeIn(por_r), FadeIn(rot_t), FadeIn(rot_e), FadeIn(v23), run_time=0.8)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(P[2]), FadeIn(P[5]), *nace_vector([[x] for x in R.get_columns()[0]], ct),
+              *nace_vector([[x] for x in R.get_columns()[1]], ce),
+              TransformFromCopy(v23.get_entries()[0], P[4]), TransformFromCopy(v23.get_entries()[1], P[7]), run_time=1.0)
+    self.play(FadeIn(P[8]), FadeIn(rot_ing), *nace_vector([[ct.get_entries()[i], ce.get_entries()[i], P[4], P[7]] for i in range(3)], res), run_time=0.9)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Fijémonos solo en las patatas.""",
+                            """Let us look only at the potatoes.""")) as tracker:
+    cajas = [marco(VGroup(ley[0], R.get_rows()[0])), marco(res.get_entries()[0], color=WHITE)]
+    self.play(*[Create(c_) for c_ in cajas], run_time=0.5)
+self.wait(0.6)
+
+# el 2 y el 1 de la fila, cada uno en su palabra (auditoría 3, H7; marcas d y u injertadas sin sintetizar)
+with self.voiceover(text=tr("""Cada ración de tortilla lleva <bookmark mark='d'/> dos patatas, y cada ración de ensalada, <bookmark mark='u'/> una. <bookmark mark='c'/> Para dos raciones de tortilla y tres de ensalada hacen falta dos por dos, más uno por tres: <bookmark mark='o'/> siete patatas.""",
+                            """Each serving of tortilla takes <bookmark mark='d'/> two potatoes, and each serving of salad, <bookmark mark='u'/> one. <bookmark mark='c'/> For two servings of tortilla and three of salad they need two times two, plus one times three: <bookmark mark='o'/> seven potatoes.""")) as tracker:
+    self.wait_until_bookmark("d")
+    n2 = [R.get_rows()[0][0]]; a2 = senala(self, n2)
+    self.wait_until_bookmark("u")
+    suelta(self, n2, a2)
+    n1 = [R.get_rows()[0][1]]; a1 = senala(self, n1)
+    self.wait_until_bookmark("c")
+    suelta(self, n1, a1)
+    self.play(*nace_punto(0), run_time=1.2)
+    self.wait_until_bookmark("o")
+    self.play(FadeIn(D[0][-2]), TransformFromCopy(res.get_entries()[0], D[0][-1]), run_time=0.7)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Es el producto punto de la primera fila de la matriz <bookmark mark='v'/> por el vector de raciones.""",
+                            """It is the dot product of the first row of the matrix <bookmark mark='v'/> and the vector of servings.""")) as tracker:
+    self.wait_until_bookmark("v")
+    caja_v = marco(v23, color=COLOR_C)
+    self.play(Create(caja_v), run_time=0.4)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Con los huevos y el aceite ocurre lo mismo, <bookmark mark='h'/> cada uno con su fila.""",
+                            """The same happens with the eggs and the oil, <bookmark mark='h'/> each with its own row.""")) as tracker:
+    for i, marca in ((1, None), (2, "h")):
+        if marca:
+            self.wait_until_bookmark(marca)
+        nuevas = [marco(VGroup(ley[i], R.get_rows()[i])), marco(res.get_entries()[i], color=WHITE)]
+        self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.4)
+        cajas = nuevas
+        self.play(*nace_punto(i), FadeIn(D[i][-2]), TransformFromCopy(res.get_entries()[i], D[i][-1]), run_time=1.0)
+self.wait(0.8)
+self.play(*[FadeOut(c_) for c_ in cajas + [caja_v]], run_time=0.3)
+
+with self.voiceover(text=tr("""Este ejemplo ilustra una regla general, que vamos a demostrar.""",
+                            """This example illustrates a general rule, which we are going to prove.""")) as tracker:
+    pass
+self.wait(1.5)
+
+self.pausa_media()
+#+END_SRC
+

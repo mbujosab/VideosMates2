@@ -200,6 +200,8 @@ class MiEscena3DConVoz(MiEscenaConVoz, ThreeDScene):
             self.add_fixed_in_frame_mobjects(*nuevos)
 
 OMEGA_COLOR  = PURPLE_B     # fuera del código de colores de la serie
+DELTA_COLOR  = "#F07C8C"    # rosa coral (2026-12-09; también fuera del código de colores)
+THETA_COLOR  = PINK         # magenta (el marrón claro se confundía con el naranja de COLOR_B)
 
 
 def _cara(estado, alto, mira=ORIGIN):
@@ -245,11 +247,32 @@ def _cara(estado, alto, mira=ORIGIN):
     return VGroup(ojos, cejas, boca)
 
 
-def omega(estado="normal", alto=1.6, mira=ORIGIN, color=None):
-    """La criatura de la serie: [0] el cuerpo (una Ω gruesa), [1] la cara (ojos, cejas, boca)
+# Las criaturas de la serie (2026-12-09: Delta y Theta, amigos de Omega, elegidos por Marcos). Para cada letra: el
+# cuerpo, su color, la escala de la cara y dónde va, en unidades de alto y respecto al centro del cuerpo: toda junta a
+# la altura dy, u ojo izquierdo, ojo derecho y boca por separado (Theta: los ojos encima de la barra, la boca debajo).
+CRIATURAS = {
+    "Omega": dict(tex=r"\boldsymbol{\Omega}", color=OMEGA_COLOR, k=1.0, dy=0.13),
+    "Delta": dict(tex=r"\boldsymbol{\Delta}", color=DELTA_COLOR, k=0.85, dy=-0.12),
+    "Theta": dict(tex=r"\boldsymbol{\Theta}", color=THETA_COLOR, k=0.8, ojos=((-0.09, 0.17), (0.09, 0.17)), boca=(0, -0.17)),
+}
+
+
+def criatura(letra="Omega", estado="normal", alto=1.6, mira=ORIGIN, color=None):
+    """Una criatura de la serie: [0] el cuerpo (una letra griega gruesa), [1] la cara (ojos, cejas, boca)
     y [2] el signo del estado (?, !, destellos o la nube de pensamiento)."""
-    cuerpo = MathTex(r"\boldsymbol{\Omega}").set_color(color or OMEGA_COLOR).scale_to_fit_height(alto)
-    cara = _cara(estado, alto, mira).move_to(cuerpo.get_center() + 0.13*alto*UP)
+    L = CRIATURAS[letra]
+    cuerpo = MathTex(L["tex"]).set_color(color or L["color"]).scale_to_fit_height(alto)
+    c0 = cuerpo.get_center()
+    cara = _cara(estado, alto*L["k"], mira)
+    if "ojos" in L:
+        ojos, cejas, boca = cara
+        for j in (0, 1):
+            dx, dy = L["ojos"][j]
+            d = c0 + alto*(dx*RIGHT + dy*UP) - ojos[j].get_center()
+            ojos[j].shift(d); cejas[j].shift(d)
+        boca.move_to(c0 + alto*(L["boca"][0]*RIGHT + L["boca"][1]*UP))
+    else:
+        cara.move_to(c0 + L["dy"]*alto*UP)
     figura = VGroup(cuerpo, cara)
     signo = VGroup()
     if estado == "duda":
@@ -267,22 +290,35 @@ def omega(estado="normal", alto=1.6, mira=ORIGIN, color=None):
         nube[0].move_to(figura.get_corner(UR) + 0.05*UP); nube[1].next_to(nube[0], UR, buff=0.05); nube[2].next_to(nube[1], UR, buff=0)
         signo = VGroup(nube, MathTex(r"\dots", color=BLACK, font_size=40).move_to(nube[2]))
     o = VGroup(cuerpo, cara, signo)
-    o.estado, o.alto, o.mira = estado, alto, mira
+    o.estado, o.alto, o.mira, o.letra, o.color_ = estado, alto, mira, letra, color
     return o
 
 
-def cambia(escena, criatura, estado, mira=None, run_time=0.6):
+def omega(estado="normal", alto=1.6, mira=ORIGIN, color=None):
+    """Omega, la criatura de la serie (V08): criatura("Omega", ...)."""
+    return criatura("Omega", estado, alto, mira, color)
+
+
+def delta(estado="normal", alto=1.6, mira=ORIGIN, color=None):
+    return criatura("Delta", estado, alto, mira, color)
+
+
+def theta(estado="normal", alto=1.6, mira=ORIGIN, color=None):
+    return criatura("Theta", estado, alto, mira, color)
+
+
+def cambia(escena, criatura_, estado, mira=None, run_time=0.6):
     """Cambia la expresión de la criatura sin moverla (el cuerpo se queda donde estaba)."""
-    nueva = omega(estado, criatura.alto, criatura.mira if mira is None else mira)
-    nueva.shift(criatura[0].get_bottom() - nueva[0].get_bottom())
+    nueva = criatura(criatura_.letra, estado, criatura_.alto, criatura_.mira if mira is None else mira, criatura_.color_)
+    nueva.shift(criatura_[0].get_bottom() - nueva[0].get_bottom())
     # Un signo que aparece o desaparece (?, !, destellos) lo hace en su sitio: transformado
     # desde o hacia un grupo vacío, volaría desde o hacia el origen.
-    if len(nueva[2]) == 0 and len(criatura[2]) > 0:
-        nueva.submobjects[2] = criatura[2].copy().set_opacity(0)
-    elif len(criatura[2]) == 0 and len(nueva[2]) > 0:
-        criatura.submobjects[2] = nueva[2].copy().set_opacity(0)
-    escena.play(Transform(criatura, nueva), run_time=run_time)
-    criatura.estado, criatura.mira = estado, nueva.mira
+    if len(nueva[2]) == 0 and len(criatura_[2]) > 0:
+        nueva.submobjects[2] = criatura_[2].copy().set_opacity(0)
+    elif len(criatura_[2]) == 0 and len(nueva[2]) > 0:
+        criatura_.submobjects[2] = nueva[2].copy().set_opacity(0)
+    escena.play(Transform(criatura_, nueva), run_time=run_time)
+    criatura_.estado, criatura_.mira = estado, nueva.mira
 
 
 def bocadillo(texto, criatura, ancho=4.2, font_size=30):

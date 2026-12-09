@@ -12,6 +12,16 @@
 
 *Definición sin paréntesis (Marcos, 2026-12-06)*: $\MV{A}{b}=\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n$, en la escena 2 y en el resumen, como en L02-V06, cuya demostración aprovecha así la notación (los paréntesis no hacen falta: escalar a la derecha). Solo pantalla. Copia anterior en =tmp/L02-V05-MatrizPorVector.antes_def_sin_parentesis_20261206.org=.
 
+*Las notas del curso (2026-12-09; encargo =tmp/HANDOFF_L02_notas_personajes_V03_opus.md=, parte A)*: la cena (que aparecía en
+cinco vídeos) deja paso a tres alumnos con dos exámenes, pesos 0,4 y 0,6 y nota del curso (8, 7, 10); coeficientes a la
+derecha de cada columna desde la escena 1, como en la definición. La escena 1 enseña ahora para qué sirve el producto: los
+datos quedan en la matriz y el criterio en el vector (los pesos pasan a 0,2 y 0,8 y solo cambia el vector), y con cien
+alumnos la escritura es la misma (Np / Mw). En la escena 2, «Dos letras bastan para indicar toda la operación.»; en la
+3, la matriz de notas y tres pesos como contraejemplo. Rótulos de las filas: Omega, Delta y Theta (parte B,
+elegidos por Marcos el 2026-12-09), sin texto, así que no dependen del idioma. Seis tomas nuevas de Tristan, elegidas por medida entre tres tiradas, en
+=tmp/escucha_L02V05/notas/=; copias =cache.json.antes_notas_20261209= y =tmp/L02-V05-MatrizPorVector.antes_notas_20261209.org=.
+Inglés: solo los =tr()=.
+
 * Matriz por vector - L02 V05
 
 Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 348-532:
@@ -126,9 +136,9 @@ anterior en =tmp/L02-V05-MatrizPorVector.antes_selector_20261205.org=.
 | Escena | Contenido                                                          | Pausas |
 |--------+--------------------------------------------------------------------+--------|
 |      0 | Portada                                                            |        |
-|      1 | Arranque; la cena de Omega: las recetas como columnas de una matriz |        |
+|      1 | Arranque; las notas del curso: datos en la matriz, criterio en el vector; cien alumnos |        |
 |      2 | Definición; el vector en columna; coeficientes a la derecha        |        |
-|      3 | Cuándo está definido el producto (con la cena); contraejemplo      |        |
+|      3 | Cuándo está definido el producto (con las notas); contraejemplo    |        |
 |      4 | Un ejemplo para calcular (el del libro)                            | 1      |
 |      5 | Dos casos sencillos: la identidad por un vector; una matriz por una columna de la identidad |  |
 |      6 | Resumen y anuncio de las componentes con el producto punto         |        |
@@ -139,24 +149,31 @@ Duración prevista: 4-5 minutos.
 
 Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en el código).
 
-*** Escena 1 - De la combinación lineal al producto
+*** Escena 1 - Las notas del curso
+(2026-12-09: sustituye a la cena; la anterior, en =descartes/ZZ_Basura_L02_V05.org=)
 1. «En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.»
-2. «Omega y sus amigos preparan una cena con dos platos: [t] tortilla de patatas [e] y ensalada campera. [ingredientes]
-   Cada receta es un vector, con la cantidad de cada ingrediente [«por ración»] para una ración.» (la de V03)
-3. «Para hacer dos raciones de tortilla y tres de ensalada [2t + 3e = (7, 5, 12), con el rótulo «ingredientes»] necesitan dos veces la primera receta y tres veces la
-   segunda. [llave: combinación lineal] Es una combinación lineal de las dos recetas, [el 2 y el 3] y el dos y el tres son sus
-   coeficientes.»
-4. «Guardemos las dos recetas [las recetas forman las columnas] como columnas de una matriz, [el 2 y el 3 forman un
-   vector] y el número de raciones de cada plato, en un vector.» (auditoría 3, H5)
-5. «El producto de la matriz por el vector [la matriz y el vector; después el igual y la combinación] es, por definición, esa misma
-   combinación lineal.»
+2. «Omega y sus dos amigos han hecho dos exámenes: [el parcial, con los alumnos] un parcial [el final] y un final.
+   [los dos vectores] Las notas de cada examen forman un vector, [los alumnos] con una componente por alumno.» (t1)
+3. «En la nota del curso, cada examen tiene [«peso 0,4», «peso 0,6»] un peso. [los sumandos] Multiplicamos cada vector por
+   su peso [más, igual y (8, 7, 10), «nota del curso»] y sumamos los resultados: [llave: combinación lineal] es una
+   combinación lineal de los dos vectores, [los pesos] y los pesos son sus coeficientes.» (v3)
+4. «Guardemos las notas [las columnas de la matriz] como columnas de una matriz, [el vector de pesos] y los pesos, en un
+   vector.» (v2)
+5. «El producto de la matriz por el vector [la matriz y el vector; después el igual y la combinación] es, por definición,
+   esa misma combinación lineal.» (toma de la cena)
 6. «Cada columna de la matriz se multiplica [cada columna y su componente, enmarcadas, y su sumando] por la componente
-   correspondiente del vector, [el signo más y el resultado] y se suman los resultados.»
+   correspondiente del vector, [el signo más y el resultado] y se suman los resultados.» (toma de la cena)
+7. «Así, [la matriz] los datos quedan en la matriz, [el vector] y el criterio, en el vector. Si [lo de la derecha al 30 %;
+   pesos 0,2 y 0,8, resultado (9, 6, 10)] cambian los pesos, [el vector] solo cambia el vector.» (v2)
+8. «Y con una clase de [la matriz crece hacia abajo, «100 alumnos»] cien alumnos, [Np] la escritura es la misma: [Np
+   señalado] el producto de una matriz por un vector.» (v3; con «...la misma: una matriz por un vector» Tristan pausaba
+   400-460 ms antes de «por» en las tres tiradas)
 
 *** Escena 2 - Definición
 1. «Tomemos una matriz [el vector] y un vector.»
 2. «Su producto [las columnas viajan a la suma] es la combinación lineal de las columnas de la matriz [las componentes
    viajan a la derecha de cada columna] cuyos coeficientes son las componentes del vector.»
+   «Dos letras bastan para indicar toda la operación.» [Ab, señalado] (2026-12-09; v3)
 3. «El vector [el vector y su sitio] va a la derecha de la matriz, [el vector, crece] y en vertical, para recordar que
    operamos [las columnas] con las columnas.» (auditoría 3, H3: sin tanto «escribir»)
 4. «Cada coeficiente va también [los coeficientes; sus columnas] a la derecha de su columna, [Ab] en el mismo
@@ -169,7 +186,7 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
 1. «Para que el producto esté definido, [las dos columnas] la matriz debe tener tantas columnas [las dos componentes] como
    componentes tiene el vector: [cada columna con su coeficiente] un coeficiente por cada columna.» [órdenes: las dos n]
 2. «Con dos columnas [el vector] y tres coeficientes, en cambio, [el tercer coeficiente] un coeficiente se queda sin
-   columna, [aspa] así que el producto no está definido.» (el motivo, en la voz: Marcos, 2026-12-03) (la matriz de la cena;
+   columna, [aspa] así que el producto no está definido.» (el motivo, en la voz: Marcos, 2026-12-03) (la matriz de notas;
    justo tras la condición: auditoría 3, H2)
 3. [el contraejemplo, al 30 %] «El resultado es un vector [el resultado] con tantas componentes [cada fila con su componente del
    resultado, enmarcadas] como filas tiene la matriz.» [las dos m] (auditoría 4, H2)
@@ -212,8 +229,9 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
 ** Inglés
 
 «matrix times vector», «linear combination», «coefficients», «component by component», «zero vector», «identity
-matrix», «of order three» (=../CursoDeAlgebraLineal-SRC/vocabulario-es-en.org=). Recetas: «Spanish tortilla» y «potato
-salad» (V03).
+matrix», «of order three» (=../CursoDeAlgebraLineal-SRC/vocabulario-es-en.org=). Notas: «midterm» y «final», «marks»
+(inglés británico, como Ollie), «course mark», «weights»; letras de la escena 1, $\Mat{M}\Vect{w}$ (en español
+$\Mat{N}\Vect{p}$).
 
 * Código
 
@@ -256,7 +274,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
-        <<La cena>>
+        <<Las notas>>
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
@@ -287,9 +305,9 @@ class L02_V05_E00_Portada(MiEscenaConVoz):
     def construct(self):
         <<Portada>>
 
-class L02_V05_E01_Cena(MiEscenaConVoz):
+class L02_V05_E01_Notas(MiEscenaConVoz):
     def construct(self):
-        <<La cena>>
+        <<Las notas>>
 
 class L02_V05_E02_Definicion(MiEscenaConVoz):
     def construct(self):
@@ -331,8 +349,10 @@ coeficiente; si es negativo, entre paréntesis) y =vector_sim= (un vector de com
 
 #+name: Utilidades del vídeo
 #+BEGIN_SRC python :eval no
-T_EJ = [2, 1, 3]    # una ración de tortilla: patatas, huevos, cucharadas de aceite (V03; Marcos, 2026-12-03)
-E_EJ = [1, 1, 2]    # una ración de ensalada campera
+PARCIAL = [5, 10, 10]   # notas del parcial de los tres alumnos (2026-12-09: las notas del curso sustituyen a la cena)
+FINAL = [10, 5, 10]     # notas del final
+PESOS = [0.4, 0.6]      # nota del curso (8, 7, 10)
+PESOS2 = [0.2, 0.8]     # otros pesos: (9, 6, 10)
 A_COLS = [[1, 1, 1], [1, 0, 1], [-2, 2, 1]]   # el ejemplo del libro: columnas de A
 B_EJ = [1, 2, -3]                             # y b; A b = (9, -5, 0)
 V_ID = [5, 7, 9]                              # el vector que multiplica la identidad
@@ -352,6 +372,27 @@ def matriz(columnas, colores=None, escala=0.8, h_buff=0.95):
     for col, c in zip(m.get_columns(), colores or []):
         col.set_color(c)
     return m.scale(escala)
+
+
+def decimal(v):
+    """Un entero sin decimales (8, no 8,0); si no, una cifra decimal, en español con coma (0,4), en inglés con punto."""
+    if abs(v - round(v)) < 0.05:
+        return str(int(round(v)))
+    t = f"{v:.1f}"
+    return t.replace(".", "{,}") if LANG == "es" else t
+
+
+def nota(pesos):
+    """La nota del curso de cada alumno con estos pesos (enteros con los pesos del vídeo)."""
+    return [int(round(pesos[0]*a + pesos[1]*b_)) for a, b_ in zip(PARCIAL, FINAL)]
+
+
+def vector_dec(valores, color=WHITE, escala=0.8):
+    """Un vector de números con decimales (los pesos) en vertical, entre paréntesis, como vector_col."""
+    v = Matrix([[decimal(x)] for x in valores], v_buff=0.62, left_bracket="(", right_bracket=")",
+               element_to_mobject=lambda t: MathTex(t, tex_template=myTemplate))
+    v.get_entries().set_color(color)
+    return v.scale(escala)
 
 
 def vector_sim(textos, color=WHITE, escala=0.8):
@@ -425,6 +466,20 @@ def bajo(piezas, ref, y):
     return g
 
 
+def alumnos(entradas, x_der, alto=0.45):
+    """Omega y sus dos amigos (Δ y Θ, Comunes.org) como rótulos de las filas: cada uno alineado a la derecha en x_der,
+    a la altura de su componente. No dependen del idioma (2026-12-09, elegidos por Marcos)."""
+    g = VGroup(omega(alto=alto), delta(alto=alto), theta(alto=alto))
+    for c, e in zip(g, entradas):
+        c.move_to([x_der - c[0].width/2, e.get_y(), 0])
+    return g
+
+
+def saluda(escena, criaturas, run_time=0.6):
+    """Las criaturas crecen un instante y vuelven (sin cambiar de color: el amarillo es de la indicación habitual)."""
+    escena.play(*[c.animate(rate_func=there_and_back).scale(1.3) for c in criaturas], run_time=run_time)
+
+
 def nace_vector(origenes, destino, run_time=1.0):
     """Las componentes de destino nacen de copias de las de los origenes (una lista de mobjects por componente) y
     sus paréntesis aparecen."""
@@ -445,113 +500,131 @@ self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
 self.wait(4.5)
 #+END_SRC
 
-*** Escena 1 - De la combinación lineal al producto
+*** Escena 1 - Las notas del curso
 
-Las recetas de V03 se construyen en pantalla; la combinación =2t + 3e= aparece entera (es la de V03, aquí solo un
-recuerdo). Las recetas se copian como columnas de una matriz y los coeficientes forman el vector de raciones; el producto
-queda a la izquierda de la combinación, con su igual. Toda la fila se coloca antes de mostrar nada.
+Escena nueva del 2026-12-09 (encargo =tmp/HANDOFF_L02_notas_personajes_V03_opus.md=, parte A; la cena está en
+=descartes/ZZ_Basura_L02_V05.org=). Tres alumnos (filas) y dos exámenes (columnas); pesos 0,4 y 0,6, nota del curso
+(8, 7, 10). Arriba, los dos vectores de notas con cada alumno a la izquierda de su fila (Omega, Delta y Theta,
+que aparecen al decir «Omega y sus dos amigos») y el peso de cada examen debajo; abajo, el producto y la
+combinación lineal, con los coeficientes a la derecha de cada columna, como en la definición. Después, las dos ideas
+de la escena: los datos en la matriz y el criterio en el vector (cambian los pesos a 0,2 y 0,8 y solo cambia el
+vector; lo de la derecha del igual, al 30 % mientras cambia), y la misma escritura con cien alumnos. Toda la fila se
+coloca antes de mostrar nada.
 
-#+name: La cena
+#+name: Las notas
 #+BEGIN_SRC python :eval no
 self.creditos()
 titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
-VT, VE = r"\Vect{t}", r"\Vect{e}"
-t, e = vector_col(T_EJ, COLOR_A), vector_col(E_EJ, COLOR_B)
-nt, ne = con_nombre(VT + "=", t), con_nombre(VE + "=", e)
-nt[0].set_color(COLOR_A); ne[0].set_color(COLOR_B)
-VGroup(nt, ne).arrange(RIGHT, buff=1.6).move_to([0.6, 1.15, 0])
-ley = leyenda([tr("patatas", "potatoes"), tr("huevos", "eggs"), tr("aceite (cucharadas)", "oil (tablespoons)")],
-              t, nt.get_left()[0] - 0.3)
-rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=36).set_color(COLOR_A).next_to(t, UP, buff=0.25)
-rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=36).set_color(COLOR_B).next_to(e, UP, buff=0.25)
-rot_e.align_to(rot_t, DOWN)
-por_r = Tex(tr("por ración", "per serving"), font_size=36)
-por_r.move_to([ley.get_right()[0] - por_r.width/2, rot_t.get_y(), 0])   # sobre la leyenda, a la altura de los nombres
-om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
-# la fila de abajo: [t e](2, 3) = 2t + 3e = (7, 5, 12)
-R = matriz([T_EJ, E_EJ], [COLOR_A, COLOR_B])
-v23 = vector_col([2, 3], COLOR_ESCALAR)
-# la combinación lineal con las columnas a la vista, coeficientes a la izquierda (el paso a la derecha se cuenta en la
-# escena 2); sin «= 2t + 3e» (auditoría 3, H6: la línea iba de borde a borde y el igual quedaba pegado)
-P = [R, v23, tx("="), tx("2", COLOR_ESCALAR), vector_col(T_EJ, COLOR_A), tx("+"), tx("3", COLOR_ESCALAR), vector_col(E_EJ, COLOR_B),
-     tx("="), vector_col([2*a + 3*b_ for a, b_ in zip(T_EJ, E_EJ)])]   # (7, 5, 12)
+vp, vf = vector_col(PARCIAL, COLOR_A, escala=1.0), vector_col(FINAL, COLOR_B, escala=1.0)   # filas separadas: caben los personajes
+VGroup(vp, vf).arrange(RIGHT, buff=1.9).move_to([0.9, 1.2, 0])
+rot_p = Tex(tr("parcial", "midterm"), font_size=36).set_color(COLOR_A).next_to(vp, UP, buff=0.25)
+rot_f = Tex(tr("final", "final"), font_size=36).set_color(COLOR_B).next_to(vf, UP, buff=0.25)
+rot_f.align_to(rot_p, DOWN)
+ley = alumnos(vp.get_entries(), vp.get_left()[0] - 0.35, alto=0.55)   # Omega, Δ y Θ como rótulos de fila
+pesos = [VGroup(Tex(tr("peso", "weight"), font_size=34), tx(decimal(x), COLOR_ESCALAR, 40)).arrange(RIGHT, buff=0.15)
+         for x in PESOS]
+for pe, v in zip(pesos, (vp, vf)):
+    pe.next_to(v, DOWN, buff=0.25)
+# la fila de abajo: [p f](0,4; 0,6) = p 0,4 + f 0,6 = (8, 7, 10), coeficientes a la derecha de su columna
+N = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B])
+w = vector_dec(PESOS, COLOR_ESCALAR)
+P = [N, w, tx("="), vector_col(PARCIAL, COLOR_A), tx(decimal(PESOS[0]), COLOR_ESCALAR), tx("+"),
+     vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx("="), vector_col(nota(PESOS))]   # (8, 7, 10)
 fila(P, pegados=(0, 3, 6))
-VGroup(*P).move_to([-0.95, -1.75, 0])
+VGroup(*P).scale(0.93).move_to([-0.6, -1.85, 0])   # margen a la izquierda y sitio a la derecha
 llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
 rot_cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
-# nombre del resultado, como en V03 (auditoría 4, H4); separado para que el vector crecido al final no lo toque
-rot_ing = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(P[9], UP, buff=0.35)
+rot_nota = Tex(tr("nota del curso", "course mark"), font_size=34).next_to(P[9], UP, buff=0.3)
+# los mismos pesos, cambiados (0,2 y 0,8; nota (9, 6, 10)): copias creadas ya en su sitio, destinos de Transform
+w2 = vector_dec(PESOS2, COLOR_ESCALAR).move_to(w)
+k2 = [tx(decimal(x), COLOR_ESCALAR).move_to(P[k]) for x, k in zip(PESOS2, (4, 7))]
+res2 = vector_col(nota(PESOS2)).move_to(P[9])
+# cien alumnos: la matriz crece hacia abajo; debajo, las dos letras
+NG = Matrix([[str(a), str(b_)] for a, b_ in zip(PARCIAL, FINAL)] + [[r"\vdots", r"\vdots"], ["5", "5"]],
+            v_buff=0.62, h_buff=0.95, left_bracket="[", right_bracket="]").scale(0.8)
+for col, c in zip(NG.get_columns(), (COLOR_A, COLOR_B)):
+    col.set_color(c)
+wG = vector_dec(PESOS2, COLOR_ESCALAR)
+VGroup(NG, wG).arrange(RIGHT, buff=0.12).move_to([0.6, 0.75, 0])
+llave_g = Brace(NG, LEFT)
+rot_g = Tex(tr("100 alumnos", "100 students"), font_size=36).next_to(llave_g, LEFT, buff=0.15)
+LET = MathTex(tr(r"\Mat{N}", r"\Mat{M}"), tr(r"\Vect{p}", r"\Vect{w}"), tex_template=myTemplate, font_size=80)
+LET.arrange(RIGHT, buff=0.08).move_to([0.6, -2.05, 0])
+LET[0].set_color(WHITE); LET[1].set_color(COLOR_ESCALAR)
 
 with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                             """In this video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
     self.play(Write(titulo), run_time=1.2)
 self.wait(0.8)   # respiro tras el arranque
 
-# la misma locución que en V03 (conserva su toma)
-# recetas de una ración, con unidades realistas (Marcos, 2026-12-03): se dice que son por ración; las cucharadas solo
-# en pantalla (decirlas distraía; misma locución en V03 y V04)
-with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos platos: <bookmark mark='t'/> tortilla de patatas <bookmark mark='e'/> y ensalada campera. <bookmark mark='v'/> Cada receta es un vector, con la cantidad de cada ingrediente <bookmark mark='r'/> para una ración.<bookmark mark='v2'/>""",
-                            """Omega and friends are cooking a dinner with two dishes: <bookmark mark='t'/> Spanish tortilla <bookmark mark='e'/> and potato salad. <bookmark mark='v'/> Each recipe is a vector, with the quantity of each ingredient <bookmark mark='r'/> for one serving.""")) as tracker:
-    entra(self, om)
-    self.wait_until_bookmark("t")
-    self.play(FadeIn(nt), FadeIn(rot_t), run_time=0.8)
-    self.wait_until_bookmark("e")
-    self.play(FadeIn(ne), FadeIn(rot_e), run_time=0.8)
+with self.voiceover(text=tr("""Omega y sus dos amigos han hecho dos exámenes: <bookmark mark='p'/> un parcial <bookmark mark='f'/> y un final. <bookmark mark='v'/> Las notas de cada examen forman un vector, <bookmark mark='a'/> con una componente por alumno.""",
+                            """Omega and two friends have taken two exams: <bookmark mark='p'/> a midterm <bookmark mark='f'/> and a final. <bookmark mark='v'/> The marks of each exam form a vector, <bookmark mark='a'/> with one component per student.""")) as tracker:
+    self.play(LaggedStart(*[FadeIn(c, shift=0.3*UP) for c in ley], lag_ratio=0.3), run_time=1.0)
+    parpadea(self, ley[0])
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(vp), FadeIn(rot_p), run_time=0.8)
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(vf), FadeIn(rot_f), run_time=0.8)
     self.wait_until_bookmark("v")
-    self.play(FadeIn(ley), run_time=0.8)
-    self.wait_until_bookmark("r")
-    self.play(FadeIn(por_r), run_time=0.6)
+    v_ = [vp, vf]; a1 = senala(self, v_, factor=1.08)
+    self.wait_until_bookmark("a")
+    suelta(self, v_, a1)
+    saluda(self, ley)
 self.wait(1.0)
 
 # «combinación lineal» y «coeficientes» se construyen aquí: quien llegue suelto no las conoce (auditoría 2, H3)
-with self.voiceover(text=tr("""Para hacer dos raciones de tortilla y tres de ensalada <bookmark mark='c'/> necesitan dos veces la primera receta y tres veces la segunda. <bookmark mark='l'/> Es una combinación lineal de las dos recetas, <bookmark mark='k'/> y el dos y el tres son sus coeficientes.<bookmark mark='v2'/>""",
-                            """To make two servings of tortilla and three of salad <bookmark mark='c'/> they need the first recipe twice and the second one three times. <bookmark mark='l'/> It is a linear combination of the two recipes, <bookmark mark='k'/> and the two and the three are its coefficients.""")) as tracker:
-    self.wait_until_bookmark("c")
-    self.play(FadeIn(P[3]), TransformFromCopy(t, P[4]), FadeIn(P[5]), FadeIn(P[6]),
-              TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), FadeIn(rot_ing), run_time=1.0)
+with self.voiceover(text=tr("""En la nota del curso, cada examen tiene <bookmark mark='w'/> un peso. <bookmark mark='m'/> Multiplicamos cada vector por su peso <bookmark mark='s'/> y sumamos los resultados: <bookmark mark='l'/> es una combinación lineal de los dos vectores, <bookmark mark='k'/> y los pesos son sus coeficientes.<bookmark mark='v5'/>""",
+                            """For the course mark, each exam carries <bookmark mark='w'/> a weight. <bookmark mark='m'/> We multiply each vector by its weight <bookmark mark='s'/> and add the results: <bookmark mark='l'/> it is a linear combination of the two vectors, <bookmark mark='k'/> and the weights are its coefficients.""")) as tracker:
+    self.wait_until_bookmark("w")
+    self.play(*[FadeIn(pe) for pe in pesos], run_time=0.6)
+    self.wait_until_bookmark("m")
+    self.play(TransformFromCopy(vp, P[3]), TransformFromCopy(pesos[0][1], P[4]),
+              TransformFromCopy(vf, P[6]), TransformFromCopy(pesos[1][1], P[7]), run_time=1.0)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(P[5]), FadeIn(P[8]), FadeIn(rot_nota),
+              *nace_vector([[P[3].get_entries()[i], P[6].get_entries()[i], P[4], P[7]] for i in range(3)], P[9]), run_time=1.0)
     self.wait_until_bookmark("l")
     self.play(GrowFromCenter(llave), FadeIn(rot_cl), run_time=0.6)
     self.wait_until_bookmark("k")
-    resalta(self, [P[3], P[6]], factor=1.3)
+    resalta(self, [P[4], P[7]], factor=1.3)
 self.wait(0.8)
-apaga(self, [P[3], P[6]], color=COLOR_ESCALAR, factor=1.3)
+apaga(self, [P[4], P[7]], color=COLOR_ESCALAR, factor=1.3)
 self.wait(0.4)
 
-with self.voiceover(text=tr("""Guardemos las dos recetas <bookmark mark='m'/> como columnas de una matriz, <bookmark mark='v'/> y el número de raciones de cada plato, en un vector.<bookmark mark='v2'/>""",
-                            """Let us store the two recipes <bookmark mark='m'/> as the columns of a matrix, <bookmark mark='v'/> and the number of servings of each dish in a vector.""")) as tracker:
+with self.voiceover(text=tr("""Guardemos las notas <bookmark mark='m'/> como columnas de una matriz <bookmark mark='v'/> y los pesos en un vector.<bookmark mark='v3'/>""",
+                            """Let us store the marks <bookmark mark='m'/> as the columns of a matrix <bookmark mark='v'/> and the weights in a vector.""")) as tracker:
     self.play(FadeOut(llave), FadeOut(rot_cl), run_time=0.4)
     self.wait_until_bookmark("m")
-    self.play(FadeIn(R.get_brackets()), *[TransformFromCopy(v.get_entries()[k], R.get_columns()[c][k])
-                                          for c, v in ((0, t), (1, e)) for k in range(3)], run_time=1.2)
+    self.play(FadeIn(N.get_brackets()), *[TransformFromCopy(v.get_entries()[k], N.get_columns()[c][k])
+                                          for c, v in ((0, vp), (1, vf)) for k in range(3)], run_time=1.2)
     self.wait_until_bookmark("v")
-    self.play(FadeIn(v23.get_brackets()), TransformFromCopy(P[3], v23.get_entries()[0]),
-              TransformFromCopy(P[6], v23.get_entries()[1]), run_time=1.0)
+    self.play(FadeIn(w.get_brackets()), TransformFromCopy(pesos[0][1], w.get_entries()[0]),
+              TransformFromCopy(pesos[1][1], w.get_entries()[1]), run_time=1.0)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""El producto de la matriz por el vector <bookmark mark='d'/> es, por definición, esa misma combinación lineal.""",
                             """The product of the matrix and the vector <bookmark mark='d'/> is, by definition, that same linear combination.""")) as tracker:
-    rv_ = [R, v23]; a1 = senala(self, rv_, factor=1.1)
+    rv_ = [N, w]; a1 = senala(self, rv_, factor=1.1)
     self.wait_until_bookmark("d")
     suelta(self, rv_, a1)
     cl_ = [VGroup(*P[3:8])]
     self.play(FadeIn(P[2]), run_time=0.5)   # la combinación ya está escrita: solo falta el igual
-    a2 = senala(self, cl_, factor=1.0)   # solo color: crecida, el «2» tocaba el igual (auditoría 4, H6)
+    a2 = senala(self, cl_, factor=1.0)   # solo color: crecida, tocaba el igual (auditoría 4, H6)
 self.wait(0.8)
 suelta(self, cl_, a2)
 
 # cada columna con su componente y con su sumando, por parejas; después la suma y el resultado
 # recuadros separados: uno juntando la columna y su componente abarcaría también la otra columna
 sumandos = [VGroup(P[3], P[4]), VGroup(P[6], P[7])]
-parejas = [[R.get_columns()[c], v23.get_entries()[c], sumandos[c]] for c in range(2)]
+parejas = [[N.get_columns()[c], w.get_entries()[c]] for c in range(2)]
 with self.voiceover(text=tr("""Cada columna de la matriz se multiplica <bookmark mark='p'/> por la componente correspondiente del vector, <bookmark mark='s'/> y se suman los resultados.""",
                             """Each column of the matrix is multiplied <bookmark mark='p'/> by the corresponding component of the vector, <bookmark mark='s'/> and the results are added.""")) as tracker:
-    # primera columna con la primera componente; en «por la componente correspondiente», las dos cambian a la vez a la segunda pareja
     # la columna y su componente, enmarcadas; su sumando, con la indicación habitual (Marcos, 2026-12-03)
-    cajas = [marco(x) for x in parejas[0][:2]]
+    cajas = [marco(x) for x in parejas[0]]
     self.play(*[Create(c_) for c_ in cajas], run_time=0.4)
-    a1 = senala(self, [sumandos[0]], factor=1.08)   # 1.15 rozaba los signos (auditoría 4, H6)
+    a1 = senala(self, [sumandos[0]], factor=1.08)
     self.wait_until_bookmark("p")
-    nuevas = [marco(x) for x in parejas[1][:2]]
+    nuevas = [marco(x) for x in parejas[1]]
     self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.4)
     suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.08)
     cajas = nuevas
@@ -561,8 +634,55 @@ with self.voiceover(text=tr("""Cada columna de la matriz se multiplica <bookmark
     fin_ = [P[5], P[9]]; a3 = senala(self, fin_, factor=1.25)
 self.wait(1.5)
 suelta(self, fin_, a3)
+# el resultado, nacido de copias (nace_vector), queda con sus glifos en la escena dos veces y sale en negrita al
+# atenuarlo y volverlo a encender: se cambia por uno limpio en el mismo sitio, sin que se note
+limpio = vector_col(nota(PESOS)).move_to(P[9])
+self.remove(*P[9].get_family()); P[9] = limpio; self.add(limpio)
+self.wait(0.4)
 
-self.pausa_media()
+# primera idea (redacción de Marcos, 2026-12-09: «datos» decía poco y «solo cambia el vector» no decía cuál): las notas de
+# los exámenes en la matriz y el criterio de ponderación en el vector; con otra ponderación la matriz es la misma, cambia
+# el vector de pesos (lo de la derecha del igual, al 30 %: sin igualdad falsa) y después las notas del curso
+with self.voiceover(text=tr("""Así, <bookmark mark='d'/> las notas de los exámenes quedan en la matriz <bookmark mark='c'/> y el criterio de ponderación en el vector. Con otra ponderación, <bookmark mark='q'/> la matriz es la misma: <bookmark mark='x'/> cambiamos el vector de pesos <bookmark mark='s'/> y obtenemos otras notas del curso.<bookmark mark='v3'/>""",
+                            """So <bookmark mark='d'/> the exam marks stay in the matrix, <bookmark mark='c'/> and the weighting criterion in the vector. With a different weighting, <bookmark mark='q'/> the matrix is the same: <bookmark mark='x'/> we change the vector of weights <bookmark mark='s'/> and get different course marks.""")) as tracker:
+    self.play(*[FadeOut(pe) for pe in pesos], run_time=0.4)   # los pesos de arriba ya están en el vector
+    self.wait_until_bookmark("d")
+    n_ = [N]; a1 = senala(self, n_, factor=1.1)
+    self.wait_until_bookmark("c")
+    suelta(self, n_, a1)
+    w_ = [w]; a2 = senala(self, w_, factor=1.15)
+    self.wait_until_bookmark("q")
+    suelta(self, w_, a2)
+    n_ = [N]; a1 = senala(self, n_, factor=1.1)
+    self.wait_until_bookmark("x")
+    suelta(self, n_, a1)
+    der = VGroup(*P[2:])
+    self.play(der.animate.set_opacity(0.3), run_time=0.3)
+    for m_ in k2 + [res2]:
+        m_.set_opacity(0.3)
+    self.play(Transform(w, w2), Transform(P[4], k2[0]), Transform(P[7], k2[1]), run_time=0.8)
+    self.wait_until_bookmark("s")
+    self.play(Transform(P[9], res2), run_time=0.5)
+    self.play(der.animate.set_opacity(1), run_time=0.3)
+    r_ = [P[9]]; a3 = senala(self, r_, factor=1.15)
+self.wait(1.0)
+suelta(self, r_, a3)
+self.wait(0.6)
+
+# segunda idea: con cien alumnos, la misma escritura
+with self.voiceover(text=tr("""Con una clase de <bookmark mark='c'/> cien alumnos, <bookmark mark='g'/> la escritura es la misma: <bookmark mark='l'/> el producto de una matriz de notas por un vector de ponderaciones.<bookmark mark='v3'/>""",
+                            """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: <bookmark mark='l'/> the product of a matrix of marks and a vector of weights.""")) as tracker:
+    self.play(*[FadeOut(x) for x in [vp, vf, rot_p, rot_f, ley, rot_nota] + P[2:]], run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(Transform(N, NG), Transform(w, wG), GrowFromCenter(llave_g), FadeIn(rot_g), run_time=1.2)
+    self.wait_until_bookmark("g")
+    self.play(TransformFromCopy(N, LET[0]), TransformFromCopy(w, LET[1]), run_time=1.0)
+    self.wait_until_bookmark("l")
+    l_ = [LET]; a1 = senala(self, l_, factor=1.15)
+self.wait(1.2)
+suelta(self, l_, a1)
+
+self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 #+END_SRC
 
 *** Escena 2 - Definición
@@ -615,19 +735,23 @@ with self.voiceover(text=tr("""Su producto <bookmark mark='d'/> es la combinaci�
               *[DEF[k].animate.set_opacity(1) for k in (2, 5, 8, 10)], *[FadeIn(DEF[k]) for k in (1, 4, 7, 9)], run_time=1.2)
 self.wait(1.0)
 
+# primera idea de la escena 1, aquí con la definición (encargo del 2026-12-09): las dos letras del lado izquierdo
+with self.voiceover(text=tr("""Dos letras bastan para indicar toda la operación.<bookmark mark='v3'/>""",
+                            """Two letters are enough to denote the whole operation.""")) as tracker:
+    ab_ = [DEF[0]]; a0 = senala(self, ab_, factor=1.25)
+self.wait(0.8)
+suelta(self, ab_, a0)
+self.wait(0.4)
+
 # sin tanto «escribir» (auditoría 3, H3)
-with self.voiceover(text=tr("""El vector <bookmark mark='v'/> va a la derecha de la matriz, <bookmark mark='h'/> y en vertical, para recordar que operamos <bookmark mark='r'/> con las columnas.""",
-                            """The vector <bookmark mark='v'/> goes to the right of the matrix, <bookmark mark='h'/> and vertically, to remind us that we operate <bookmark mark='r'/> with the columns.""")) as tracker:
+# Marcos, 2026-12-09: sin «y en vertical, para recordar que operamos con las columnas» (aquí solo hay letras y no se
+# entiende; se explicará en el vídeo del vector por una matriz)
+with self.voiceover(text=tr("""El vector <bookmark mark='v'/> va a la derecha de la matriz.<bookmark mark='v3'/>""",
+                            """The vector <bookmark mark='v'/> goes to the right of the matrix.""")) as tracker:
     self.wait_until_bookmark("v")
     v_ = [vb, DEF[0][1]]; a1 = senala(self, v_, factor=1.15)
-    self.wait_until_bookmark("h")
-    suelta(self, v_, a1)
-    v_ = [vb]; a1 = senala(self, v_, factor=1.25)
-    self.wait_until_bookmark("r")
-    suelta(self, v_, a1)
-    cols_ = [TA[k] for k in (3, 4, 6)]; a2 = senala(self, cols_)
 self.wait(0.6)
-suelta(self, cols_, a2)
+suelta(self, v_, a1)
 
 # la razón y la forma habitual, en dos locuciones (propuesta que pasó Marcos el 2026-12-03); la forma de la izquierda
 # nace en «a la izquierda»
@@ -659,30 +783,29 @@ with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark m
               *[TransformFromCopy(DEF[o], ALT[d], path_arc=-1.2) for o, d in ((3, 1), (6, 4), (11, 9))], run_time=1.4)
 self.wait(0.8)
 
-self.wait(0.7)
-self.pausa_media()
+self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 #+END_SRC
 
 *** Escena 3 - Cuándo está definido el producto
 
-Escena nueva (auditoría 2, H4): la condición de órdenes, con el ejemplo de la cena, que ya tiene los números. Arriba,
-$R(2,3) = (7,5,12)$; en «tantas columnas» se señalan las dos columnas; en «como componentes», las dos componentes del
+Escena nueva (auditoría 2, H4): la condición de órdenes, con el ejemplo de las notas (hasta el 2026-12-09, la cena), que
+ya tiene los números. Arriba, la matriz de notas por los pesos (0,4; 0,6) = (8, 7, 10); en «tantas columnas» se señalan las dos columnas; en «como componentes», las dos componentes del
 vector; y debajo aparecen los órdenes con las dos $n$. En la segunda frase, las tres filas y las tres componentes del
-resultado, y la línea de las $m$. Contraejemplo: la misma matriz de la cena (tres filas, dos columnas) por un vector de
+resultado, y la línea de las $m$. Contraejemplo: la misma matriz de notas (tres filas, dos columnas) por tres pesos (0,2; 0,3; 0,5), un vector de
 tres componentes, que tiene tantas *filas* como componentes y aun así no está definido.
 
 #+name: Cuándo está definido
 #+BEGIN_SRC python :eval no
 self.creditos()
 cabecera = Tex(tr("Cuándo está definido el producto", "When the product is defined"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-R = matriz([T_EJ, E_EJ], [COLOR_A, COLOR_B], escala=0.9); v23 = vector_col([2, 3], COLOR_ESCALAR, escala=0.9)
-res = vector_col([2*a + 3*b_ for a, b_ in zip(T_EJ, E_EJ)], escala=0.9)   # (7, 5, 12)
+R = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B], escala=0.9); v23 = vector_dec(PESOS, COLOR_ESCALAR, escala=0.9)
+res = vector_col(nota(PESOS), escala=0.9)   # (8, 7, 10): las notas del curso (2026-12-09)
 FP = [R, v23, tx("="), res]
 fila(FP, pegados=(0,)).move_to([0, 1.55, 0])
 ORD = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=50) for f in
                (r"\Mat{A}\in\R[m\times n]", r"\Vect{b}\in\R[n]", r"\MV{A}{b}\in\R[m]")]).arrange(RIGHT, buff=1.4).move_to([0, -0.35, 0])
-CM = matriz([T_EJ, E_EJ], escala=0.9)
-cv = vector_col([1, 2, 3], COLOR_ESCALAR, escala=0.9)
+CM = matriz([PARCIAL, FINAL], escala=0.9)
+cv = vector_dec([0.2, 0.3, 0.5], COLOR_ESCALAR, escala=0.9)   # tres pesos para dos exámenes
 CX = VGroup(CM, cv).arrange(RIGHT, buff=0.08).move_to([-1.2, -2.35, 0])
 no_def = Tex(tr("no está definido", "not defined"), font_size=44).set_color(RED).next_to(CX, RIGHT, buff=0.7)
 
@@ -743,9 +866,7 @@ with self.voiceover(text=tr("""El resultado es un vector <bookmark mark='n'/> co
         self.wait(0.25)
     self.play(*[FadeOut(c_) for c_ in cajas], FadeIn(ORD[2]), run_time=0.4)
     resalta(self, [ORD[0][0][3], ORD[2][0][4]], factor=1.4)
-self.wait(1.0)
-
-self.pausa_media()
+self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 #+END_SRC
 
 *** Escena 4 - Un ejemplo
@@ -800,9 +921,7 @@ with self.voiceover(text=tr("""Multiplicamos <bookmark mark='m'/> cada columna p
               *sum([nace_vector([[c[j].get_entries()[i], k[j]] for i in range(3)], p[j]) for j in range(3)], []), run_time=1.2)
     self.wait_until_bookmark("s")
     self.play(FadeIn(L2[6]), *nace_vector([[p[j].get_entries()[i] for j in range(3)] for i in range(3)], res), run_time=1.0)
-self.wait(1.5)
-
-self.pausa_media()
+self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 #+END_SRC
 
 *** Escena 5 - Dos casos sencillos
@@ -941,8 +1060,8 @@ with self.voiceover(text=tr("""En general, <bookmark mark='g'/> una matriz por u
 self.wait(0.8)
 suelta(self, aj_, a1)
 
-with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
-                            """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it by the corresponding column of the identity.""")) as tracker:
+with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla, por la derecha, por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
+                            """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it, on the right, by the corresponding column of the identity.""")) as tracker:
     self.wait_until_bookmark("s")
     sel_ = [G2[3]]; a1 = senala(self, sel_, factor=1.25)
     self.wait_until_bookmark("m")
@@ -951,7 +1070,7 @@ with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar 
 self.wait(1.5)
 suelta(self, fac_, a2)
 
-self.pausa_media()
+self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 #+END_SRC
 
 *** Escena 6 - Resumen y anuncio
@@ -1010,8 +1129,8 @@ existe o está anticuado, tangle primero =Comunes.org=.
 # +call: rodando(fichero="L02_V05_MatrizPorVector", escena="1", idioma="es", voz="gtts")
 # +call: rodando(fichero="L02_V05_MatrixTimesVector", escena="1", idioma="en", voz="gtts")
 
-# +call: montaje(fichero="L02_V05_MatrizPorVector", escenas="L02_V05_E00_Portada L02_V05_E01_Cena L02_V05_E02_Definicion L02_V05_E03_Condicion L02_V05_E04_Ejemplo L02_V05_E05_Casos L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_MatrizPorVector", idioma="es")
-# +call: montaje(fichero="L02_V05_MatrixTimesVector", escenas="L02_V05_E00_Portada L02_V05_E01_Cena L02_V05_E02_Definicion L02_V05_E03_Condicion L02_V05_E04_Ejemplo L02_V05_E05_Casos L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_MatrixTimesVector", idioma="en")
+# +call: montaje(fichero="L02_V05_MatrizPorVector", escenas="L02_V05_E00_Portada L02_V05_E01_Notas L02_V05_E02_Definicion L02_V05_E03_Condicion L02_V05_E04_Ejemplo L02_V05_E05_Casos L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_MatrizPorVector", idioma="es")
+# +call: montaje(fichero="L02_V05_MatrixTimesVector", escenas="L02_V05_E00_Portada L02_V05_E01_Notas L02_V05_E02_Definicion L02_V05_E03_Condicion L02_V05_E04_Ejemplo L02_V05_E05_Casos L02_V05_E06_Resumen ZCreditosFinales", cierre="L02_V05_E06_Resumen", video="L02_V05_MatrixTimesVector", idioma="en")
 
 # +call: guion(fichero="L02_V05_MatrizPorVector", idioma="es")
 # +call: guion(fichero="L02_V05_MatrizPorVector", idioma="en")

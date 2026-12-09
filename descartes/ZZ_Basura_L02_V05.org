@@ -1,0 +1,142 @@
+#+title: Descartes de L02-V05 (Matriz por vector)
+
+* Escena 1, «La cena» (sustituida el 2026-12-09 por «Las notas del curso»; encargo tmp/HANDOFF_L02_notas_personajes_V03_opus.md)
+
+La comida aparecía en cinco vídeos y cansaba (Marcos, 2026-12-09).
+
+** Narración
+*** Escena 1 - De la combinación lineal al producto
+1. «En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.»
+2. «Omega y sus amigos preparan una cena con dos platos: [t] tortilla de patatas [e] y ensalada campera. [ingredientes]
+   Cada receta es un vector, con la cantidad de cada ingrediente [«por ración»] para una ración.» (la de V03)
+3. «Para hacer dos raciones de tortilla y tres de ensalada [2t + 3e = (7, 5, 12), con el rótulo «ingredientes»] necesitan dos veces la primera receta y tres veces la
+   segunda. [llave: combinación lineal] Es una combinación lineal de las dos recetas, [el 2 y el 3] y el dos y el tres son sus
+   coeficientes.»
+4. «Guardemos las dos recetas [las recetas forman las columnas] como columnas de una matriz, [el 2 y el 3 forman un
+   vector] y el número de raciones de cada plato, en un vector.» (auditoría 3, H5)
+5. «El producto de la matriz por el vector [la matriz y el vector; después el igual y la combinación] es, por definición, esa misma
+   combinación lineal.»
+6. «Cada columna de la matriz se multiplica [cada columna y su componente, enmarcadas, y su sumando] por la componente
+   correspondiente del vector, [el signo más y el resultado] y se suman los resultados.»
+
+
+** Código
+*** Escena 1 - De la combinación lineal al producto
+
+Las recetas de V03 se construyen en pantalla; la combinación =2t + 3e= aparece entera (es la de V03, aquí solo un
+recuerdo). Las recetas se copian como columnas de una matriz y los coeficientes forman el vector de raciones; el producto
+queda a la izquierda de la combinación, con su igual. Toda la fila se coloca antes de mostrar nada.
+
+#+name: La cena
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+VT, VE = r"\Vect{t}", r"\Vect{e}"
+t, e = vector_col(T_EJ, COLOR_A), vector_col(E_EJ, COLOR_B)
+nt, ne = con_nombre(VT + "=", t), con_nombre(VE + "=", e)
+nt[0].set_color(COLOR_A); ne[0].set_color(COLOR_B)
+VGroup(nt, ne).arrange(RIGHT, buff=1.6).move_to([0.6, 1.15, 0])
+ley = leyenda([tr("patatas", "potatoes"), tr("huevos", "eggs"), tr("aceite (cucharadas)", "oil (tablespoons)")],
+              t, nt.get_left()[0] - 0.3)
+rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=36).set_color(COLOR_A).next_to(t, UP, buff=0.25)
+rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=36).set_color(COLOR_B).next_to(e, UP, buff=0.25)
+rot_e.align_to(rot_t, DOWN)
+por_r = Tex(tr("por ración", "per serving"), font_size=36)
+por_r.move_to([ley.get_right()[0] - por_r.width/2, rot_t.get_y(), 0])   # sobre la leyenda, a la altura de los nombres
+om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
+# la fila de abajo: [t e](2, 3) = 2t + 3e = (7, 5, 12)
+R = matriz([T_EJ, E_EJ], [COLOR_A, COLOR_B])
+v23 = vector_col([2, 3], COLOR_ESCALAR)
+# la combinación lineal con las columnas a la vista, coeficientes a la izquierda (el paso a la derecha se cuenta en la
+# escena 2); sin «= 2t + 3e» (auditoría 3, H6: la línea iba de borde a borde y el igual quedaba pegado)
+P = [R, v23, tx("="), tx("2", COLOR_ESCALAR), vector_col(T_EJ, COLOR_A), tx("+"), tx("3", COLOR_ESCALAR), vector_col(E_EJ, COLOR_B),
+     tx("="), vector_col([2*a + 3*b_ for a, b_ in zip(T_EJ, E_EJ)])]   # (7, 5, 12)
+fila(P, pegados=(0, 3, 6))
+VGroup(*P).move_to([-0.95, -1.75, 0])
+llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
+rot_cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
+# nombre del resultado, como en V03 (auditoría 4, H4); separado para que el vector crecido al final no lo toque
+rot_ing = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(P[9], UP, buff=0.35)
+
+with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
+                            """In this video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)   # respiro tras el arranque
+
+# la misma locución que en V03 (conserva su toma)
+# recetas de una ración, con unidades realistas (Marcos, 2026-12-03): se dice que son por ración; las cucharadas solo
+# en pantalla (decirlas distraía; misma locución en V03 y V04)
+with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos platos: <bookmark mark='t'/> tortilla de patatas <bookmark mark='e'/> y ensalada campera. <bookmark mark='v'/> Cada receta es un vector, con la cantidad de cada ingrediente <bookmark mark='r'/> para una ración.<bookmark mark='v2'/>""",
+                            """Omega and friends are cooking a dinner with two dishes: <bookmark mark='t'/> Spanish tortilla <bookmark mark='e'/> and potato salad. <bookmark mark='v'/> Each recipe is a vector, with the quantity of each ingredient <bookmark mark='r'/> for one serving.""")) as tracker:
+    entra(self, om)
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(nt), FadeIn(rot_t), run_time=0.8)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(ne), FadeIn(rot_e), run_time=0.8)
+    self.wait_until_bookmark("v")
+    self.play(FadeIn(ley), run_time=0.8)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(por_r), run_time=0.6)
+self.wait(1.0)
+
+# «combinación lineal» y «coeficientes» se construyen aquí: quien llegue suelto no las conoce (auditoría 2, H3)
+with self.voiceover(text=tr("""Para hacer dos raciones de tortilla y tres de ensalada <bookmark mark='c'/> necesitan dos veces la primera receta y tres veces la segunda. <bookmark mark='l'/> Es una combinación lineal de las dos recetas, <bookmark mark='k'/> y el dos y el tres son sus coeficientes.<bookmark mark='v2'/>""",
+                            """To make two servings of tortilla and three of salad <bookmark mark='c'/> they need the first recipe twice and the second one three times. <bookmark mark='l'/> It is a linear combination of the two recipes, <bookmark mark='k'/> and the two and the three are its coefficients.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(P[3]), TransformFromCopy(t, P[4]), FadeIn(P[5]), FadeIn(P[6]),
+              TransformFromCopy(e, P[7]), FadeIn(P[8]), FadeIn(P[9]), FadeIn(rot_ing), run_time=1.0)
+    self.wait_until_bookmark("l")
+    self.play(GrowFromCenter(llave), FadeIn(rot_cl), run_time=0.6)
+    self.wait_until_bookmark("k")
+    resalta(self, [P[3], P[6]], factor=1.3)
+self.wait(0.8)
+apaga(self, [P[3], P[6]], color=COLOR_ESCALAR, factor=1.3)
+self.wait(0.4)
+
+with self.voiceover(text=tr("""Guardemos las dos recetas <bookmark mark='m'/> como columnas de una matriz, <bookmark mark='v'/> y el número de raciones de cada plato, en un vector.<bookmark mark='v2'/>""",
+                            """Let us store the two recipes <bookmark mark='m'/> as the columns of a matrix, <bookmark mark='v'/> and the number of servings of each dish in a vector.""")) as tracker:
+    self.play(FadeOut(llave), FadeOut(rot_cl), run_time=0.4)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(R.get_brackets()), *[TransformFromCopy(v.get_entries()[k], R.get_columns()[c][k])
+                                          for c, v in ((0, t), (1, e)) for k in range(3)], run_time=1.2)
+    self.wait_until_bookmark("v")
+    self.play(FadeIn(v23.get_brackets()), TransformFromCopy(P[3], v23.get_entries()[0]),
+              TransformFromCopy(P[6], v23.get_entries()[1]), run_time=1.0)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El producto de la matriz por el vector <bookmark mark='d'/> es, por definición, esa misma combinación lineal.""",
+                            """The product of the matrix and the vector <bookmark mark='d'/> is, by definition, that same linear combination.""")) as tracker:
+    rv_ = [R, v23]; a1 = senala(self, rv_, factor=1.1)
+    self.wait_until_bookmark("d")
+    suelta(self, rv_, a1)
+    cl_ = [VGroup(*P[3:8])]
+    self.play(FadeIn(P[2]), run_time=0.5)   # la combinación ya está escrita: solo falta el igual
+    a2 = senala(self, cl_, factor=1.0)   # solo color: crecida, el «2» tocaba el igual (auditoría 4, H6)
+self.wait(0.8)
+suelta(self, cl_, a2)
+
+# cada columna con su componente y con su sumando, por parejas; después la suma y el resultado
+# recuadros separados: uno juntando la columna y su componente abarcaría también la otra columna
+sumandos = [VGroup(P[3], P[4]), VGroup(P[6], P[7])]
+parejas = [[R.get_columns()[c], v23.get_entries()[c], sumandos[c]] for c in range(2)]
+with self.voiceover(text=tr("""Cada columna de la matriz se multiplica <bookmark mark='p'/> por la componente correspondiente del vector, <bookmark mark='s'/> y se suman los resultados.""",
+                            """Each column of the matrix is multiplied <bookmark mark='p'/> by the corresponding component of the vector, <bookmark mark='s'/> and the results are added.""")) as tracker:
+    # primera columna con la primera componente; en «por la componente correspondiente», las dos cambian a la vez a la segunda pareja
+    # la columna y su componente, enmarcadas; su sumando, con la indicación habitual (Marcos, 2026-12-03)
+    cajas = [marco(x) for x in parejas[0][:2]]
+    self.play(*[Create(c_) for c_ in cajas], run_time=0.4)
+    a1 = senala(self, [sumandos[0]], factor=1.08)   # 1.15 rozaba los signos (auditoría 4, H6)
+    self.wait_until_bookmark("p")
+    nuevas = [marco(x) for x in parejas[1][:2]]
+    self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.4)
+    suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.08)
+    cajas = nuevas
+    self.wait_until_bookmark("s")
+    self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
+    suelta(self, [sumandos[1]], a2)
+    fin_ = [P[5], P[9]]; a3 = senala(self, fin_, factor=1.25)
+self.wait(1.5)
+suelta(self, fin_, a3)
+
+self.pausa_media()
+#+END_SRC

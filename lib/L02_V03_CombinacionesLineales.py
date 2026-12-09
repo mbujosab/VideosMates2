@@ -2,10 +2,10 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es
 
 TITULO = tr("Combinaciones lineales", "Linear combinations")
 
-T_EJ = [2, 1, 3]    # una ración de tortilla: patatas, huevos, cucharadas de aceite (Marcos, 2026-12-03)
-E_EJ = [1, 1, 2]    # una ración de ensalada campera
+A_V, B_V = [4, 1], [1, 3]   # lo que avanzan en una hora la alfombra y la escoba: km al este, km al norte (2026-12-09)
+# la letra de cada vector es la inicial de su vehículo en cada idioma (Marcos, 2026-12-09): alfombra y escoba, carpet y broomstick
+VA, VB = tr(r"\Vect{a}", r"\Vect{c}"), tr(r"\Vect{e}", r"\Vect{b}")
 X_EJ, Y_EJ, Z_EJ = [1, 1, -2], [1, -2, 1], [-2, 1, 1]   # Ejercicio del libro: 2x + 2y + 2z = 0
-A_PL, B_PL = [4, 2], [-1, 2]                            # transparencia de clase
 
 
 def vector_col(valores, color=WHITE, escala=0.8):
@@ -75,104 +75,142 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
 
         self.creditos()
         titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
-        VT, VE = r"\Vect{t}", r"\Vect{e}"
-        t, e = vector_col(T_EJ, COLOR_A), vector_col(E_EJ, COLOR_B)
-        nt, ne = con_nombre(VT + "=", t), con_nombre(VE + "=", e)
-        nt[0].set_color(COLOR_A); ne[0].set_color(COLOR_B)
-        VGroup(nt, ne).arrange(RIGHT, buff=1.6).move_to([0.6, 1.2, 0])
-        ley = leyenda([tr("patatas", "potatoes"), tr("huevos", "eggs"), tr("aceite (cucharadas)", "oil (tablespoons)")],
-                      t, nt.get_left()[0] - 0.3, font_size=34)
-        rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=36).set_color(COLOR_A).next_to(t, UP, buff=0.25)
-        rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=36).set_color(COLOR_B).next_to(e, UP, buff=0.25)
-        rot_e.align_to(rot_t, DOWN)
-        por_r = Tex(tr("por ración", "per serving"), font_size=36)
-        por_r.move_to([ley.get_left()[0] + por_r.width/2, rot_t.get_y(), 0])   # a la izquierda: pegado a «tortilla» se leía seguido (2026-12-07)   # sobre la leyenda, a la altura de los nombres
-        om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
-        c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
-        c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
-        c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
-        cesta = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(c23[10], UP, buff=0.2)   # no es lo que compran (Marcos, 2026-12-04)
+        # el mapa, a la izquierda
+        mapa = NumberPlane(x_range=(-1, 10, 1), y_range=(-1, 8, 1), x_length=6.05, y_length=4.95,
+                           background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=22)
+        mapa.move_to([-3.85, -0.75, 0])
+        O = mapa.c2p(0, 0)
+        def p(v): return mapa.c2p(*v)
+        def flecha(ini, fin, color, ancho=5):
+            return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
+        def junto(f, lado, d=0.28):
+            """Posición de la letra de una flecha: junto a su centro, a un lado."""
+            u = f.get_end() - f.get_start(); u = u/np.linalg.norm(u)
+            return f.get_center() + lado*d*np.array([-u[1], u[0], 0])
+        este = Tex(tr("este", "east"), font_size=28).next_to(p([10, 0]), UP, buff=0.1).shift(0.3*LEFT)
+        norte = Tex(tr("norte", "north"), font_size=28).next_to(p([0, 8]), RIGHT, buff=0.3).shift(0.2*DOWN)
+        A2 = [2*x for x in A_V]; LL1 = [x + y for x, y in zip(A2, B_V)]          # 2a + 1b
+        LL2 = [x + 2*y for x, y in zip(A_V, B_V)]                                 # 1a + 2b
+        fa, fb = flecha(O, p(A_V), COLOR_A), flecha(O, p(B_V), COLOR_B)
+        la = tx(VA, COLOR_A, 36).move_to(junto(fa, 1)); lb = tx(VB, COLOR_B, 36).move_to(junto(fb, -1))
+        fa2, fb1 = flecha(O, p(A2), COLOR_A), flecha(p(A2), p(LL1), COLOR_B)
+        fr = flecha(O, p(LL1), COLOR_RESULTADO, 6)
+        fa1, fb2 = flecha(O, p(A_V), COLOR_A), flecha(p(A_V), p(LL2), COLOR_B)
+        fr2 = flecha(O, p(LL2), COLOR_RESULTADO, 6)
+        # los vectores y la cuenta, a la derecha
+        a, b = vector_col(A_V, COLOR_A, 0.75), vector_col(B_V, COLOR_B, 0.75)
+        na, nb = con_nombre(VA + "=", a, 44), con_nombre(VB + "=", b, 44)
+        na[0].set_color(COLOR_A); nb[0].set_color(COLOR_B)
+        VGroup(na, nb).arrange(RIGHT, buff=0.7).move_to([0, 1.3, 0]).to_edge(RIGHT, buff=0.6)
+        ley = leyenda([tr("km al este", "km east"), tr("km al norte", "km north")], a, na.get_left()[0] - 0.25, font_size=28)
+        rot_a = Tex(tr("alfombra", "carpet"), font_size=34).set_color(COLOR_A).next_to(a, UP, buff=0.25)
+        rot_b = Tex(tr("escoba", "broomstick"), font_size=34).set_color(COLOR_B).next_to(b, UP, buff=0.25)
+        rot_b.align_to(rot_a, DOWN)
+        en_1h = Tex(tr("en una hora", "in one hour"), font_size=30)
+        en_1h.move_to([ley.get_right()[0] - en_1h.width/2, rot_a.get_y(), 0])
+        om = omega("normal", alto=1.2, mira=UL).to_corner(DR, buff=0.3)
+        c21 = cuenta_vectores(2, VA, COLOR_A, A_V, 1, VB, COLOR_B, B_V)
+        c12 = cuenta_vectores(1, VA, COLOR_A, A_V, 2, VB, COLOR_B, B_V)
+        for c in (c21, c12):
+            c.scale(min(1, 6.7/c.width))
+        c21.move_to([3.05, -1.1, 0])
+        c12.shift(c21[5].get_center() - c12[5].get_center())   # mismos tamaños: glifo a glifo sobre c21
         cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
-        llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
+        llave = Brace(VGroup(*c12[0:5]), DOWN, color=COLOR_ESCALAR)
         cl.next_to(llave, DOWN, buff=0.15)
         
         with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
                                     """In this video we will look at the most important operation in this course: the linear combination of vectors.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
-            entra(self, om)   # H5 de la auditoría 3: Omega entra con el arranque (la pantalla solo tenía el título)
+            entra(self, om)
         self.wait(0.8)   # respiro tras el arranque
         
-        # recetas de una ración, con unidades realistas (Marcos, 2026-12-03): se dice que son por ración; las cucharadas solo
-        # en pantalla (decirlas distraía; misma locución en V03 y V04)
-        with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos platos: <bookmark mark='t'/> tortilla de patatas <bookmark mark='e'/> y ensalada campera. <bookmark mark='v'/> Cada receta es un vector, con la cantidad de cada ingrediente <bookmark mark='r'/> para una ración.<bookmark mark='v2'/>""",
-                                    """Omega and friends are cooking a dinner with two dishes: <bookmark mark='t'/> Spanish tortilla <bookmark mark='e'/> and potato salad. <bookmark mark='v'/> Each recipe is a vector, with the quantity of each ingredient <bookmark mark='r'/> for one serving.""")) as tracker:
-            cambia(self, om, "alegria")   # Marcos, 2026-12-07: Omega ya está; se alegra de la cena al nombrarla
-            self.wait_until_bookmark("t")
-            cambia(self, om, "normal")
-            self.play(FadeIn(nt), FadeIn(rot_t), run_time=0.8)
-            self.wait_until_bookmark("e")
-            self.play(FadeIn(ne), FadeIn(rot_e), run_time=0.8)
+        with self.voiceover(text=tr("""Omega tiene dos vehículos: <bookmark mark='a'/> una alfombra voladora <bookmark mark='b'/> y una escoba mágica. <bookmark mark='v'/> El vector de cada uno indica su avance <bookmark mark='r'/> hacia el este y hacia el norte <bookmark mark='h'/> tras una hora de viaje.<bookmark mark='v2'/>""",
+                                    """Omega has two vehicles: <bookmark mark='a'/> a flying carpet <bookmark mark='b'/> and a magic broomstick. <bookmark mark='v'/> The vector for each vehicle gives <bookmark mark='r'/> how far that vehicle travels east and north <bookmark mark='h'/> in one hour.<bookmark mark='v3'/>""")) as tracker:
+            self.play(FadeIn(mapa), FadeIn(este), FadeIn(norte), run_time=0.8)
+            self.wait_until_bookmark("a")
+            cambia(self, om, "alegria", run_time=0.3)
+            self.play(GrowArrow(fa), FadeIn(la), FadeIn(rot_a), run_time=0.7)
+            self.wait_until_bookmark("b")
+            self.play(GrowArrow(fb), FadeIn(lb), FadeIn(rot_b), run_time=0.7)
+            cambia(self, om, "normal", run_time=0.3)
             self.wait_until_bookmark("v")
-            self.play(FadeIn(ley), run_time=0.8)
+            self.play(FadeIn(na), FadeIn(nb), run_time=0.8)
             self.wait_until_bookmark("r")
-            self.play(FadeIn(por_r), run_time=0.6)
+            self.play(FadeIn(ley), run_time=0.6)
+            self.wait_until_bookmark("h")
+            self.play(FadeIn(en_1h), run_time=0.5)
+        self.wait(0.8)
+        
+        # Marcos, 2026-12-09: aunque sean mágicos, cada vehículo se mueve siempre a lo largo de la dirección de su flecha
+        dir_a = DashedLine(p([-1, -0.25]), p([10, 2.5]), color=COLOR_A, stroke_width=3, dash_length=0.12).set_opacity(0.7)
+        dir_b = DashedLine(p([-1/3, -1]), p([8/3, 8]), color=COLOR_B, stroke_width=3, dash_length=0.12).set_opacity(0.7)
+        with self.voiceover(text=tr("""Aunque son mágicos, cada vehículo vuela siempre <bookmark mark='d'/> en la misma dirección: la que señala su flecha.<bookmark mark='v2'/>""",
+                                    """Although they are magic, each vehicle always flies <bookmark mark='d'/> along the same line: the line of its arrow.""")) as tracker:
+            self.wait_until_bookmark("d")
+            self.play(Create(dir_a), Create(dir_b), run_time=1.0)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector da los ingredientes que necesitan para la cena.""",
-                                    """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number of servings <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector gives the ingredients they need for the dinner.""")) as tracker:
-            self.play(FadeIn(c23[0]), TransformFromCopy(nt[0][0][0], c23[1]), FadeIn(c23[2]),
-                      FadeIn(c23[3]), TransformFromCopy(ne[0][0][0], c23[4]), run_time=0.9)
+        with self.voiceover(text=tr("""Si vuela dos horas en la alfombra y una en la escoba, <bookmark mark='m'/> multiplicamos cada vector por su número de horas <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector dice adónde llega.""",
+                                    """Suppose Omega flies for two hours on the carpet and one hour on the broomstick. <bookmark mark='m'/> We multiply each vector by its number of hours <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector tells us where Omega ends up.""")) as tracker:
+            self.play(FadeIn(c21[0]), TransformFromCopy(na[0][0][0], c21[1]), FadeIn(c21[2]),
+                      FadeIn(c21[3]), TransformFromCopy(nb[0][0][0], c21[4]), run_time=0.9)
             self.wait_until_bookmark("m")
-            self.play(FadeIn(c23[5]), FadeIn(c23[6].get_brackets()), FadeIn(c23[8].get_brackets()), FadeIn(c23[7]),
-                      *[TransformFromCopy(t.get_entries()[k], c23[6].get_entries()[k]) for k in range(3)],
-                      *[TransformFromCopy(e.get_entries()[k], c23[8].get_entries()[k]) for k in range(3)], run_time=1.0)
+            # los productos: en la cuenta, cada vector nace del suyo; en el mapa, la flecha de la alfombra se estira al doble
+            self.play(FadeIn(c21[5]), FadeIn(c21[6].get_brackets()), FadeIn(c21[8].get_brackets()), FadeIn(c21[7]),
+                      *[TransformFromCopy(a.get_entries()[k], c21[6].get_entries()[k]) for k in range(2)],
+                      *[TransformFromCopy(b.get_entries()[k], c21[8].get_entries()[k]) for k in range(2)],
+                      Transform(fa, fa2), la.animate.move_to(junto(fa2, 1)), run_time=1.2)
             self.wait_until_bookmark("s")
-            self.play(FadeIn(c23[9]), FadeIn(c23[10].get_brackets()),
-                      *[TransformFromCopy(VGroup(c23[6].get_entries()[k], c23[8].get_entries()[k]), c23[10].get_entries()[k])
-                        for k in range(3)], run_time=1.0)
+            # la suma: la flecha de la escoba, a continuación de la otra
+            self.play(FadeIn(c21[9]), FadeIn(c21[10].get_brackets()),
+                      *[TransformFromCopy(VGroup(c21[6].get_entries()[k], c21[8].get_entries()[k]), c21[10].get_entries()[k])
+                        for k in range(2)],
+                      Transform(fb, fb1), lb.animate.move_to(junto(fb1, -1)), FadeOut(dir_a), FadeOut(dir_b), run_time=1.2)
             self.wait_until_bookmark("c")
-            self.play(FadeIn(cesta), run_time=0.5)
+            self.play(GrowArrow(fr), c21[10].animate.set_color(COLOR_ESCALAR), run_time=0.7)
             cambia(self, om, "alegria")
             self.wait(0.8)
+            self.play(c21[10].animate.set_color(WHITE), run_time=0.3)
             cambia(self, om, "normal", mira=UL)   # la alegría dura un instante
         self.wait(1.0)
         
-        # una cuenta por estado: cambian los coeficientes y las componentes que no coinciden; signos, letras, paréntesis
-        # y el 0 de la ensalada se quedan
-        with self.voiceover(text=tr("""Con otro número de raciones, <bookmark mark='o'/> necesitan otras cantidades.<bookmark mark='v2'/>""",
-                                    """With a different number of servings, <bookmark mark='o'/> they need different quantities.""")) as tracker:
-            # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
-            # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
-            self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
-                      *[c23[k].animate.set_opacity(0.3) for k in range(5, 11)], run_time=0.6)
+        # una cuenta por estado: cambian los coeficientes y las componentes; signos, letras y paréntesis se quedan
+        with self.voiceover(text=tr("""Con otros tiempos de vuelo, <bookmark mark='o'/> llega a otro sitio.""",
+                                    """With different flying times, <bookmark mark='o'/> Omega ends up somewhere else.""")) as tracker:
+            # mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del primer igual y la
+            # flecha del resultado quedan al 30 % (sin igualdad falsa)
+            self.play(FadeTransform(c21[0], c12[0]), FadeTransform(c21[3], c12[3]),
+                      *[c21[k].animate.set_opacity(0.3) for k in range(5, 11)], fr.animate.set_opacity(0.3), run_time=0.6)
             self.wait_until_bookmark("o")
-            anims, quedan = [], [c23[5], c23[7], c23[9]] + [c23[k].get_brackets() for k in (6, 8, 10)]
+            anims, quedan = [], [c21[5], c21[7], c21[9]] + [c21[k].get_brackets() for k in (6, 8, 10)]
             for k in (6, 8, 10):
-                for x, y in zip(c23[k].get_entries(), c31[k].get_entries()):
+                for x, y in zip(c21[k].get_entries(), c12[k].get_entries()):
                     if x.get_value() != y.get_value():
                         anims.append(FadeTransform(x, y))
                     else:
                         quedan.append(x)
-            self.play(*anims, *[m.animate.set_opacity(1) for m in quedan], run_time=0.9)
-        # la cuenta en pantalla pasa a ser c31 (sin que nada se mueva: mismas posiciones)
-        familia = set(c23.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c23
+            self.play(*anims, *[m.animate.set_opacity(1) for m in quedan],
+                      Transform(fa, fa1), la.animate.move_to(junto(fa1, 1)),
+                      Transform(fb, fb2), lb.animate.move_to(junto(fb2, -1)), Transform(fr, fr2), run_time=1.2)
+        # la cuenta en pantalla pasa a ser c12 (sin que nada se mueva: mismas posiciones)
+        familia = set(c21.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c21
         self.remove(*[m for m in self.mobjects if any(x in familia for x in m.get_family())])
-        self.add(c31)
+        self.add(c12)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Hemos multiplicado <bookmark mark='d'/> cada vector por un número y <bookmark mark='h'/> hemos sumado los resultados. <bookmark mark='n'/> Esta operación es una combinación lineal de los dos vectores.""",
                                     """We have multiplied <bookmark mark='d'/> each vector by a number and <bookmark mark='h'/> added the results. <bookmark mark='n'/> This operation is a linear combination of the two vectors.""")) as tracker:
             self.wait_until_bookmark("d")
-            m1, m2 = marco(VGroup(c31[0], c31[1])), marco(VGroup(c31[3], c31[4]))
+            m1, m2 = marco(VGroup(c12[0], c12[1])), marco(VGroup(c12[3], c12[4]))
             self.play(Create(m1), Create(m2), run_time=0.4)
             self.wait_until_bookmark("h")
-            # H3 de la auditoría 3: el más y el resultado no son parejas; crecen en amarillo, sin recuadro
-            for x in (c31[2], c31[10]):
+            for x in (c12[2], c12[10]):
                 x.save_state()
-            self.play(FadeOut(m1), FadeOut(m2), c31[2].animate.set_color(COLOR_ESCALAR).scale(1.4),
-                      c31[10].animate.set_color(COLOR_ESCALAR).scale(1.12), run_time=0.4)
+            self.play(FadeOut(m1), FadeOut(m2), c12[2].animate.set_color(COLOR_ESCALAR).scale(1.4),
+                      c12[10].animate.set_color(COLOR_ESCALAR).scale(1.12), run_time=0.4)
             self.wait_until_bookmark("n")
-            self.play(Restore(c31[2]), Restore(c31[10]), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
+            self.play(Restore(c12[2]), Restore(c12[10]), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
         self.wait(1.5)
         
         self.pausa_media()
@@ -325,36 +363,22 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
         self.creditos()
-        cabecera = Tex(tr("En el plano", "In the plane"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        ejes = NumberPlane(x_range=(-4, 6, 1), y_range=(-1.5, 6.5, 1), x_length=7.8, y_length=6.24,
-                           background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=30)
-        ejes.move_to([-2.5, -0.55, 0])   # mayor (auditoría H5); la fórmula sigue a la derecha
+        cabecera = Tex(tr("Otros coeficientes", "Other coefficients"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+        ejes = NumberPlane(x_range=(-2, 10, 1), y_range=(-3, 6, 1), x_length=7.0, y_length=5.25,
+                           background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=22)
+        ejes.move_to([-3.3, -0.6, 0])
         O = ejes.c2p(0, 0)
         def p(v): return ejes.c2p(*v)
         def flecha(ini, fin, color, ancho=5):
             return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
-        
-        fa, fb = flecha(O, p(A_PL), COLOR_A), flecha(O, p(B_PL), COLOR_B)
-        la = tx(r"\Vect{a}", COLOR_A, 44).next_to(fa.get_end(), RIGHT, buff=0.12)
-        lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
-        s, t = ValueTracker(1), ValueTracker(2)
-        
-        with self.voiceover(text=tr("""Con vectores de dos componentes podemos construir una combinación lineal con flechas. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.<bookmark mark='v3'/>""",
-                                    """When the vectors have two components, we can build a linear combination with arrows. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
-            self.play(Write(cabecera), FadeIn(ejes), run_time=1)
-            self.play(GrowArrow(fa), GrowArrow(fb), FadeIn(la), FadeIn(lb), run_time=0.8)
-            self.wait_until_bookmark("e")
-            self.play(Transform(fb, flecha(O, p([2*v for v in B_PL]), COLOR_B), rate_func=there_and_back_with_pause), run_time=2)
-            self.wait_until_bookmark("s")
-            copia = fb.copy()
-            self.play(copia.animate.shift(p(A_PL) - O), rate_func=there_and_back_with_pause, run_time=2.2)
-            self.remove(copia)
-        self.wait(0.8)
+        este = Tex(tr("este", "east"), font_size=28).next_to(p([10, 0]), UP, buff=0.1).shift(0.3*LEFT)
+        norte = Tex(tr("norte", "north"), font_size=28).next_to(p([0, 6]), RIGHT, buff=0.3).shift(0.2*DOWN)
+        s, t = ValueTracker(2), ValueTracker(1)   # el viaje de la escena 1
         
         # la fórmula con los coeficientes a la vista: s a + t b = (resultado)
         def decimal(v):
             """Un entero sin decimales (2, no 2,0); si no, una cifra decimal, en español con coma (0,5), en inglés con punto.
-            En las paradas solo hay enteros y medios; los demás decimales solo se ven mientras se mueve (auditoría H2)."""
+            En las paradas solo hay enteros y medios; los demás decimales solo se ven mientras se mueve."""
             if abs(v - round(v)) < 0.05:
                 return str(int(round(v)))
             t = f"{v:.1f}"
@@ -363,62 +387,68 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
             v = tr_.get_value()   # un coeficiente negativo, entre paréntesis (nunca «+ −0,2»)
             return tx(decimal(v) if v > -0.05 else rf"({decimal(v)})", COLOR_ESCALAR)
         def formula():
-            g = VGroup(num(s), tx(r"\Vect{a}", COLOR_A), tx("+"), num(t), tx(r"\Vect{b}", COLOR_B))
+            g = VGroup(num(s), tx(VA, COLOR_A), tx("+"), num(t), tx(VB, COLOR_B))
             fila(list(g), pegados=(0, 3))
             return g.move_to([4.3, 1.6, 0])
         def resultado_tex():
-            v = [s.get_value()*a_ + t.get_value()*b_ for a_, b_ in zip(A_PL, B_PL)]
+            v = [s.get_value()*a_ + t.get_value()*b_ for a_, b_ in zip(A_V, B_V)]
             m = Matrix([[decimal(v[0])], [decimal(v[1])]], v_buff=0.7, left_bracket="(", right_bracket=")",
                        element_alignment_corner=RIGHT).scale(0.8)
             return VGroup(tx("="), m).arrange(RIGHT, buff=0.2).move_to([4.3, 0.1, 0])
         def tramos():
-            sa = [s.get_value()*v for v in A_PL]
-            fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_PL)]
+            sa = [s.get_value()*v for v in A_V]
+            fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_V)]
             fa_, fb_ = flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B)
-            # H3, auditoría 2: cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el
-            # resultado (a un lado u otro según el sentido del recorrido)
+            # cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el resultado
             letras = []
             lado = 1 if s.get_value()*t.get_value() >= 0 else -1
-            for f_, l_, c_ in ((fa_, r"\Vect{a}", COLOR_A), (fb_, r"\Vect{b}", COLOR_B)):
+            for f_, l_, c_ in ((fa_, VA, COLOR_A), (fb_, VB, COLOR_B)):
                 d = f_.get_end() - f_.get_start()
                 if np.linalg.norm(d) > 0.15:
                     u = d/np.linalg.norm(d)
                     letras.append(tx(l_, c_, 40).move_to(f_.get_end() - 0.25*u + lado*0.3*np.array([u[1], -u[0], 0])))
             return (fa_, fb_, flecha(O, p(fin), COLOR_RESULTADO, 6), *letras)
         
-        F = formula(); R = resultado_tex()
-        f2b = flecha(p(A_PL), p([a_ + 2*b_ for a_, b_ in zip(A_PL, B_PL)]), COLOR_B)
-        fr = flecha(O, p([2, 6]), COLOR_RESULTADO, 6)
-        coord = tx(r"(2,\,6)", COLOR_RESULTADO, 36).next_to(fr.get_end(), RIGHT, buff=0.15)
-        
-        with self.voiceover(text=tr("""Esta combinación lineal, <bookmark mark='c'/> el primer vector más dos veces el segundo, <bookmark mark='r'/> llega a este punto.""",
-                                    """This linear combination, <bookmark mark='c'/> the first vector plus twice the second, <bookmark mark='r'/> reaches this point.""")) as tracker:
-            self.play(FadeIn(F), run_time=0.6)
-            self.wait_until_bookmark("c")
-            self.play(Transform(fb, f2b), FadeOut(lb), run_time=1.0)
-            self.wait_until_bookmark("r")
-            self.play(GrowArrow(fr), FadeIn(R), FadeIn(coord), run_time=0.8)
-        self.wait(1.0)
-        
-        # desde aquí todo sigue a los dos coeficientes
-        self.remove(fa, fb, fr, F, R, coord, la)
-        sigue = always_redraw(lambda: VGroup(*tramos()))
-        F_v = always_redraw(formula)
-        R_v = always_redraw(resultado_tex)
-        self.add(sigue, F_v, R_v)
-        # Marcos, 2026-12-07: «coeficientes» con flechas a los dos números, para que la vista vaya también a ellos
         rot_cf = Tex(tr("coeficientes", "coefficients"), font_size=36).set_color(COLOR_ESCALAR).move_to([4.3, 2.85, 0])
         def flechas_cf():
             g = formula()
             return VGroup(*[Arrow(rot_cf.get_bottom() + 0.08*DOWN, g[k].get_top() + 0.12*UP, buff=0, color=COLOR_ESCALAR,
                                   stroke_width=3, tip_length=0.16, max_tip_length_to_length_ratio=0.35) for k in (0, 3)])
+        # qué es cada vector (el vídeo se sostiene escena a escena)
+        quien = VGroup(VGroup(tx(VA, COLOR_A, 36), Tex(tr("alfombra", "carpet"), font_size=32).set_color(COLOR_A)).arrange(RIGHT, buff=0.25),
+                       VGroup(tx(VB, COLOR_B, 36), Tex(tr("escoba", "broomstick"), font_size=32).set_color(COLOR_B)).arrange(RIGHT, buff=0.25))
+        quien.arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([4.3, -2.3, 0])
+        ini = VGroup(*tramos(), formula(), resultado_tex())   # estado inicial, fijo, para que entre con un fundido
+        fl_ini = flechas_cf()
+        
+        # Marcos, 2026-12-09: faltaba decir qué son los coeficientes en el viaje (la escena 1 decía «su número de horas» y la 2,
+        # «coeficientes», sin unirlos); en una frase propia, antes de los dos casos
+        with self.voiceover(text=tr("""En el viaje de Omega, <bookmark mark='k'/> los coeficientes son las horas de vuelo de cada vehículo.""",
+                                    """On Omega's trip, <bookmark mark='k'/> the coefficients are the flying times of the two vehicles, in hours.""")) as tracker:
+            self.play(Write(cabecera), FadeIn(ejes), FadeIn(este), FadeIn(norte), FadeIn(quien), run_time=0.7)
+            self.play(FadeIn(ini), run_time=0.5)
+            self.wait_until_bookmark("k")
+            self.play(FadeIn(rot_cf), FadeIn(fl_ini), run_time=0.5)
+        # desde aquí todo sigue a los dos coeficientes
+        self.remove(ini, fl_ini)
+        sigue = always_redraw(lambda: VGroup(*tramos()))
+        F_v = always_redraw(formula)
+        R_v = always_redraw(resultado_tex)
         fl_cf = always_redraw(flechas_cf)
+        self.add(sigue, F_v, R_v, fl_cf)
+        self.wait(0.8)
+        
+        with self.voiceover(text=tr("""Con media hora de alfombra, <bookmark mark='h'/> el coeficiente es un medio. <bookmark mark='n'/> Y si la escoba vuela hacia atrás, su coeficiente es negativo.<bookmark mark='v3'/>""",
+                                    """With half an hour on the carpet, <bookmark mark='h'/> the carpet's coefficient is one half. <bookmark mark='n'/> And if the broomstick flies backwards, its coefficient is negative.""")) as tracker:
+            self.wait_until_bookmark("h")
+            self.play(s.animate.set_value(0.5), run_time=1.2)
+            self.wait_until_bookmark("n")
+            self.play(t.animate.set_value(-1), run_time=1.2)
+        self.wait(1.0)
         
         with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
                                     """As the coefficients change, the linear combination reaches other points in the plane.""")) as tracker:
-            # H3, auditoría 2: tres paradas de 1,3 s (sin (1, 1)); H4 (b): sin la locución «Más adelante...» ni su tarjeta
-            self.play(FadeIn(rot_cf), FadeIn(fl_cf), run_time=0.5)
-            for s_, t_ in ((0.5, -1), (-0.5, 1), (0.5, 0.5)):   # H1 de la auditoría 3: (1, -1) daba (5, 0), sobre el eje
+            for s_, t_ in ((-0.5, 1), (1.5, 0.5), (1, 1)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
                 self.wait(1.3)
         # sin pausa al final (Marcos, 2026-12-04): la voz acabó durante las paradas y el resumen sigue sin más
@@ -470,108 +500,146 @@ class L02_V03_E00_Portada(MiEscenaConVoz):
         self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
         self.wait(4.5)
 
-class L02_V03_E01_Cena(MiEscenaConVoz):
+class L02_V03_E01_Viaje(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
-        VT, VE = r"\Vect{t}", r"\Vect{e}"
-        t, e = vector_col(T_EJ, COLOR_A), vector_col(E_EJ, COLOR_B)
-        nt, ne = con_nombre(VT + "=", t), con_nombre(VE + "=", e)
-        nt[0].set_color(COLOR_A); ne[0].set_color(COLOR_B)
-        VGroup(nt, ne).arrange(RIGHT, buff=1.6).move_to([0.6, 1.2, 0])
-        ley = leyenda([tr("patatas", "potatoes"), tr("huevos", "eggs"), tr("aceite (cucharadas)", "oil (tablespoons)")],
-                      t, nt.get_left()[0] - 0.3, font_size=34)
-        rot_t = Tex(tr("tortilla", "Spanish tortilla"), font_size=36).set_color(COLOR_A).next_to(t, UP, buff=0.25)
-        rot_e = Tex(tr("ensalada campera", "potato salad"), font_size=36).set_color(COLOR_B).next_to(e, UP, buff=0.25)
-        rot_e.align_to(rot_t, DOWN)
-        por_r = Tex(tr("por ración", "per serving"), font_size=36)
-        por_r.move_to([ley.get_left()[0] + por_r.width/2, rot_t.get_y(), 0])   # a la izquierda: pegado a «tortilla» se leía seguido (2026-12-07)   # sobre la leyenda, a la altura de los nombres
-        om = omega("normal", mira=UL).to_corner(DR, buff=0.4)
-        c23 = cuenta_vectores(2, VT, COLOR_A, T_EJ, 3, VE, COLOR_B, E_EJ).move_to([-0.7, -1.75, 0])
-        c31 = cuenta_vectores(3, VT, COLOR_A, T_EJ, 1, VE, COLOR_B, E_EJ)   # H2, auditoría 2: con 3 y 1 se ve multiplicar
-        c31.shift(c23[5].get_center() - c31[5].get_center())   # mismos tamaños: glifo a glifo sobre c23
-        cesta = Tex(tr("ingredientes", "ingredients"), font_size=36).next_to(c23[10], UP, buff=0.2)   # no es lo que compran (Marcos, 2026-12-04)
+        # el mapa, a la izquierda
+        mapa = NumberPlane(x_range=(-1, 10, 1), y_range=(-1, 8, 1), x_length=6.05, y_length=4.95,
+                           background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=22)
+        mapa.move_to([-3.85, -0.75, 0])
+        O = mapa.c2p(0, 0)
+        def p(v): return mapa.c2p(*v)
+        def flecha(ini, fin, color, ancho=5):
+            return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
+        def junto(f, lado, d=0.28):
+            """Posición de la letra de una flecha: junto a su centro, a un lado."""
+            u = f.get_end() - f.get_start(); u = u/np.linalg.norm(u)
+            return f.get_center() + lado*d*np.array([-u[1], u[0], 0])
+        este = Tex(tr("este", "east"), font_size=28).next_to(p([10, 0]), UP, buff=0.1).shift(0.3*LEFT)
+        norte = Tex(tr("norte", "north"), font_size=28).next_to(p([0, 8]), RIGHT, buff=0.3).shift(0.2*DOWN)
+        A2 = [2*x for x in A_V]; LL1 = [x + y for x, y in zip(A2, B_V)]          # 2a + 1b
+        LL2 = [x + 2*y for x, y in zip(A_V, B_V)]                                 # 1a + 2b
+        fa, fb = flecha(O, p(A_V), COLOR_A), flecha(O, p(B_V), COLOR_B)
+        la = tx(VA, COLOR_A, 36).move_to(junto(fa, 1)); lb = tx(VB, COLOR_B, 36).move_to(junto(fb, -1))
+        fa2, fb1 = flecha(O, p(A2), COLOR_A), flecha(p(A2), p(LL1), COLOR_B)
+        fr = flecha(O, p(LL1), COLOR_RESULTADO, 6)
+        fa1, fb2 = flecha(O, p(A_V), COLOR_A), flecha(p(A_V), p(LL2), COLOR_B)
+        fr2 = flecha(O, p(LL2), COLOR_RESULTADO, 6)
+        # los vectores y la cuenta, a la derecha
+        a, b = vector_col(A_V, COLOR_A, 0.75), vector_col(B_V, COLOR_B, 0.75)
+        na, nb = con_nombre(VA + "=", a, 44), con_nombre(VB + "=", b, 44)
+        na[0].set_color(COLOR_A); nb[0].set_color(COLOR_B)
+        VGroup(na, nb).arrange(RIGHT, buff=0.7).move_to([0, 1.3, 0]).to_edge(RIGHT, buff=0.6)
+        ley = leyenda([tr("km al este", "km east"), tr("km al norte", "km north")], a, na.get_left()[0] - 0.25, font_size=28)
+        rot_a = Tex(tr("alfombra", "carpet"), font_size=34).set_color(COLOR_A).next_to(a, UP, buff=0.25)
+        rot_b = Tex(tr("escoba", "broomstick"), font_size=34).set_color(COLOR_B).next_to(b, UP, buff=0.25)
+        rot_b.align_to(rot_a, DOWN)
+        en_1h = Tex(tr("en una hora", "in one hour"), font_size=30)
+        en_1h.move_to([ley.get_right()[0] - en_1h.width/2, rot_a.get_y(), 0])
+        om = omega("normal", alto=1.2, mira=UL).to_corner(DR, buff=0.3)
+        c21 = cuenta_vectores(2, VA, COLOR_A, A_V, 1, VB, COLOR_B, B_V)
+        c12 = cuenta_vectores(1, VA, COLOR_A, A_V, 2, VB, COLOR_B, B_V)
+        for c in (c21, c12):
+            c.scale(min(1, 6.7/c.width))
+        c21.move_to([3.05, -1.1, 0])
+        c12.shift(c21[5].get_center() - c12[5].get_center())   # mismos tamaños: glifo a glifo sobre c21
         cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
-        llave = Brace(VGroup(*c31[0:5]), DOWN, color=COLOR_ESCALAR)
+        llave = Brace(VGroup(*c12[0:5]), DOWN, color=COLOR_ESCALAR)
         cl.next_to(llave, DOWN, buff=0.15)
         
         with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
                                     """In this video we will look at the most important operation in this course: the linear combination of vectors.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
-            entra(self, om)   # H5 de la auditoría 3: Omega entra con el arranque (la pantalla solo tenía el título)
+            entra(self, om)
         self.wait(0.8)   # respiro tras el arranque
         
-        # recetas de una ración, con unidades realistas (Marcos, 2026-12-03): se dice que son por ración; las cucharadas solo
-        # en pantalla (decirlas distraía; misma locución en V03 y V04)
-        with self.voiceover(text=tr("""Omega y sus amigos preparan una cena con dos platos: <bookmark mark='t'/> tortilla de patatas <bookmark mark='e'/> y ensalada campera. <bookmark mark='v'/> Cada receta es un vector, con la cantidad de cada ingrediente <bookmark mark='r'/> para una ración.<bookmark mark='v2'/>""",
-                                    """Omega and friends are cooking a dinner with two dishes: <bookmark mark='t'/> Spanish tortilla <bookmark mark='e'/> and potato salad. <bookmark mark='v'/> Each recipe is a vector, with the quantity of each ingredient <bookmark mark='r'/> for one serving.""")) as tracker:
-            cambia(self, om, "alegria")   # Marcos, 2026-12-07: Omega ya está; se alegra de la cena al nombrarla
-            self.wait_until_bookmark("t")
-            cambia(self, om, "normal")
-            self.play(FadeIn(nt), FadeIn(rot_t), run_time=0.8)
-            self.wait_until_bookmark("e")
-            self.play(FadeIn(ne), FadeIn(rot_e), run_time=0.8)
+        with self.voiceover(text=tr("""Omega tiene dos vehículos: <bookmark mark='a'/> una alfombra voladora <bookmark mark='b'/> y una escoba mágica. <bookmark mark='v'/> El vector de cada uno indica su avance <bookmark mark='r'/> hacia el este y hacia el norte <bookmark mark='h'/> tras una hora de viaje.<bookmark mark='v2'/>""",
+                                    """Omega has two vehicles: <bookmark mark='a'/> a flying carpet <bookmark mark='b'/> and a magic broomstick. <bookmark mark='v'/> The vector for each vehicle gives <bookmark mark='r'/> how far that vehicle travels east and north <bookmark mark='h'/> in one hour.<bookmark mark='v3'/>""")) as tracker:
+            self.play(FadeIn(mapa), FadeIn(este), FadeIn(norte), run_time=0.8)
+            self.wait_until_bookmark("a")
+            cambia(self, om, "alegria", run_time=0.3)
+            self.play(GrowArrow(fa), FadeIn(la), FadeIn(rot_a), run_time=0.7)
+            self.wait_until_bookmark("b")
+            self.play(GrowArrow(fb), FadeIn(lb), FadeIn(rot_b), run_time=0.7)
+            cambia(self, om, "normal", run_time=0.3)
             self.wait_until_bookmark("v")
-            self.play(FadeIn(ley), run_time=0.8)
+            self.play(FadeIn(na), FadeIn(nb), run_time=0.8)
             self.wait_until_bookmark("r")
-            self.play(FadeIn(por_r), run_time=0.6)
+            self.play(FadeIn(ley), run_time=0.6)
+            self.wait_until_bookmark("h")
+            self.play(FadeIn(en_1h), run_time=0.5)
+        self.wait(0.8)
+        
+        # Marcos, 2026-12-09: aunque sean mágicos, cada vehículo se mueve siempre a lo largo de la dirección de su flecha
+        dir_a = DashedLine(p([-1, -0.25]), p([10, 2.5]), color=COLOR_A, stroke_width=3, dash_length=0.12).set_opacity(0.7)
+        dir_b = DashedLine(p([-1/3, -1]), p([8/3, 8]), color=COLOR_B, stroke_width=3, dash_length=0.12).set_opacity(0.7)
+        with self.voiceover(text=tr("""Aunque son mágicos, cada vehículo vuela siempre <bookmark mark='d'/> en la misma dirección: la que señala su flecha.<bookmark mark='v2'/>""",
+                                    """Although they are magic, each vehicle always flies <bookmark mark='d'/> along the same line: the line of its arrow.""")) as tracker:
+            self.wait_until_bookmark("d")
+            self.play(Create(dir_a), Create(dir_b), run_time=1.0)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""Si preparan dos raciones de tortilla y tres de ensalada, <bookmark mark='m'/> multiplicamos cada receta por su número <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector da los ingredientes que necesitan para la cena.""",
-                                    """If they make two servings of tortilla and three of salad, <bookmark mark='m'/> we multiply each recipe by its number of servings <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector gives the ingredients they need for the dinner.""")) as tracker:
-            self.play(FadeIn(c23[0]), TransformFromCopy(nt[0][0][0], c23[1]), FadeIn(c23[2]),
-                      FadeIn(c23[3]), TransformFromCopy(ne[0][0][0], c23[4]), run_time=0.9)
+        with self.voiceover(text=tr("""Si vuela dos horas en la alfombra y una en la escoba, <bookmark mark='m'/> multiplicamos cada vector por su número de horas <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector dice adónde llega.""",
+                                    """Suppose Omega flies for two hours on the carpet and one hour on the broomstick. <bookmark mark='m'/> We multiply each vector by its number of hours <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector tells us where Omega ends up.""")) as tracker:
+            self.play(FadeIn(c21[0]), TransformFromCopy(na[0][0][0], c21[1]), FadeIn(c21[2]),
+                      FadeIn(c21[3]), TransformFromCopy(nb[0][0][0], c21[4]), run_time=0.9)
             self.wait_until_bookmark("m")
-            self.play(FadeIn(c23[5]), FadeIn(c23[6].get_brackets()), FadeIn(c23[8].get_brackets()), FadeIn(c23[7]),
-                      *[TransformFromCopy(t.get_entries()[k], c23[6].get_entries()[k]) for k in range(3)],
-                      *[TransformFromCopy(e.get_entries()[k], c23[8].get_entries()[k]) for k in range(3)], run_time=1.0)
+            # los productos: en la cuenta, cada vector nace del suyo; en el mapa, la flecha de la alfombra se estira al doble
+            self.play(FadeIn(c21[5]), FadeIn(c21[6].get_brackets()), FadeIn(c21[8].get_brackets()), FadeIn(c21[7]),
+                      *[TransformFromCopy(a.get_entries()[k], c21[6].get_entries()[k]) for k in range(2)],
+                      *[TransformFromCopy(b.get_entries()[k], c21[8].get_entries()[k]) for k in range(2)],
+                      Transform(fa, fa2), la.animate.move_to(junto(fa2, 1)), run_time=1.2)
             self.wait_until_bookmark("s")
-            self.play(FadeIn(c23[9]), FadeIn(c23[10].get_brackets()),
-                      *[TransformFromCopy(VGroup(c23[6].get_entries()[k], c23[8].get_entries()[k]), c23[10].get_entries()[k])
-                        for k in range(3)], run_time=1.0)
+            # la suma: la flecha de la escoba, a continuación de la otra
+            self.play(FadeIn(c21[9]), FadeIn(c21[10].get_brackets()),
+                      *[TransformFromCopy(VGroup(c21[6].get_entries()[k], c21[8].get_entries()[k]), c21[10].get_entries()[k])
+                        for k in range(2)],
+                      Transform(fb, fb1), lb.animate.move_to(junto(fb1, -1)), FadeOut(dir_a), FadeOut(dir_b), run_time=1.2)
             self.wait_until_bookmark("c")
-            self.play(FadeIn(cesta), run_time=0.5)
+            self.play(GrowArrow(fr), c21[10].animate.set_color(COLOR_ESCALAR), run_time=0.7)
             cambia(self, om, "alegria")
             self.wait(0.8)
+            self.play(c21[10].animate.set_color(WHITE), run_time=0.3)
             cambia(self, om, "normal", mira=UL)   # la alegría dura un instante
         self.wait(1.0)
         
-        # una cuenta por estado: cambian los coeficientes y las componentes que no coinciden; signos, letras, paréntesis
-        # y el 0 de la ensalada se quedan
-        with self.voiceover(text=tr("""Con otro número de raciones, <bookmark mark='o'/> necesitan otras cantidades.<bookmark mark='v2'/>""",
-                                    """With a different number of servings, <bookmark mark='o'/> they need different quantities.""")) as tracker:
-            # H1, auditoría 2: mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del
-            # primer igual queda al 30 % (sin igualdad falsa); en «obtenemos» cambian las componentes y todo vuelve al 100 %
-            self.play(FadeTransform(c23[0], c31[0]), FadeTransform(c23[3], c31[3]),
-                      *[c23[k].animate.set_opacity(0.3) for k in range(5, 11)], run_time=0.6)
+        # una cuenta por estado: cambian los coeficientes y las componentes; signos, letras y paréntesis se quedan
+        with self.voiceover(text=tr("""Con otros tiempos de vuelo, <bookmark mark='o'/> llega a otro sitio.""",
+                                    """With different flying times, <bookmark mark='o'/> Omega ends up somewhere else.""")) as tracker:
+            # mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del primer igual y la
+            # flecha del resultado quedan al 30 % (sin igualdad falsa)
+            self.play(FadeTransform(c21[0], c12[0]), FadeTransform(c21[3], c12[3]),
+                      *[c21[k].animate.set_opacity(0.3) for k in range(5, 11)], fr.animate.set_opacity(0.3), run_time=0.6)
             self.wait_until_bookmark("o")
-            anims, quedan = [], [c23[5], c23[7], c23[9]] + [c23[k].get_brackets() for k in (6, 8, 10)]
+            anims, quedan = [], [c21[5], c21[7], c21[9]] + [c21[k].get_brackets() for k in (6, 8, 10)]
             for k in (6, 8, 10):
-                for x, y in zip(c23[k].get_entries(), c31[k].get_entries()):
+                for x, y in zip(c21[k].get_entries(), c12[k].get_entries()):
                     if x.get_value() != y.get_value():
                         anims.append(FadeTransform(x, y))
                     else:
                         quedan.append(x)
-            self.play(*anims, *[m.animate.set_opacity(1) for m in quedan], run_time=0.9)
-        # la cuenta en pantalla pasa a ser c31 (sin que nada se mueva: mismas posiciones)
-        familia = set(c23.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c23
+            self.play(*anims, *[m.animate.set_opacity(1) for m in quedan],
+                      Transform(fa, fa1), la.animate.move_to(junto(fa1, 1)),
+                      Transform(fb, fb2), lb.animate.move_to(junto(fb2, -1)), Transform(fr, fr2), run_time=1.2)
+        # la cuenta en pantalla pasa a ser c12 (sin que nada se mueva: mismas posiciones)
+        familia = set(c21.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c21
         self.remove(*[m for m in self.mobjects if any(x in familia for x in m.get_family())])
-        self.add(c31)
+        self.add(c12)
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Hemos multiplicado <bookmark mark='d'/> cada vector por un número y <bookmark mark='h'/> hemos sumado los resultados. <bookmark mark='n'/> Esta operación es una combinación lineal de los dos vectores.""",
                                     """We have multiplied <bookmark mark='d'/> each vector by a number and <bookmark mark='h'/> added the results. <bookmark mark='n'/> This operation is a linear combination of the two vectors.""")) as tracker:
             self.wait_until_bookmark("d")
-            m1, m2 = marco(VGroup(c31[0], c31[1])), marco(VGroup(c31[3], c31[4]))
+            m1, m2 = marco(VGroup(c12[0], c12[1])), marco(VGroup(c12[3], c12[4]))
             self.play(Create(m1), Create(m2), run_time=0.4)
             self.wait_until_bookmark("h")
-            # H3 de la auditoría 3: el más y el resultado no son parejas; crecen en amarillo, sin recuadro
-            for x in (c31[2], c31[10]):
+            for x in (c12[2], c12[10]):
                 x.save_state()
-            self.play(FadeOut(m1), FadeOut(m2), c31[2].animate.set_color(COLOR_ESCALAR).scale(1.4),
-                      c31[10].animate.set_color(COLOR_ESCALAR).scale(1.12), run_time=0.4)
+            self.play(FadeOut(m1), FadeOut(m2), c12[2].animate.set_color(COLOR_ESCALAR).scale(1.4),
+                      c12[10].animate.set_color(COLOR_ESCALAR).scale(1.12), run_time=0.4)
             self.wait_until_bookmark("n")
-            self.play(Restore(c31[2]), Restore(c31[10]), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
+            self.play(Restore(c12[2]), Restore(c12[10]), GrowFromCenter(llave), FadeIn(cl), run_time=0.7)
         self.wait(1.5)
         
         self.pausa_media()
@@ -721,39 +789,25 @@ class L02_V03_E03_Ejercicio(MiEscenaConVoz):
         
         self.pausa_media()
 
-class L02_V03_E04_Plano(MiEscenaConVoz):
+class L02_V03_E04_Coeficientes(MiEscenaConVoz):
     def construct(self):
         self.creditos()
-        cabecera = Tex(tr("En el plano", "In the plane"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        ejes = NumberPlane(x_range=(-4, 6, 1), y_range=(-1.5, 6.5, 1), x_length=7.8, y_length=6.24,
-                           background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=30)
-        ejes.move_to([-2.5, -0.55, 0])   # mayor (auditoría H5); la fórmula sigue a la derecha
+        cabecera = Tex(tr("Otros coeficientes", "Other coefficients"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+        ejes = NumberPlane(x_range=(-2, 10, 1), y_range=(-3, 6, 1), x_length=7.0, y_length=5.25,
+                           background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=22)
+        ejes.move_to([-3.3, -0.6, 0])
         O = ejes.c2p(0, 0)
         def p(v): return ejes.c2p(*v)
         def flecha(ini, fin, color, ancho=5):
             return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
-        
-        fa, fb = flecha(O, p(A_PL), COLOR_A), flecha(O, p(B_PL), COLOR_B)
-        la = tx(r"\Vect{a}", COLOR_A, 44).next_to(fa.get_end(), RIGHT, buff=0.12)
-        lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
-        s, t = ValueTracker(1), ValueTracker(2)
-        
-        with self.voiceover(text=tr("""Con vectores de dos componentes podemos construir una combinación lineal con flechas. <bookmark mark='e'/> Multiplicar un vector por un número estira o encoge su flecha, <bookmark mark='s'/> y para sumar dos vectores colocamos una flecha a continuación de la otra.<bookmark mark='v3'/>""",
-                                    """When the vectors have two components, we can build a linear combination with arrows. <bookmark mark='e'/> Multiplying a vector by a number stretches or shrinks its arrow, <bookmark mark='s'/> and to add two vectors we place one arrow after the other.""")) as tracker:
-            self.play(Write(cabecera), FadeIn(ejes), run_time=1)
-            self.play(GrowArrow(fa), GrowArrow(fb), FadeIn(la), FadeIn(lb), run_time=0.8)
-            self.wait_until_bookmark("e")
-            self.play(Transform(fb, flecha(O, p([2*v for v in B_PL]), COLOR_B), rate_func=there_and_back_with_pause), run_time=2)
-            self.wait_until_bookmark("s")
-            copia = fb.copy()
-            self.play(copia.animate.shift(p(A_PL) - O), rate_func=there_and_back_with_pause, run_time=2.2)
-            self.remove(copia)
-        self.wait(0.8)
+        este = Tex(tr("este", "east"), font_size=28).next_to(p([10, 0]), UP, buff=0.1).shift(0.3*LEFT)
+        norte = Tex(tr("norte", "north"), font_size=28).next_to(p([0, 6]), RIGHT, buff=0.3).shift(0.2*DOWN)
+        s, t = ValueTracker(2), ValueTracker(1)   # el viaje de la escena 1
         
         # la fórmula con los coeficientes a la vista: s a + t b = (resultado)
         def decimal(v):
             """Un entero sin decimales (2, no 2,0); si no, una cifra decimal, en español con coma (0,5), en inglés con punto.
-            En las paradas solo hay enteros y medios; los demás decimales solo se ven mientras se mueve (auditoría H2)."""
+            En las paradas solo hay enteros y medios; los demás decimales solo se ven mientras se mueve."""
             if abs(v - round(v)) < 0.05:
                 return str(int(round(v)))
             t = f"{v:.1f}"
@@ -762,62 +816,68 @@ class L02_V03_E04_Plano(MiEscenaConVoz):
             v = tr_.get_value()   # un coeficiente negativo, entre paréntesis (nunca «+ −0,2»)
             return tx(decimal(v) if v > -0.05 else rf"({decimal(v)})", COLOR_ESCALAR)
         def formula():
-            g = VGroup(num(s), tx(r"\Vect{a}", COLOR_A), tx("+"), num(t), tx(r"\Vect{b}", COLOR_B))
+            g = VGroup(num(s), tx(VA, COLOR_A), tx("+"), num(t), tx(VB, COLOR_B))
             fila(list(g), pegados=(0, 3))
             return g.move_to([4.3, 1.6, 0])
         def resultado_tex():
-            v = [s.get_value()*a_ + t.get_value()*b_ for a_, b_ in zip(A_PL, B_PL)]
+            v = [s.get_value()*a_ + t.get_value()*b_ for a_, b_ in zip(A_V, B_V)]
             m = Matrix([[decimal(v[0])], [decimal(v[1])]], v_buff=0.7, left_bracket="(", right_bracket=")",
                        element_alignment_corner=RIGHT).scale(0.8)
             return VGroup(tx("="), m).arrange(RIGHT, buff=0.2).move_to([4.3, 0.1, 0])
         def tramos():
-            sa = [s.get_value()*v for v in A_PL]
-            fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_PL)]
+            sa = [s.get_value()*v for v in A_V]
+            fin = [sa_ + t.get_value()*b_ for sa_, b_ in zip(sa, B_V)]
             fa_, fb_ = flecha(O, p(sa), COLOR_A), flecha(p(sa), p(fin), COLOR_B)
-            # H3, auditoría 2: cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el
-            # resultado (a un lado u otro según el sentido del recorrido)
+            # cada tramo conserva su letra, junto a su punta, por fuera del triángulo que forma con el resultado
             letras = []
             lado = 1 if s.get_value()*t.get_value() >= 0 else -1
-            for f_, l_, c_ in ((fa_, r"\Vect{a}", COLOR_A), (fb_, r"\Vect{b}", COLOR_B)):
+            for f_, l_, c_ in ((fa_, VA, COLOR_A), (fb_, VB, COLOR_B)):
                 d = f_.get_end() - f_.get_start()
                 if np.linalg.norm(d) > 0.15:
                     u = d/np.linalg.norm(d)
                     letras.append(tx(l_, c_, 40).move_to(f_.get_end() - 0.25*u + lado*0.3*np.array([u[1], -u[0], 0])))
             return (fa_, fb_, flecha(O, p(fin), COLOR_RESULTADO, 6), *letras)
         
-        F = formula(); R = resultado_tex()
-        f2b = flecha(p(A_PL), p([a_ + 2*b_ for a_, b_ in zip(A_PL, B_PL)]), COLOR_B)
-        fr = flecha(O, p([2, 6]), COLOR_RESULTADO, 6)
-        coord = tx(r"(2,\,6)", COLOR_RESULTADO, 36).next_to(fr.get_end(), RIGHT, buff=0.15)
-        
-        with self.voiceover(text=tr("""Esta combinación lineal, <bookmark mark='c'/> el primer vector más dos veces el segundo, <bookmark mark='r'/> llega a este punto.""",
-                                    """This linear combination, <bookmark mark='c'/> the first vector plus twice the second, <bookmark mark='r'/> reaches this point.""")) as tracker:
-            self.play(FadeIn(F), run_time=0.6)
-            self.wait_until_bookmark("c")
-            self.play(Transform(fb, f2b), FadeOut(lb), run_time=1.0)
-            self.wait_until_bookmark("r")
-            self.play(GrowArrow(fr), FadeIn(R), FadeIn(coord), run_time=0.8)
-        self.wait(1.0)
-        
-        # desde aquí todo sigue a los dos coeficientes
-        self.remove(fa, fb, fr, F, R, coord, la)
-        sigue = always_redraw(lambda: VGroup(*tramos()))
-        F_v = always_redraw(formula)
-        R_v = always_redraw(resultado_tex)
-        self.add(sigue, F_v, R_v)
-        # Marcos, 2026-12-07: «coeficientes» con flechas a los dos números, para que la vista vaya también a ellos
         rot_cf = Tex(tr("coeficientes", "coefficients"), font_size=36).set_color(COLOR_ESCALAR).move_to([4.3, 2.85, 0])
         def flechas_cf():
             g = formula()
             return VGroup(*[Arrow(rot_cf.get_bottom() + 0.08*DOWN, g[k].get_top() + 0.12*UP, buff=0, color=COLOR_ESCALAR,
                                   stroke_width=3, tip_length=0.16, max_tip_length_to_length_ratio=0.35) for k in (0, 3)])
+        # qué es cada vector (el vídeo se sostiene escena a escena)
+        quien = VGroup(VGroup(tx(VA, COLOR_A, 36), Tex(tr("alfombra", "carpet"), font_size=32).set_color(COLOR_A)).arrange(RIGHT, buff=0.25),
+                       VGroup(tx(VB, COLOR_B, 36), Tex(tr("escoba", "broomstick"), font_size=32).set_color(COLOR_B)).arrange(RIGHT, buff=0.25))
+        quien.arrange(DOWN, buff=0.25, aligned_edge=LEFT).move_to([4.3, -2.3, 0])
+        ini = VGroup(*tramos(), formula(), resultado_tex())   # estado inicial, fijo, para que entre con un fundido
+        fl_ini = flechas_cf()
+        
+        # Marcos, 2026-12-09: faltaba decir qué son los coeficientes en el viaje (la escena 1 decía «su número de horas» y la 2,
+        # «coeficientes», sin unirlos); en una frase propia, antes de los dos casos
+        with self.voiceover(text=tr("""En el viaje de Omega, <bookmark mark='k'/> los coeficientes son las horas de vuelo de cada vehículo.""",
+                                    """On Omega's trip, <bookmark mark='k'/> the coefficients are the flying times of the two vehicles, in hours.""")) as tracker:
+            self.play(Write(cabecera), FadeIn(ejes), FadeIn(este), FadeIn(norte), FadeIn(quien), run_time=0.7)
+            self.play(FadeIn(ini), run_time=0.5)
+            self.wait_until_bookmark("k")
+            self.play(FadeIn(rot_cf), FadeIn(fl_ini), run_time=0.5)
+        # desde aquí todo sigue a los dos coeficientes
+        self.remove(ini, fl_ini)
+        sigue = always_redraw(lambda: VGroup(*tramos()))
+        F_v = always_redraw(formula)
+        R_v = always_redraw(resultado_tex)
         fl_cf = always_redraw(flechas_cf)
+        self.add(sigue, F_v, R_v, fl_cf)
+        self.wait(0.8)
+        
+        with self.voiceover(text=tr("""Con media hora de alfombra, <bookmark mark='h'/> el coeficiente es un medio. <bookmark mark='n'/> Y si la escoba vuela hacia atrás, su coeficiente es negativo.<bookmark mark='v3'/>""",
+                                    """With half an hour on the carpet, <bookmark mark='h'/> the carpet's coefficient is one half. <bookmark mark='n'/> And if the broomstick flies backwards, its coefficient is negative.""")) as tracker:
+            self.wait_until_bookmark("h")
+            self.play(s.animate.set_value(0.5), run_time=1.2)
+            self.wait_until_bookmark("n")
+            self.play(t.animate.set_value(-1), run_time=1.2)
+        self.wait(1.0)
         
         with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
                                     """As the coefficients change, the linear combination reaches other points in the plane.""")) as tracker:
-            # H3, auditoría 2: tres paradas de 1,3 s (sin (1, 1)); H4 (b): sin la locución «Más adelante...» ni su tarjeta
-            self.play(FadeIn(rot_cf), FadeIn(fl_cf), run_time=0.5)
-            for s_, t_ in ((0.5, -1), (-0.5, 1), (0.5, 0.5)):   # H1 de la auditoría 3: (1, -1) daba (5, 0), sobre el eje
+            for s_, t_ in ((-0.5, 1), (1.5, 0.5), (1, 1)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.5)
                 self.wait(1.3)
         # sin pausa al final (Marcos, 2026-12-04): la voz acabó durante las paradas y el resumen sigue sin más
