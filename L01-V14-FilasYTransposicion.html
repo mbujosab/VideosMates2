@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
 <head>
-<!-- 2026-11-25 mié 19:29 -->
+<!-- 2026-12-07 lun 16:32 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lección 1 del curso - Vídeo 14: operaciones fila a fila y transposición</title>
@@ -62,41 +62,41 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgcd053c4">1. Operaciones fila a fila y transposición - V14</a>
+<li><a href="#org65f84df">1. Operaciones fila a fila y transposición - V14</a>
 <ul>
-<li><a href="#org110bdad">1.1. Guion (escenas)</a></li>
-<li><a href="#org115ddbb">1.2. Ensamblado de los ficheros de python (uno por idioma)</a></li>
-<li><a href="#org105d552">1.3. Clases de las escenas</a></li>
-<li><a href="#org1591094">1.4. Título del vídeo</a></li>
-<li><a href="#org5077208">1.5. Utilidades del vídeo</a></li>
-<li><a href="#orgbc6daea">1.6. Código de cada escena</a>
+<li><a href="#orgfca3f1f">1.1. Guion (escenas)</a></li>
+<li><a href="#orgab69601">1.2. Ensamblado de los ficheros de python (uno por idioma)</a></li>
+<li><a href="#orgcd95f3a">1.3. Clases de las escenas</a></li>
+<li><a href="#org0e50d8f">1.4. Título del vídeo</a></li>
+<li><a href="#org835883b">1.5. Utilidades del vídeo</a></li>
+<li><a href="#org60ce4ab">1.6. Código de cada escena</a>
 <ul>
-<li><a href="#org4d29880">1.6.1. Portada (escena 0)</a></li>
-<li><a href="#orgba1035a">1.6.2. Escena 1 - Arranque; los ejemplos, mirados por filas</a></li>
-<li><a href="#orged199f2">1.6.3. Escena 2 - La suma, fila a fila</a></li>
-<li><a href="#orgccee1dd">1.6.4. Escena 3 - Operadores lineales</a></li>
-<li><a href="#orgfbd41d6">1.6.5. Escena 4 - La transpuesta de una suma</a></li>
-<li><a href="#orgc0da76a">1.6.6. Escena 5 - La transpuesta de un producto por un escalar</a></li>
-<li><a href="#org9652e39">1.6.7. Escena 6 - Resumen y anuncio del vídeo siguiente</a></li>
+<li><a href="#org8d33b24">1.6.1. Portada (escena 0)</a></li>
+<li><a href="#org45904f2">1.6.2. Escena 1 - Arranque; los ejemplos, mirados por filas</a></li>
+<li><a href="#org96601f4">1.6.3. Escena 2 - La suma, fila a fila</a></li>
+<li><a href="#org6031b2f">1.6.4. Escena 3 - Operadores lineales</a></li>
+<li><a href="#orgdfc1c0e">1.6.5. Escena 4 - La transpuesta de una suma</a></li>
+<li><a href="#orgd5bfcd9">1.6.6. Escena 5 - La transpuesta de un producto por un escalar</a></li>
+<li><a href="#orgecf7266">1.6.7. Escena 6 - Resumen y anuncio del vídeo siguiente</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgfa8fcbe">2. Trozos comunes de código</a></li>
-<li><a href="#org79cb0d2">3. Rodando: 1,2,3&hellip; ¡acción!</a>
+<li><a href="#org435531b">2. Trozos comunes de código</a></li>
+<li><a href="#orgc85993e">3. Rodando: 1,2,3&hellip; ¡acción!</a>
 <ul>
-<li><a href="#orgad126e8">3.1. Generamos un fichero <code>mpeg</code> por cada escena</a></li>
-<li><a href="#orgccb01d9">3.2. Montaje: concatenar las escenas, música de entrada y salida, subtítulos</a></li>
-<li><a href="#org19ace32">3.3. Comprobar las uniones y los subtítulos</a></li>
-<li><a href="#org56a3af0">3.4. Extraer el guion (la narración) para revisarlo</a></li>
-<li><a href="#org584e6ed">3.5. Tangle desde la terminal (sin abrir Emacs)</a></li>
+<li><a href="#org26679cc">3.1. Generamos un fichero <code>mpeg</code> por cada escena</a></li>
+<li><a href="#org65bc4b9">3.2. Montaje: concatenar las escenas, música de entrada y salida, subtítulos</a></li>
+<li><a href="#org0e64867">3.3. Comprobar las uniones y los subtítulos</a></li>
+<li><a href="#orgdcf579d">3.4. Extraer el guion (la narración) para revisarlo</a></li>
+<li><a href="#orgdabe33e">3.5. Tangle desde la terminal (sin abrir Emacs)</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcd053c4" class="outline-2">
-<h2 id="orgcd053c4"><span class="section-number-2">1.</span> Operaciones fila a fila y transposición - V14</h2>
+<div id="outline-container-org65f84df" class="outline-2">
+<h2 id="org65f84df"><span class="section-number-2">1.</span> Operaciones fila a fila y transposición - V14</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Cubre las Secciones 1.5.3 (operaciones fila a fila) y 1.5.4 (la transposición es un operador lineal)
@@ -184,8 +184,8 @@ el panel derecho, 0,3 más adentro (el contador quedaba al ras del borde). B2: e
 de volar al enunciado, sin estirarse, y el panel aparece cuando la voz lo nombra. B3: respiros de 0,4-0,5 s.
 </p>
 </div>
-<div id="outline-container-org110bdad" class="outline-3">
-<h3 id="org110bdad"><span class="section-number-3">1.1.</span> Guion (escenas)</h3>
+<div id="outline-container-orgfca3f1f" class="outline-3">
+<h3 id="orgfca3f1f"><span class="section-number-3">1.1.</span> Guion (escenas)</h3>
 <div class="outline-text-3" id="text-1-1">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -250,11 +250,11 @@ de volar al enunciado, sin estirarse, y el panel aparece cuando la voz lo nombra
 </table>
 </div>
 </div>
-<div id="outline-container-org115ddbb" class="outline-3">
-<h3 id="org115ddbb"><span class="section-number-3">1.2.</span> Ensamblado de los ficheros de python (uno por idioma)</h3>
+<div id="outline-container-orgab69601" class="outline-3">
+<h3 id="orgab69601"><span class="section-number-3">1.2.</span> Ensamblado de los ficheros de python (uno por idioma)</h3>
 <div class="outline-text-3" id="text-1-2">
 <div class="org-src-container">
-<label class="org-src-name"><span class="listing-number">Listado de programa 1 </span>Fichero de python del vídeo en español</label><pre class="src src-python" id="org111954d"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "es")
+<label class="org-src-name"><span class="listing-number">Listado de programa 1 </span>Fichero de python del vídeo en español</label><pre class="src src-python" id="orgf62f824"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "es")
 </span>
 &lt;&lt;T&#237;tulo <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
 
@@ -265,7 +265,7 @@ de volar al enunciado, sin estirarse, y el panel aparece cuando la voz lo nombra
 </div>
 
 <div class="org-src-container">
-<label class="org-src-name"><span class="listing-number">Listado de programa 2 </span>Fichero de python del vídeo en inglés</label><pre class="src src-python" id="org8b0d6d6"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "en")
+<label class="org-src-name"><span class="listing-number">Listado de programa 2 </span>Fichero de python del vídeo en inglés</label><pre class="src src-python" id="org71c4d76"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "en")
 </span>
 &lt;&lt;T&#237;tulo <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
 
@@ -276,11 +276,11 @@ de volar al enunciado, sin estirarse, y el panel aparece cuando la voz lo nombra
 </div>
 </div>
 </div>
-<div id="outline-container-org105d552" class="outline-3">
-<h3 id="org105d552"><span class="section-number-3">1.3.</span> Clases de las escenas</h3>
+<div id="outline-container-orgcd95f3a" class="outline-3">
+<h3 id="orgcd95f3a"><span class="section-number-3">1.3.</span> Clases de las escenas</h3>
 <div class="outline-text-3" id="text-1-3">
 <div class="org-src-container">
-<label class="org-src-name"><span class="listing-number">Listado de programa 3 </span>Vídeo completo y escenas separadas</label><pre class="src src-python" id="orgea64b98"><span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V14_FilasYTransposicion</span>(MiEscenaConVoz):
+<label class="org-src-name"><span class="listing-number">Listado de programa 3 </span>Vídeo completo y escenas separadas</label><pre class="src src-python" id="orgbb3739f"><span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L01_V14_FilasYTransposicion</span>(MiEscenaConVoz):
     <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
         &lt;&lt;Portada&gt;&gt;
 
@@ -350,17 +350,17 @@ de volar al enunciado, sin estirarse, y el panel aparece cuando la voz lo nombra
 </div>
 </div>
 </div>
-<div id="outline-container-org1591094" class="outline-3">
-<h3 id="org1591094"><span class="section-number-3">1.4.</span> Título del vídeo</h3>
+<div id="outline-container-org0e50d8f" class="outline-3">
+<h3 id="org0e50d8f"><span class="section-number-3">1.4.</span> Título del vídeo</h3>
 <div class="outline-text-3" id="text-1-4">
 <div class="org-src-container">
-<pre class="src src-python" id="orgcd4d8df"><span style="font-weight: bold; font-style: italic;">TITULO</span> = tr(<span style="font-style: italic;">"Operaciones fila a fila y transposici&#243;n"</span>, <span style="font-style: italic;">"Row-by-row operations and transposition"</span>)
+<pre class="src src-python" id="org5fbdfde"><span style="font-weight: bold; font-style: italic;">TITULO</span> = tr(<span style="font-style: italic;">"Operaciones fila a fila y transposici&#243;n"</span>, <span style="font-style: italic;">"Row-by-row operations and transposition"</span>)
 </pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org5077208" class="outline-3">
-<h3 id="org5077208"><span class="section-number-3">1.5.</span> Utilidades del vídeo</h3>
+<div id="outline-container-org835883b" class="outline-3">
+<h3 id="org835883b"><span class="section-number-3">1.5.</span> Utilidades del vídeo</h3>
 <div class="outline-text-3" id="text-1-5">
 <p>
 Las matrices del ejemplo son las de V13 (las del libro). <code>nace</code>, <code>entera</code> y <code>paso</code> son las de V13
@@ -369,7 +369,7 @@ mueve). El <code>Panel</code> admite varias piezas a cada lado, con pista, parpa
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="org5803c60"><span style="font-weight: bold; font-style: italic;">A_EJ</span>    = [[1, 1, 9], [2, 0, 2]]       <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">las dos matrices de orden 2 por 3 del ejemplo del libro (Secci&#243;n 1.5)
+<pre class="src src-python" id="org43adb90"><span style="font-weight: bold; font-style: italic;">A_EJ</span>    = [[1, 1, 9], [2, 0, 2]]       <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">las dos matrices de orden 2 por 3 del ejemplo del libro (Secci&#243;n 1.5)
 </span><span style="font-weight: bold; font-style: italic;">B_EJ</span>    = [[1, 2, 3], [0, -1, 7]]
 <span style="font-weight: bold; font-style: italic;">S_EJ</span>    = [[2, 3, 12], [2, -1, 9]]     <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">A + B
 </span><span style="font-weight: bold; font-style: italic;">DOSB_EJ</span> = [[2, 4, 6], [0, -2, 14]]     <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">2B
@@ -590,15 +590,15 @@ mueve). El <code>Panel</code> admite varias piezas a cada lado, con pista, parpa
 </div>
 </div>
 </div>
-<div id="outline-container-orgbc6daea" class="outline-3">
-<h3 id="orgbc6daea"><span class="section-number-3">1.6.</span> Código de cada escena</h3>
+<div id="outline-container-org60ce4ab" class="outline-3">
+<h3 id="org60ce4ab"><span class="section-number-3">1.6.</span> Código de cada escena</h3>
 <div class="outline-text-3" id="text-1-6">
 </div>
-<div id="outline-container-org4d29880" class="outline-4">
-<h4 id="org4d29880"><span class="section-number-4">1.6.1.</span> Portada (escena 0)</h4>
+<div id="outline-container-org8d33b24" class="outline-4">
+<h4 id="org8d33b24"><span class="section-number-4">1.6.1.</span> Portada (escena 0)</h4>
 <div class="outline-text-4" id="text-1-6-1">
 <div class="org-src-container">
-<pre class="src src-python" id="org02cd859"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="org29249b6"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">portada</span> = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
 portada.scale_to_fit_width(<span style="font-weight: bold;">min</span>(portada.width, config.frame_width*0.9))
 <span style="font-weight: bold;">self</span>.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
@@ -607,8 +607,8 @@ portada.scale_to_fit_width(<span style="font-weight: bold;">min</span>(portada.w
 </div>
 </div>
 </div>
-<div id="outline-container-orgba1035a" class="outline-4">
-<h4 id="orgba1035a"><span class="section-number-4">1.6.2.</span> Escena 1 - Arranque; los ejemplos, mirados por filas</h4>
+<div id="outline-container-org45904f2" class="outline-4">
+<h4 id="org45904f2"><span class="section-number-4">1.6.2.</span> Escena 1 - Arranque; los ejemplos, mirados por filas</h4>
 <div class="outline-text-4" id="text-1-6-2">
 <p>
 El arranque dice qué se va a ver. Después, el ejemplo de la suma de V13 (se construye en pantalla y
@@ -617,7 +617,7 @@ los dos vectores de cada fila. Lo mismo, más rápido, con el doble de \(\Mat{B}
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="org13dfbcd"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="orgb51e0a7"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">titulo</span> = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
 <span style="font-weight: bold; font-style: italic;">A</span>, <span style="font-weight: bold; font-style: italic;">B</span>, <span style="font-weight: bold; font-style: italic;">S</span> = matriz(A_EJ, COLOR_A), matriz(B_EJ, COLOR_B), matriz(S_EJ)
 <span style="font-weight: bold; font-style: italic;">mas</span>, <span style="font-weight: bold; font-style: italic;">igual</span> = MathTex(<span style="font-style: italic;">"+"</span>, font_size=48), MathTex(<span style="font-style: italic;">"="</span>, font_size=48)
@@ -692,8 +692,8 @@ los dos vectores de cada fila. Lo mismo, más rápido, con el doble de \(\Mat{B}
 </div>
 </div>
 </div>
-<div id="outline-container-orged199f2" class="outline-4">
-<h4 id="orged199f2"><span class="section-number-4">1.6.3.</span> Escena 2 - La suma, fila a fila</h4>
+<div id="outline-container-org96601f4" class="outline-4">
+<h4 id="org96601f4"><span class="section-number-4">1.6.3.</span> Escena 2 - La suma, fila a fila</h4>
 <div class="outline-text-4" id="text-1-6-3">
 <p>
 Ejercicio de la Sección 1.5.3 del libro, con la cadena que pidió Marcos el 2026-11-15: solo usa las
@@ -707,7 +707,7 @@ solo se enuncia («con los mismos pasos»).
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="org91d34ba"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="org7024713"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"La suma, fila a fila"</span>, <span style="font-style: italic;">"Addition, row by row"</span>), font_size=36).set_color(COLOR_TITULO).to_edge(UP, buff=0.25)
 <span style="font-weight: bold; font-style: italic;">panel</span> = Panel(<span style="font-weight: bold;">self</span>, [(tr(<span style="font-style: italic;">"Definici&#243;n de suma de matrices"</span>, <span style="font-style: italic;">"Definition of matrix addition"</span>), <span style="font-style: italic;">"mat"</span>, COLS_SUMA)],
                     [(tr(<span style="font-style: italic;">"Definici&#243;n de suma de vectores"</span>, <span style="font-style: italic;">"Definition of vector addition"</span>), <span style="font-style: italic;">"vec"</span>,   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">con el selector a la derecha y a la izquierda: la cadena usa las dos formas
@@ -833,8 +833,8 @@ solo se enuncia («con los mismos pasos»).
 </div>
 </div>
 </div>
-<div id="outline-container-orgccee1dd" class="outline-4">
-<h4 id="orgccee1dd"><span class="section-number-4">1.6.4.</span> Escena 3 - Operadores lineales</h4>
+<div id="outline-container-org6031b2f" class="outline-4">
+<h4 id="org6031b2f"><span class="section-number-4">1.6.4.</span> Escena 3 - Operadores lineales</h4>
 <div class="outline-text-4" id="text-1-6-4">
 <p>
 Las dos reglas del selector de columnas (definiciones de V13) junto a las dos del selector de filas
@@ -843,7 +843,7 @@ operador lineal (recuadro del libro tras el Ejercicio 9).
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="org1b1ef87"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="org43b5701"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Operadores lineales"</span>, <span style="font-style: italic;">"Linear operators"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
 
 <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">columna</span>(formulas, x):
@@ -853,7 +853,7 @@ operador lineal (recuadro del libro tras el Ejercicio 9).
 <span style="font-weight: bold; font-style: italic;">cols</span>, <span style="font-weight: bold; font-style: italic;">fils</span> = columna([COLS_SUMA, COLS_PROD], -3.4), columna([FILAS_SUMA, FILAS_PROD], 3.4)
 <span style="font-weight: bold; font-style: italic;">r_cols</span> = Tex(tr(<span style="font-style: italic;">"Selector de columnas"</span>, <span style="font-style: italic;">"Column selector"</span>), font_size=34).set_color(COLOR_COLUMNA).move_to([-3.4, 2.0, 0])
 <span style="font-weight: bold; font-style: italic;">r_fils</span> = Tex(tr(<span style="font-style: italic;">"Selector de filas"</span>, <span style="font-style: italic;">"Row selector"</span>), font_size=34).set_color(COLOR_FILA).move_to([3.4, 2.0, 0])
-<span style="font-weight: bold; font-style: italic;">idea</span> = aviso(<span style="font-style: italic;">"idea"</span>, tr(r<span style="font-style: italic;">"Operador lineal: se distribuye en las sumas\\ y es asociativo con el producto por un escalar"</span>,   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">en dos l&#237;neas y con las palabras de la voz
+<span style="font-weight: bold; font-style: italic;">idea</span> = aviso(<span style="font-style: italic;">"idea"</span>, tr(r<span style="font-style: italic;">"Operador lineal: se distribuye en las sumas\\ y es asociativo respecto al producto por un escalar"</span>,   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">en dos l&#237;neas y con las palabras de la voz
 </span>                        r<span style="font-style: italic;">"Linear operator: it distributes over sums\\ and is associative with scalar multiplication"</span>), font_size=34).to_edge(DOWN, buff=0.4)
 
 <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">distribuye</span>(formula, origen, destinos, color):
@@ -946,8 +946,8 @@ operador lineal (recuadro del libro tras el Ejercicio 9).
 </div>
 </div>
 </div>
-<div id="outline-container-orgfbd41d6" class="outline-4">
-<h4 id="orgfbd41d6"><span class="section-number-4">1.6.5.</span> Escena 4 - La transpuesta de una suma</h4>
+<div id="outline-container-orgdfc1c0e" class="outline-4">
+<h4 id="orgdfc1c0e"><span class="section-number-4">1.6.5.</span> Escena 4 - La transpuesta de una suma</h4>
 <div class="outline-text-4" id="text-1-6-5">
 <p>
 Primero el ejemplo (la suma de la escena 1, transpuesta, y la suma de las dos transpuestas); después
@@ -957,7 +957,7 @@ de filas, otra vez la definición de transpuesta y definición de suma de matric
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="orgc63ca2b"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="orgbec22f4"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"La transpuesta de una suma"</span>, <span style="font-style: italic;">"The transpose of a sum"</span>), font_size=36).set_color(COLOR_TITULO).to_edge(UP, buff=0.25)
 <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el ejemplo, solo con n&#250;meros (Marcos, 2026-11-20): A + B = S arriba, a la vista todo el ejemplo, y debajo
 </span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cada transpuesta bajo su matriz, A^T + B^T = S^T; al anunciar la demostraci&#243;n, la fila de abajo pasa a letras
@@ -1090,8 +1090,8 @@ de filas, otra vez la definición de transpuesta y definición de suma de matric
 </div>
 </div>
 </div>
-<div id="outline-container-orgc0da76a" class="outline-4">
-<h4 id="orgc0da76a"><span class="section-number-4">1.6.6.</span> Escena 5 - La transpuesta de un producto por un escalar</h4>
+<div id="outline-container-orgd5bfcd9" class="outline-4">
+<h4 id="orgd5bfcd9"><span class="section-number-4">1.6.6.</span> Escena 5 - La transpuesta de un producto por un escalar</h4>
 <div class="outline-text-4" id="text-1-6-6">
 <p>
 Proposición del libro («transpuesta de un múltiplo»; el vídeo no usa «múltiplo», como V13). Se propone
@@ -1100,7 +1100,7 @@ transposición es un operador lineal.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="orgb0bb16d"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="org38aaf96"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"La transpuesta de un producto por un escalar"</span>, <span style="font-style: italic;">"The transpose of a product by a scalar"</span>), font_size=36).set_color(COLOR_TITULO).to_edge(UP, buff=0.25)
 <span style="font-weight: bold; font-style: italic;">panel</span> = Panel(<span style="font-weight: bold;">self</span>, [(tr(<span style="font-style: italic;">"Definici&#243;n de transpuesta"</span>, <span style="font-style: italic;">"Definition of the transpose"</span>), <span style="font-style: italic;">"def"</span>, DEF_TRANS),
                      (tr(<span style="font-style: italic;">"Definici&#243;n de producto por un escalar"</span>, <span style="font-style: italic;">"Definition of the product by a scalar"</span>), <span style="font-style: italic;">"prod"</span>, COLS_PROD)],
@@ -1177,7 +1177,7 @@ VGroup(regla_suma, regla_prod).arrange(DOWN, buff=1.0).move_to([0, 0.5, 0])
 </span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">retira y quedan la regla de la suma (escena 4) y la del producto, cada una se&#241;alada en su frase: la transposici&#243;n
 </span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">(morado) y la operaci&#243;n (amarillo). Marcas s y p injertadas en la toma que ya hab&#237;a.
 </span><span style="font-weight: bold;">self</span>.play(FadeOut(*[m <span style="font-weight: bold;">for</span> m <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects <span style="font-weight: bold;">if</span> m <span style="font-weight: bold;">not</span> <span style="font-weight: bold;">in</span> de_fondo]), run_time=0.6)
-<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""La transposici&#243;n &lt;bookmark mark='s'/&gt; se distribuye en las sumas y &lt;bookmark mark='p'/&gt; es asociativa con el producto por un escalar: &lt;bookmark mark='i'/&gt; tambi&#233;n es un operador lineal."""</span>,
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""La transposici&#243;n &lt;bookmark mark='s'/&gt; se distribuye en las sumas y &lt;bookmark mark='p'/&gt; es asociativa respecto al producto por un escalar: &lt;bookmark mark='i'/&gt; tambi&#233;n es un operador lineal."""</span>,
                             <span style="font-style: italic;">"""Transposition &lt;bookmark mark='s'/&gt; distributes over sums and &lt;bookmark mark='p'/&gt; is associative with scalar multiplication: &lt;bookmark mark='i'/&gt; it is a linear operator too."""</span>)) <span style="font-weight: bold;">as</span> tracker:
     <span style="font-weight: bold; font-style: italic;">rs</span>, <span style="font-weight: bold; font-style: italic;">rp</span> = regla_suma[0], regla_prod[0]
     <span style="font-weight: bold; font-style: italic;">de_suma</span> = [(rs[5], COLOR_TRANSP), (rs[8], COLOR_TRANSP), (rs[11], COLOR_TRANSP), (rs[2], COLOR_ESCALAR), (rs[9], COLOR_ESCALAR)]
@@ -1196,8 +1196,8 @@ VGroup(regla_suma, regla_prod).arrange(DOWN, buff=1.0).move_to([0, 0.5, 0])
 </div>
 </div>
 </div>
-<div id="outline-container-org9652e39" class="outline-4">
-<h4 id="org9652e39"><span class="section-number-4">1.6.7.</span> Escena 6 - Resumen y anuncio del vídeo siguiente</h4>
+<div id="outline-container-orgecf7266" class="outline-4">
+<h4 id="orgecf7266"><span class="section-number-4">1.6.7.</span> Escena 6 - Resumen y anuncio del vídeo siguiente</h4>
 <div class="outline-text-4" id="text-1-6-7">
 <p>
 Las cuatro fórmulas del vídeo. El anuncio (el escalar por la derecha, Secciones 1.4.4 y 1.6) es
@@ -1205,7 +1205,7 @@ provisional: depende de que Marcos apruebe partir aquí el contenido.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="org47e74f6"><span style="font-weight: bold;">self</span>.creditos()
+<pre class="src src-python" id="org5bf792c"><span style="font-weight: bold;">self</span>.creditos()
 <span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Resumen"</span>, <span style="font-style: italic;">"Key Takeaways"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
 <span style="font-weight: bold; font-style: italic;">formulas</span> = [FILAS_SUMA + r<span style="font-style: italic;">"\qquad\quad "</span> + FILAS_PROD, TRANS_SUMA + r<span style="font-style: italic;">"\qquad\quad "</span> + TRANS_PROD]
 <span style="font-weight: bold; font-style: italic;">rotulos</span> = [tr(<span style="font-style: italic;">"las matrices tambi&#233;n se suman y se multiplican por un escalar fila a fila"</span>,
@@ -1236,8 +1236,8 @@ provisional: depende de que Marcos apruebe partir aquí el contenido.
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa8fcbe" class="outline-2">
-<h2 id="orgfa8fcbe"><span class="section-number-2">2.</span> Trozos comunes de código</h2>
+<div id="outline-container-org435531b" class="outline-2">
+<h2 id="org435531b"><span class="section-number-2">2.</span> Trozos comunes de código</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Viven en <code>Comunes.org</code>, que se tangle a <code>lib/vm2comun.py</code> (y a
@@ -1250,28 +1250,28 @@ primero <code>Comunes.org</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-org79cb0d2" class="outline-2">
-<h2 id="org79cb0d2"><span class="section-number-2">3.</span> Rodando: 1,2,3&hellip; ¡acción!</h2>
+<div id="outline-container-orgc85993e" class="outline-2">
+<h2 id="orgc85993e"><span class="section-number-2">3.</span> Rodando: 1,2,3&hellip; ¡acción!</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-orgad126e8" class="outline-3">
-<h3 id="orgad126e8"><span class="section-number-3">3.1.</span> Generamos un fichero <code>mpeg</code> por cada escena</h3>
+<div id="outline-container-org26679cc" class="outline-3">
+<h3 id="org26679cc"><span class="section-number-3">3.1.</span> Generamos un fichero <code>mpeg</code> por cada escena</h3>
 <div class="outline-text-3" id="text-3-1">
 <div class="org-src-container">
-<pre class="src src-bash" id="org983a717">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
+<pre class="src src-bash" id="orge1d5731">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
 <span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"$escena"</span> | <span style="font-weight: bold; font-style: italic;">VOZ</span>=$<span style="font-weight: bold; font-style: italic;">voz</span> ~/.venvs/manim/bin/manim -pql $<span style="font-weight: bold; font-style: italic;">fichero</span>.py --disable_caching
 </pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-bash" id="org3d15647">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
+<pre class="src src-bash" id="orgb2fc9d2">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
 <span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"$escena"</span> | <span style="font-weight: bold; font-style: italic;">VOZ</span>=$<span style="font-weight: bold; font-style: italic;">voz</span> ~/.venvs/manim/bin/manim -qh $<span style="font-weight: bold; font-style: italic;">fichero</span>.py --disable_caching
 </pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgccb01d9" class="outline-3">
-<h3 id="orgccb01d9"><span class="section-number-3">3.2.</span> Montaje: concatenar las escenas, música de entrada y salida, subtítulos</h3>
+<div id="outline-container-org65bc4b9" class="outline-3">
+<h3 id="org65bc4b9"><span class="section-number-3">3.2.</span> Montaje: concatenar las escenas, música de entrada y salida, subtítulos</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 El vídeo final se monta a partir de los mp4 de las escenas (no de la
@@ -1296,7 +1296,7 @@ idioma.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-bash" id="orgbd63c24"><span style="font-weight: bold;">export</span> <span style="font-weight: bold; font-style: italic;">LC_ALL</span>=C   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">decimales con punto para bc y printf
+<pre class="src src-bash" id="org2bc0b3f"><span style="font-weight: bold;">export</span> <span style="font-weight: bold; font-style: italic;">LC_ALL</span>=C   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">decimales con punto para bc y printf
 </span>[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
 <span style="font-weight: bold; font-style: italic;">dir</span>=$<span style="font-weight: bold; font-style: italic;">raiz</span>/lib/media/videos/$<span style="font-weight: bold; font-style: italic;">fichero</span>/$<span style="font-weight: bold; font-style: italic;">calidad</span>
 <span style="font-weight: bold; font-style: italic;">tmp</span>=$<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/$<span style="font-weight: bold; font-style: italic;">video</span>; mkdir -p $<span style="font-weight: bold; font-style: italic;">tmp</span>; rm -f $<span style="font-weight: bold; font-style: italic;">tmp</span>/seg_*.mp4
@@ -1371,17 +1371,17 @@ EOF</span>
 </div>
 </div>
 </div>
-<div id="outline-container-org19ace32" class="outline-3">
-<h3 id="org19ace32"><span class="section-number-3">3.3.</span> Comprobar las uniones y los subtítulos</h3>
+<div id="outline-container-org0e64867" class="outline-3">
+<h3 id="org0e64867"><span class="section-number-3">3.3.</span> Comprobar las uniones y los subtítulos</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Extrae un fotograma justo antes y justo después de cada instante dado
 (en segundos, separados por espacios; por ejemplo los "empieza en" que
-imprime <a href="#orgbd63c24">No description for this link</a>) para mirar que no haya parones ni desfases.
+imprime <a href="#org2bc0b3f">No description for this link</a>) para mirar que no haya parones ni desfases.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-bash" id="org60a9078">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
+<pre class="src src-bash" id="orgd3cdd3c">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
 mkdir -p $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas
 <span style="font-weight: bold;">for</span> t<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">tiempos</span>; <span style="font-weight: bold;">do</span>
   <span style="font-weight: bold;">for</span> dt<span style="font-weight: bold;"> in</span> -0.1 0.1; <span style="font-weight: bold;">do</span>
@@ -1394,8 +1394,8 @@ ls $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogra
 </div>
 </div>
 </div>
-<div id="outline-container-org56a3af0" class="outline-3">
-<h3 id="org56a3af0"><span class="section-number-3">3.4.</span> Extraer el guion (la narración) para revisarlo</h3>
+<div id="outline-container-orgdcf579d" class="outline-3">
+<h3 id="orgdcf579d"><span class="section-number-3">3.4.</span> Extraer el guion (la narración) para revisarlo</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 Recorre el fichero de python y saca, escena por escena, los textos
@@ -1407,7 +1407,7 @@ en <code>LANG</code>, lee siempre el fichero español (<code>./lib/</code>).
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python" id="org569c827"><span style="font-weight: bold;">import</span> ast, textwrap
+<pre class="src src-python" id="orga5404d2"><span style="font-weight: bold;">import</span> ast, textwrap
 
 <span style="font-weight: bold; font-style: italic;">arbol</span> = ast.parse(<span style="font-weight: bold;">open</span>(f<span style="font-style: italic;">"lib/</span>{fichero}<span style="font-style: italic;">.py"</span>, encoding=<span style="font-style: italic;">"utf-8"</span>).read())
 <span style="font-weight: bold; font-style: italic;">idx</span>   = 0 <span style="font-weight: bold;">if</span> idioma == <span style="font-style: italic;">"es"</span> <span style="font-weight: bold;">else</span> 1
@@ -1455,8 +1455,8 @@ volcar()
 </div>
 </div>
 </div>
-<div id="outline-container-org584e6ed" class="outline-3">
-<h3 id="org584e6ed"><span class="section-number-3">3.5.</span> Tangle desde la terminal (sin abrir Emacs)</h3>
+<div id="outline-container-orgdabe33e" class="outline-3">
+<h3 id="orgdabe33e"><span class="section-number-3">3.5.</span> Tangle desde la terminal (sin abrir Emacs)</h3>
 <div class="outline-text-3" id="text-3-5">
 <div class="org-src-container">
 <pre class="src src-bash">emacs --batch -l org --eval <span style="font-style: italic;">'(org-babel-tangle-file "Comunes.org")'</span>   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">solo si cambi&#243; el c&#243;digo com&#250;n
@@ -1469,7 +1469,7 @@ volcar()
 </div>
 <div id="postamble" class="status">
 <p class="author">Autor: Marcos Bujosa</p>
-<p class="date">Created: 2026-11-25 mié 19:29</p>
+<p class="date">Created: 2026-12-07 lun 16:32</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
