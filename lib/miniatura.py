@@ -255,13 +255,13 @@ def motivo_l02_v02(idioma):      # las dos reglas de la linealidad en el primer 
         r2[i].set_color(c)
     return VGroup(r1, r2).arrange(DOWN, buff=0.7)
 
-def motivo_l02_v03(idioma):      # la combinación lineal general y la de la cena, con los coeficientes en amarillo
+def motivo_l02_v03(idioma):      # la combinación lineal general y la del viaje de Omega (2 h de alfombra, 1 h de escoba)
     g = MathTex("a_1", r"\Vect[1]{b}", "+", "a_2", r"\Vect[2]{b}", "+", r"\cdots", "+", "a_p", r"\Vect[p]{b}",
                 tex_template=myTemplate, font_size=84)
     for i in (0, 3, 8):
         g[i].set_color(COLOR_ESCALAR)
     col = lambda v: r"\begin{pmatrix}" + r"\\".join(str(x) for x in v) + r"\end{pmatrix}"
-    n = MathTex("3", col((2, 1, 3)), "+", "1", col((1, 1, 2)), "=", col((7, 4, 11)), tex_template=myTemplate, font_size=64)
+    n = MathTex("2", col((4, 1)), "+", "1", col((1, 3)), "=", col((9, 5)), tex_template=myTemplate, font_size=72)
     n[0].set_color(COLOR_ESCALAR); n[3].set_color(COLOR_ESCALAR); n[1].set_color(COLOR_A); n[4].set_color(COLOR_B)
     return VGroup(g, n).arrange(DOWN, buff=0.6)
 

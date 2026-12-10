@@ -2,9 +2,9 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es
 
 TITULO = tr("Matriz por vector, fila a fila", "Matrix times vector, row by row")
 
-PARCIAL = [5, 10, 10]   # las notas del curso de L02-V05 (2026-12-09: sustituyen a la cena)
-FINAL = [10, 5, 10]
-PESOS = [0.4, 0.6]      # nota del curso (8, 7, 10)
+PARCIAL = [3, 4, 5]     # las notas del curso de L02-V05 (2026-12-09: sustituyen a la cena; cambiadas ese día por L02-V09)
+FINAL = [8, 9, 10]
+PESOS = [0.4, 0.6]      # nota del curso (6, 7, 8)
 A_COLS = [[1, 1, 1], [1, 0, 1], [-2, 2, 1]]   # la matriz del ejemplo de L02-V05 (el del libro), por columnas
 B_EJ = [1, 2, -3]                             # y el vector; A b = (9, -5, 0)
 

@@ -1,7 +1,7 @@
 # Ficha de YouTube del vídeo L02 V03 (una sección por idioma).
 # Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
 #   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V03.toml es
-# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es, 2026-12-07).
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es, 2026-12-10, versión del viaje de Omega).
 
 [comun]
 erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
@@ -9,6 +9,7 @@ categoria = "27"        # Educación
 privacidad = "public"   # public | unlisted | private
 
 [es]
+youtube = "XNrTCQzW8II"   # subido por la API el 2026-12-10
 video = "L02_V03_CombinacionesLineales.mp4"
 subtitulos = "L02_V03_CombinacionesLineales.srt"
 idioma = "es"
@@ -24,14 +25,16 @@ Una combinación lineal de varios vectores es la suma de esos vectores, cada uno
 Tercer vídeo de la lección segunda del curso de álgebra lineal.
 
 00:00 Título
-00:06 La cena de Omega
-00:51 Definición
-01:28 Un ejercicio
-01:54 En el plano
+00:06 El viaje de Omega
+00:57 Definición
+01:34 Un ejercicio
+02:00 Otros coeficientes
 02:23 Resumen
 02:42 Créditos finales
 
-Empezamos con la cena de Omega: cada receta es un vector, y los ingredientes de la cena se obtienen multiplicando cada receta por su número de raciones y sumando los resultados. Después damos la definición general, con los coeficientes, y proponemos un ejercicio: una combinación lineal que da el vector nulo sin que sus coeficientes sean cero. Al final construimos una combinación lineal de dos vectores del plano con flechas y vemos cómo cambia al cambiar los coeficientes.
+Empezamos con el viaje de Omega, que tiene una alfombra voladora y una escoba mágica: el vector de cada vehículo indica su avance hacia el este y hacia el norte en una hora, y para saber adónde llega multiplicamos cada vector por su número de horas de vuelo y sumamos los resultados. Después damos la definición general, con los coeficientes, y proponemos un ejercicio: una combinación lineal que da el vector nulo sin que sus coeficientes sean cero. Al final volvemos al viaje para ver coeficientes fraccionarios y negativos.
+
+El ejemplo del viaje se inspira en la tarea «Magic Carpet Ride» del proyecto Inquiry-Oriented Linear Algebra (IOLA); el texto, los dibujos y los números son propios. Wawro, M., Zandieh, M., Rasmussen, C., & Andrews-Larson, C. (2013). Inquiry oriented linear algebra: Course materials. https://iola.math.vt.edu
 
 Sección correspondiente del libro (Sección 2.2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.2.2.1
 
@@ -48,7 +51,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
-# capítulos del montaje HD inglés (2026-12-07); «Previous video» se pone al subir L02-V02 en (sábado 12)
+# PENDIENTE: los capítulos son aún los de la versión de la cena (HD inglés del 2026-12-07); rehacer el HD inglés con el viaje y poner los suyos
 video = "../videoMath2/L02_V03_LinearCombinations.mp4"
 subtitulos = "../videoMath2/L02_V03_LinearCombinations.srt"
 idioma = "en"
@@ -71,14 +74,16 @@ Third video of the second lecture of the linear algebra course.
 02:23 Key takeaways
 02:41 Closing credits
 
-We start with Omega's dinner: each recipe is a vector, and the ingredients for the dinner are obtained by multiplying each recipe by its number of servings and adding the results. Then we give the general definition, with the coefficients, and set an exercise: a linear combination that gives the zero vector even though its coefficients are not zero. Finally we build a linear combination of two vectors in the plane with arrows and watch it change as the coefficients change.
+We start with Omega's trip. Omega has a flying carpet and a magic broomstick: the vector for each vehicle gives how far that vehicle travels east and north in one hour, and to find where Omega ends up we multiply each vector by its number of flying hours and add the results. Then we give the general definition, with the coefficients, and set an exercise: a linear combination that gives the zero vector even though its coefficients are not zero. Finally we return to the trip to see fractional and negative coefficients.
+
+The trip example is inspired by the "Magic Carpet Ride" task of the Inquiry-Oriented Linear Algebra (IOLA) project; the text, drawings and numbers are our own. Wawro, M., Zandieh, M., Rasmussen, C., & Andrews-Larson, C. (2013). Inquiry oriented linear algebra: Course materials. https://iola.math.vt.edu
 
 Corresponding book section (Section 2.2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.2.2.1 (the book is in Spanish)
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.2-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
 
-Previous video: (added when L02-V02 en is published)
+Previous video: https://youtu.be/E8wsvGDd7ew
 Next video: (added when published)
 Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
 

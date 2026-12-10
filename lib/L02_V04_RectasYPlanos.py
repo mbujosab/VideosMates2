@@ -170,7 +170,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         multiplos_fondo = VGroup(BackgroundRectangle(multiplos, fill_opacity=0.9, buff=0.1), multiplos)
         r2 = rotulo_r2(ejes)
         
-        with self.voiceover(text=tr("""En este vídeo veremos la figura que forman todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v2'/>""",
+        with self.voiceover(text=tr("""En este vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v3'/>""",
                                     """In this video we will see the shape formed by all the linear combinations of one, two and three vectors.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
             self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)
@@ -597,7 +597,7 @@ class L02_V04_E01_UnVector(MiEscenaConVoz):
         multiplos_fondo = VGroup(BackgroundRectangle(multiplos, fill_opacity=0.9, buff=0.1), multiplos)
         r2 = rotulo_r2(ejes)
         
-        with self.voiceover(text=tr("""En este vídeo veremos la figura que forman todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v2'/>""",
+        with self.voiceover(text=tr("""En este vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v3'/>""",
                                     """In this video we will see the shape formed by all the linear combinations of one, two and three vectors.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
             self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)

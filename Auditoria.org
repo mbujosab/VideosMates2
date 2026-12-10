@@ -279,6 +279,30 @@ puntos iguales no se puede aplicar.
 - 2026-12-07, L02-V03 en: la locución de la cena, idéntica en español en V03 y V05, difería en inglés →
   auditoría del inglés (y pregunta 7 del español), *una locución que se repite entre vídeos es la misma,
   palabra por palabra, en cada idioma*; buscarla en los py de los vídeos vecinos.
+- 2026-12-10, L02-V03: la ficha apuntaba al HD, al =.srt= y a la miniatura de la versión anterior (otro ejemplo);
+  =subir= habría enviado el vídeo antiguo → antes del veredicto, *¿lo que se va a subir es lo auditado?* El mp4, el
+  =.srt=, los capítulos, la descripción y la miniatura que cita la ficha, ¿son posteriores al último cambio del org y
+  del mismo ejemplo?
+- 2026-12-10, L02-V03: una locución insertada el día antes («cada vehículo vuela siempre...») dejó sin sujeto a la
+  siguiente («Si vuela dos horas...»), que lo heredaba de dos frases atrás → pregunta 4, *seguir de oído las costuras*:
+  en cada locución añadida o quitada desde la última auditoría (fichero de cambios, =git diff=), leer la anterior y
+  la siguiente: sujeto omitido, pronombres, conectores.
+- 2026-12-10, L02-V03 y V04 (Marcos): «la figura que forman todas las combinaciones lineales» pasó dos auditorías y
+  una tercera la defendió; un punto, una recta, un plano y todo el espacio son la forma de un conjunto, no una figura
+  → pregunta 6, *el nombre que se da a una familia, ¿vale para cada uno de sus miembros?* Probarlo con cada caso que el
+  vídeo enseña y compararlo con la palabra de las transparencias de clase («¿Qué forma el conjunto de...?»): la
+  formulación de Marcos en clase es la primera candidata.
+- 2026-12-10, L02-V03 (Marcos): la escena 2 dice que un vector sin número delante tiene coeficiente uno y que uno
+  que se resta, coeficiente negativo; la escena 4 escribe =1a + (−1)e=. El auditor no lo vio → pregunta 7 (dentro),
+  *lo que una escena dice sobre cómo se escribe o se lee algo, ¿lo cumplen las escenas siguientes?* Sale siempre en
+  el informe como pregunta; si es deliberado (aquí lo es: los coeficientes son el tema de la escena y varían de forma
+  continua), el motivo queda escrito en el org.
+- 2026-12-10, L02-V03: *a* es un vector (la alfombra) y ocho segundos después =a_1 … a_p= son coeficientes; en
+  inglés, *b* (/broomstick/) y los vectores =b_1 … b_p= → pregunta 6, *la misma letra para dos cosas en escenas
+  vecinas*, igual que la misma palabra con dos sentidos; cuando la letra depende del idioma, mirarlo en cada uno.
+- 2026-12-10, L02-V03 en: en una escena con valores que varían, la letra de una flecha caía sobre los números del eje
+  en una parada → pregunta 8, *en las escenas con movimiento continuo, mirar un fotograma de cada parada*, no solo el
+  estado inicial y el final.
 
 * Comprobación tras un encargo (añadido el 2026-12-04)
 

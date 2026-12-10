@@ -74,6 +74,7 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | L02-V01 | en   | 5:19   | L02-V02 en (E8wsvGDd7ew) | Linearity of the dot product | Next: video 2.2   | «In the next video we will see what happens when we...» | 2026-12-08 |
 | L02-V02 | en   | 4:42   | L02-V01 en (gcULJkUWARo) | The dot product          | Symmetry: video 2.1       | «...and this follows from the symmetry of the dot product» | 2026-12-08 |
 | L02-V02 | en   | 5:21   | V15 en nuevo (k-xW1ubd06Y) | The scalar on the right | Convention: video 1.15  | «Remember that the scalar may be written on either side of...» | 2026-12-08 |
+| L02-V02 | es   | 6:28   | L02-V03 es (XNrTCQzW8II) | Combinaciones lineales   | Siguiente: vídeo 2.3      | «En el próximo vídeo veremos las combinaciones lineales de vectores» | 2026-12-10 |
 | V14   | en     | 4:50   | V15 en (4pREKEpa7Qc) | The scalar on the right  | Next: video 1.15          | «In the next video we will see one last extension of...» | 2026-12-02 |
 | L02-V01 | es   | 2:12   | V05 es (nfftYHyi0hU) | Propiedades de los reales | Propiedades: vídeo 1.5   | «…la propiedad conmutativa de los números reales» | 2026-12-03 |
 | L02-V01 | es   | 3:51   | V12 es (zKef0mF4YHQ) | La matriz identidad      | Identidad: vídeo 1.12     | «Tomemos ahora la matriz identidad de orden tres» | 2026-12-03 |
@@ -162,6 +163,8 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | L02-V02 | es   | sin vídeo siguiente: lista y suscribirse desde 6:35 (créditos a las 6:34,2; a 6:34,5 ya se ven en el HD) | 2026-12-07 |
 | L02-V01 | en   | L02-V02 en añadido (5:28:00, arriba en el centro) | 2026-12-08 |
 | L02-V02 | en   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 6:39:15 (créditos a las 6:39,0 en el HD) | 2026-12-08 |
+| L02-V02 | es   | L02-V03 es añadido (6:35:00, arriba en el centro) | 2026-12-10 |
+| L02-V03 | es   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 2:43:00 (créditos a las 2:42,9 en el HD; a 2:42:59 ya se ven en la vista previa) | 2026-12-10 |
 
 Sustituciones del 2026-12-06 (V14 es, V15 es, V15 en): en los tres antiguos, comentario fijado «Este vídeo ha sido
 sustituido por una versión corregida: https://youtu.be/ID» / «This video has been replaced by a corrected version:

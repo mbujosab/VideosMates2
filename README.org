@@ -53,6 +53,7 @@ Cada fila enlaza el vídeo en español y en inglés, la sección del libro que e
 |-----+-------+------------+-------+--------|
 | 2.1 | [[https://youtu.be/PQo3GPQ1TPc][El producto punto]] | [[https://youtu.be/gcULJkUWARo][English]] | [[https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1][2.1]] | [[file:L02-V01-ProductoPunto.html][org]] · [[file:lib/L02_V01_ProductoPunto.py][python]] |
 | 2.2 | [[https://youtu.be/7ny6z_KdxXQ][La linealidad del producto punto]] | [[https://youtu.be/E8wsvGDd7ew][English]] | [[https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1][2.1]] | [[file:L02-V02-LinealidadProductoPunto.html][org]] · [[file:lib/L02_V02_LinealidadProductoPunto.py][python]] |
+| 2.3 | [[https://youtu.be/XNrTCQzW8II][Combinaciones lineales]] | — | [[https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.2.2.1][2.2.1]] | [[file:L02-V03-CombinacionesLineales.html][org]] · [[file:lib/L02_V03_CombinacionesLineales.py][python]] |
 
 ** Cómo están hechos
    :PROPERTIES:

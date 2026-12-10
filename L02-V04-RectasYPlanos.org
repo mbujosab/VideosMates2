@@ -78,7 +78,8 @@ Versión 2 (auditoría 1, aprobada por Marcos el 2026-12-04). Entre corchetes, l
 (las marcas están en el código).
 
 *** Escena 1 - Un vector
-1. «En este vídeo veremos la figura que forman todas las combinaciones lineales de uno, de dos y de tres vectores.»
+1. «En este vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de uno, de dos y de tres
+   vectores.» (Marcos, 2026-12-10, como el anuncio de L02-V03; antes «la figura que forman»; v3 de tres)
    [título; cuadrícula; «Ilustra, no demuestra»]
 1b. «Empecemos con [«ℝ²» en la esquina de la cuadrícula; sigue en la escena 2] vectores de dos componentes, que se
    dibujan en el plano.» (Marcos, 2026-12-04: faltaba decir que empezamos en ℝ²; mismas palabras que la escena 3)
@@ -438,7 +439,7 @@ multiplos.next_to([-4.7, 1.55, 0], DOWN, buff=0.6)
 multiplos_fondo = VGroup(BackgroundRectangle(multiplos, fill_opacity=0.9, buff=0.1), multiplos)
 r2 = rotulo_r2(ejes)
 
-with self.voiceover(text=tr("""En este vídeo veremos la figura que forman todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v2'/>""",
+with self.voiceover(text=tr("""En este vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v3'/>""",
                             """In this video we will see the shape formed by all the linear combinations of one, two and three vectors.""")) as tracker:
     self.play(Write(titulo), run_time=1.2)
     self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)

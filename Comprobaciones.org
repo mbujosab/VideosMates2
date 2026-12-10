@@ -132,6 +132,11 @@ REPITEN dentro del vídeo y frases YA CONTADAS en el anterior.
     Comprobar antes que el material es el correcto. Los dos =py= contienen los dos idiomas dentro
     de =tr()=, así que el inglés se extrae del segundo argumento. Si los dos guiones salen
     idénticos, la extracción ha fallado (V10, 2026-11-01).
+- *Costuras* (2026-12-10, L02-V03): tras insertar, quitar o mover una locución, leer en voz alta la anterior y la
+  siguiente; el sujeto omitido, los pronombres y los conectores de la siguiente pueden haber cambiado de antecedente
+  («cada vehículo vuela siempre... Si vuela dos horas...»).
+- *Marcas en los dos idiomas* (2026-12-10): una marca nueva que el código espera (=wait_until_bookmark=) se añade al
+  =tr()= español y al inglés, y se injerta en las dos cachés; si falta en uno, su render falla.
 
 * Pasada 3. Ritmo (fase B, con Azure)
 

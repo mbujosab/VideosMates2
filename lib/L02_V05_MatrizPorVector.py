@@ -2,10 +2,11 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es
 
 TITULO = tr("Matriz por vector", "Matrix times vector")
 
-PARCIAL = [5, 10, 10]   # notas del parcial de los tres alumnos (2026-12-09: las notas del curso sustituyen a la cena)
-FINAL = [10, 5, 10]     # notas del final
-PESOS = [0.4, 0.6]      # nota del curso (8, 7, 10)
-PESOS2 = [0.2, 0.8]     # otros pesos: (9, 6, 10)
+PARCIAL = [3, 4, 5]     # notas del parcial de los tres alumnos (2026-12-09: las notas del curso sustituyen a la cena;
+                        # notas cambiadas ese día para que las medias de L02-V09 salgan distintas y enteras)
+FINAL = [8, 9, 10]      # notas del final
+PESOS = [0.4, 0.6]      # nota del curso (6, 7, 8)
+PESOS2 = [0.2, 0.8]     # otros pesos: (7, 8, 9)
 A_COLS = [[1, 1, 1], [1, 0, 1], [-2, 2, 1]]   # el ejemplo del libro: columnas de A
 B_EJ = [1, 2, -3]                             # y b; A b = (9, -5, 0)
 V_ID = [5, 7, 9]                              # el vector que multiplica la identidad
@@ -165,7 +166,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         N = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B])
         w = vector_dec(PESOS, COLOR_ESCALAR)
         P = [N, w, tx("="), vector_col(PARCIAL, COLOR_A), tx(decimal(PESOS[0]), COLOR_ESCALAR), tx("+"),
-             vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx("="), vector_col(nota(PESOS))]   # (8, 7, 10)
+             vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx("="), vector_col(nota(PESOS))]   # (6, 7, 8)
         fila(P, pegados=(0, 3, 6))
         VGroup(*P).scale(0.93).move_to([-0.6, -1.85, 0])   # margen a la izquierda y sitio a la derecha
         llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
@@ -750,7 +751,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         N = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B])
         w = vector_dec(PESOS, COLOR_ESCALAR)
         P = [N, w, tx("="), vector_col(PARCIAL, COLOR_A), tx(decimal(PESOS[0]), COLOR_ESCALAR), tx("+"),
-             vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx("="), vector_col(nota(PESOS))]   # (8, 7, 10)
+             vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx("="), vector_col(nota(PESOS))]   # (6, 7, 8)
         fila(P, pegados=(0, 3, 6))
         VGroup(*P).scale(0.93).move_to([-0.6, -1.85, 0])   # margen a la izquierda y sitio a la derecha
         llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)

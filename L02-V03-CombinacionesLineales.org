@@ -26,6 +26,14 @@ Ficheros que generará: =./lib/L02_V03_CombinacionesLineales.py= (español) y
 =../videoMath2/lib/L02_V03_LinearCombinations.py= (inglés). Título: «Combinaciones lineales» / «Linear combinations»
 (en YouTube, «Combinaciones lineales | Álgebra lineal 2.3»).
 
+*Auditoría 4 (2026-12-10, =tmp/auditoria_L02V03_4.md=), aplicada por indicación de Marcos*: H1 («Si Omega vuela dos
+horas...»), H3 (cuadrícula de la escena 4 desde −3), H4 (rótulos del mapa y de la leyenda a 32 pt, margen del mapa,
+«combinación lineal» alineado con su llave) y H6 (el 2 y el 1 señalados en «dos» y «una», flechas del mapa al 30 %
+durante el cambio de tiempos, línea de trazos de la escoba cuando vuela hacia atrás); y el anuncio dice «la forma
+geométrica del conjunto de todas las combinaciones lineales» (Marcos; también el arranque de L02-V04). Dos tomas nuevas,
+elegidas por medida entre tres tiradas, en =tmp/escucha_L02V03/auditoria4/=; copias =cache.json.antes_v03_auditoria4_20261210=
+y =tmp/L02-V03-CombinacionesLineales.antes_auditoria4_20261210.org=. Inglés: sin cambios en la voz.
+
 *Ejemplo nuevo (Marcos, 2026-12-09)*: la cena de tortilla y ensalada campera, ya contada en L01-V08, hacía el vídeo
 repetitivo («hace pensar si estás viendo de nuevo el mismo vídeo»). La escena 1 es ahora el viaje de Omega: una alfombra
 voladora, $\Vect{a}=(4,1)$, y una escoba mágica, $\Vect{e}=(1,3)$ (km al este y al norte en una hora; cada letra es la
@@ -49,7 +57,7 @@ Decisiones (Marcos, 2026-12-02):
    unidades y aceite en cucharadas (Marcos, 2026-12-03; antes kilos, docenas y litros, que llamaban la atención por
    irreales). La segunda cuenta, tres de tortilla y una de ensalada, da $(7,4,11)$ (desde la auditoría 2, 2026-12-04;
    antes una de cada, $(3,2,5)$, y multiplicar por uno no se veía).
-3. *Sin «múltiplo»* (criterio de V13): «cada vector multiplicado por un número», como V08, que ya nombró la combinación
+3. *Sin «múltiplo»* (criterio de V13; ya no es regla desde el 2026-12-04, L02-V04 lo usa): «cada vector multiplicado por un número», como V08, que ya nombró la combinación
    lineal con la cesta de recetas.
 4. Los coeficientes van *a la izquierda* de los vectores (Definición del libro). A la derecha pasan en L02-V05 (matriz por vector).
 5. Entra la frase «Una combinación lineal puede dar el vector nulo sin que sus coeficientes sean cero» (escena 3).
@@ -72,9 +80,9 @@ coeficientes en =COLOR_ESCALAR=; resultado en =COLOR_RESULTADO=.
 |      2 | Definición: vectores, coeficientes; ejemplo con 1 y negativo   |        |
 |      3 | Ejercicio: 2x + 2y + 2z es el vector nulo                      | 1      |
 |      4 | Otros coeficientes: un medio, negativo; otros puntos del plano  |        |
-|      5 | Resumen y anuncio de matriz por vector                         |        |
+|      5 | Resumen y anuncio de «Rectas y planos»                         |        |
 
-Duración prevista: unos 4:30 con Azure.
+Duración: unos 3 minutos con Azure.
 
 ** Narración y pantalla, escena por escena
 
@@ -99,8 +107,10 @@ la cuenta; Omega, pequeña, en la esquina inferior derecha.
 2b. Voz: «Aunque son mágicos, cada vehículo vuela siempre [d] en la misma dirección: la que señala su flecha.»
    [d: una línea de trazos a lo largo de cada flecha, en su color; siguen mientras la flecha de la alfombra se estira
    y se van cuando la de la escoba se traslada. Marcos, 2026-12-09]
-3. Voz: «Si vuela dos horas en la alfombra y una en la escoba, [m] multiplicamos cada vector por su número de horas
+3. Voz: «Si Omega vuela [d2] dos horas en la alfombra y [u1] una en la escoba, [m] multiplicamos cada vector por su número de horas
    [s] y sumamos los resultados. [c] Este vector dice adónde llega.»
+   (2026-12-10, auditoría 4: «Si Omega vuela», antes sin sujeto tras «cada vehículo vuela»; v3 de tres; d2, u1: el 2
+   y el 1 crecen un instante)
    [al empezar: $2\Vect{a}+1\Vect{e}$; m: $=(8,2)+(1,3)$, cada vector nace del suyo, y la flecha de la alfombra se
    estira al doble; s: $=(9,5)$ y la flecha de la escoba se coloca en la punta de la otra; c: la flecha del resultado,
    el resultado en amarillo un instante y alegría breve de Omega]
@@ -162,6 +172,11 @@ $\Vect{e}$ escoba».
 3. Voz: «Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.» (toma anterior)
    [los dos coeficientes varían de forma continua (=ValueTracker=) por tres paradas de 1,3 s; la escena acaba ahí]
 
+*Decisión (Marcos, 2026-12-10)*: la fórmula de esta escena escribe siempre los dos coeficientes, =1a + (−1)e=, y no
+abrevia como dice la escena 2 (=a − e=): aquí los coeficientes son el tema (rótulo con una flecha a cada número) y
+varían de forma continua, y con la escritura abreviada la fórmula cambiaría de forma al pasar por 1, 0 y −1. La escena 2
+enseña a leer el coeficiente cuando no se ve; no obliga a esconderlo.
+
 *** Escena 5 - Resumen y anuncio
 
 Cabecera «Resumen».
@@ -170,8 +185,9 @@ Cabecera «Resumen».
    un número. [c] Esos números son sus coeficientes.»
    [s: $a_1\Vect{b}_1+a_2\Vect{b}_2+\cdots+a_p\Vect{b}_p$ con el rótulo «combinación lineal»; c: los coeficientes en amarillo y
    el rótulo «coeficientes»]
-2. Voz: «En el próximo vídeo veremos la figura que forman todas las combinaciones lineales de unos vectores.» (desde el
-   2026-12-03: el vídeo siguiente es «Rectas y planos»)
+2. Voz: «En el próximo vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de unos
+   vectores.» (Marcos, 2026-12-10: «figura» suena a dibujo delimitado; punto, recta y plano son la forma del conjunto;
+   t1 de tres; el vídeo siguiente es «Rectas y planos»)
 
 ** Notas para la voz (Azure)
 
@@ -389,7 +405,7 @@ titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TI
 # el mapa, a la izquierda
 mapa = NumberPlane(x_range=(-1, 10, 1), y_range=(-1, 8, 1), x_length=6.05, y_length=4.95,
                    background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=22)
-mapa.move_to([-3.85, -0.75, 0])
+mapa.move_to([-3.7, -0.75, 0])   # H4 (auditoría 4): margen a la izquierda
 O = mapa.c2p(0, 0)
 def p(v): return mapa.c2p(*v)
 def flecha(ini, fin, color, ancho=5):
@@ -398,8 +414,8 @@ def junto(f, lado, d=0.28):
     """Posición de la letra de una flecha: junto a su centro, a un lado."""
     u = f.get_end() - f.get_start(); u = u/np.linalg.norm(u)
     return f.get_center() + lado*d*np.array([-u[1], u[0], 0])
-este = Tex(tr("este", "east"), font_size=28).next_to(p([10, 0]), UP, buff=0.1).shift(0.3*LEFT)
-norte = Tex(tr("norte", "north"), font_size=28).next_to(p([0, 8]), RIGHT, buff=0.3).shift(0.2*DOWN)
+este = Tex(tr("este", "east"), font_size=32).next_to(p([10, 0]), UP, buff=0.1).shift(0.35*LEFT)
+norte = Tex(tr("norte", "north"), font_size=32).next_to(p([0, 8]), RIGHT, buff=0.3).shift(0.2*DOWN)
 A2 = [2*x for x in A_V]; LL1 = [x + y for x, y in zip(A2, B_V)]          # 2a + 1b
 LL2 = [x + 2*y for x, y in zip(A_V, B_V)]                                 # 1a + 2b
 fa, fb = flecha(O, p(A_V), COLOR_A), flecha(O, p(B_V), COLOR_B)
@@ -413,11 +429,11 @@ a, b = vector_col(A_V, COLOR_A, 0.75), vector_col(B_V, COLOR_B, 0.75)
 na, nb = con_nombre(VA + "=", a, 44), con_nombre(VB + "=", b, 44)
 na[0].set_color(COLOR_A); nb[0].set_color(COLOR_B)
 VGroup(na, nb).arrange(RIGHT, buff=0.7).move_to([0, 1.3, 0]).to_edge(RIGHT, buff=0.6)
-ley = leyenda([tr("km al este", "km east"), tr("km al norte", "km north")], a, na.get_left()[0] - 0.25, font_size=28)
+ley = leyenda([tr("km al este", "km east"), tr("km al norte", "km north")], a, na.get_left()[0] - 0.25, font_size=32)
 rot_a = Tex(tr("alfombra", "carpet"), font_size=34).set_color(COLOR_A).next_to(a, UP, buff=0.25)
 rot_b = Tex(tr("escoba", "broomstick"), font_size=34).set_color(COLOR_B).next_to(b, UP, buff=0.25)
 rot_b.align_to(rot_a, DOWN)
-en_1h = Tex(tr("en una hora", "in one hour"), font_size=30)
+en_1h = Tex(tr("en una hora", "in one hour"), font_size=32)
 en_1h.move_to([ley.get_right()[0] - en_1h.width/2, rot_a.get_y(), 0])
 om = omega("normal", alto=1.2, mira=UL).to_corner(DR, buff=0.3)
 c21 = cuenta_vectores(2, VA, COLOR_A, A_V, 1, VB, COLOR_B, B_V)
@@ -428,7 +444,7 @@ c21.move_to([3.05, -1.1, 0])
 c12.shift(c21[5].get_center() - c12[5].get_center())   # mismos tamaños: glifo a glifo sobre c21
 cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR)
 llave = Brace(VGroup(*c12[0:5]), DOWN, color=COLOR_ESCALAR)
-cl.next_to(llave, DOWN, buff=0.15)
+cl.next_to(llave, DOWN, buff=0.15).align_to(llave, LEFT)   # H4: no roza el «este» del mapa
 
 with self.voiceover(text=tr("""En este vídeo veremos la operación más importante de este curso: la combinación lineal de vectores.""",
                             """In this video we will look at the most important operation in this course: the linear combination of vectors.""")) as tracker:
@@ -462,10 +478,15 @@ with self.voiceover(text=tr("""Aunque son mágicos, cada vehículo vuela siempre
     self.play(Create(dir_a), Create(dir_b), run_time=1.0)
 self.wait(1.0)
 
-with self.voiceover(text=tr("""Si vuela dos horas en la alfombra y una en la escoba, <bookmark mark='m'/> multiplicamos cada vector por su número de horas <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector dice adónde llega.""",
-                            """Suppose Omega flies for two hours on the carpet and one hour on the broomstick. <bookmark mark='m'/> We multiply each vector by its number of hours <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector tells us where Omega ends up.""")) as tracker:
+with self.voiceover(text=tr("""Si Omega vuela <bookmark mark='d2'/> dos horas en la alfombra y <bookmark mark='u1'/> una en la escoba, <bookmark mark='m'/> multiplicamos cada vector por su número de horas <bookmark mark='s'/> y sumamos los resultados. <bookmark mark='c'/> Este vector dice adónde llega.<bookmark mark='v3'/>""",
+                            """Suppose Omega flies for <bookmark mark='d2'/> two hours on the carpet and <bookmark mark='u1'/> one hour on the broomstick. <bookmark mark='m'/> We multiply each vector by its number of hours <bookmark mark='s'/> and add the results. <bookmark mark='c'/> This vector tells us where Omega ends up.""")) as tracker:
     self.play(FadeIn(c21[0]), TransformFromCopy(na[0][0][0], c21[1]), FadeIn(c21[2]),
-              FadeIn(c21[3]), TransformFromCopy(nb[0][0][0], c21[4]), run_time=0.9)
+              FadeIn(c21[3]), TransformFromCopy(nb[0][0][0], c21[4]), run_time=0.6)
+    # H6 de la auditoría 4: el 2 y el 1 se señalan en «dos» y en «una» (marcas d2, u1 injertadas)
+    self.wait_until_bookmark("d2")
+    self.play(c21[0].animate(rate_func=there_and_back).scale(1.5), run_time=0.6)
+    self.wait_until_bookmark("u1")
+    self.play(c21[3].animate(rate_func=there_and_back).scale(1.5), run_time=0.6)
     self.wait_until_bookmark("m")
     # los productos: en la cuenta, cada vector nace del suyo; en el mapa, la flecha de la alfombra se estira al doble
     self.play(FadeIn(c21[5]), FadeIn(c21[6].get_brackets()), FadeIn(c21[8].get_brackets()), FadeIn(c21[7]),
@@ -492,7 +513,8 @@ with self.voiceover(text=tr("""Con otros tiempos de vuelo, <bookmark mark='o'/> 
     # mientras los coeficientes nuevos conviven con los vectores viejos, lo que hay a la derecha del primer igual y la
     # flecha del resultado quedan al 30 % (sin igualdad falsa)
     self.play(FadeTransform(c21[0], c12[0]), FadeTransform(c21[3], c12[3]),
-              *[c21[k].animate.set_opacity(0.3) for k in range(5, 11)], fr.animate.set_opacity(0.3), run_time=0.6)
+              *[c21[k].animate.set_opacity(0.3) for k in range(5, 11)],
+              *[m.animate.set_opacity(0.3) for m in (fr, fa, fb, la, lb)], run_time=0.6)   # H6 (auditoría 4): también las flechas
     self.wait_until_bookmark("o")
     anims, quedan = [], [c21[5], c21[7], c21[9]] + [c21[k].get_brackets() for k in (6, 8, 10)]
     for k in (6, 8, 10):
@@ -502,8 +524,8 @@ with self.voiceover(text=tr("""Con otros tiempos de vuelo, <bookmark mark='o'/> 
             else:
                 quedan.append(x)
     self.play(*anims, *[m.animate.set_opacity(1) for m in quedan],
-              Transform(fa, fa1), la.animate.move_to(junto(fa1, 1)),
-              Transform(fb, fb2), lb.animate.move_to(junto(fb2, -1)), Transform(fr, fr2), run_time=1.2)
+              Transform(fa, fa1), la.animate.move_to(junto(fa1, 1)).set_opacity(1),
+              Transform(fb, fb2), lb.animate.move_to(junto(fb2, -1)).set_opacity(1), Transform(fr, fr2), run_time=1.2)
 # la cuenta en pantalla pasa a ser c12 (sin que nada se mueva: mismas posiciones)
 familia = set(c21.get_family())   # también los grupos sueltos (get_brackets() de un FadeIn) con piezas de c21
 self.remove(*[m for m in self.mobjects if any(x in familia for x in m.get_family())])
@@ -698,15 +720,16 @@ viaje de la escena 1, (2, 1); en «media hora» el primer coeficiente pasa a 0,5
 #+BEGIN_SRC python :eval no
 self.creditos()
 cabecera = Tex(tr("Otros coeficientes", "Other coefficients"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-ejes = NumberPlane(x_range=(-2, 10, 1), y_range=(-3, 6, 1), x_length=7.0, y_length=5.25,
+# H3 (auditoría 4): desde -3, para que la parada con la alfombra hacia atrás no quede pegada al borde
+ejes = NumberPlane(x_range=(-3, 10, 1), y_range=(-3, 6, 1), x_length=7.15, y_length=4.95,
                    background_line_style={"stroke_width": 3, "stroke_opacity": 0.4}).add_coordinates(font_size=22)
-ejes.move_to([-3.3, -0.6, 0])
+ejes.move_to([-3.15, -0.65, 0])
 O = ejes.c2p(0, 0)
 def p(v): return ejes.c2p(*v)
 def flecha(ini, fin, color, ancho=5):
     return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
-este = Tex(tr("este", "east"), font_size=28).next_to(p([10, 0]), UP, buff=0.1).shift(0.3*LEFT)
-norte = Tex(tr("norte", "north"), font_size=28).next_to(p([0, 6]), RIGHT, buff=0.3).shift(0.2*DOWN)
+este = Tex(tr("este", "east"), font_size=32).next_to(p([10, 0]), UP, buff=0.1).shift(0.35*LEFT)
+norte = Tex(tr("norte", "north"), font_size=32).next_to(p([0, 6]), RIGHT, buff=0.3).shift(0.2*DOWN)
 s, t = ValueTracker(2), ValueTracker(1)   # el viaje de la escena 1
 
 # la fórmula con los coeficientes a la vista: s a + t b = (resultado)
@@ -777,8 +800,13 @@ with self.voiceover(text=tr("""Con media hora de alfombra, <bookmark mark='h'/> 
     self.wait_until_bookmark("h")
     self.play(s.animate.set_value(0.5), run_time=1.2)
     self.wait_until_bookmark("n")
-    self.play(t.animate.set_value(-1), run_time=1.2)
-self.wait(1.0)
+    # H6 (auditoría 4): la línea de trazos de la escoba, por la punta de la alfombra: «la misma dirección» de la escena 1
+    sa = [0.5*v for v in A_V]
+    dir_b = DashedLine(p([sa[0] - 1.1*B_V[0], sa[1] - 1.1*B_V[1]]), p([sa[0] + 1.5*B_V[0], sa[1] + 1.5*B_V[1]]),
+                       color=COLOR_B, stroke_width=3, dash_length=0.12).set_opacity(0.7)
+    self.play(t.animate.set_value(-1), Create(dir_b), run_time=1.2)
+self.play(FadeOut(dir_b), run_time=0.4)
+self.wait(0.6)
 
 with self.voiceover(text=tr("""Al cambiar los coeficientes, la combinación lineal llega a otros puntos del plano.""",
                             """As the coefficients change, the linear combination reaches other points in the plane.""")) as tracker:
@@ -818,7 +846,7 @@ with self.voiceover(text=tr("""Resumamos. <bookmark mark='k'/> Una combinación 
 self.wait(1.0)
 
 # anuncia «Rectas y planos» (L02-V04 desde el 2026-12-03); el anuncio de matriz por vector pasa al final de ese vídeo
-with self.voiceover(text=tr("""En el próximo vídeo veremos la figura que forman todas las combinaciones lineales de unos vectores.<bookmark mark='v2'/>""",
+with self.voiceover(text=tr("""En el próximo vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de unos vectores.""",
                             """In the next video we will see the shape formed by all the linear combinations of some vectors.""")) as tracker:
     pass
 
