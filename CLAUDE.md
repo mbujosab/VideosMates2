@@ -732,7 +732,7 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Pendiente aparte (inglés)**: unificar en los `tr()` ingleses de L02-V04 y V05 «a compact way of writing» (y
   «calculate», no «computing», en el anuncio de V05).
 - **L02-V05**: auditoría 5 aplicada y escucha de Marcos hecha (2026-12-11); el 2026-12-12 se quitó «En general» de los
-  dos enunciados de la escena 5 (480p vuelto a montar); el 2026-12-13, auditoría 6 (lista para el HD) con H2 y H3 aplicados (marcas injertadas, sin tomas nuevas; Marcos escuchó el primer enunciado: bien). El HD, Marcos ha pedido no
+  dos enunciados de la escena 5 (480p vuelto a montar); el 2026-12-13, auditoría 6 (lista para el HD) con H2 y H3 aplicados (marcas injertadas, sin tomas nuevas; Marcos escuchó el primer enunciado y vio el 480p ese día: bien). **Español cerrado**, a falta del HD. El HD, Marcos ha pedido no
   renderizarlo todavía. Faltan el inglés con Azure y su auditoría, HD, ficha y miniatura.
 - **L02-V04** (`L02-V04-RectasYPlanos.org`): español cerrado por Marcos el 2026-12-11 y **HD español hecho**
   (`L02_V04_RectasYPlanos.mp4`, 3:26), sin su último repaso. Inglés: Azure 480p
