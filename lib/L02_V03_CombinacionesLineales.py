@@ -126,7 +126,7 @@ class L02_V03_CombinacionesLineales(MiEscenaConVoz):
         self.wait(0.8)   # respiro tras el arranque
         
         with self.voiceover(text=tr("""Omega tiene dos vehículos: <bookmark mark='a'/> una alfombra voladora <bookmark mark='b'/> y una escoba mágica. <bookmark mark='v'/> El vector de cada uno indica su avance <bookmark mark='r'/> hacia el este y hacia el norte <bookmark mark='h'/> tras una hora de viaje.<bookmark mark='v2'/>""",
-                                    """Omega has two vehicles: <bookmark mark='a'/> a flying carpet <bookmark mark='b'/> and a magic broomstick. <bookmark mark='v'/> The vector for each vehicle gives <bookmark mark='r'/> how far that vehicle travels east and north <bookmark mark='h'/> in one hour.<bookmark mark='v3'/>""")) as tracker:
+                                    """Omega has two vehicles: <bookmark mark='a'/> a flying carpet <bookmark mark='b'/> and a magic broomstick. <bookmark mark='v'/> The vector for each vehicle tells us <bookmark mark='r'/> how far that vehicle travels east and north <bookmark mark='h'/> in one hour.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(mapa), FadeIn(este), FadeIn(norte), run_time=0.8)
             self.wait_until_bookmark("a")
             cambia(self, om, "alegria", run_time=0.3)
@@ -567,7 +567,7 @@ class L02_V03_E01_Viaje(MiEscenaConVoz):
         self.wait(0.8)   # respiro tras el arranque
         
         with self.voiceover(text=tr("""Omega tiene dos vehículos: <bookmark mark='a'/> una alfombra voladora <bookmark mark='b'/> y una escoba mágica. <bookmark mark='v'/> El vector de cada uno indica su avance <bookmark mark='r'/> hacia el este y hacia el norte <bookmark mark='h'/> tras una hora de viaje.<bookmark mark='v2'/>""",
-                                    """Omega has two vehicles: <bookmark mark='a'/> a flying carpet <bookmark mark='b'/> and a magic broomstick. <bookmark mark='v'/> The vector for each vehicle gives <bookmark mark='r'/> how far that vehicle travels east and north <bookmark mark='h'/> in one hour.<bookmark mark='v3'/>""")) as tracker:
+                                    """Omega has two vehicles: <bookmark mark='a'/> a flying carpet <bookmark mark='b'/> and a magic broomstick. <bookmark mark='v'/> The vector for each vehicle tells us <bookmark mark='r'/> how far that vehicle travels east and north <bookmark mark='h'/> in one hour.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(mapa), FadeIn(este), FadeIn(norte), run_time=0.8)
             self.wait_until_bookmark("a")
             cambia(self, om, "alegria", run_time=0.3)

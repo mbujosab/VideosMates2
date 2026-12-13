@@ -358,13 +358,13 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         if lab.get_right()[0] > 6.8:
             lab.shift((6.8 - lab.get_right()[0])*RIGHT)
         
-        with self.voiceover(text=tr("""En este vídeo veremos el producto de un vector por una matriz, con el vector a la izquierda.<bookmark mark='v2'/>""",
-                                    """In this video we will see the product of a vector and a matrix, with the vector on the left.""")) as tracker:
+        with self.voiceover(text=tr("""En este vídeo veremos el producto de un vector que multiplica a una matriz por su izquierda.<bookmark mark='v3'/>""",
+                                    """In this video we will see the product of a vector that multiplies a matrix from the left.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
-        with self.voiceover(text=tr("""Omega y sus dos amigos han hecho dos exámenes, un parcial y un final. <bookmark mark='m'/> Cada fila de esta matriz contiene las notas de un alumno.<bookmark mark='v3'/>""",
-                                    """Omega and two friends have taken two exams, a midterm and a final. <bookmark mark='m'/> Each row of this matrix holds the marks of one student.""")) as tracker:
+        with self.voiceover(text=tr("""Omega y sus compañeros han realizado dos exámenes, un parcial y un final. <bookmark mark='m'/> Cada fila de esta matriz contiene las notas de un alumno.<bookmark mark='v3'/>""",
+                                    """Omega and their classmates have taken two exams, a midterm and a final. <bookmark mark='m'/> Each row of this matrix holds the marks of one student.""")) as tracker:
             self.play(LaggedStart(*[FadeIn(c, shift=0.3*UP) for c in ley], lag_ratio=0.3), run_time=1.0)
             parpadea(self, ley[0])
             self.wait_until_bookmark("m")
@@ -413,11 +413,15 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
             self.play(*[TransformFromCopy(cs[i], comps(a)[i]) for i in range(3)], FadeIn(adorno(a)), FadeIn(eq0), run_time=1.2)
         self.wait(0.6)
         
-        with self.voiceover(text=tr("""Esta operación es el producto del vector por la matriz.<bookmark mark='v3'/>""",
-                                    """This operation is the product of the vector and the matrix.""")) as tracker:
+        with self.voiceover(text=tr("""El producto de este vector por la matriz <bookmark mark='c'/> es esa combinación lineal de las filas.<bookmark mark='v3'/>""",
+                                    """The product of this vector and the matrix <bookmark mark='c'/> is that linear combination of the rows.""")) as tracker:
             caja = marco(VGroup(a, N))
             self.play(Create(caja), run_time=0.6)
+            self.wait_until_bookmark("c")
+            comb = [*vs, *cs]
+            antes = senala(self, comb, factor=1.12)
         self.wait(0.8)
+        suelta(self, comb, antes)
         self.play(FadeOut(caja), run_time=0.3)
         self.wait(0.3)
 
@@ -477,8 +481,8 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         suelta(self, [D.trozo(0)], antes)
         self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
         
-        with self.voiceover(text=tr("""El vector tiene tantas componentes como filas tiene la matriz, <bookmark mark='r'/> y el resultado, tantas como columnas.""",
-                                    """The vector has as many components as the matrix has rows, <bookmark mark='r'/> and the result as many as it has columns.""")) as tracker:
+        with self.voiceover(text=tr("""El vector 'a' tiene tantas componentes como filas tiene la matriz, <bookmark mark='r'/> y el vector resultante tantas componentes como columnas hay en la matriz.<bookmark mark='v6'/>""",
+                                    """The vector 'a' has as many components as the matrix has rows, <bookmark mark='r'/> and the resulting vector as many components as the matrix has columns.""")) as tracker:
             self.play(FadeIn(oa), FadeIn(oB), run_time=0.6)
             self.play(oa[0][3].animate.set_color(COLOR_ESCALAR), oB[0][3].animate.set_color(COLOR_ESCALAR), run_time=0.3)
             self.wait_until_bookmark("r")
@@ -495,8 +499,8 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         self.wait(0.5)
         suelta(self, [av], antes)
         
-        with self.voiceover(text=tr("""En cambio, en el producto de una matriz por un vector, <bookmark mark='v'/> escribimos el vector en vertical, <bookmark mark='c'/> porque combinamos las columnas.<bookmark mark='v2'/>""",
-                                    """In the product of a matrix and a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> because we combine the columns.""")) as tracker:
+        with self.voiceover(text=tr("""En cambio, en el producto de una matriz por un vector, <bookmark mark='v'/> escribimos el vector en vertical, <bookmark mark='c'/> para recordar que combinamos las columnas.<bookmark mark='v2'/>""",
+                                    """In the product of a matrix and a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> to remember that we combine the columns.""")) as tracker:
             self.play(FadeIn(lab_d), FadeIn(der_e), run_time=0.6)
             self.wait_until_bookmark("v")
             antes = senala(self, [bv], factor=1.12)
@@ -804,13 +808,13 @@ class L02_V09_E01_Notas(MiEscenaConVoz):
         if lab.get_right()[0] > 6.8:
             lab.shift((6.8 - lab.get_right()[0])*RIGHT)
         
-        with self.voiceover(text=tr("""En este vídeo veremos el producto de un vector por una matriz, con el vector a la izquierda.<bookmark mark='v2'/>""",
-                                    """In this video we will see the product of a vector and a matrix, with the vector on the left.""")) as tracker:
+        with self.voiceover(text=tr("""En este vídeo veremos el producto de un vector que multiplica a una matriz por su izquierda.<bookmark mark='v3'/>""",
+                                    """In this video we will see the product of a vector that multiplies a matrix from the left.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
-        with self.voiceover(text=tr("""Omega y sus dos amigos han hecho dos exámenes, un parcial y un final. <bookmark mark='m'/> Cada fila de esta matriz contiene las notas de un alumno.<bookmark mark='v3'/>""",
-                                    """Omega and two friends have taken two exams, a midterm and a final. <bookmark mark='m'/> Each row of this matrix holds the marks of one student.""")) as tracker:
+        with self.voiceover(text=tr("""Omega y sus compañeros han realizado dos exámenes, un parcial y un final. <bookmark mark='m'/> Cada fila de esta matriz contiene las notas de un alumno.<bookmark mark='v3'/>""",
+                                    """Omega and their classmates have taken two exams, a midterm and a final. <bookmark mark='m'/> Each row of this matrix holds the marks of one student.""")) as tracker:
             self.play(LaggedStart(*[FadeIn(c, shift=0.3*UP) for c in ley], lag_ratio=0.3), run_time=1.0)
             parpadea(self, ley[0])
             self.wait_until_bookmark("m")
@@ -859,11 +863,15 @@ class L02_V09_E01_Notas(MiEscenaConVoz):
             self.play(*[TransformFromCopy(cs[i], comps(a)[i]) for i in range(3)], FadeIn(adorno(a)), FadeIn(eq0), run_time=1.2)
         self.wait(0.6)
         
-        with self.voiceover(text=tr("""Esta operación es el producto del vector por la matriz.<bookmark mark='v3'/>""",
-                                    """This operation is the product of the vector and the matrix.""")) as tracker:
+        with self.voiceover(text=tr("""El producto de este vector por la matriz <bookmark mark='c'/> es esa combinación lineal de las filas.<bookmark mark='v3'/>""",
+                                    """The product of this vector and the matrix <bookmark mark='c'/> is that linear combination of the rows.""")) as tracker:
             caja = marco(VGroup(a, N))
             self.play(Create(caja), run_time=0.6)
+            self.wait_until_bookmark("c")
+            comb = [*vs, *cs]
+            antes = senala(self, comb, factor=1.12)
         self.wait(0.8)
+        suelta(self, comb, antes)
         self.play(FadeOut(caja), run_time=0.3)
         self.wait(0.3)
 
@@ -923,8 +931,8 @@ class L02_V09_E02_Definicion(MiEscenaConVoz):
         suelta(self, [D.trozo(0)], antes)
         self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
         
-        with self.voiceover(text=tr("""El vector tiene tantas componentes como filas tiene la matriz, <bookmark mark='r'/> y el resultado, tantas como columnas.""",
-                                    """The vector has as many components as the matrix has rows, <bookmark mark='r'/> and the result as many as it has columns.""")) as tracker:
+        with self.voiceover(text=tr("""El vector 'a' tiene tantas componentes como filas tiene la matriz, <bookmark mark='r'/> y el vector resultante tantas componentes como columnas hay en la matriz.<bookmark mark='v6'/>""",
+                                    """The vector 'a' has as many components as the matrix has rows, <bookmark mark='r'/> and the resulting vector as many components as the matrix has columns.""")) as tracker:
             self.play(FadeIn(oa), FadeIn(oB), run_time=0.6)
             self.play(oa[0][3].animate.set_color(COLOR_ESCALAR), oB[0][3].animate.set_color(COLOR_ESCALAR), run_time=0.3)
             self.wait_until_bookmark("r")
@@ -941,8 +949,8 @@ class L02_V09_E02_Definicion(MiEscenaConVoz):
         self.wait(0.5)
         suelta(self, [av], antes)
         
-        with self.voiceover(text=tr("""En cambio, en el producto de una matriz por un vector, <bookmark mark='v'/> escribimos el vector en vertical, <bookmark mark='c'/> porque combinamos las columnas.<bookmark mark='v2'/>""",
-                                    """In the product of a matrix and a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> because we combine the columns.""")) as tracker:
+        with self.voiceover(text=tr("""En cambio, en el producto de una matriz por un vector, <bookmark mark='v'/> escribimos el vector en vertical, <bookmark mark='c'/> para recordar que combinamos las columnas.<bookmark mark='v2'/>""",
+                                    """In the product of a matrix and a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> to remember that we combine the columns.""")) as tracker:
             self.play(FadeIn(lab_d), FadeIn(der_e), run_time=0.6)
             self.wait_until_bookmark("v")
             antes = senala(self, [bv], factor=1.12)

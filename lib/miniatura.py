@@ -265,13 +265,33 @@ def motivo_l02_v03(idioma):      # la combinación lineal general y la del viaje
     n[0].set_color(COLOR_ESCALAR); n[3].set_color(COLOR_ESCALAR); n[1].set_color(COLOR_A); n[4].set_color(COLOR_B)
     return VGroup(g, n).arrange(DOWN, buff=0.6)
 
+def motivo_l02_v04(idioma):      # los múltiplos de un vector (una recta) y las combinaciones de dos (un plano), con sus fórmulas
+    O = np.array([0, 0, 0])
+    da = np.array([1.5, 0.75, 0]); recta = Line(-1.6*da, 1.6*da, color=COLOR_A, stroke_width=6)
+    fa = Arrow(O, da, buff=0, color=COLOR_A, stroke_width=10, max_tip_length_to_length_ratio=0.2)
+    izq = VGroup(recta, fa, Dot(O, radius=0.09, color=COLOR_ESCALAR))
+    u = np.array([1.5, 0.35, 0]); v = np.array([-0.55, 1.0, 0])
+    plano = Polygon(-1.5*u - 1.5*v, 1.5*u - 1.5*v, 1.5*u + 1.5*v, -1.5*u + 1.5*v, stroke_color=COLOR_RESULTADO, stroke_width=3,
+                    fill_color=COLOR_RESULTADO, fill_opacity=0.25)
+    fu = Arrow(O, u, buff=0, color=COLOR_A, stroke_width=10, max_tip_length_to_length_ratio=0.2)
+    fv = Arrow(O, v, buff=0, color=COLOR_B, stroke_width=10, max_tip_length_to_length_ratio=0.25)
+    der = VGroup(plano, fu, fv, Dot(O, radius=0.09, color=COLOR_ESCALAR))
+    f1 = MathTex("s", r"\Vect{a}", tex_template=myTemplate, font_size=80)
+    f2 = MathTex("s", r"\Vect{a}", "+", "t", r"\Vect{b}", tex_template=myTemplate, font_size=80)
+    f1[0].set_color(COLOR_ESCALAR); f1[1].set_color(COLOR_A)
+    f2[0].set_color(COLOR_ESCALAR); f2[1].set_color(COLOR_A); f2[3].set_color(COLOR_ESCALAR); f2[4].set_color(COLOR_B)
+    c1 = VGroup(izq, f1).arrange(DOWN, buff=0.45); c2 = VGroup(der, f2).arrange(DOWN, buff=0.45)
+    g = VGroup(c1, c2).arrange(RIGHT, buff=1.6, aligned_edge=DOWN)
+    return g
+
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
      motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
 MOTIVOS["L02_V01"] = motivo_l02_v01
 MOTIVOS["L02_V02"] = motivo_l02_v02
 MOTIVOS["L02_V03"] = motivo_l02_v03
-ESCALA_EXTRA = {"L01_V11": 0.9}     # V11: la ecuación es lo más ancho; un diez por ciento menor
+MOTIVOS["L02_V04"] = motivo_l02_v04
+ESCALA_EXTRA = {"L01_V11": 0.9, "L02_V04": 1.12}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 
 def titulo_corto(clave, idioma):

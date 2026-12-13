@@ -75,6 +75,9 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | L02-V02 | en   | 4:42   | L02-V01 en (gcULJkUWARo) | The dot product          | Symmetry: video 2.1       | «...and this follows from the symmetry of the dot product» | 2026-12-08 |
 | L02-V02 | en   | 5:21   | V15 en nuevo (k-xW1ubd06Y) | The scalar on the right | Convention: video 1.15  | «Remember that the scalar may be written on either side of...» | 2026-12-08 |
 | L02-V02 | es   | 6:28   | L02-V03 es (XNrTCQzW8II) | Combinaciones lineales   | Siguiente: vídeo 2.3      | «En el próximo vídeo veremos las combinaciones lineales de vectores» | 2026-12-10 |
+| L02-V02 | en   | 6:33   | L02-V03 en (uE6J6nSSqBc) | Linear combinations      | Next: video 2.3           | «In the next video...» (6:33,7) | 2026-12-11 |
+| L02-V03 | es   | 2:35   | L02-V04 es (zO7zypxwjNc) | Rectas y planos          | Siguiente: vídeo 2.4      | «En el próximo vídeo veremos la forma geométrica del...» | 2026-12-13 |
+| L02-V04 | es   | 1:59   | V03 es (kSgd-davYhw) | Los vectores son puntos  | Puntos: vídeo 1.3         | «...a los dos vectores, pues ambos son puntos del plano» | 2026-12-13 |
 | V14   | en     | 4:50   | V15 en (4pREKEpa7Qc) | The scalar on the right  | Next: video 1.15          | «In the next video we will see one last extension of...» | 2026-12-02 |
 | L02-V01 | es   | 2:12   | V05 es (nfftYHyi0hU) | Propiedades de los reales | Propiedades: vídeo 1.5   | «…la propiedad conmutativa de los números reales» | 2026-12-03 |
 | L02-V01 | es   | 3:51   | V12 es (zKef0mF4YHQ) | La matriz identidad      | Identidad: vídeo 1.12     | «Tomemos ahora la matriz identidad de orden tres» | 2026-12-03 |
@@ -165,6 +168,10 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | L02-V02 | en   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 6:39:15 (créditos a las 6:39,0 en el HD) | 2026-12-08 |
 | L02-V02 | es   | L02-V03 es añadido (6:35:00, arriba en el centro) | 2026-12-10 |
 | L02-V03 | es   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 2:43:00 (créditos a las 2:42,9 en el HD; a 2:42:59 ya se ven en la vista previa) | 2026-12-10 |
+| L02-V02 | en   | L02-V03 en añadido (6:39:15, arriba en el centro) | 2026-12-11 |
+| L02-V03 | en   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 2:44:00 (créditos a las 2:43,9 en el HD; a 2:43:59 ya se ven en la vista previa) | 2026-12-11 |
+| L02-V03 | es   | L02-V04 es añadido (2:43:00, arriba en el centro, separado de la lista para que Studio no avise de solape) | 2026-12-13 |
+| L02-V04 | es   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 3:13:00 (créditos a las 3:12,9 en el HD; a 3:12:59 ya se ven en la vista previa) | 2026-12-13 |
 
 Sustituciones del 2026-12-06 (V14 es, V15 es, V15 en): en los tres antiguos, comentario fijado «Este vídeo ha sido
 sustituido por una versión corregida: https://youtu.be/ID» / «This video has been replaced by a corrected version:

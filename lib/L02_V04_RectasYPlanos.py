@@ -54,8 +54,8 @@ def plano2d():
 
 
 def rotulo_r2(ejes):
-    """«ℝ²» en la esquina superior derecha de la cuadrícula, con fondo (escenas 1 y 2)."""
-    t = MathTex(r"\R[2]", tex_template=myTemplate, font_size=48).move_to(ejes.get_corner(UR) + np.array([-0.55, -0.45, 0]))
+    """«ℝ²» junto al borde superior de la cuadrícula, a la derecha del eje y lejos de la recta de a, con fondo (escenas 1 y 2)."""
+    t = MathTex(r"\R[2]", tex_template=myTemplate, font_size=48).move_to(ejes.c2p(2.5, 3.5) + np.array([0, -0.45, 0]))   # auditoría 2, H2: en la esquina estaba sobre la recta de a
     return VGroup(BackgroundRectangle(t, fill_opacity=0.9, buff=0.1), t)
 
 
@@ -144,7 +144,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
         self.creditos()
-        titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+        titulo = Title(TITULO, tex_template=myTemplate, font_size=46, include_underline=False).set_color(COLOR_TITULO)   # Marcos, 2026-12-11: sin la línea, que distrae de la recta
         ilustra = aviso("ilustra").to_corner(DR, buff=0.35)
         ejes = plano2d(); O = ejes.c2p(0, 0)
         def p(v): return ejes.c2p(*v)
@@ -171,14 +171,14 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         r2 = rotulo_r2(ejes)
         
         with self.voiceover(text=tr("""En este vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v3'/>""",
-                                    """In this video we will see the shape formed by all the linear combinations of one, two and three vectors.""")) as tracker:
+                                    """In this video we will see the shape formed by all the linear combinations of one, two or three vectors.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
             self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)
         self.wait(0.8)
         
         # dónde empezamos: ℝ² (Marcos, 2026-12-04), con las palabras de la escena 3 («Con vectores de tres componentes...»)
         with self.voiceover(text=tr("""Empecemos con <bookmark mark='d'/> vectores de dos componentes, que se dibujan en el plano.""",
-                                    """Let us start with <bookmark mark='d'/> vectors with two components, which are drawn in the plane.""")) as tracker:
+                                    """Let us start with <bookmark mark='d'/> vectors of two components, which are drawn in the plane.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("d")
             self.play(FadeIn(r2), run_time=0.6)
         self.wait(0.6)
@@ -199,8 +199,8 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         self.wait(0.6)
         
         # H2: los puntos, en su frase
-        with self.voiceover(text=tr("""Marquemos con un punto el extremo de cada uno.<bookmark mark='v3'/>""",
-                                    """Let us mark the tip of each one with a point.""")) as tracker:
+        with self.voiceover(text=tr("""Marquemos con un punto cada uno.<bookmark mark='v2'/>""",
+                                    """Let us mark each one with a point.""")) as tracker:
             huella = rastro(punta, COLOR_A); self.add(huella)
             for v_ in (-1.6, 1.0, 1.75, -1.75, 1.0):
                 self.play(s.animate.set_value(v_), run_time=0.6 + 0.35*abs(v_ - s.get_value()))
@@ -220,10 +220,19 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         
         with self.voiceover(text=tr("""Pasa por el origen porque con el coeficiente cero <bookmark mark='c'/> obtenemos el vector nulo.<bookmark mark='v2'/>""",
                                     """It goes through the origin because with coefficient zero <bookmark mark='c'/> we get the zero vector.""")) as tracker:
+            # Marcos, 2026-12-13: el coeficiente llega a cero con «coeficiente cero» y en «obtenemos el vector nulo» se
+            # señala 0·a arriba a la izquierda (crece en amarillo y se sostiene hasta el final de la frase)
             self.play(FadeOut(origen), run_time=0.3)
+            self.play(s.animate.set_value(0), run_time=max(0.6, tracker.time_until_bookmark("c")))
+            s.set_value(0); self.remove(F); F0 = formula(); self.add(F0)
+            F0_fin = F0.copy()
             self.wait_until_bookmark("c")
-            self.play(s.animate.set_value(0), run_time=1.2)
-        self.wait(1.0)
+            self.play(F0[1].animate.scale(1.3, about_edge=UL).set_color(COLOR_ESCALAR),
+                      F0[0].animate.scale(1.3, about_edge=UL), run_time=0.25)
+        self.wait(0.3)
+        self.play(Transform(F0, F0_fin), run_time=0.25)
+        self.remove(F0); self.add(F)
+        self.wait(0.4)   # pausa breve antes del caso especial
         
         multiplos_0 = Tex(tr(r"múltiplos de $\Vect{0}$", r"multiples of $\Vect{0}$"), tex_template=myTemplate, font_size=36).move_to(multiplos)
         with self.voiceover(text=tr("""El vector nulo es un caso especial. <bookmark mark='n'/> Todos sus múltiplos son el vector nulo, así que sus combinaciones lineales forman un solo punto: <bookmark mark='u'/> el origen.<bookmark mark='v3'/>""",
@@ -237,16 +246,14 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
             self.wait_until_bookmark("u")
             self.remove(dib); punto = Dot(O, radius=0.1, color=COLOR_RESULTADO); self.add(punto)
             self.play(punto.animate.scale(1.8).set_color(COLOR_ESCALAR), run_time=0.3)
-        self.wait(1.2)
-        
-        self.pausa_media()
+        self.wait(1.2)   # auditoría 2, H4: entre escenas, 1,2-1,5 s (sin pausa_media)
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
         self.creditos()
         cabecera = Tex(tr("Dos vectores", "Two vectors"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        pregunta = aviso("pregunta", tr("¿A qué vectores\\\\podemos llegar?", "Which vectors\\\\can we reach?"), font_size=32)
-        pregunta.to_corner(DR, buff=0.35)
+        pregunta = aviso("pregunta", tr("¿A qué puntos\\\\podemos llegar?", "Which points\\\\can we reach?"), font_size=32)
+        pregunta.to_corner(UL, buff=0.35)   # Marcos, 2026-12-11: fuera de la cuadrícula (abajo a la derecha quedaba junto al punto del ejemplo)
         ejes = plano2d(); O = ejes.c2p(0, 0)
         def p(v): return ejes.c2p(*v)
         s, t, k = ValueTracker(1), ValueTracker(1), ValueTracker(0)   # k: de b = (−1, 2) a (−2, −1)
@@ -265,9 +272,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
             g = VGroup(num(s).scale(g0.get_value()), tx(r"\Vect{a}", COLOR_A), tx("+"), num(t).scale(g3.get_value()), tx(r"\Vect{b}", COLOR_B))
             fila(list(g), pegados=(0, 3)); g.move_to([-4.3, 1.55, 0])
             return VGroup(BackgroundRectangle(g, fill_opacity=0.9, buff=0.15), g)
-        # I2: el rastro no pasa por debajo de la tarjeta
-        caja = pregunta.get_left()[0] - 0.15, pregunta.get_top()[1] + 0.15
-        def dentro(q): return abs(q[0] - O[0]) <= 5.6 and abs(q[1] - O[1]) <= 2.8 and not (q[0] > caja[0] and q[1] < caja[1])
+        def dentro(q): return abs(q[0] - O[0]) <= 5.6 and abs(q[1] - O[1]) <= 2.8
         fa, fb = flecha(O, p(A_PL), COLOR_A), flecha(O, p(B_PL), COLOR_B)
         la = tx(r"\Vect{a}", COLOR_A, 44).next_to(fa.get_end(), UP, buff=0.12)
         lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
@@ -284,14 +289,15 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         
         with self.voiceover(text=tr("""Con sus combinaciones lineales <bookmark mark='l'/> llegamos a cualquier punto del plano.<bookmark mark='v3'/>""",
                                     """With their linear combinations <bookmark mark='l'/> we can reach any point in the plane.""")) as tracker:
-            self.remove(fa, fb); self.play(FadeOut(la), FadeOut(lb), run_time=0.3)
             dib = always_redraw(tramos); F = always_redraw(formula)
+            pregunta.set_z_index(5)   # auditoría 2, H3: las flechas del barrido pasan por debajo de la tarjeta
             # barrido en zigzag por filas del resultado (x, y), que así no sale de la cuadrícula:
             # s = (y + 2x)/10, t = 4s − x (las flechas intermedias tampoco salen)
             def st(x, y): s_ = (y + 2*x)/10; return s_, 4*s_ - x
             s0, t0 = st(-6.5, -3); s.set_value(s0); t.set_value(t0)
             huella = rastro(lambda: p(fin()), cada=0.025, dentro=dentro)
             self.wait_until_bookmark("l")
+            self.remove(fa, fb, la, lb)   # auditoría 2, H3: a y b siguen a la vista hasta que empieza el barrido
             self.add(dib, huella, F)   # sin FadeIn: always_redraw cambia de número de piezas
             for j, y_ in enumerate(np.linspace(-3, 3, 9)):
                 xa, xb = (-6.5, 6.5) if j % 2 == 0 else (6.5, -6.5)
@@ -306,9 +312,9 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         
         P_EJ = [6, -2]   # = 1·a + (−2)·b
         punto = Dot(p(P_EJ), radius=0.11, color=COLOR_ESCALAR)
-        coord = tx(r"(6,\,-2)", COLOR_ESCALAR, 36).next_to(punto, LEFT, buff=0.15).shift(0.12*DOWN)   # retoque 1: a la izquierda, bajo la resultante y sobre la tarjeta
-        with self.voiceover(text=tr("""Por ejemplo, a este punto llegamos con <bookmark mark='u'/> el primer vector <bookmark mark='d'/> menos dos veces el segundo.<bookmark mark='v3'/>""",
-                                    """For example, we reach this point with <bookmark mark='u'/> the first vector <bookmark mark='d'/> minus twice the second.""")) as tracker:
+        coord = tx(r"(6,\,-2)", COLOR_ESCALAR, 36).next_to(punto, DOWN, buff=0.18)   # debajo del punto: ni la resultante ni −2b lo tapan
+        with self.voiceover(text=tr("""Por ejemplo, al punto de coordenadas seis y menos dos llegamos con <bookmark mark='u'/> el primer vector <bookmark mark='d'/> menos dos veces el segundo.<bookmark mark='v2'/>""",
+                                    """For example, to reach the point with coordinates six and minus two, we take <bookmark mark='u'/> the first vector <bookmark mark='d'/> minus twice the second.<bookmark mark='v3'/>""")) as tracker:
             # Marcos, 2026-12-04: en «A este punto» solo destaca el punto; a y b, los de partida, atenuados.
             # «el primer vector»: a desde el origen (y la fórmula); «menos dos veces el segundo»: b desde el origen se
             # estira a −2b y después se traslada a la punta de a (paralelogramo), que llega al punto; entonces la resultante.
@@ -349,9 +355,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
             for s_, t_ in ((1.2, -1.0), (-1.0, 1.0), (-1.2, -1.0), (1.0, 1.0)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.0)
             huella.clear_updaters()
-        self.wait(1.5)
-        
-        self.pausa_media()
+        self.wait(1.5)   # auditoría 2, H4
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
@@ -395,11 +399,12 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
             s.set_value(1); t.set_value(0); fr = always_redraw(suma3d); self.add(fr)
             self.play(FadeOut(fv), t.animate.set_value(1), run_time=0.8)     # un ejemplo: u + v
             self.wait(0.4)
-            self.play(s.animate.set_value(-1.6), t.animate.set_value(-1.6), run_time=0.8)
+            # auditoría 2, H1: barrido hasta ±1,35, el lado del plano (con ±1,6 las flechas salían por abajo)
+            self.play(s.animate.set_value(-1.35), t.animate.set_value(-1.35), run_time=0.8)
             huella = rastro(lambda: p3(fin()), cada=0.025, dot=pto); self.add(huella)
-            for j, t_ in enumerate(np.linspace(-1.6, 1.6, 9)):
+            for j, t_ in enumerate(np.linspace(-1.35, 1.35, 9)):
                 self.play(t.animate.set_value(t_), run_time=0.12)
-                self.play(s.animate.set_value(1.6 if j % 2 == 0 else -1.6), run_time=0.5, rate_func=linear)
+                self.play(s.animate.set_value(1.35 if j % 2 == 0 else -1.35), run_time=0.5, rate_func=linear)
             huella.clear_updaters()
             plano = plano3d(ejes, U3, V3)
             self.play(FadeIn(plano), FadeOut(huella), FadeOut(fr), FadeOut(recta), run_time=1.0)
@@ -408,16 +413,14 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         
         # H5: el giro, con su frase (de canto: véase CANTO)
         self.stop_ambient_camera_rotation()
-        with self.voiceover(text=tr("""Si miramos de canto estas combinaciones lineales, <bookmark mark='c'/> vemos que forman un plano que contiene <bookmark mark='d'/> a los dos vectores.<bookmark mark='v2'/>""",
-                                    """If we look at these linear combinations edge-on, <bookmark mark='c'/> we see that they form a plane that contains <bookmark mark='d'/> the two vectors.""")) as tracker:
+        # Marcos, 2026-12-13: «pues ambos son puntos del plano», para recordar que el vector es el punto, no la flecha
+        # (L01-V03; tarjeta en Studio). Sin animación en «puntos»: de canto no se ve bien (la marca p queda sin usar)
+        with self.voiceover(text=tr("""Si miramos de canto estas combinaciones lineales, <bookmark mark='c'/> vemos que forman un plano que contiene <bookmark mark='d'/> a los dos vectores, pues ambos son <bookmark mark='p'/> puntos del plano.""",
+                                    """Seen edge-on, <bookmark mark='c'/> these linear combinations form a plane that contains <bookmark mark='d'/> the two vectors, since both are <bookmark mark='p'/> points of the plane.<bookmark mark='v2'/>""")) as tracker:
             self.move_camera(**CANTO, zoom=ZOOM_3D*1.3, frame_center=[0, 0, 0.45], run_time=2.0)   # retoque 2: más cerca
             self.wait_until_bookmark("d")
             self.play(*[f_.animate.scale(1.15, about_point=ejes.c2p(0, 0, 0)) for f_ in (fu, fv)], rate_func=there_and_back, run_time=0.8)
-        self.wait(1.2)
-        self.move_camera(phi=68*DEGREES, theta=-135*DEGREES, zoom=ZOOM_3D, frame_center=CENTRO_3D, run_time=2.0)
-        self.wait(0.6)
-        
-        self.pausa_media()
+        self.wait(1.2)   # auditoría 2, H1 y H4: la escena acaba de canto (la 4 empieza así); al volver, el plano tapaba la cabecera
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
@@ -473,10 +476,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
             self.move_camera(**CANTO, zoom=ZOOM_3D*1.3, frame_center=[0, 0, 0.45], run_time=1.6)
             self.wait_until_bookmark("e")
             self.play(plano.animate.set_fill(opacity=0.75), rate_func=there_and_back, run_time=1.0)
-        vaiven()
-        self.wait(0.6)
-        
-        self.pausa_media()
+        vaiven()   # auditoría 2, H4: sin más espera
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
         self.stop_ambient_camera_rotation(); self.set_camera_orientation(phi=0, theta=-90*DEGREES, zoom=1)
@@ -498,24 +498,22 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
                  font_size=42).set_color(COLOR_ESCALAR)
         VGroup(c1, c2).arrange(DOWN, buff=0.3).move_to([0, -2.3, 0])
         
-        with self.voiceover(text=tr("""Con vectores de más de tres componentes ya no podemos dibujarlo, <bookmark mark='i'/> pero la idea es la misma.""",
-                                    """With vectors of more than three components we can no longer draw it, <bookmark mark='i'/> but the idea is the same.""")) as tracker:
+        with self.voiceover(text=tr("""No podemos dibujar los vectores de más de tres componentes, <bookmark mark='i'/> pero la idea es la misma.<bookmark mark='v2'/>""",
+                                    """We cannot draw vectors with more than three components, <bookmark mark='i'/> but the idea is the same.<bookmark mark='v2'/>""")) as tracker:
             self.play(Write(cabecera), FadeIn(v5), run_time=1.0)
             self.wait_until_bookmark("i")
             self.play(FadeIn(r1), run_time=0.5)
             self.play(FadeIn(r2), run_time=0.5)
             self.play(FadeIn(r3), run_time=0.5)
             self.play(FadeIn(r4), run_time=0.4)
-        self.wait(0.6)
+        self.wait(1.5)   # auditoría 2, H6: tiempo para leer los tres rótulos
         
         with self.voiceover(text=tr("""Cada vector nuevo añade una dirección, <bookmark mark='c'/> siempre que no sea combinación lineal de los anteriores.<bookmark mark='v3'/>""",
                                     """Each new vector adds a direction, <bookmark mark='c'/> as long as it is not a linear combination of the previous ones.""")) as tracker:
             self.play(FadeIn(c1), run_time=0.6)
             self.wait_until_bookmark("c")
             self.play(FadeIn(c2), run_time=0.6)
-        self.wait(1.5)
-        
-        self.pausa_media()
+        self.wait(1.5)   # auditoría 2, H4
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
@@ -535,7 +533,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         VGroup(cond, cond2).arrange(DOWN, buff=0.2).move_to([0, -2.85, 0])
         
         with self.voiceover(text=tr("""Resumamos. Las combinaciones lineales de un vector <bookmark mark='r'/> forman una recta que pasa por el origen; las del vector nulo, <bookmark mark='n'/> un solo punto. Con dos vectores <bookmark mark='p'/> podemos obtener un plano, y con tres, <bookmark mark='e'/> todo el espacio.<bookmark mark='v2'/>""",
-                                    """Let us sum up. The linear combinations of one vector <bookmark mark='r'/> form a line through the origin; those of the zero vector, <bookmark mark='n'/> a single point. With two vectors <bookmark mark='p'/> we can get a plane, and with three, <bookmark mark='e'/> the whole space.""")) as tracker:
+                                    """Let us sum up. The linear combinations of one vector <bookmark mark='r'/> form a line through the origin; those of the zero vector form <bookmark mark='n'/> a single point. With two vectors <bookmark mark='p'/> we can get a plane, and with three, <bookmark mark='e'/> the whole space.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             for m, j in zip("rnpe", (1, 0, 2, 3)):
                 self.wait_until_bookmark(m)
@@ -550,7 +548,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.<bookmark mark='v2'/>""",
-                                    """In the next video we will see a compact way to write a linear combination: the product of a matrix and a vector.""")) as tracker:
+                                    """In the next video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -571,7 +569,7 @@ class L02_V04_E00_Portada(MiEscenaConVoz):
 class L02_V04_E01_UnVector(MiEscenaConVoz):
     def construct(self):
         self.creditos()
-        titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+        titulo = Title(TITULO, tex_template=myTemplate, font_size=46, include_underline=False).set_color(COLOR_TITULO)   # Marcos, 2026-12-11: sin la línea, que distrae de la recta
         ilustra = aviso("ilustra").to_corner(DR, buff=0.35)
         ejes = plano2d(); O = ejes.c2p(0, 0)
         def p(v): return ejes.c2p(*v)
@@ -598,14 +596,14 @@ class L02_V04_E01_UnVector(MiEscenaConVoz):
         r2 = rotulo_r2(ejes)
         
         with self.voiceover(text=tr("""En este vídeo veremos la forma geométrica del conjunto de todas las combinaciones lineales de uno, de dos y de tres vectores.<bookmark mark='v3'/>""",
-                                    """In this video we will see the shape formed by all the linear combinations of one, two and three vectors.""")) as tracker:
+                                    """In this video we will see the shape formed by all the linear combinations of one, two or three vectors.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
             self.play(FadeIn(ejes), FadeIn(ilustra), run_time=0.8)
         self.wait(0.8)
         
         # dónde empezamos: ℝ² (Marcos, 2026-12-04), con las palabras de la escena 3 («Con vectores de tres componentes...»)
         with self.voiceover(text=tr("""Empecemos con <bookmark mark='d'/> vectores de dos componentes, que se dibujan en el plano.""",
-                                    """Let us start with <bookmark mark='d'/> vectors with two components, which are drawn in the plane.""")) as tracker:
+                                    """Let us start with <bookmark mark='d'/> vectors of two components, which are drawn in the plane.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("d")
             self.play(FadeIn(r2), run_time=0.6)
         self.wait(0.6)
@@ -626,8 +624,8 @@ class L02_V04_E01_UnVector(MiEscenaConVoz):
         self.wait(0.6)
         
         # H2: los puntos, en su frase
-        with self.voiceover(text=tr("""Marquemos con un punto el extremo de cada uno.<bookmark mark='v3'/>""",
-                                    """Let us mark the tip of each one with a point.""")) as tracker:
+        with self.voiceover(text=tr("""Marquemos con un punto cada uno.<bookmark mark='v2'/>""",
+                                    """Let us mark each one with a point.""")) as tracker:
             huella = rastro(punta, COLOR_A); self.add(huella)
             for v_ in (-1.6, 1.0, 1.75, -1.75, 1.0):
                 self.play(s.animate.set_value(v_), run_time=0.6 + 0.35*abs(v_ - s.get_value()))
@@ -647,10 +645,19 @@ class L02_V04_E01_UnVector(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Pasa por el origen porque con el coeficiente cero <bookmark mark='c'/> obtenemos el vector nulo.<bookmark mark='v2'/>""",
                                     """It goes through the origin because with coefficient zero <bookmark mark='c'/> we get the zero vector.""")) as tracker:
+            # Marcos, 2026-12-13: el coeficiente llega a cero con «coeficiente cero» y en «obtenemos el vector nulo» se
+            # señala 0·a arriba a la izquierda (crece en amarillo y se sostiene hasta el final de la frase)
             self.play(FadeOut(origen), run_time=0.3)
+            self.play(s.animate.set_value(0), run_time=max(0.6, tracker.time_until_bookmark("c")))
+            s.set_value(0); self.remove(F); F0 = formula(); self.add(F0)
+            F0_fin = F0.copy()
             self.wait_until_bookmark("c")
-            self.play(s.animate.set_value(0), run_time=1.2)
-        self.wait(1.0)
+            self.play(F0[1].animate.scale(1.3, about_edge=UL).set_color(COLOR_ESCALAR),
+                      F0[0].animate.scale(1.3, about_edge=UL), run_time=0.25)
+        self.wait(0.3)
+        self.play(Transform(F0, F0_fin), run_time=0.25)
+        self.remove(F0); self.add(F)
+        self.wait(0.4)   # pausa breve antes del caso especial
         
         multiplos_0 = Tex(tr(r"múltiplos de $\Vect{0}$", r"multiples of $\Vect{0}$"), tex_template=myTemplate, font_size=36).move_to(multiplos)
         with self.voiceover(text=tr("""El vector nulo es un caso especial. <bookmark mark='n'/> Todos sus múltiplos son el vector nulo, así que sus combinaciones lineales forman un solo punto: <bookmark mark='u'/> el origen.<bookmark mark='v3'/>""",
@@ -664,16 +671,14 @@ class L02_V04_E01_UnVector(MiEscenaConVoz):
             self.wait_until_bookmark("u")
             self.remove(dib); punto = Dot(O, radius=0.1, color=COLOR_RESULTADO); self.add(punto)
             self.play(punto.animate.scale(1.8).set_color(COLOR_ESCALAR), run_time=0.3)
-        self.wait(1.2)
-        
-        self.pausa_media()
+        self.wait(1.2)   # auditoría 2, H4: entre escenas, 1,2-1,5 s (sin pausa_media)
 
 class L02_V04_E02_DosVectores(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         cabecera = Tex(tr("Dos vectores", "Two vectors"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
-        pregunta = aviso("pregunta", tr("¿A qué vectores\\\\podemos llegar?", "Which vectors\\\\can we reach?"), font_size=32)
-        pregunta.to_corner(DR, buff=0.35)
+        pregunta = aviso("pregunta", tr("¿A qué puntos\\\\podemos llegar?", "Which points\\\\can we reach?"), font_size=32)
+        pregunta.to_corner(UL, buff=0.35)   # Marcos, 2026-12-11: fuera de la cuadrícula (abajo a la derecha quedaba junto al punto del ejemplo)
         ejes = plano2d(); O = ejes.c2p(0, 0)
         def p(v): return ejes.c2p(*v)
         s, t, k = ValueTracker(1), ValueTracker(1), ValueTracker(0)   # k: de b = (−1, 2) a (−2, −1)
@@ -692,9 +697,7 @@ class L02_V04_E02_DosVectores(MiEscenaConVoz):
             g = VGroup(num(s).scale(g0.get_value()), tx(r"\Vect{a}", COLOR_A), tx("+"), num(t).scale(g3.get_value()), tx(r"\Vect{b}", COLOR_B))
             fila(list(g), pegados=(0, 3)); g.move_to([-4.3, 1.55, 0])
             return VGroup(BackgroundRectangle(g, fill_opacity=0.9, buff=0.15), g)
-        # I2: el rastro no pasa por debajo de la tarjeta
-        caja = pregunta.get_left()[0] - 0.15, pregunta.get_top()[1] + 0.15
-        def dentro(q): return abs(q[0] - O[0]) <= 5.6 and abs(q[1] - O[1]) <= 2.8 and not (q[0] > caja[0] and q[1] < caja[1])
+        def dentro(q): return abs(q[0] - O[0]) <= 5.6 and abs(q[1] - O[1]) <= 2.8
         fa, fb = flecha(O, p(A_PL), COLOR_A), flecha(O, p(B_PL), COLOR_B)
         la = tx(r"\Vect{a}", COLOR_A, 44).next_to(fa.get_end(), UP, buff=0.12)
         lb = tx(r"\Vect{b}", COLOR_B, 44).next_to(fb.get_end(), LEFT, buff=0.12)
@@ -711,14 +714,15 @@ class L02_V04_E02_DosVectores(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Con sus combinaciones lineales <bookmark mark='l'/> llegamos a cualquier punto del plano.<bookmark mark='v3'/>""",
                                     """With their linear combinations <bookmark mark='l'/> we can reach any point in the plane.""")) as tracker:
-            self.remove(fa, fb); self.play(FadeOut(la), FadeOut(lb), run_time=0.3)
             dib = always_redraw(tramos); F = always_redraw(formula)
+            pregunta.set_z_index(5)   # auditoría 2, H3: las flechas del barrido pasan por debajo de la tarjeta
             # barrido en zigzag por filas del resultado (x, y), que así no sale de la cuadrícula:
             # s = (y + 2x)/10, t = 4s − x (las flechas intermedias tampoco salen)
             def st(x, y): s_ = (y + 2*x)/10; return s_, 4*s_ - x
             s0, t0 = st(-6.5, -3); s.set_value(s0); t.set_value(t0)
             huella = rastro(lambda: p(fin()), cada=0.025, dentro=dentro)
             self.wait_until_bookmark("l")
+            self.remove(fa, fb, la, lb)   # auditoría 2, H3: a y b siguen a la vista hasta que empieza el barrido
             self.add(dib, huella, F)   # sin FadeIn: always_redraw cambia de número de piezas
             for j, y_ in enumerate(np.linspace(-3, 3, 9)):
                 xa, xb = (-6.5, 6.5) if j % 2 == 0 else (6.5, -6.5)
@@ -733,9 +737,9 @@ class L02_V04_E02_DosVectores(MiEscenaConVoz):
         
         P_EJ = [6, -2]   # = 1·a + (−2)·b
         punto = Dot(p(P_EJ), radius=0.11, color=COLOR_ESCALAR)
-        coord = tx(r"(6,\,-2)", COLOR_ESCALAR, 36).next_to(punto, LEFT, buff=0.15).shift(0.12*DOWN)   # retoque 1: a la izquierda, bajo la resultante y sobre la tarjeta
-        with self.voiceover(text=tr("""Por ejemplo, a este punto llegamos con <bookmark mark='u'/> el primer vector <bookmark mark='d'/> menos dos veces el segundo.<bookmark mark='v3'/>""",
-                                    """For example, we reach this point with <bookmark mark='u'/> the first vector <bookmark mark='d'/> minus twice the second.""")) as tracker:
+        coord = tx(r"(6,\,-2)", COLOR_ESCALAR, 36).next_to(punto, DOWN, buff=0.18)   # debajo del punto: ni la resultante ni −2b lo tapan
+        with self.voiceover(text=tr("""Por ejemplo, al punto de coordenadas seis y menos dos llegamos con <bookmark mark='u'/> el primer vector <bookmark mark='d'/> menos dos veces el segundo.<bookmark mark='v2'/>""",
+                                    """For example, to reach the point with coordinates six and minus two, we take <bookmark mark='u'/> the first vector <bookmark mark='d'/> minus twice the second.<bookmark mark='v3'/>""")) as tracker:
             # Marcos, 2026-12-04: en «A este punto» solo destaca el punto; a y b, los de partida, atenuados.
             # «el primer vector»: a desde el origen (y la fórmula); «menos dos veces el segundo»: b desde el origen se
             # estira a −2b y después se traslada a la punta de a (paralelogramo), que llega al punto; entonces la resultante.
@@ -776,9 +780,7 @@ class L02_V04_E02_DosVectores(MiEscenaConVoz):
             for s_, t_ in ((1.2, -1.0), (-1.0, 1.0), (-1.2, -1.0), (1.0, 1.0)):
                 self.play(s.animate.set_value(s_), t.animate.set_value(t_), run_time=1.0)
             huella.clear_updaters()
-        self.wait(1.5)
-        
-        self.pausa_media()
+        self.wait(1.5)   # auditoría 2, H4
 
 class L02_V04_E03_Espacio(MiEscena3DConVoz):
     def construct(self):
@@ -822,11 +824,12 @@ class L02_V04_E03_Espacio(MiEscena3DConVoz):
             s.set_value(1); t.set_value(0); fr = always_redraw(suma3d); self.add(fr)
             self.play(FadeOut(fv), t.animate.set_value(1), run_time=0.8)     # un ejemplo: u + v
             self.wait(0.4)
-            self.play(s.animate.set_value(-1.6), t.animate.set_value(-1.6), run_time=0.8)
+            # auditoría 2, H1: barrido hasta ±1,35, el lado del plano (con ±1,6 las flechas salían por abajo)
+            self.play(s.animate.set_value(-1.35), t.animate.set_value(-1.35), run_time=0.8)
             huella = rastro(lambda: p3(fin()), cada=0.025, dot=pto); self.add(huella)
-            for j, t_ in enumerate(np.linspace(-1.6, 1.6, 9)):
+            for j, t_ in enumerate(np.linspace(-1.35, 1.35, 9)):
                 self.play(t.animate.set_value(t_), run_time=0.12)
-                self.play(s.animate.set_value(1.6 if j % 2 == 0 else -1.6), run_time=0.5, rate_func=linear)
+                self.play(s.animate.set_value(1.35 if j % 2 == 0 else -1.35), run_time=0.5, rate_func=linear)
             huella.clear_updaters()
             plano = plano3d(ejes, U3, V3)
             self.play(FadeIn(plano), FadeOut(huella), FadeOut(fr), FadeOut(recta), run_time=1.0)
@@ -835,16 +838,14 @@ class L02_V04_E03_Espacio(MiEscena3DConVoz):
         
         # H5: el giro, con su frase (de canto: véase CANTO)
         self.stop_ambient_camera_rotation()
-        with self.voiceover(text=tr("""Si miramos de canto estas combinaciones lineales, <bookmark mark='c'/> vemos que forman un plano que contiene <bookmark mark='d'/> a los dos vectores.<bookmark mark='v2'/>""",
-                                    """If we look at these linear combinations edge-on, <bookmark mark='c'/> we see that they form a plane that contains <bookmark mark='d'/> the two vectors.""")) as tracker:
+        # Marcos, 2026-12-13: «pues ambos son puntos del plano», para recordar que el vector es el punto, no la flecha
+        # (L01-V03; tarjeta en Studio). Sin animación en «puntos»: de canto no se ve bien (la marca p queda sin usar)
+        with self.voiceover(text=tr("""Si miramos de canto estas combinaciones lineales, <bookmark mark='c'/> vemos que forman un plano que contiene <bookmark mark='d'/> a los dos vectores, pues ambos son <bookmark mark='p'/> puntos del plano.""",
+                                    """Seen edge-on, <bookmark mark='c'/> these linear combinations form a plane that contains <bookmark mark='d'/> the two vectors, since both are <bookmark mark='p'/> points of the plane.<bookmark mark='v2'/>""")) as tracker:
             self.move_camera(**CANTO, zoom=ZOOM_3D*1.3, frame_center=[0, 0, 0.45], run_time=2.0)   # retoque 2: más cerca
             self.wait_until_bookmark("d")
             self.play(*[f_.animate.scale(1.15, about_point=ejes.c2p(0, 0, 0)) for f_ in (fu, fv)], rate_func=there_and_back, run_time=0.8)
-        self.wait(1.2)
-        self.move_camera(phi=68*DEGREES, theta=-135*DEGREES, zoom=ZOOM_3D, frame_center=CENTRO_3D, run_time=2.0)
-        self.wait(0.6)
-        
-        self.pausa_media()
+        self.wait(1.2)   # auditoría 2, H1 y H4: la escena acaba de canto (la 4 empieza así); al volver, el plano tapaba la cabecera
 
 class L02_V04_E04_TercerVector(MiEscena3DConVoz):
     def construct(self):
@@ -900,10 +901,7 @@ class L02_V04_E04_TercerVector(MiEscena3DConVoz):
             self.move_camera(**CANTO, zoom=ZOOM_3D*1.3, frame_center=[0, 0, 0.45], run_time=1.6)
             self.wait_until_bookmark("e")
             self.play(plano.animate.set_fill(opacity=0.75), rate_func=there_and_back, run_time=1.0)
-        vaiven()
-        self.wait(0.6)
-        
-        self.pausa_media()
+        vaiven()   # auditoría 2, H4: sin más espera
 
 class L02_V04_E05_MasComponentes(MiEscenaConVoz):
     def construct(self):
@@ -924,24 +922,22 @@ class L02_V04_E05_MasComponentes(MiEscenaConVoz):
                  font_size=42).set_color(COLOR_ESCALAR)
         VGroup(c1, c2).arrange(DOWN, buff=0.3).move_to([0, -2.3, 0])
         
-        with self.voiceover(text=tr("""Con vectores de más de tres componentes ya no podemos dibujarlo, <bookmark mark='i'/> pero la idea es la misma.""",
-                                    """With vectors of more than three components we can no longer draw it, <bookmark mark='i'/> but the idea is the same.""")) as tracker:
+        with self.voiceover(text=tr("""No podemos dibujar los vectores de más de tres componentes, <bookmark mark='i'/> pero la idea es la misma.<bookmark mark='v2'/>""",
+                                    """We cannot draw vectors with more than three components, <bookmark mark='i'/> but the idea is the same.<bookmark mark='v2'/>""")) as tracker:
             self.play(Write(cabecera), FadeIn(v5), run_time=1.0)
             self.wait_until_bookmark("i")
             self.play(FadeIn(r1), run_time=0.5)
             self.play(FadeIn(r2), run_time=0.5)
             self.play(FadeIn(r3), run_time=0.5)
             self.play(FadeIn(r4), run_time=0.4)
-        self.wait(0.6)
+        self.wait(1.5)   # auditoría 2, H6: tiempo para leer los tres rótulos
         
         with self.voiceover(text=tr("""Cada vector nuevo añade una dirección, <bookmark mark='c'/> siempre que no sea combinación lineal de los anteriores.<bookmark mark='v3'/>""",
                                     """Each new vector adds a direction, <bookmark mark='c'/> as long as it is not a linear combination of the previous ones.""")) as tracker:
             self.play(FadeIn(c1), run_time=0.6)
             self.wait_until_bookmark("c")
             self.play(FadeIn(c2), run_time=0.6)
-        self.wait(1.5)
-        
-        self.pausa_media()
+        self.wait(1.5)   # auditoría 2, H4
 
 class L02_V04_E06_Resumen(MiEscenaConVoz):
     def construct(self):
@@ -961,7 +957,7 @@ class L02_V04_E06_Resumen(MiEscenaConVoz):
         VGroup(cond, cond2).arrange(DOWN, buff=0.2).move_to([0, -2.85, 0])
         
         with self.voiceover(text=tr("""Resumamos. Las combinaciones lineales de un vector <bookmark mark='r'/> forman una recta que pasa por el origen; las del vector nulo, <bookmark mark='n'/> un solo punto. Con dos vectores <bookmark mark='p'/> podemos obtener un plano, y con tres, <bookmark mark='e'/> todo el espacio.<bookmark mark='v2'/>""",
-                                    """Let us sum up. The linear combinations of one vector <bookmark mark='r'/> form a line through the origin; those of the zero vector, <bookmark mark='n'/> a single point. With two vectors <bookmark mark='p'/> we can get a plane, and with three, <bookmark mark='e'/> the whole space.""")) as tracker:
+                                    """Let us sum up. The linear combinations of one vector <bookmark mark='r'/> form a line through the origin; those of the zero vector form <bookmark mark='n'/> a single point. With two vectors <bookmark mark='p'/> we can get a plane, and with three, <bookmark mark='e'/> the whole space.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             for m, j in zip("rnpe", (1, 0, 2, 3)):
                 self.wait_until_bookmark(m)
@@ -976,7 +972,7 @@ class L02_V04_E06_Resumen(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.<bookmark mark='v2'/>""",
-                                    """In the next video we will see a compact way to write a linear combination: the product of a matrix and a vector.""")) as tracker:
+                                    """In the next video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
             pass
         
         self.pausa_media()

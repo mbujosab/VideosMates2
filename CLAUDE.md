@@ -132,7 +132,7 @@ selector, "componente a componente", etc.).
   PyPI y la definitiva (la 0.5.5 o la que la corrija) se publica en la **semana del 14 de diciembre de 2026**; hay una versión de
   prueba, `0.5.5rc1`, que solo se instala pidiéndola por su número. Hasta la definitiva el entorno de los vídeos se queda en la 0.2.2
   (no actualizarlo) y ningún vídeo enseña nada posterior (`desarrollo`, `idioma`, `Polinomio`, `fracciones`). Desde la 0.5.6 (aviso del 2026-11-24),
-  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. Las 0.5.11 a 0.5.13 (aviso del 2026-12-12) solo cambian mensajes de error (suma de Sistemas, índice de un selector que no existe), la ayuda de los selectores y añaden `texProducto` a `InvMatFC`; ninguna salida ni LaTeX de `tex`; la 0.5.14 (aviso del 2026-12-13) hace que `Homogenea` conserve las líneas de corte de las matrices construidas con marcas (`A.concatena(B, 1)`), y la 0.5.15 (mismo día) añade la clase `Interseccion` y corrige `S & R` con el subespacio nulo (ojo: `SubEspacio(A)` con una matriz es su espacio nulo; el generado por las columnas es `A.span()`); ninguna otra salida cambia; la definitiva de PyPI será la 0.5.15 o la que la corrija. **El día de la
+  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. Las 0.5.11 a 0.5.13 (aviso del 2026-12-12) solo cambian mensajes de error (suma de Sistemas, índice de un selector que no existe), la ayuda de los selectores y añaden `texProducto` a `InvMatFC`; ninguna salida ni LaTeX de `tex`; la 0.5.14 (aviso del 2026-12-13) hace que `Homogenea` conserve las líneas de corte de las matrices construidas con marcas (`A.concatena(B, 1)`), y la 0.5.15 (mismo día) añade la clase `Interseccion` y corrige `S & R` con el subespacio nulo (ojo: `SubEspacio(A)` con una matriz es su espacio nulo; el generado por las columnas es `A.span()`); ninguna otra salida cambia; la 0.5.16 (mismo día) deja que `SEL` resuelva varios lados derechos a la vez (`SEL(A, B)`, atributo `soluciones`) y añade `aplicaPasos` (no usarlo como nombre de variable); con un solo lado derecho, nada cambia; la definitiva de PyPI será la 0.5.16 o la que la corrija. **El día de la
   definitiva**: actualizar `nacal` en `~/.venvs/manim`, renderizar una escena de prueba **con fracciones** (desde la 0.5.5 las matrices
   y vectores con fracciones separan más sus filas; `fracciones('normal')` da el aspecto anterior) y comparar fotogramas, y poner al
   día esta nota. Si se vuelve a renderizar V01 con la versión nueva, la componente `0.11` de `Vector([sp.pi, fracc(3,4), 0, 0.11])`
@@ -687,6 +687,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V01 | El producto punto                       | `PQo3GPQ1TPc` | `gcULJkUWARo` |
 | L02-V02 | Linealidad del producto punto           | `7ny6z_KdxXQ` | `E8wsvGDd7ew` |
 | L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
+| L02-V04 | Rectas y planos                         | `zO7zypxwjNc` |               |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -734,16 +735,17 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **L02-V05**: auditoría 5 aplicada y escucha de Marcos hecha (2026-12-11); el 2026-12-12 se quitó «En general» de los
   dos enunciados de la escena 5 (480p vuelto a montar); el 2026-12-13, auditoría 6 (lista para el HD) con H2 y H3 aplicados (marcas injertadas, sin tomas nuevas; Marcos escuchó el primer enunciado y vio el 480p ese día: bien). **Español cerrado**, a falta del HD. El HD, Marcos ha pedido no
   renderizarlo todavía. Faltan el inglés con Azure y su auditoría, HD, ficha y miniatura.
-- **L02-V04** (`L02-V04-RectasYPlanos.org`): español cerrado por Marcos el 2026-12-11 y **HD español hecho**
-  (`L02_V04_RectasYPlanos.mp4`, 3:26), sin su último repaso. Inglés: Azure 480p
-  (`../videoMath2/L02_V04_LinesAndPlanes_azure480p.mp4`, 3:29) con su auditoría aplicada; falta la escucha de Marcos
-  (tomas en `tmp/escucha_L02V04_en/`) y el HD inglés. Ficha `fichas/L02_V04.toml` y miniaturas hechas, sin aprobar
-  (capítulos ingleses y «Previous video» inglés, por confirmar). Calendario: es jueves 2026-12-17, en sábado 2026-12-19.
+- **L02-V04** (`L02-V04-RectasYPlanos.org`): **español publicado el domingo 2026-12-13** (`zO7zypxwjNc`, adelantado
+  del jueves 17 a petición de Marcos), con el HD del 2026-12-13 (retoques del 0**a** y de «pues ambos son puntos del plano»),
+  tarjeta a L01-V03 y pantalla final. Inglés: Azure 480p (`../videoMath2/L02_V04_LinesAndPlanes_azure480p.mp4`, 3:32) con
+  los mismos retoques; falta la escucha de Marcos (tomas en `tmp/escucha_L02V04_en/` y `tmp/escucha_L02V04/puntos/`), el
+  HD inglés y los capítulos de `[en]`. Calendario del inglés: sábado 2026-12-19.
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
-  inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. V07 conserva pausas de
-  2,5 s entre escenas hasta su próximo cambio. El encargo `tmp/HANDOFF_L02V07_auditoria1_es.md` describe una versión
-  antigua de V07: reescribirlo antes de lanzarlo.
+  inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. Encargos de auditoría externa
+  redactados el 2026-12-13, sin lanzar: `tmp/HANDOFF_L02V06_auditoria4_es.md`, `tmp/HANDOFF_L02V07_auditoria1_es.md` y
+  `tmp/HANDOFF_L02V08_auditoria1_es.md` (los de V07 y V08 sustituyen a los del 2026-12-07, guardados como
+  `.antes_20261213.md`).
 - **L02-V09** (`L02-V09-VectorPorMatriz.org`, «Vector por matriz», Sección 2.3 sin la 2.3.1): primera versión del
   2026-12-09, Azure 480p español (4:17) con el repaso de Marcos del 2026-12-10; falta su escucha de las cinco tomas
   nuevas y todo lo demás. La escritura `aB = Bᵀa` está

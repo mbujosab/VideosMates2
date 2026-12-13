@@ -1,0 +1,95 @@
+# Ficha de YouTube del vídeo L02 V04 (una sección por idioma).
+# Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
+#   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V04.toml es
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es del 2026-12-13; en: del 480p, a confirmar con su HD).
+
+[comun]
+erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+categoria = "27"        # Educación
+privacidad = "public"   # public | unlisted | private
+
+[es]
+youtube = "zO7zypxwjNc"   # subido por la API el 2026-12-13
+video = "L02_V04_RectasYPlanos.mp4"
+subtitulos = "L02_V04_RectasYPlanos.srt"
+idioma = "es"
+titulo = "Rectas y planos | Álgebra lineal 2.4"
+titulo_miniatura = "Rectas\ny planos"
+miniatura = "miniaturas/L02_V04_es.png"
+lista = "Curso de Álgebra Lineal"
+etiquetas = ["álgebra lineal", "vectores", "combinación lineal", "combinaciones lineales", "recta", "plano", "múltiplo",
+             "interpretación geométrica", "matemáticas", "GECO", "UCM"]
+descripcion = """
+Las combinaciones lineales de un vector forman una recta que pasa por el origen. Con dos vectores podemos llegar a un plano, y con tres, a todo el espacio. Cada vector nuevo añade una dirección si no es combinación lineal de los anteriores.
+
+Cuarto vídeo de la lección segunda del curso de álgebra lineal.
+
+00:00 Título
+00:06 Un vector
+00:54 Dos vectores
+01:32 En el espacio
+02:02 Un tercer vector
+02:30 Con más componentes
+02:43 Resumen
+03:12 Créditos finales
+
+Empezamos con un solo vector de dos componentes: sus combinaciones lineales son sus múltiplos, y forman una recta que pasa por el origen (o un solo punto, si el vector es nulo). Con dos vectores, si ninguno es múltiplo del otro, llegamos a cualquier punto del plano. Después pasamos a vectores de tres componentes: dos vectores dan un plano que pasa por el origen, y un tercero que no sea combinación lineal de ellos permite salir del plano y llegar a todo el espacio. Este vídeo ilustra estas ideas con dibujos; no las demuestra.
+
+Figuras en tres dimensiones para mover con el ratón: https://mbujosab.github.io/nacal-Jupyter-Notebooks/Esp/Graficos3D-Lecc02.html#combinaciones
+
+Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc02-Secc2.2.ipynb
+Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Libro del curso: https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf
+
+Vídeo anterior: https://youtu.be/XNrTCQzW8II
+Siguiente vídeo: (se añade al publicarlo)
+Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
+
+Este curso usa la notación del libro (listas y operador selector), presentada en el primer vídeo: https://youtu.be/HWaQrbSc8WA
+Música: Zeta, de Vincent Rubinetti.
+Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+"""
+
+[en]
+# 480p inglés del 2026-12-11; falta el HD (capítulos a confirmar) y el id de L02-V03 en en «Previous video»
+video = "../videoMath2/L02_V04_LinesAndPlanes.mp4"
+subtitulos = "../videoMath2/L02_V04_LinesAndPlanes.srt"
+idioma = "en"
+titulo = "Lines and planes | Linear algebra 2.4"
+titulo_miniatura = "Lines\nand planes"
+miniatura = "miniaturas/L02_V04_en.png"
+lista = "Linear Algebra Course"
+etiquetas = ["linear algebra", "vectors", "linear combination", "linear combinations", "line", "plane", "scalar multiple",
+             "geometric interpretation", "mathematics", "GECO", "UCM"]
+descripcion = """
+The linear combinations of one vector form a line through the origin. With two vectors we can get a plane, and with three, the whole space. Each new vector adds a direction if it is not a linear combination of the previous ones.
+
+Fourth video of the second lecture of the linear algebra course.
+
+00:00 Title
+00:06 One vector
+00:55 Two vectors
+01:35 In space
+02:05 A third vector
+02:32 With more components
+02:45 Key takeaways
+03:14 Closing credits
+
+We start with a single vector of two components: its linear combinations are its scalar multiples, and they form a line through the origin (or a single point, if it is the zero vector). With two vectors, if neither is a scalar multiple of the other, we can reach any point in the plane. Then we move on to vectors of three components: two vectors give a plane through the origin, and a third one that is not a linear combination of them lets us leave the plane and reach the whole space. This video illustrates these ideas with drawings; it does not prove them.
+
+3D figures you can rotate with the mouse (in Spanish): https://mbujosab.github.io/nacal-Jupyter-Notebooks/Esp/Graficos3D-Lecc02.html#combinaciones
+
+Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.2-Eng.ipynb
+All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+
+Course book (in Spanish): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf
+
+Previous video: https://youtu.be/uE6J6nSSqBc
+Next video: (added when published)
+Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
+
+This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc
+Music: Zeta, by Vincent Rubinetti.
+License: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+"""
