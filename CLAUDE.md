@@ -132,7 +132,7 @@ selector, "componente a componente", etc.).
   PyPI y la definitiva (la 0.5.5 o la que la corrija) se publica en la **semana del 14 de diciembre de 2026**; hay una versión de
   prueba, `0.5.5rc1`, que solo se instala pidiéndola por su número. Hasta la definitiva el entorno de los vídeos se queda en la 0.2.2
   (no actualizarlo) y ningún vídeo enseña nada posterior (`desarrollo`, `idioma`, `Polinomio`, `fracciones`). Desde la 0.5.6 (aviso del 2026-11-24),
-  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. **El día de la
+  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. Las 0.5.11 a 0.5.13 (aviso del 2026-12-12) solo cambian mensajes de error (suma de Sistemas, índice de un selector que no existe), la ayuda de los selectores y añaden `texProducto` a `InvMatFC`; ninguna salida ni LaTeX de `tex`; la 0.5.14 (aviso del 2026-12-13) hace que `Homogenea` conserve las líneas de corte de las matrices construidas con marcas (`A.concatena(B, 1)`), y la 0.5.15 (mismo día) añade la clase `Interseccion` y corrige `S & R` con el subespacio nulo (ojo: `SubEspacio(A)` con una matriz es su espacio nulo; el generado por las columnas es `A.span()`); ninguna otra salida cambia; la definitiva de PyPI será la 0.5.15 o la que la corrija. **El día de la
   definitiva**: actualizar `nacal` en `~/.venvs/manim`, renderizar una escena de prueba **con fracciones** (desde la 0.5.5 las matrices
   y vectores con fracciones separan más sus filas; `fracciones('normal')` da el aspecto anterior) y comparar fotogramas, y poner al
   día esta nota. Si se vuelve a renderizar V01 con la versión nueva, la componente `0.11` de `Vector([sp.pi, fracc(3,4), 0, 0.11])`
@@ -484,8 +484,8 @@ Escribir las frases nuevas ya en la forma buena.
 - **La condición de órdenes se dice una vez** (Marcos, 2026-12-03, L02-V04): la voz dice la condición para que una
   operación exista («tantas columnas como componentes tiene el vector») cuando *define* la operación; en los usos
   posteriores, en ese vídeo y en los siguientes, no se repite en la voz: se escribe en pantalla junto a la fórmula
-  («I de orden n», `a ∈ ℝⁿ`, legible). Para pasar del ejemplo a lo general, enunciar la regla sin cuantificador («En general, la
-  matriz identidad por un vector da ese mismo vector»): al hablar del producto ya se supone que existe. Ni «con
+  («I de orden n», `a ∈ ℝⁿ`, legible). Para pasar del ejemplo a lo general, enunciar la regla sin cuantificador y **sin «En general»** (Marcos, 2026-12-12, L02-V10: si es cierto siempre, sobra;
+  «La matriz identidad por un vector da ese mismo vector»; L02-V06 lo quitó el 2026-12-09 y L02-V05 el 2026-12-12): al hablar del producto ya se supone que existe. Ni «con
   cualquier vector» ni «siempre», que piden la condición otra vez.
 - **No leer en voz alta lo que ya está en pantalla.** La voz describe o
   nombra ("la propiedad conmutativa: el orden de los sumandos no altera
@@ -606,6 +606,11 @@ Escribir las frases nuevas ya en la forma buena.
   - «Los mismos pasos» solo si usan las mismas propiedades; si no, «parecidos».
   - «Desplazar los paréntesis» solo cuando nada más cambia de sitio; si el escalar cruza al selector o a la matriz, «el
     escalar y el selector intercambian sus posiciones» o «podemos sacar el escalar».
+  - Las propiedades de la linealidad se nombran: «distributivo respecto a la suma» y «asociativo respecto al producto
+    por un escalar» (Marcos, 2026-12-12, L02-V10), no «podemos sacar el escalar» al enunciarlas ni al citarlas en un
+    paso («Por la propiedad asociativa, el escalar pasa delante del producto»). Las piezas del panel, sin paréntesis
+    que el criterio de escritura no pida (`i|I = I|i`). Si el panel ya presenta las propiedades, los pasos las citan
+    en pocas palabras, y con tres o más piezas la voz no las recita una a una.
   - El paso que reescribe con el selector se nombra «la propiedad distributiva/asociativa del selector», y puede decirse
     de qué definición sale (desde el 2026-12-09; L02-V02, publicado, nombra la definición).
   - Con varios objetos en pantalla, ni «el vector», ni «los datos», ni «este producto» a secas: se nombran por su letra
@@ -681,7 +686,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L01-V15 | El escalar a la derecha                 | `Kpxu5AfbA40` | `k-xW1ubd06Y` |
 | L02-V01 | El producto punto                       | `PQo3GPQ1TPc` | `gcULJkUWARo` |
 | L02-V02 | Linealidad del producto punto           | `7ny6z_KdxXQ` | `E8wsvGDd7ew` |
-| L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | sin subir     |
+| L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -724,26 +729,41 @@ Se van poniendo en orden desde V02 (V02-V13 es/en hechas el 2026-11-24; V13 espe
 Estado a 2026-12-10. El detalle de cada vídeo (versiones, tomas, copias de la caché, tiempos) está en `Historial.md`;
 consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va allí y aquí solo el estado.
 
-- **L02-V03 en** (`L02-V03-CombinacionesLineales.org`): 480p rehecho el 2026-12-10 con los cambios de la auditoría 4;
-  falta la escucha de Marcos de seis tomas de Ollie (lista en `tmp/auditoria_L02V03_en_2.md`), el HD inglés y los
-  capítulos de `[en]` en la ficha. Unificar en los `tr()` ingleses de L02-V04 y V05 «a compact way of writing» (y
+- **Pendiente aparte (inglés)**: unificar en los `tr()` ingleses de L02-V04 y V05 «a compact way of writing» (y
   «calculate», no «computing», en el anuncio de V05).
-- **L02-V04 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
+- **L02-V05**: auditoría 5 aplicada y escucha de Marcos hecha (2026-12-11); el 2026-12-12 se quitó «En general» de los
+  dos enunciados de la escena 5 (480p vuelto a montar); el 2026-12-13, auditoría 6 (lista para el HD) con H2 y H3 aplicados (marcas injertadas, sin tomas nuevas; Marcos escuchó el primer enunciado: bien). El HD, Marcos ha pedido no
+  renderizarlo todavía. Faltan el inglés con Azure y su auditoría, HD, ficha y miniatura.
+- **L02-V04** (`L02-V04-RectasYPlanos.org`): español cerrado por Marcos el 2026-12-11 y **HD español hecho**
+  (`L02_V04_RectasYPlanos.mp4`, 3:26), sin su último repaso. Inglés: Azure 480p
+  (`../videoMath2/L02_V04_LinesAndPlanes_azure480p.mp4`, 3:29) con su auditoría aplicada; falta la escucha de Marcos
+  (tomas en `tmp/escucha_L02V04_en/`) y el HD inglés. Ficha `fichas/L02_V04.toml` y miniaturas hechas, sin aprobar
+  (capítulos ingleses y «Previous video» inglés, por confirmar). Calendario: es jueves 2026-12-17, en sábado 2026-12-19.
+- **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
   inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. V07 conserva pausas de
   2,5 s entre escenas hasta su próximo cambio. El encargo `tmp/HANDOFF_L02V07_auditoria1_es.md` describe una versión
   antigua de V07: reescribirlo antes de lanzarlo.
 - **L02-V09** (`L02-V09-VectorPorMatriz.org`, «Vector por matriz», Sección 2.3 sin la 2.3.1): primera versión del
-  2026-12-09, Azure 480p español; falta el visionado de Marcos y todo lo demás. La escritura `aB = Bᵀa` está
-  confirmada por el libro (2026-12-10). El siguiente vídeo: las propiedades del vector por una matriz (Sección 2.3.1).
+  2026-12-09, Azure 480p español (4:17) con el repaso de Marcos del 2026-12-10; falta su escucha de las cinco tomas
+  nuevas y todo lo demás. La escritura `aB = Bᵀa` está
+  confirmada por el libro (2026-12-10).
+- **L02-V10** (`L02-V10-PropiedadesVectorPorMatriz.org`, «Propiedades del vector por matriz», Sección 2.3.1; inglés
+  `L02_V10_VectorTimesMatrixProperties`): **último vídeo de la lección 2**. Primera versión del 2026-12-11 con el primer
+  repaso de Marcos del 2026-12-12 (regla «transponer la matriz, o quitar la transposición, cambia de lado el vector» en
+  todas las cadenas; las dos propiedades en pantalla al resumir cada linealidad; sin «En general»; una sola tarjeta de
+  pausa (escena 5, que arranca «La misma operación también es lineal en la matriz»): la linealidad en el vector se demuestra y la de la matriz se propone; panel de herramientas con contadores en las escenas 2 a 5, como L02-V06 y V07, en vez de rótulos a la derecha: las propiedades, en las esquinas superiores, se presentan antes de la cadena y de la tarjeta),
+  Azure 480p español (`L02_V10_PropiedadesVectorPorMatriz_azure480p.mp4`, 7:27; la escena «Sin paréntesis» acaba como la de L02-V08: `λaB = aλB = aBλ`, «lo único que no cambia es que el vector multiplica a la matriz por la izquierda»), nada aprobado; decisiones por validar al principio
+  del org (seis propiedades en un vídeo, `a(λB) = λ(aB)` con la regla de L02-V08 en vez de la cadena del libro, **C** en
+  morado). Sin escucha: dos tomas con el final alto («...sacar el escalar.» de la escena 4 y
+  «...que multiplica al vector.»). Falta todo lo demás. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
   copiar) están en `Historial.md`, apartado «Avisos del libro para las lecciones siguientes»: leer el de la lección
-  antes de escribir su guion. El último `libro.pdf` publicado es el del 2026-12-09.
+  antes de escribir su guion. El último `libro.pdf` publicado es el del 2026-12-13 (361 páginas).
 - **Personajes**: Omega y sus dos amigos Delta (Δ, `DELTA_COLOR`) y Theta (Θ, `THETA_COLOR`), en `Comunes.org`; la
   voz no los nombra.
-- **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): hechos, sin usar en ningún vídeo y a la espera de que
-  Marcos los vea.
+- **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.
 - **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): segunda versión con Azure es 480p (18:01),
   sin aprobar; las escenas 4, 6 y 8-11 necesitan las ayudas visuales de las demás. Criterio para este vídeo: tras
   cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo.

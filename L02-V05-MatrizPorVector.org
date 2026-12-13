@@ -13,18 +13,37 @@
 *Definición sin paréntesis (Marcos, 2026-12-06)*: $\MV{A}{b}=\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n$, en la escena 2 y en el resumen, como en L02-V06, cuya demostración aprovecha así la notación (los paréntesis no hacen falta: escalar a la derecha). Solo pantalla. Copia anterior en =tmp/L02-V05-MatrizPorVector.antes_def_sin_parentesis_20261206.org=.
 
 *Las notas del curso (2026-12-09; encargo =tmp/HANDOFF_L02_notas_personajes_V03_opus.md=, parte A)*: la cena (que aparecía en
-cinco vídeos) deja paso a tres alumnos con dos exámenes, pesos 0,4 y 0,6 y nota del curso (8, 7, 10); coeficientes a la
-derecha de cada columna desde la escena 1, como en la definición. La escena 1 enseña ahora para qué sirve el producto: los
-datos quedan en la matriz y el criterio en el vector (los pesos pasan a 0,2 y 0,8 y solo cambia el vector), y con cien
+cinco vídeos) deja paso a tres alumnos con dos exámenes, pesos 0,4 y 0,6 y nota del curso (8, 7, 10) (desde esa noche, parcial (3, 4, 5), final (8, 9, 10) y nota (6, 7, 8)); coeficientes a la
+derecha de cada columna desde la escena 1, como en la definición. La escena 1 enseña ahora para qué sirve el producto: las
+notas de los exámenes quedan en la matriz y el criterio de ponderación en el vector (los pesos pasan a 0,2 y 0,8: la matriz es la misma y cambia el vector de pesos), y con cien
 alumnos la escritura es la misma (Np / Mw). En la escena 2, «Dos letras bastan para indicar toda la operación.»; en la
 3, la matriz de notas y tres pesos como contraejemplo. Rótulos de las filas: Omega, Delta y Theta (parte B,
 elegidos por Marcos el 2026-12-09), sin texto, así que no dependen del idioma. Seis tomas nuevas de Tristan, elegidas por medida entre tres tiradas, en
 =tmp/escucha_L02V05/notas/=; copias =cache.json.antes_notas_20261209= y =tmp/L02-V05-MatrizPorVector.antes_notas_20261209.org=.
 Inglés: solo los =tr()=.
 
+*Auditoría 5 (=tmp/auditoria_L02V05_matriz_por_vector_5.md=), H1-H3 y dos detalles de H5 aplicados el 2026-12-10 (Marcos)*, sin
+tomas nuevas: «nota del curso» a la derecha del resultado (encima quedaba pegado bajo «peso 0,6»); la regla recordada en la
+escena 2 se escribe con las piezas de la definición, $\VectC{A}{1}b_1=b_1\VectC{A}{1}$ (con $\Vect{b}\lambda=\lambda\Vect{b}$, la
+$\Vect{b}$ era a la vez el vector de coeficientes y «el vector» de la regla); en $\Mat{N}\Vect{p}$ cada letra crece en su palabra
+(marcas =n= y =p= injertadas en la toma v3); los recuadros de la segunda pareja y su sumando cambian a la vez; los coeficientes
+crecen un 30 % en «Cada coeficiente». Azure 480p 4:56, mismos «empieza en». Copias: =tmp/L02-V05-MatrizPorVector.antes_auditoria5_20261210.org=
+y =cache.json.antes_v05_auditoria5_20261210=. H4 aplicado ese día a propuesta de Marcos: fila de abajo de la escena 1 a escala 1,02 y «nota del curso» en dos líneas
+a la derecha del resultado. Escucha de Marcos de las ocho frases del apartado 9 del informe: bien todas (también «pesos» /
+«ponderaciones», H7); el arranque se queda con solo el título. Apartados antiguos de este org puestos al día el 2026-12-11.
+
+*Sin «En general» (Marcos, 2026-12-12)* en los dos enunciados de la escena 5: lo que dicen es cierto siempre. El primero
+reutiliza el recorte del 2026-12-03 (=...-corte-7a774ce4.mp3=); el segundo es una toma nueva, tirada única (=...-b58365ed.mp3=).
+
+*Auditoría 6 (=tmp/auditoria_L02V05_matriz_por_vector_6.md=), H2 y H3 aplicados el 2026-12-13 (Marcos, que escuchó el primer
+enunciado: bien)*, con marcas injertadas y sin tomas nuevas: en el primer enunciado, $\Mat{I}\Vect{a}$ aparece al empezar y
+$=\Vect{a}$ entra en «da», con las dos $\Vect{a}$ resaltadas; en el segundo, $(\Mat{I}_{|j})$ se señala en «por una columna de
+la identidad» y $\Mat{A}_{|j}$ sigue resaltada hasta «basta multiplicarla». Azure 480p 4:55; el resumen empieza en 246,8 y los
+créditos en 280,2. Copias: =tmp/L02-V05-MatrizPorVector.antes_auditoria6_20261213.org= y =cache.json.antes_v05_auditoria6_20261213=.
+
 * Matriz por vector - L02 V05
 
-Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 348-532:
+Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 357-550 a 2026-12-10:
 definición del producto de una matriz por un vector, el ejemplo y los dos casos especiales, $\Mat{I}\Vect{a}=\Vect{a}$
 y $\Mat{A}(\Mat{I}_{|j})=\Mat{A}_{|j}$). Las componentes de $\Mat{A}\Vect{b}$ como productos punto son el vídeo
 siguiente (L02-V06); la linealidad en el vector, L02-V07 (Sección 2.2.3).
@@ -43,9 +62,10 @@ Idea en una frase: /el producto de una matriz por un vector es la combinación l
 cuyos coeficientes son las componentes del vector/.
 
 Decisiones del guion (para que Marcos las valide):
-1. El vídeo abre con la cena de V03 y la matriz nace de guardar las recetas como columnas (se construye en pantalla:
-   el vídeo se sostiene solo).
-2. Coeficientes a la derecha (libro), justificados con una frase y el recuerdo de $\Vect{b}\lambda=\lambda\Vect{b}$.
+1. El vídeo abre con las notas de dos exámenes (hasta el 2026-12-09, la cena de V03) y la matriz nace de guardar las
+   notas como columnas (se construye en pantalla: el vídeo se sostiene solo).
+2. Coeficientes a la derecha (libro), justificados con una frase y el recuerdo de la regla del escalar a la derecha,
+   escrita con las piezas de la definición, $\VectC{A}{1}b_1=b_1\VectC{A}{1}$ (auditoría 5, H2; antes $\Vect{b}\lambda=\lambda\Vect{b}$).
 3. Condición de órdenes dicha con «tantas columnas como componentes» y un contraejemplo.
 4. Los dos casos especiales entran aquí, cada uno con ejemplo numérico antes de la fórmula general; sin demostración con
    panel: son un cálculo directo.
@@ -56,9 +76,13 @@ Cambios respecto al guion del encargo (al escribir el código, 2026-12-02):
 1. *Ninguna letra suelta en la voz* (como V03): «Tomemos una matriz y un vector», «esta matriz», «la segunda columna de
    la identidad»; las letras $\Mat{A}$, $\Vect{b}$ y $\Mat{I}$ solo en pantalla. Con letras, «matriz A y» hace sinalefa
    («ai») y la regla de la serie pide evitarlo.
-2. *Escena 1*: los coeficientes siguen a la izquierda ($[\Vect{t}\;\Vect{e}](2,3) = 2\Vect{t}+3\Vect{e}$). El cambio a la
-   derecha se explica en la escena 2; pasarlos a la derecha en la escena 1 sin decirlo sería un cambio sin justificar
-   (regla de la serie). La segunda frase de la escena es la de V03, idéntica, y conserva su toma.
+2. *Escena 1* (sustituido el 2026-12-09; auditoría 5, H6): los pesos van *a la derecha* de cada vector desde la escena 1,
+   como en la definición (encargo de Marcos del 2026-12-09), aunque L02-V03 escribe los coeficientes a la izquierda y la
+   frase que lo justifica llega en la escena 2. Funciona porque cada peso nace bajo su examen y viaja al lado de su
+   vector: no hay duda de qué multiplica a qué, y la escena 2 lo explica con la misma disposición a la vista. (La
+   primera versión, con la cena, los dejaba a la izquierda.)
+   Los puntos 3 a 6 usan la numeración anterior a la escena «Cuándo está definido el producto»: desde la auditoría 2,
+   las escenas 3, 4 y 5 de esos puntos son la 4, la 5 y la 6.
 3. *Escena 2*: «Su producto es la combinación lineal...» en dos locuciones («Tomemos una matriz y un vector.» y la
    definición); la condición de órdenes se escribe $\Mat{A}\in\mathbb{R}^{m\times n}$, como en V12 (con =\Matdim=, como el libro, el $m\times n$ debajo de la letra salía demasiado pequeño para señalar las $n$).
 4. *Escena 3*: «...con las componentes del vector como coeficientes» en vez de leer «uno, dos y menos tres» (se ven).
@@ -137,7 +161,7 @@ anterior en =tmp/L02-V05-MatrizPorVector.antes_selector_20261205.org=.
 |--------+--------------------------------------------------------------------+--------|
 |      0 | Portada                                                            |        |
 |      1 | Arranque; las notas del curso: datos en la matriz, criterio en el vector; cien alumnos |        |
-|      2 | Definición; el vector en columna; coeficientes a la derecha        |        |
+|      2 | Definición; el vector a la derecha de la matriz; coeficientes a la derecha |        |
 |      3 | Cuándo está definido el producto (con las notas); contraejemplo    |        |
 |      4 | Un ejemplo para calcular (el del libro)                            | 1      |
 |      5 | Dos casos sencillos: la identidad por un vector; una matriz por una columna de la identidad |  |
@@ -150,37 +174,38 @@ Duración prevista: 4-5 minutos.
 Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en el código).
 
 *** Escena 1 - Las notas del curso
-(2026-12-09: sustituye a la cena; la anterior, en =descartes/ZZ_Basura_L02_V05.org=)
+(2026-12-09: sustituye a la cena; la anterior, en =descartes/ZZ_Basura_L02_V05.org=. Notas: parcial (3, 4, 5), final (8, 9, 10))
 1. «En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.»
 2. «Omega y sus dos amigos han hecho dos exámenes: [el parcial, con los alumnos] un parcial [el final] y un final.
-   [los dos vectores] Las notas de cada examen forman un vector, [los alumnos] con una componente por alumno.» (t1)
+   [los dos vectores] Las notas de cada examen forman un vector, [los alumnos] con una componente por alumno.»
 3. «En la nota del curso, cada examen tiene [«peso 0,4», «peso 0,6»] un peso. [los sumandos] Multiplicamos cada vector por
-   su peso [más, igual y (8, 7, 10), «nota del curso»] y sumamos los resultados: [llave: combinación lineal] es una
-   combinación lineal de los dos vectores, [los pesos] y los pesos son sus coeficientes.» (v3)
-4. «Guardemos las notas [las columnas de la matriz] como columnas de una matriz, [el vector de pesos] y los pesos, en un
-   vector.» (v2)
+   su peso [más, igual y (6, 7, 8), «nota del curso» a su derecha] y sumamos los resultados: [llave: combinación lineal]
+   es una combinación lineal de los dos vectores, [los pesos] y los pesos son sus coeficientes.» (v5)
+4. «Guardemos las notas [las columnas de la matriz] como columnas de una matriz [el vector de pesos] y los pesos en un
+   vector.» (v3; sin coma tras «matriz»: Tristan pausaba en ella)
 5. «El producto de la matriz por el vector [la matriz y el vector; después el igual y la combinación] es, por definición,
-   esa misma combinación lineal.» (toma de la cena)
-6. «Cada columna de la matriz se multiplica [cada columna y su componente, enmarcadas, y su sumando] por la componente
-   correspondiente del vector, [el signo más y el resultado] y se suman los resultados.» (toma de la cena)
-7. «Así, [la matriz] los datos quedan en la matriz, [el vector] y el criterio, en el vector. Si [lo de la derecha al 30 %;
-   pesos 0,2 y 0,8, resultado (9, 6, 10)] cambian los pesos, [el vector] solo cambia el vector.» (v2)
-8. «Y con una clase de [la matriz crece hacia abajo, «100 alumnos»] cien alumnos, [Np] la escritura es la misma: [Np
-   señalado] el producto de una matriz por un vector.» (v3; con «...la misma: una matriz por un vector» Tristan pausaba
-   400-460 ms antes de «por» en las tres tiradas)
+   esa misma combinación lineal.»
+6. «Cada columna de la matriz se multiplica [cada columna y su componente, enmarcadas, y su sumando, a la vez] por la
+   componente correspondiente del vector, [el signo más y el resultado] y se suman los resultados.»
+7. «Así, [la matriz] las notas de los exámenes quedan en la matriz [el vector] y el criterio de ponderación en el vector.
+   Con otra ponderación, [lo de la derecha al 30 %; la matriz] la matriz es la misma: [pesos 0,2 y 0,8] cambiamos el
+   vector de pesos [resultado (7, 8, 9)] y obtenemos otras notas del curso.» (v3; frase de Marcos, 2026-12-09)
+8. «Con una clase de [la matriz crece hacia abajo, «100 alumnos»] cien alumnos, [Np] la escritura es la misma: el
+   producto de [N] una matriz de notas por [p] un vector de ponderaciones.» (v3; cada letra en su palabra: auditoría 5, H3)
 
 *** Escena 2 - Definición
 1. «Tomemos una matriz [el vector] y un vector.»
 2. «Su producto [las columnas viajan a la suma] es la combinación lineal de las columnas de la matriz [las componentes
    viajan a la derecha de cada columna] cuyos coeficientes son las componentes del vector.»
    «Dos letras bastan para indicar toda la operación.» [Ab, señalado] (2026-12-09; v3)
-3. «El vector [el vector y su sitio] va a la derecha de la matriz, [el vector, crece] y en vertical, para recordar que
-   operamos [las columnas] con las columnas.» (auditoría 3, H3: sin tanto «escribir»)
-4. «Cada coeficiente va también [los coeficientes; sus columnas] a la derecha de su columna, [Ab] en el mismo
-   orden que en el producto. [el lado derecho de la definición] Esta escritura nos convendrá en algunas demostraciones.»
-5. «Pero como el escalar puede escribirse [bλ = λb] a cualquier lado del vector, también podemos escribir los coeficientes [los
-   coeficientes pasan a la izquierda, en una línea nueva] a la izquierda, que es la forma habitual.» (las dos, propuesta que pasó Marcos el 2026-12-03; «Es la misma
-   combinación lineal», fuera: Marcos, 2026-12-03)
+3. «El vector [la b de Ab y el vector] va a la derecha de la matriz.» (v3; sin «y en vertical, para recordar que operamos
+   con las columnas»: Marcos, 2026-12-09)
+4. «Cada coeficiente va también [los coeficientes, que crecen un 30 %; sus columnas] a la derecha de su columna, [Ab] en
+   el mismo orden que en el producto. [el lado derecho de la definición] Esta escritura nos convendrá en algunas
+   demostraciones.»
+5. «Pero como el escalar puede escribirse [A|1 b_1 = b_1 A|1] a cualquier lado del vector, también podemos escribir los
+   coeficientes [los coeficientes pasan a la izquierda, en una línea nueva] a la izquierda, que es la forma habitual.»
+   (propuesta que pasó Marcos el 2026-12-03; la regla, con las piezas de la definición: auditoría 5, H2)
 
 *** Escena 3 - Cuándo está definido el producto
 1. «Para que el producto esté definido, [las dos columnas] la matriz debe tener tantas columnas [las dos componentes] como
@@ -206,17 +231,17 @@ Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en 
 2. «Cada columna de la identidad tiene [los unos] un solo uno. Al multiplicarla por su coeficiente, el coeficiente [los
    productos] queda en la posición de ese uno, [sus ceros] y las demás componentes son cero.»
    «Al sumar los tres vectores, [el resultado; el vector de partida y el resultado] obtenemos el vector de partida.»
-3. «En general, [Ia = a, con «I de orden n, a ∈ ℝⁿ» debajo] la matriz identidad por un vector da ese mismo vector.» (auditoría 4,
-   H1; antes «Esto ocurre con cualquier vector...»)
+3. «[Ia, con «I de orden n, a ∈ ℝⁿ» debajo] La matriz identidad por un vector [= a; las dos a, resaltadas] da ese mismo
+   vector.» (auditoría 4, H1; antes «Esto ocurre con cualquier vector...»; sin «En general» desde el 2026-12-12)
    (fuera «Dicho de otro modo, todo vector es combinación lineal...»: auditoría 3, H4)
-5. «Pasemos al segundo caso: multipliquemos esta matriz [la columna y su nombre] por la segunda columna de la identidad.»
-6. «Su producto es esta combinación lineal de las columnas de la matriz.»
-7. «Las columnas multiplicadas por cero dan el vector nulo, [la que queda] así que solo queda la que se multiplica por
+4. «Pasemos al segundo caso: multipliquemos esta matriz [la columna y su nombre] por la segunda columna de la identidad.»
+5. «Su producto es esta combinación lineal de las columnas de la matriz.»
+6. «Las columnas multiplicadas por cero dan el vector nulo, [la que queda] así que solo queda la que se multiplica por
    uno: [el resultado; la columna de la matriz, resaltada] el producto selecciona esa columna de la matriz.»
-8. «En general, [A(I|j), con la condición de órdenes debajo] una matriz por una columna de la identidad [= A|j] da la
+7. «[A(I|j), con la condición de órdenes debajo] Una matriz [(I|j)] por una columna de la identidad [= A|j, resaltada] da la
    columna correspondiente de la matriz.» (auditoría 3, H1: el ejemplo se queda a su tamaño; sin el desarrollo general)
-9. «Así pues, [A|j] para seleccionar una columna de una matriz, [(I|j)] basta multiplicarla por esa columna de la
-   identidad.»
+8. «Así pues, para seleccionar una columna de una matriz, [(I|j)] basta multiplicarla, por la derecha, por la
+   columna correspondiente de la identidad.» (v3; «por la derecha»: Marcos, 2026-12-09)
 
 *** Escena 6 - Resumen y anuncio
 1. «Resumamos. El producto de una matriz por un vector [la definición] es la combinación lineal de las columnas de la
@@ -505,7 +530,7 @@ self.wait(4.5)
 
 Escena nueva del 2026-12-09 (encargo =tmp/HANDOFF_L02_notas_personajes_V03_opus.md=, parte A; la cena está en
 =descartes/ZZ_Basura_L02_V05.org=). Tres alumnos (filas) y dos exámenes (columnas); pesos 0,4 y 0,6, nota del curso
-(8, 7, 10). Arriba, los dos vectores de notas con cada alumno a la izquierda de su fila (Omega, Delta y Theta,
+(6, 7, 8). Arriba, los dos vectores de notas con cada alumno a la izquierda de su fila (Omega, Delta y Theta,
 que aparecen al decir «Omega y sus dos amigos») y el peso de cada examen debajo; abajo, el producto y la
 combinación lineal, con los coeficientes a la derecha de cada columna, como en la definición. Después, las dos ideas
 de la escena: los datos en la matriz y el criterio en el vector (cambian los pesos a 0,2 y 0,8 y solo cambia el
@@ -526,17 +551,17 @@ pesos = [VGroup(Tex(tr("peso", "weight"), font_size=34), tx(decimal(x), COLOR_ES
          for x in PESOS]
 for pe, v in zip(pesos, (vp, vf)):
     pe.next_to(v, DOWN, buff=0.25)
-# la fila de abajo: [p f](0,4; 0,6) = p 0,4 + f 0,6 = (8, 7, 10), coeficientes a la derecha de su columna
+# la fila de abajo: [p f](0,4; 0,6) = p 0,4 + f 0,6 = (6, 7, 8), coeficientes a la derecha de su columna
 N = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B])
 w = vector_dec(PESOS, COLOR_ESCALAR)
 P = [N, w, tx("="), vector_col(PARCIAL, COLOR_A), tx(decimal(PESOS[0]), COLOR_ESCALAR), tx("+"),
      vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx("="), vector_col(nota(PESOS))]   # (6, 7, 8)
 fila(P, pegados=(0, 3, 6))
-VGroup(*P).scale(0.93).move_to([-0.6, -1.85, 0])   # margen a la izquierda y sitio a la derecha
+VGroup(*P).scale(1.02).move_to([-0.8, -1.8, 0])   # fila grande (auditoría 5, H4); sitio a la derecha para el rótulo
 llave = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
 rot_cl = Tex(tr("combinación lineal", "linear combination"), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
-rot_nota = Tex(tr("nota del curso", "course mark"), font_size=34).next_to(P[9], UP, buff=0.3)
-# los mismos pesos, cambiados (0,2 y 0,8; nota (9, 6, 10)): copias creadas ya en su sitio, destinos de Transform
+rot_nota = VGroup(Tex(tr("nota del", "course"), font_size=34), Tex(tr("curso", "mark"), font_size=34)).arrange(DOWN, buff=0.12).next_to(P[9], RIGHT, buff=0.45)   # en dos líneas y a la derecha (Marcos, 2026-12-10): así cabe con la fila grande
+# los mismos pesos, cambiados (0,2 y 0,8; nota (7, 8, 9)): copias creadas ya en su sitio, destinos de Transform
 w2 = vector_dec(PESOS2, COLOR_ESCALAR).move_to(w)
 k2 = [tx(decimal(x), COLOR_ESCALAR).move_to(P[k]) for x, k in zip(PESOS2, (4, 7))]
 res2 = vector_col(nota(PESOS2)).move_to(P[9])
@@ -626,8 +651,9 @@ with self.voiceover(text=tr("""Cada columna de la matriz se multiplica <bookmark
     a1 = senala(self, [sumandos[0]], factor=1.08)
     self.wait_until_bookmark("p")
     nuevas = [marco(x) for x in parejas[1]]
-    self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.4)
-    suelta(self, [sumandos[0]], a1); a2 = senala(self, [sumandos[1]], factor=1.08)
+    a2 = [sumandos[1].copy()]   # recuadros y sumando cambian a la vez (auditoría 5, H5)
+    self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], Transform(sumandos[0], a1[0]),
+              sumandos[1].animate.set_color(COLOR_ESCALAR).scale(1.08), run_time=0.4)
     cajas = nuevas
     self.wait_until_bookmark("s")
     self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
@@ -671,15 +697,22 @@ suelta(self, r_, a3)
 self.wait(0.6)
 
 # segunda idea: con cien alumnos, la misma escritura
-with self.voiceover(text=tr("""Con una clase de <bookmark mark='c'/> cien alumnos, <bookmark mark='g'/> la escritura es la misma: <bookmark mark='l'/> el producto de una matriz de notas por un vector de ponderaciones.<bookmark mark='v3'/>""",
-                            """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: <bookmark mark='l'/> the product of a matrix of marks and a vector of weights.""")) as tracker:
+with self.voiceover(text=tr("""Con una clase de <bookmark mark='c'/> cien alumnos, <bookmark mark='g'/> la escritura es la misma: el producto de <bookmark mark='n'/> una matriz de notas por <bookmark mark='p'/> un vector de ponderaciones.<bookmark mark='v3'/>""",
+                            """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: the product of <bookmark mark='n'/> a matrix of marks and <bookmark mark='p'/> a vector of weights.""")) as tracker:
     self.play(*[FadeOut(x) for x in [vp, vf, rot_p, rot_f, ley, rot_nota] + P[2:]], run_time=0.5)
     self.wait_until_bookmark("c")
     self.play(Transform(N, NG), Transform(w, wG), GrowFromCenter(llave_g), FadeIn(rot_g), run_time=1.2)
     self.wait_until_bookmark("g")
     self.play(TransformFromCopy(N, LET[0]), TransformFromCopy(w, LET[1]), run_time=1.0)
-    self.wait_until_bookmark("l")
-    l_ = [LET]; a1 = senala(self, l_, factor=1.15)
+    # cada letra en su palabra (auditoría 5, H3; marcas n y p injertadas en la toma que había)
+    self.wait_until_bookmark("n")
+    # cada una crece hacia fuera, para no pisar a la otra
+    n_ = [LET[0]]; a1 = [LET[0].copy()]
+    self.play(LET[0].animate.set_color(COLOR_ESCALAR).scale(1.3, about_edge=RIGHT), run_time=0.25)
+    self.wait_until_bookmark("p")
+    suelta(self, n_, a1)
+    l_ = [LET[1]]; a1 = [LET[1].copy()]
+    self.play(LET[1].animate.scale(1.3, about_edge=LEFT), run_time=0.25)
 self.wait(1.2)
 suelta(self, l_, a1)
 
@@ -714,7 +747,8 @@ for k in (1, 4, 9):
 # la definición baja un poco: la escena acaba en la igualdad de los dos lados (la condición está en la escena siguiente)
 VGroup(DEF).shift(0.3*DOWN); VGroup(ALT).shift(0.3*DOWN)
 # recuerdo de la regla del escalar a la derecha (L01-V15), bajo la línea de la forma habitual (auditoría 4, H3)
-REC = MathTex(r"\Vect{b}", r"\lambda", "=", r"\lambda", r"\Vect{b}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
+# con las piezas de la definición (auditoría 5, H2): con b λ = λ b, la b era a la vez el vector de coeficientes y «el vector» de la regla
+REC = MathTex(r"\VectC{A}{1}", "b_1", "=", "b_1", r"\VectC{A}{1}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
 REC[1].set_color(COLOR_ESCALAR); REC[3].set_color(COLOR_ESCALAR)
 
 with self.voiceover(text=tr("""Tomemos una matriz <bookmark mark='b'/> y un vector.""",
@@ -758,7 +792,8 @@ suelta(self, v_, a1)
 # nace en «a la izquierda»
 with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. <bookmark mark='w'/> Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
                             """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. <bookmark mark='w'/> This way of writing will be convenient in some proofs.""")) as tracker:
-    k_ = [DEF[k] for k in (3, 6, 11)]; a1 = senala(self, k_, factor=1.15)
+    k_ = [DEF[k] for k in (3, 6, 11)]; a1 = [x.copy() for x in k_]   # ya son amarillos: que se note que crecen (auditoría 5, H5);
+    self.play(*[x.animate.scale(1.3, about_edge=LEFT) for x in k_], run_time=0.25)   # hacia la derecha, para no pisar el subíndice de la columna
     self.wait_until_bookmark("c")
     c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.08)   # factores menores: no se pisan (auditoría 4, H6)
     self.wait_until_bookmark("o")
@@ -790,7 +825,7 @@ self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 *** Escena 3 - Cuándo está definido el producto
 
 Escena nueva (auditoría 2, H4): la condición de órdenes, con el ejemplo de las notas (hasta el 2026-12-09, la cena), que
-ya tiene los números. Arriba, la matriz de notas por los pesos (0,4; 0,6) = (8, 7, 10); en «tantas columnas» se señalan las dos columnas; en «como componentes», las dos componentes del
+ya tiene los números. Arriba, la matriz de notas por los pesos (0,4; 0,6) = (6, 7, 8); en «tantas columnas» se señalan las dos columnas; en «como componentes», las dos componentes del
 vector; y debajo aparecen los órdenes con las dos $n$. En la segunda frase, las tres filas y las tres componentes del
 resultado, y la línea de las $m$. Contraejemplo: la misma matriz de notas (tres filas, dos columnas) por tres pesos (0,2; 0,3; 0,5), un vector de
 tres componentes, que tiene tantas *filas* como componentes y aun así no está definido.
@@ -800,7 +835,7 @@ tres componentes, que tiene tantas *filas* como componentes y aun así no está 
 self.creditos()
 cabecera = Tex(tr("Cuándo está definido el producto", "When the product is defined"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
 R = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B], escala=0.9); v23 = vector_dec(PESOS, COLOR_ESCALAR, escala=0.9)
-res = vector_col(nota(PESOS), escala=0.9)   # (8, 7, 10): las notas del curso (2026-12-09)
+res = vector_col(nota(PESOS), escala=0.9)   # (6, 7, 8): las notas del curso
 FP = [R, v23, tx("="), res]
 fila(FP, pegados=(0,)).move_to([0, 1.55, 0])
 ORD = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=50) for f in
@@ -994,13 +1029,17 @@ with self.voiceover(text=tr("""Al sumar los tres vectores, <bookmark mark='o'/> 
 self.wait(0.8)
 suelta(self, vv_, a3)
 
-# «En general» marca el paso del ejemplo a la regla, como en el segundo caso; la condición, solo en pantalla (auditoría 4,
-# H1; tirada 1 de tres, en tmp/escucha_L02V05/auditoria4/, con la marca g injertada)
-with self.voiceover(text=tr("""En general, <bookmark mark='g'/> la matriz identidad por un vector da ese mismo vector.""",
-                            """In general, <bookmark mark='g'/> the identity matrix times a vector gives that same vector.""")) as tracker:
-    self.wait_until_bookmark("g")
-    self.play(FadeIn(G1), FadeIn(cond1), run_time=0.8)
-self.wait(1.0)
+# sin «En general» (Marcos, 2026-12-12: lo que se dice es cierto siempre); la condición, solo en pantalla (auditoría 4, H1)
+# auditoría 6, H2 (2026-12-13): «= a» entra en «da», como en el segundo enunciado, y las dos a crecen a la vez
+with self.voiceover(text=tr("""La matriz identidad por un vector <bookmark mark='d'/> da ese mismo vector.""",
+                            """The identity matrix times a vector <bookmark mark='d'/> gives that same vector.""")) as tracker:
+    self.play(FadeIn(G1[0][:2]), FadeIn(cond1), run_time=0.8)
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(G1[0][2:]), run_time=0.6)
+    aa_ = [G1[0][1], G1[0][3]]; a4 = senala(self, aa_, factor=1.2)
+self.wait(0.8)
+suelta(self, aa_, a4)
+self.wait(0.3)
 
 # fuera «Dicho de otro modo, todo vector...» (auditoría 3, H4)
 
@@ -1051,22 +1090,23 @@ G2 = MathTex(r"\Mat{A}", r"\VectCpE{I}{j}", "=", r"\VectC{A}{j}", tex_template=m
 cond = Tex(tr(r"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ de orden $n$", r"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ of order $n$"),
            tex_template=myTemplate, font_size=40).move_to([0, -2.65, 0])
 
-with self.voiceover(text=tr("""En general, <bookmark mark='g'/> una matriz por una columna de la identidad <bookmark mark='d'/> da la columna correspondiente de la matriz.<bookmark mark='v2'/>""",
-                            """In general, <bookmark mark='g'/> a matrix times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.""")) as tracker:
-    self.wait_until_bookmark("g")
-    self.play(FadeIn(G2[0]), FadeIn(G2[1]), FadeIn(cond), run_time=0.8)
+# auditoría 6, H3 (2026-12-13): la columna de la identidad se señala en su palabra (marca c), y A|j sigue resaltada
+# hasta «basta multiplicarla» (antes se apagaba un segundo entre las dos locuciones)
+with self.voiceover(text=tr("""Una matriz <bookmark mark='c'/> por una columna de la identidad <bookmark mark='d'/> da la columna correspondiente de la matriz.""",
+                            """A matrix <bookmark mark='c'/> times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.""")) as tracker:   # sin «En general» (Marcos, 2026-12-12)
+    self.play(FadeIn(G2[0]), FadeIn(G2[1]), FadeIn(cond), run_time=0.6)
+    self.wait_until_bookmark("c")
+    ij_ = [G2[1]]; a0 = senala(self, ij_, factor=1.2)
     self.wait_until_bookmark("d")
+    suelta(self, ij_, a0)
     self.play(FadeIn(G2[2]), FadeIn(G2[3]), run_time=0.6)
     aj_ = [G2[3]]; a1 = senala(self, aj_, factor=1.2)
 self.wait(0.8)
-suelta(self, aj_, a1)
 
 with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla, por la derecha, por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
                             """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it, on the right, by the corresponding column of the identity.""")) as tracker:
-    self.wait_until_bookmark("s")
-    sel_ = [G2[3]]; a1 = senala(self, sel_, factor=1.25)
     self.wait_until_bookmark("m")
-    suelta(self, sel_, a1)
+    suelta(self, aj_, a1)
     fac_ = [G2[1]]; a2 = senala(self, fac_, factor=1.2)
 self.wait(1.5)
 suelta(self, fac_, a2)
