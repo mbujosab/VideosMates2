@@ -588,6 +588,10 @@ Escribir las frases nuevas ya en la forma buena.
     resultado, un respiro antes de resaltar el siguiente.
   - Al resumir una línea de la cadena antes del paso siguiente, se señalan solo los símbolos que pasan a la línea
     siguiente.
+  - **Una indicación dura lo que la voz tarda en hablar de la cosa** (Marcos, 2026-12-14, L02-V06): la pieza del panel
+    que un paso usa queda señalada (amarilla y algo mayor) desde que la voz la nombra hasta que acaba la frase, no un
+    parpadeo al empezar; y no se señala antes de usarla. Modelo: `paso(..., nombra=marca)` y `Panel.sostiene`/`suelta` de
+    `L02-V06-ComponentesDeAb.org`; aplicarlo a L02-V07, V08 y V10 cuando se toquen, y comprobarlo en cada auditoría.
   - Al acabar una cadena, se señalan sus dos extremos (no un lado del enunciado) y la voz concluye sin pausa; el
     enunciado se destaca en la palabra que lo nombra.
   - En toda cadena las letras llevan color desde la primera versión, el mismo en todas las fórmulas del vídeo.
@@ -744,6 +748,14 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   «the product of a matrix by a vector» (t1 de tres, elegida por medida, en `tmp/escucha_L02V04_en/by/`), 480p (3:31) y HD
   del 2026-12-14 (`../videoMath2/L02_V04_LinesAndPlanes.mp4`, 3:30; capítulos de `[en]` al día). Falta subirlo el sábado 2026-12-19 (tarjeta a L01-V03 en en «since
   both are points», ~2:03 en el HD).
+- **L02-V06**: auditoría externa 4 hecha el 2026-12-14 (`tmp/auditoria_L02V06_fila_a_fila_4.md`) y aplicada ese día con
+  tres repasos de Marcos (detalle en `Historial.md`): resumen «...es un vector de R uno: una lista con un solo número.»,
+  «han hecho un examen parcial y otro final», panel presentado sin recitar las piezas, la matriz de una fila como sistema de
+  vectores `[(1,); (2,); (3,);]` en la escena 5, «seleccionamos la fila primero»; tercer repaso: ejemplo `[1 2 3](2,1,1) = (7,)` en el resumen e indicación sostenida
+  de las piezas del panel. Azure 480p español 4:27. Falta que Marcos
+  lo vea y elija de oído las tomas (`tmp/escucha_L02V06/auditoria4/`); después, inglés con Azure, HD, ficha y miniatura.
+  **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10 (solo imagen;
+  480p vuelto a montar, 4:55). Cachés deduplicadas el 2026-12-14 (copias `cache.json.antes_dedup_20261214`).
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
   inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. Encargos de auditoría externa

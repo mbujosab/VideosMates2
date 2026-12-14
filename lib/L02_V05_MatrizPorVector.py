@@ -49,6 +49,12 @@ def vector_dec(valores, color=WHITE, escala=0.8):
     return v.scale(escala)
 
 
+# Colores de las letras en las fórmulas generales, como en L02-V06 a V10 (Marcos, 2026-12-14): la matriz en naranja y el
+# vector, con sus componentes, en azul (antes blanco y amarillo, que se distinguían poco). Los números de los ejemplos no
+# cambian: los coeficientes siguen en amarillo.
+COLOR_MAT, COLOR_VEC = COLOR_B, COLOR_A
+
+
 def vector_sim(textos, color=WHITE, escala=0.8):
     """Un vector de componentes simbólicas (b_1, ..., b_n) en vertical, entre paréntesis."""
     v = Matrix([[t] for t in textos], v_buff=0.62, left_bracket="(", right_bracket=")",
@@ -187,7 +193,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         rot_g = Tex(tr("100 alumnos", "100 students"), font_size=36).next_to(llave_g, LEFT, buff=0.15)
         LET = MathTex(tr(r"\Mat{N}", r"\Mat{M}"), tr(r"\Vect{p}", r"\Vect{w}"), tex_template=myTemplate, font_size=80)
         LET.arrange(RIGHT, buff=0.08).move_to([0.6, -2.05, 0])
-        LET[0].set_color(WHITE); LET[1].set_color(COLOR_ESCALAR)
+        LET[0].set_color(COLOR_MAT); LET[1].set_color(COLOR_VEC)   # letras: matriz naranja, vector azul (2026-12-14)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                                     """In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
@@ -335,8 +341,11 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
                      tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
+        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_VEC, escala=0.85)
         TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
+        TB[0][0][0].set_color(COLOR_VEC); TA[0].set_color(COLOR_MAT)
+        for k in (3, 4, 6):
+            TA[k][0].set_color(COLOR_MAT)
         VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
         DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
                       r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
@@ -344,15 +353,18 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
                       r"\VectC{A}{n}", tex_template=myTemplate, font_size=50)
         bajo(list(ALT), DEF[1], -1.0)
         for k in (3, 6, 11):
-            DEF[k].set_color(COLOR_ESCALAR)
+            DEF[k].set_color(COLOR_VEC)
         for k in (1, 4, 9):
-            ALT[k].set_color(COLOR_ESCALAR)
+            ALT[k].set_color(COLOR_VEC)
+        DEF[0][0].set_color(COLOR_MAT); DEF[0][1].set_color(COLOR_VEC)
+        for k in (2, 5, 10):
+            DEF[k][0].set_color(COLOR_MAT); ALT[k][0].set_color(COLOR_MAT)
         # la definición baja un poco: la escena acaba en la igualdad de los dos lados (la condición está en la escena siguiente)
         VGroup(DEF).shift(0.3*DOWN); VGroup(ALT).shift(0.3*DOWN)
         # recuerdo de la regla del escalar a la derecha (L01-V15), bajo la línea de la forma habitual (auditoría 4, H3)
         # con las piezas de la definición (auditoría 5, H2): con b λ = λ b, la b era a la vez el vector de coeficientes y «el vector» de la regla
-        REC = MathTex(r"\VectC{A}{1}", "b_1", "=", "b_1", r"\VectC{A}{1}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
-        REC[1].set_color(COLOR_ESCALAR); REC[3].set_color(COLOR_ESCALAR)
+        REC = MathTex(r"\VectC{A}{j}", "b_j", "=", "b_j", r"\VectC{A}{j}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
+        REC[1].set_color(COLOR_VEC); REC[3].set_color(COLOR_VEC); REC[0][0].set_color(COLOR_MAT); REC[4][0].set_color(COLOR_MAT)
         
         with self.voiceover(text=tr("""Tomemos una matriz <bookmark mark='b'/> y un vector.""",
                                     """Take a matrix <bookmark mark='b'/> and a vector.""")) as tracker:
@@ -395,8 +407,8 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         # nace en «a la izquierda»
         with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. <bookmark mark='w'/> Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
                                     """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. <bookmark mark='w'/> This way of writing will be convenient in some proofs.""")) as tracker:
-            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = [x.copy() for x in k_]   # ya son amarillos: que se note que crecen (auditoría 5, H5);
-            self.play(*[x.animate.scale(1.3, about_edge=LEFT) for x in k_], run_time=0.25)   # hacia la derecha, para no pisar el subíndice de la columna
+            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = [x.copy() for x in k_]   # crecen y pasan a amarillo (auditoría 5, H5; azules desde el 2026-12-14);
+            self.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.3, about_edge=LEFT) for x in k_], run_time=0.25)   # hacia la derecha, para no pisar el subíndice de la columna
             self.wait_until_bookmark("c")
             c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.08)   # factores menores: no se pisan (auditoría 4, H6)
             self.wait_until_bookmark("o")
@@ -505,9 +517,11 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         A = matriz(A_COLS); b = vector_col(B_EJ, COLOR_ESCALAR)
         nA, nb = con_nombre(r"\Mat{A}=", A), con_nombre(r"\Vect{b}=", b)
         VGroup(nA, nb).arrange(RIGHT, buff=1.4).move_to([0, 1.55, 0])
+        nA[0][0][0].set_color(COLOR_MAT); nb[0][0][0].set_color(COLOR_VEC)
         c = [vector_col(col) for col in A_COLS]
         k = [coef(x) for x in B_EJ]
-        L1 = [tx(r"\MV{A}{b}"), tx("="), c[0], k[0], tx("+"), c[1], k[1], tx("+"), c[2], k[2]]
+        AB_ = tx(r"\MV{A}{b}"); AB_[0][0].set_color(COLOR_MAT); AB_[0][1].set_color(COLOR_VEC)
+        L1 = [AB_, tx("="), c[0], k[0], tx("+"), c[1], k[1], tx("+"), c[2], k[2]]
         fila(L1, pegados=(2, 5, 8)).move_to([-0.4, -0.55, 0])
         p = [vector_col([x*kk for x in col]) for col, kk in zip(A_COLS, B_EJ)]
         res = vector_col([sum(col[i]*kk for col, kk in zip(A_COLS, B_EJ)) for i in range(3)])
@@ -700,7 +714,10 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
                       r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
         for k in (3, 6, 11):
-            DEF[k].set_color(COLOR_ESCALAR)
+            DEF[k].set_color(COLOR_VEC)
+        DEF[0][0].set_color(COLOR_MAT); DEF[0][1].set_color(COLOR_VEC)
+        for k in (2, 5, 10):
+            DEF[k][0].set_color(COLOR_MAT)
         rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
         rot.next_to(DEF, DOWN, buff=0.4)   # blanco: el amarillo es el de los coeficientes (auditoría 2, H8)
         ORD = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=54) for f in
@@ -787,7 +804,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         rot_g = Tex(tr("100 alumnos", "100 students"), font_size=36).next_to(llave_g, LEFT, buff=0.15)
         LET = MathTex(tr(r"\Mat{N}", r"\Mat{M}"), tr(r"\Vect{p}", r"\Vect{w}"), tex_template=myTemplate, font_size=80)
         LET.arrange(RIGHT, buff=0.08).move_to([0.6, -2.05, 0])
-        LET[0].set_color(WHITE); LET[1].set_color(COLOR_ESCALAR)
+        LET[0].set_color(COLOR_MAT); LET[1].set_color(COLOR_VEC)   # letras: matriz naranja, vector azul (2026-12-14)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                                     """In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
@@ -935,8 +952,11 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         TA = MathTex(r"\Mat{A}", "=", r"\big[", r"\VectC{A}{1}", r"\;\;\VectC{A}{2}", r"\;\;\cdots", r"\;\;\VectC{A}{n}", r"\big]",
                      tex_template=myTemplate, font_size=50)   # tamaños de la auditoría 1 (H1)
-        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_ESCALAR, escala=0.85)
+        vb = vector_sim(["b_1", "b_2", r"\vdots", "b_n"], COLOR_VEC, escala=0.85)
         TB = con_nombre(r"\Vect{b}=", vb, font_size=50)
+        TB[0][0][0].set_color(COLOR_VEC); TA[0].set_color(COLOR_MAT)
+        for k in (3, 4, 6):
+            TA[k][0].set_color(COLOR_MAT)
         VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
         DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
                       r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
@@ -944,15 +964,18 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
                       r"\VectC{A}{n}", tex_template=myTemplate, font_size=50)
         bajo(list(ALT), DEF[1], -1.0)
         for k in (3, 6, 11):
-            DEF[k].set_color(COLOR_ESCALAR)
+            DEF[k].set_color(COLOR_VEC)
         for k in (1, 4, 9):
-            ALT[k].set_color(COLOR_ESCALAR)
+            ALT[k].set_color(COLOR_VEC)
+        DEF[0][0].set_color(COLOR_MAT); DEF[0][1].set_color(COLOR_VEC)
+        for k in (2, 5, 10):
+            DEF[k][0].set_color(COLOR_MAT); ALT[k][0].set_color(COLOR_MAT)
         # la definición baja un poco: la escena acaba en la igualdad de los dos lados (la condición está en la escena siguiente)
         VGroup(DEF).shift(0.3*DOWN); VGroup(ALT).shift(0.3*DOWN)
         # recuerdo de la regla del escalar a la derecha (L01-V15), bajo la línea de la forma habitual (auditoría 4, H3)
         # con las piezas de la definición (auditoría 5, H2): con b λ = λ b, la b era a la vez el vector de coeficientes y «el vector» de la regla
-        REC = MathTex(r"\VectC{A}{1}", "b_1", "=", "b_1", r"\VectC{A}{1}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
-        REC[1].set_color(COLOR_ESCALAR); REC[3].set_color(COLOR_ESCALAR)
+        REC = MathTex(r"\VectC{A}{j}", "b_j", "=", "b_j", r"\VectC{A}{j}", tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
+        REC[1].set_color(COLOR_VEC); REC[3].set_color(COLOR_VEC); REC[0][0].set_color(COLOR_MAT); REC[4][0].set_color(COLOR_MAT)
         
         with self.voiceover(text=tr("""Tomemos una matriz <bookmark mark='b'/> y un vector.""",
                                     """Take a matrix <bookmark mark='b'/> and a vector.""")) as tracker:
@@ -995,8 +1018,8 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         # nace en «a la izquierda»
         with self.voiceover(text=tr("""Cada coeficiente va también <bookmark mark='c'/> a la derecha de su columna, <bookmark mark='o'/> en el mismo orden que en el producto. <bookmark mark='w'/> Esta escritura nos convendrá en algunas demostraciones.<bookmark mark='v2'/>""",
                                     """Each coefficient also goes <bookmark mark='c'/> to the right of its column, <bookmark mark='o'/> in the same order as in the product. <bookmark mark='w'/> This way of writing will be convenient in some proofs.""")) as tracker:
-            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = [x.copy() for x in k_]   # ya son amarillos: que se note que crecen (auditoría 5, H5);
-            self.play(*[x.animate.scale(1.3, about_edge=LEFT) for x in k_], run_time=0.25)   # hacia la derecha, para no pisar el subíndice de la columna
+            k_ = [DEF[k] for k in (3, 6, 11)]; a1 = [x.copy() for x in k_]   # crecen y pasan a amarillo (auditoría 5, H5; azules desde el 2026-12-14);
+            self.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.3, about_edge=LEFT) for x in k_], run_time=0.25)   # hacia la derecha, para no pisar el subíndice de la columna
             self.wait_until_bookmark("c")
             c_ = [DEF[k] for k in (2, 5, 10)]; a2 = senala(self, c_, factor=1.08)   # factores menores: no se pisan (auditoría 4, H6)
             self.wait_until_bookmark("o")
@@ -1105,9 +1128,11 @@ class L02_V05_E04_Ejemplo(MiEscenaConVoz):
         A = matriz(A_COLS); b = vector_col(B_EJ, COLOR_ESCALAR)
         nA, nb = con_nombre(r"\Mat{A}=", A), con_nombre(r"\Vect{b}=", b)
         VGroup(nA, nb).arrange(RIGHT, buff=1.4).move_to([0, 1.55, 0])
+        nA[0][0][0].set_color(COLOR_MAT); nb[0][0][0].set_color(COLOR_VEC)
         c = [vector_col(col) for col in A_COLS]
         k = [coef(x) for x in B_EJ]
-        L1 = [tx(r"\MV{A}{b}"), tx("="), c[0], k[0], tx("+"), c[1], k[1], tx("+"), c[2], k[2]]
+        AB_ = tx(r"\MV{A}{b}"); AB_[0][0].set_color(COLOR_MAT); AB_[0][1].set_color(COLOR_VEC)
+        L1 = [AB_, tx("="), c[0], k[0], tx("+"), c[1], k[1], tx("+"), c[2], k[2]]
         fila(L1, pegados=(2, 5, 8)).move_to([-0.4, -0.55, 0])
         p = [vector_col([x*kk for x in col]) for col, kk in zip(A_COLS, B_EJ)]
         res = vector_col([sum(col[i]*kk for col, kk in zip(A_COLS, B_EJ)) for i in range(3)])
@@ -1300,7 +1325,10 @@ class L02_V05_E06_Resumen(MiEscenaConVoz):
         DEF = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\VectC{A}{2}", "b_2", "+", r"\cdots", "+",
                       r"\VectC{A}{n}", "b_n", tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   # mayor (auditoría 3, H6)
         for k in (3, 6, 11):
-            DEF[k].set_color(COLOR_ESCALAR)
+            DEF[k].set_color(COLOR_VEC)
+        DEF[0][0].set_color(COLOR_MAT); DEF[0][1].set_color(COLOR_VEC)
+        for k in (2, 5, 10):
+            DEF[k][0].set_color(COLOR_MAT)
         rot = Tex(tr("combinación lineal de las columnas", "linear combination of the columns"), font_size=44)
         rot.next_to(DEF, DOWN, buff=0.4)   # blanco: el amarillo es el de los coeficientes (auditoría 2, H8)
         ORD = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=54) for f in
