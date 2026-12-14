@@ -175,6 +175,10 @@ la primera es un hallazgo, aunque escrito sea correcto. (2) Con la pantalla: cad
   same type».
 - *Verbos*: uno solo por acción en todo el vídeo («calculate», no «work out» aquí y «compute» allí) y sin verbos con
   partícula si hay uno llano («calculate», «reserve», «remove»); «reservar un nombre» es «reserve», no «keep».
+- *«Una sola forma por cosa» es para los términos* (Marcos, 2026-12-14, L02-V06 en): vale para los nombres de objetos,
+  operaciones y reglas (tabla de vocabulario) y para el verbo de una acción matemática. No obliga a repetir una palabra
+  corriente: tras «a single component», «its only component» es inglés natural y se deja. Si una regla de vocabulario
+  empobrece el inglés, se avisa al libro (=../coordinacion/para-el-libro/=) para que la reconsidere.
 - *«el último ejemplo»* es «the previous example» («last» es también el último de todos).
 - *Dos conclusiones seguidas* («Así que», «Así pues») no se traducen las dos por «So»: alternar con «Therefore».
 - *Sencillez para quien no es angloparlante*: frases de menos de 25 palabras, verbo pronto, palabras de nivel B1-B2;

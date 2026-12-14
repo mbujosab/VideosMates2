@@ -193,7 +193,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         rot_g = Tex(tr("100 alumnos", "100 students"), font_size=36).next_to(llave_g, LEFT, buff=0.15)
         LET = MathTex(tr(r"\Mat{N}", r"\Mat{M}"), tr(r"\Vect{p}", r"\Vect{w}"), tex_template=myTemplate, font_size=80)
         LET.arrange(RIGHT, buff=0.08).move_to([0.6, -2.05, 0])
-        LET[0].set_color(COLOR_MAT); LET[1].set_color(COLOR_VEC)   # letras: matriz naranja, vector azul (2026-12-14)
+        LET[1].set_color(COLOR_ESCALAR)   # M blanca (sus columnas ya tienen color) y w amarilla, como el vector de pesos (Marcos, 2026-12-14)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                                     """In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
@@ -217,7 +217,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         
         # «combinación lineal» y «coeficientes» se construyen aquí: quien llegue suelto no las conoce (auditoría 2, H3)
         with self.voiceover(text=tr("""En la nota del curso, cada examen tiene <bookmark mark='w'/> un peso. <bookmark mark='m'/> Multiplicamos cada vector por su peso <bookmark mark='s'/> y sumamos los resultados: <bookmark mark='l'/> es una combinación lineal de los dos vectores, <bookmark mark='k'/> y los pesos son sus coeficientes.<bookmark mark='v5'/>""",
-                                    """For the course mark, each exam carries <bookmark mark='w'/> a weight. <bookmark mark='m'/> We multiply each vector by its weight <bookmark mark='s'/> and add the results: <bookmark mark='l'/> it is a linear combination of the two vectors, <bookmark mark='k'/> and the weights are its coefficients.""")) as tracker:
+                                    """For the course mark, each exam carries <bookmark mark='w'/> a weight. <bookmark mark='m'/> We multiply each vector by its weight <bookmark mark='s'/> and add the results: <bookmark mark='l'/> this is a linear combination of the two vectors, <bookmark mark='k'/> and the weights are its coefficients.""")) as tracker:
             self.wait_until_bookmark("w")
             self.play(*[FadeIn(pe) for pe in pesos], run_time=0.6)
             self.wait_until_bookmark("m")
@@ -288,7 +288,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         # los exámenes en la matriz y el criterio de ponderación en el vector; con otra ponderación la matriz es la misma, cambia
         # el vector de pesos (lo de la derecha del igual, al 30 %: sin igualdad falsa) y después las notas del curso
         with self.voiceover(text=tr("""Así, <bookmark mark='d'/> las notas de los exámenes quedan en la matriz <bookmark mark='c'/> y el criterio de ponderación en el vector. Con otra ponderación, <bookmark mark='q'/> la matriz es la misma: <bookmark mark='x'/> cambiamos el vector de pesos <bookmark mark='s'/> y obtenemos otras notas del curso.<bookmark mark='v3'/>""",
-                                    """So <bookmark mark='d'/> the exam marks stay in the matrix, <bookmark mark='c'/> and the weighting criterion in the vector. With a different weighting, <bookmark mark='q'/> the matrix is the same: <bookmark mark='x'/> we change the vector of weights <bookmark mark='s'/> and get different course marks.""")) as tracker:
+                                    """So <bookmark mark='d'/> the exam marks stay in the matrix, <bookmark mark='c'/> and the weights in the vector. With a different weighting, <bookmark mark='q'/> the matrix is the same: <bookmark mark='x'/> we change the vector of weights <bookmark mark='s'/> and get different course marks.<bookmark mark='v3'/>""")) as tracker:
             self.play(*[FadeOut(pe) for pe in pesos], run_time=0.4)   # los pesos de arriba ya están en el vector
             self.wait_until_bookmark("d")
             n_ = [N]; a1 = senala(self, n_, factor=1.1)
@@ -315,7 +315,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         
         # segunda idea: con cien alumnos, la misma escritura
         with self.voiceover(text=tr("""Con una clase de <bookmark mark='c'/> cien alumnos, <bookmark mark='g'/> la escritura es la misma: el producto de <bookmark mark='n'/> una matriz de notas por <bookmark mark='p'/> un vector de ponderaciones.<bookmark mark='v3'/>""",
-                                    """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: the product of <bookmark mark='n'/> a matrix of marks and <bookmark mark='p'/> a vector of weights.""")) as tracker:
+                                    """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: the product of <bookmark mark='n'/> a matrix of marks by <bookmark mark='p'/> a vector of weights.""")) as tracker:
             self.play(*[FadeOut(x) for x in [vp, vf, rot_p, rot_f, ley, rot_nota] + P[2:]], run_time=0.5)
             self.wait_until_bookmark("c")
             self.play(Transform(N, NG), Transform(w, wG), GrowFromCenter(llave_g), FadeIn(rot_g), run_time=1.2)
@@ -397,7 +397,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         # Marcos, 2026-12-09: sin «y en vertical, para recordar que operamos con las columnas» (aquí solo hay letras y no se
         # entiende; se explicará en el vídeo del vector por una matriz)
         with self.voiceover(text=tr("""El vector <bookmark mark='v'/> va a la derecha de la matriz.<bookmark mark='v3'/>""",
-                                    """The vector <bookmark mark='v'/> goes to the right of the matrix.""")) as tracker:
+                                    """The vector <bookmark mark='v'/> goes to the right of the matrix.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("v")
             v_ = [vb, DEF[0][1]]; a1 = senala(self, v_, factor=1.15)
         self.wait(0.6)
@@ -533,9 +533,9 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
             self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
         self.wait(0.6)
         
-        self.pausa_para_pensar(invitacion=tr(r"Calcule $\MV{A}{b}$.", r"Compute $\MV{A}{b}$."),
+        self.pausa_para_pensar(invitacion=tr(r"Calcule $\MV{A}{b}$.", r"Calculate $\MV{A}{b}$."),
                                invitacion_voz=tr("Pause el vídeo y calcule el producto de la matriz por el vector.",
-                                                 "Pause the video and compute the product of the matrix by the vector."),
+                                                 "Pause the video and calculate the product of the matrix by the vector."),
                                al_invitar=lambda: self.play(FadeIn(L1[0]), run_time=0.5))
         
         with self.voiceover(text=tr("""El producto es la combinación lineal <bookmark mark='c'/> de las tres columnas de la matriz, <bookmark mark='k'/> con las componentes del vector como coeficientes.""",
@@ -581,14 +581,14 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         
         # transición a los dos casos (Marcos, 2026-12-03)
         with self.voiceover(text=tr("""Veamos ahora dos casos sencillos: <bookmark mark='i'/> la matriz identidad por un vector, y una matriz por una columna de la identidad.<bookmark mark='v2'/>""",
-                                    """Let us now look at two simple cases: <bookmark mark='i'/> the identity matrix times a vector, and a matrix times a column of the identity.""")) as tracker:
+                                    """Let us now look at two simple cases: <bookmark mark='i'/> the identity matrix times a vector, and a matrix times a column of the identity.<bookmark mark='v2'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("i")
             self.play(FadeIn(I3), run_time=0.8)   # la escena no empieza vacía
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Multipliquemos la matriz identidad de orden tres <bookmark mark='v'/> por este vector. <bookmark mark='d'/> Como siempre, es una combinación lineal de las columnas de la matriz.""",
-                                    """Let us multiply the identity matrix of order three <bookmark mark='v'/> by this vector. <bookmark mark='d'/> As always, it is a linear combination of the columns of the matrix.""")) as tracker:
+                                    """Let us multiply the identity matrix of order three <bookmark mark='v'/> by this vector. <bookmark mark='d'/> As always, the product is a linear combination of the columns of the matrix.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("v")
             self.play(FadeIn(v), run_time=0.6)
             self.wait_until_bookmark("d")
@@ -602,7 +602,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         unos_ = [e_[j].get_entries()[j] for j in range(3)]
         ceros_ = [pv[j].get_entries()[i] for j in range(3) for i in range(3) if i != j]
         with self.voiceover(text=tr("""Cada columna de la identidad tiene <bookmark mark='u'/> un solo uno. Al multiplicarla por su coeficiente, el coeficiente <bookmark mark='q'/> queda en la posición de ese uno, <bookmark mark='z'/> y las demás componentes son cero.""",
-                                    """Each column of the identity has <bookmark mark='u'/> a single one. When we multiply it by its coefficient, the coefficient <bookmark mark='q'/> ends up in the position of that one, <bookmark mark='z'/> and the other components are zero.""")) as tracker:
+                                    """Each column of the identity has <bookmark mark='u'/> a single component equal to one. When we multiply it by its coefficient, the coefficient <bookmark mark='q'/> ends up in the position of that one, <bookmark mark='z'/> and the other components are zero.""")) as tracker:
             self.wait_until_bookmark("u")
             a1 = senala(self, unos_, factor=1.4)
             self.wait_until_bookmark("q")
@@ -647,10 +647,13 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         M2 = [tx("="), vector_col(A_SEL[1])]
         # el resultado en la misma línea (Marcos, 2026-12-03): aquí no hay paso intermedio que pida una segunda línea
         fila(M1 + M2, pegados=(0, 3, 6, 9)).move_to([0, 1.2, 0])
-        nombre_u = tx(r"\VectC{I}{2}", font_size=46).next_to(u, UP, buff=0.25)   # encima: debajo, con «= (2,4,6)» al lado, se leía I|2 = (2,4,6) (auditoría 2, H1)
+        # el nombre del vector: atenuado y unido a él por una llave, encima, para que se lea como aclaración y no como otro
+        # símbolo de la operación (Marcos, 2026-12-14; como en L02-V10). Encima: debajo se leía I|2 = (2,4,6) (auditoría 2, H1)
+        llave_u = Brace(u, UP, buff=0.1, color=GRAY_C).set_stroke(width=0)
+        nombre_u = VGroup(llave_u, tx(r"\VectC{I}{2}", font_size=42).set_color(GRAY_C).next_to(llave_u, UP, buff=0.1))
         
         with self.voiceover(text=tr("""Pasemos al segundo caso: multipliquemos esta matriz <bookmark mark='u'/> por la segunda columna de la identidad.""",
-                                    """Let us move on to the second case: let us multiply this matrix <bookmark mark='u'/> by the second column of the identity.""")) as tracker:
+                                    """Let us move on to the second case: we multiply this matrix <bookmark mark='u'/> by the second column of the identity.""")) as tracker:
             self.play(*[FadeOut(m) for m in self.mobjects if m is not cabecera and m not in sello], run_time=0.5)
             self.play(FadeIn(A2), run_time=0.6)
             self.wait_until_bookmark("u")
@@ -665,7 +668,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Las columnas multiplicadas por cero dan el vector nulo, <bookmark mark='s'/> así que solo queda la que se multiplica por uno: <bookmark mark='e'/> el producto selecciona esa columna de la matriz.""",
-                                    """The columns multiplied by zero give the zero vector, <bookmark mark='s'/> so only the one multiplied by one remains: <bookmark mark='e'/> the product selects that column of the matrix.""")) as tracker:
+                                    """The columns multiplied by zero give the zero vector, <bookmark mark='s'/> so only the column multiplied by one remains: <bookmark mark='e'/> the product selects that column of the matrix.""")) as tracker:
             self.play(*[x.animate.set_opacity(0.55) for x in (c[0], ku[0], c[2], ku[2])], run_time=0.6)
             self.wait_until_bookmark("s")
             queda_ = [VGroup(c[1], ku[1])]; a1 = senala(self, queda_, factor=1.15)
@@ -687,7 +690,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         # auditoría 6, H3 (2026-12-13): la columna de la identidad se señala en su palabra (marca c), y A|j sigue resaltada
         # hasta «basta multiplicarla» (antes se apagaba un segundo entre las dos locuciones)
         with self.voiceover(text=tr("""Una matriz <bookmark mark='c'/> por una columna de la identidad <bookmark mark='d'/> da la columna correspondiente de la matriz.""",
-                                    """A matrix <bookmark mark='c'/> times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.""")) as tracker:   # sin «En general» (Marcos, 2026-12-12)
+                                    """A matrix <bookmark mark='c'/> times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.<bookmark mark='v3'/>""")) as tracker:   # sin «En general» (Marcos, 2026-12-12)
             self.play(FadeIn(G2[0]), FadeIn(G2[1]), FadeIn(cond), run_time=0.6)
             self.wait_until_bookmark("c")
             ij_ = [G2[1]]; a0 = senala(self, ij_, factor=1.2)
@@ -698,7 +701,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla, por la derecha, por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
-                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it, on the right, by the corresponding column of the identity.""")) as tracker:
+                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> we only need to multiply the matrix, on the right, by the corresponding column of the identity.""")) as tracker:
             self.wait_until_bookmark("m")
             suelta(self, aj_, a1)
             fac_ = [G2[1]]; a2 = senala(self, fac_, factor=1.2)
@@ -726,7 +729,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         VGroup(G1, G2).arrange(RIGHT, buff=2.6).move_to([0, -2.45, 0])
         
         with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector <bookmark mark='d'/> es la combinación lineal de las columnas de la matriz cuyos coeficientes son las componentes del vector.""",
-                                    """Let us sum up. The product of a matrix by a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
+                                    """Let us sum up. The product of a matrix by a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), FadeIn(DEF[0]), run_time=1)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*DEF[1:])), FadeIn(rot), run_time=0.8)
@@ -747,7 +750,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos otra manera de calcular las componentes de este producto: con el producto punto.""",
-                                    """In the next video we will see another way of computing the components of this product: with the dot product.""")) as tracker:
+                                    """In the next video we will see another way of calculating the components of this product: with the dot product.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -804,7 +807,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         rot_g = Tex(tr("100 alumnos", "100 students"), font_size=36).next_to(llave_g, LEFT, buff=0.15)
         LET = MathTex(tr(r"\Mat{N}", r"\Mat{M}"), tr(r"\Vect{p}", r"\Vect{w}"), tex_template=myTemplate, font_size=80)
         LET.arrange(RIGHT, buff=0.08).move_to([0.6, -2.05, 0])
-        LET[0].set_color(COLOR_MAT); LET[1].set_color(COLOR_VEC)   # letras: matriz naranja, vector azul (2026-12-14)
+        LET[1].set_color(COLOR_ESCALAR)   # M blanca (sus columnas ya tienen color) y w amarilla, como el vector de pesos (Marcos, 2026-12-14)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
                                     """In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
@@ -828,7 +831,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         
         # «combinación lineal» y «coeficientes» se construyen aquí: quien llegue suelto no las conoce (auditoría 2, H3)
         with self.voiceover(text=tr("""En la nota del curso, cada examen tiene <bookmark mark='w'/> un peso. <bookmark mark='m'/> Multiplicamos cada vector por su peso <bookmark mark='s'/> y sumamos los resultados: <bookmark mark='l'/> es una combinación lineal de los dos vectores, <bookmark mark='k'/> y los pesos son sus coeficientes.<bookmark mark='v5'/>""",
-                                    """For the course mark, each exam carries <bookmark mark='w'/> a weight. <bookmark mark='m'/> We multiply each vector by its weight <bookmark mark='s'/> and add the results: <bookmark mark='l'/> it is a linear combination of the two vectors, <bookmark mark='k'/> and the weights are its coefficients.""")) as tracker:
+                                    """For the course mark, each exam carries <bookmark mark='w'/> a weight. <bookmark mark='m'/> We multiply each vector by its weight <bookmark mark='s'/> and add the results: <bookmark mark='l'/> this is a linear combination of the two vectors, <bookmark mark='k'/> and the weights are its coefficients.""")) as tracker:
             self.wait_until_bookmark("w")
             self.play(*[FadeIn(pe) for pe in pesos], run_time=0.6)
             self.wait_until_bookmark("m")
@@ -899,7 +902,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         # los exámenes en la matriz y el criterio de ponderación en el vector; con otra ponderación la matriz es la misma, cambia
         # el vector de pesos (lo de la derecha del igual, al 30 %: sin igualdad falsa) y después las notas del curso
         with self.voiceover(text=tr("""Así, <bookmark mark='d'/> las notas de los exámenes quedan en la matriz <bookmark mark='c'/> y el criterio de ponderación en el vector. Con otra ponderación, <bookmark mark='q'/> la matriz es la misma: <bookmark mark='x'/> cambiamos el vector de pesos <bookmark mark='s'/> y obtenemos otras notas del curso.<bookmark mark='v3'/>""",
-                                    """So <bookmark mark='d'/> the exam marks stay in the matrix, <bookmark mark='c'/> and the weighting criterion in the vector. With a different weighting, <bookmark mark='q'/> the matrix is the same: <bookmark mark='x'/> we change the vector of weights <bookmark mark='s'/> and get different course marks.""")) as tracker:
+                                    """So <bookmark mark='d'/> the exam marks stay in the matrix, <bookmark mark='c'/> and the weights in the vector. With a different weighting, <bookmark mark='q'/> the matrix is the same: <bookmark mark='x'/> we change the vector of weights <bookmark mark='s'/> and get different course marks.<bookmark mark='v3'/>""")) as tracker:
             self.play(*[FadeOut(pe) for pe in pesos], run_time=0.4)   # los pesos de arriba ya están en el vector
             self.wait_until_bookmark("d")
             n_ = [N]; a1 = senala(self, n_, factor=1.1)
@@ -926,7 +929,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         
         # segunda idea: con cien alumnos, la misma escritura
         with self.voiceover(text=tr("""Con una clase de <bookmark mark='c'/> cien alumnos, <bookmark mark='g'/> la escritura es la misma: el producto de <bookmark mark='n'/> una matriz de notas por <bookmark mark='p'/> un vector de ponderaciones.<bookmark mark='v3'/>""",
-                                    """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: the product of <bookmark mark='n'/> a matrix of marks and <bookmark mark='p'/> a vector of weights.""")) as tracker:
+                                    """With a class of <bookmark mark='c'/> a hundred students, <bookmark mark='g'/> the notation is the same: the product of <bookmark mark='n'/> a matrix of marks by <bookmark mark='p'/> a vector of weights.""")) as tracker:
             self.play(*[FadeOut(x) for x in [vp, vf, rot_p, rot_f, ley, rot_nota] + P[2:]], run_time=0.5)
             self.wait_until_bookmark("c")
             self.play(Transform(N, NG), Transform(w, wG), GrowFromCenter(llave_g), FadeIn(rot_g), run_time=1.2)
@@ -1008,7 +1011,7 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         # Marcos, 2026-12-09: sin «y en vertical, para recordar que operamos con las columnas» (aquí solo hay letras y no se
         # entiende; se explicará en el vídeo del vector por una matriz)
         with self.voiceover(text=tr("""El vector <bookmark mark='v'/> va a la derecha de la matriz.<bookmark mark='v3'/>""",
-                                    """The vector <bookmark mark='v'/> goes to the right of the matrix.""")) as tracker:
+                                    """The vector <bookmark mark='v'/> goes to the right of the matrix.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("v")
             v_ = [vb, DEF[0][1]]; a1 = senala(self, v_, factor=1.15)
         self.wait(0.6)
@@ -1144,9 +1147,9 @@ class L02_V05_E04_Ejemplo(MiEscenaConVoz):
             self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
         self.wait(0.6)
         
-        self.pausa_para_pensar(invitacion=tr(r"Calcule $\MV{A}{b}$.", r"Compute $\MV{A}{b}$."),
+        self.pausa_para_pensar(invitacion=tr(r"Calcule $\MV{A}{b}$.", r"Calculate $\MV{A}{b}$."),
                                invitacion_voz=tr("Pause el vídeo y calcule el producto de la matriz por el vector.",
-                                                 "Pause the video and compute the product of the matrix by the vector."),
+                                                 "Pause the video and calculate the product of the matrix by the vector."),
                                al_invitar=lambda: self.play(FadeIn(L1[0]), run_time=0.5))
         
         with self.voiceover(text=tr("""El producto es la combinación lineal <bookmark mark='c'/> de las tres columnas de la matriz, <bookmark mark='k'/> con las componentes del vector como coeficientes.""",
@@ -1192,14 +1195,14 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         
         # transición a los dos casos (Marcos, 2026-12-03)
         with self.voiceover(text=tr("""Veamos ahora dos casos sencillos: <bookmark mark='i'/> la matriz identidad por un vector, y una matriz por una columna de la identidad.<bookmark mark='v2'/>""",
-                                    """Let us now look at two simple cases: <bookmark mark='i'/> the identity matrix times a vector, and a matrix times a column of the identity.""")) as tracker:
+                                    """Let us now look at two simple cases: <bookmark mark='i'/> the identity matrix times a vector, and a matrix times a column of the identity.<bookmark mark='v2'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("i")
             self.play(FadeIn(I3), run_time=0.8)   # la escena no empieza vacía
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Multipliquemos la matriz identidad de orden tres <bookmark mark='v'/> por este vector. <bookmark mark='d'/> Como siempre, es una combinación lineal de las columnas de la matriz.""",
-                                    """Let us multiply the identity matrix of order three <bookmark mark='v'/> by this vector. <bookmark mark='d'/> As always, it is a linear combination of the columns of the matrix.""")) as tracker:
+                                    """Let us multiply the identity matrix of order three <bookmark mark='v'/> by this vector. <bookmark mark='d'/> As always, the product is a linear combination of the columns of the matrix.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("v")
             self.play(FadeIn(v), run_time=0.6)
             self.wait_until_bookmark("d")
@@ -1213,7 +1216,7 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         unos_ = [e_[j].get_entries()[j] for j in range(3)]
         ceros_ = [pv[j].get_entries()[i] for j in range(3) for i in range(3) if i != j]
         with self.voiceover(text=tr("""Cada columna de la identidad tiene <bookmark mark='u'/> un solo uno. Al multiplicarla por su coeficiente, el coeficiente <bookmark mark='q'/> queda en la posición de ese uno, <bookmark mark='z'/> y las demás componentes son cero.""",
-                                    """Each column of the identity has <bookmark mark='u'/> a single one. When we multiply it by its coefficient, the coefficient <bookmark mark='q'/> ends up in the position of that one, <bookmark mark='z'/> and the other components are zero.""")) as tracker:
+                                    """Each column of the identity has <bookmark mark='u'/> a single component equal to one. When we multiply it by its coefficient, the coefficient <bookmark mark='q'/> ends up in the position of that one, <bookmark mark='z'/> and the other components are zero.""")) as tracker:
             self.wait_until_bookmark("u")
             a1 = senala(self, unos_, factor=1.4)
             self.wait_until_bookmark("q")
@@ -1258,10 +1261,13 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         M2 = [tx("="), vector_col(A_SEL[1])]
         # el resultado en la misma línea (Marcos, 2026-12-03): aquí no hay paso intermedio que pida una segunda línea
         fila(M1 + M2, pegados=(0, 3, 6, 9)).move_to([0, 1.2, 0])
-        nombre_u = tx(r"\VectC{I}{2}", font_size=46).next_to(u, UP, buff=0.25)   # encima: debajo, con «= (2,4,6)» al lado, se leía I|2 = (2,4,6) (auditoría 2, H1)
+        # el nombre del vector: atenuado y unido a él por una llave, encima, para que se lea como aclaración y no como otro
+        # símbolo de la operación (Marcos, 2026-12-14; como en L02-V10). Encima: debajo se leía I|2 = (2,4,6) (auditoría 2, H1)
+        llave_u = Brace(u, UP, buff=0.1, color=GRAY_C).set_stroke(width=0)
+        nombre_u = VGroup(llave_u, tx(r"\VectC{I}{2}", font_size=42).set_color(GRAY_C).next_to(llave_u, UP, buff=0.1))
         
         with self.voiceover(text=tr("""Pasemos al segundo caso: multipliquemos esta matriz <bookmark mark='u'/> por la segunda columna de la identidad.""",
-                                    """Let us move on to the second case: let us multiply this matrix <bookmark mark='u'/> by the second column of the identity.""")) as tracker:
+                                    """Let us move on to the second case: we multiply this matrix <bookmark mark='u'/> by the second column of the identity.""")) as tracker:
             self.play(*[FadeOut(m) for m in self.mobjects if m is not cabecera and m not in sello], run_time=0.5)
             self.play(FadeIn(A2), run_time=0.6)
             self.wait_until_bookmark("u")
@@ -1276,7 +1282,7 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Las columnas multiplicadas por cero dan el vector nulo, <bookmark mark='s'/> así que solo queda la que se multiplica por uno: <bookmark mark='e'/> el producto selecciona esa columna de la matriz.""",
-                                    """The columns multiplied by zero give the zero vector, <bookmark mark='s'/> so only the one multiplied by one remains: <bookmark mark='e'/> the product selects that column of the matrix.""")) as tracker:
+                                    """The columns multiplied by zero give the zero vector, <bookmark mark='s'/> so only the column multiplied by one remains: <bookmark mark='e'/> the product selects that column of the matrix.""")) as tracker:
             self.play(*[x.animate.set_opacity(0.55) for x in (c[0], ku[0], c[2], ku[2])], run_time=0.6)
             self.wait_until_bookmark("s")
             queda_ = [VGroup(c[1], ku[1])]; a1 = senala(self, queda_, factor=1.15)
@@ -1298,7 +1304,7 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         # auditoría 6, H3 (2026-12-13): la columna de la identidad se señala en su palabra (marca c), y A|j sigue resaltada
         # hasta «basta multiplicarla» (antes se apagaba un segundo entre las dos locuciones)
         with self.voiceover(text=tr("""Una matriz <bookmark mark='c'/> por una columna de la identidad <bookmark mark='d'/> da la columna correspondiente de la matriz.""",
-                                    """A matrix <bookmark mark='c'/> times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.""")) as tracker:   # sin «En general» (Marcos, 2026-12-12)
+                                    """A matrix <bookmark mark='c'/> times a column of the identity <bookmark mark='d'/> gives the corresponding column of the matrix.<bookmark mark='v3'/>""")) as tracker:   # sin «En general» (Marcos, 2026-12-12)
             self.play(FadeIn(G2[0]), FadeIn(G2[1]), FadeIn(cond), run_time=0.6)
             self.wait_until_bookmark("c")
             ij_ = [G2[1]]; a0 = senala(self, ij_, factor=1.2)
@@ -1309,7 +1315,7 @@ class L02_V05_E05_Casos(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Así pues, <bookmark mark='s'/> para seleccionar una columna de una matriz, <bookmark mark='m'/> basta multiplicarla, por la derecha, por la columna correspondiente de la identidad.<bookmark mark='v3'/>""",
-                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> it is enough to multiply it, on the right, by the corresponding column of the identity.""")) as tracker:
+                                    """So, <bookmark mark='s'/> to select a column of a matrix, <bookmark mark='m'/> we only need to multiply the matrix, on the right, by the corresponding column of the identity.""")) as tracker:
             self.wait_until_bookmark("m")
             suelta(self, aj_, a1)
             fac_ = [G2[1]]; a2 = senala(self, fac_, factor=1.2)
@@ -1337,7 +1343,7 @@ class L02_V05_E06_Resumen(MiEscenaConVoz):
         VGroup(G1, G2).arrange(RIGHT, buff=2.6).move_to([0, -2.45, 0])
         
         with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector <bookmark mark='d'/> es la combinación lineal de las columnas de la matriz cuyos coeficientes son las componentes del vector.""",
-                                    """Let us sum up. The product of a matrix by a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
+                                    """Let us sum up. The product of a matrix by a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), FadeIn(DEF[0]), run_time=1)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*DEF[1:])), FadeIn(rot), run_time=0.8)
@@ -1358,7 +1364,7 @@ class L02_V05_E06_Resumen(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos otra manera de calcular las componentes de este producto: con el producto punto.""",
-                                    """In the next video we will see another way of computing the components of this product: with the dot product.""")) as tracker:
+                                    """In the next video we will see another way of calculating the components of this product: with the dot product.""")) as tracker:
             pass
         
         self.pausa_media()

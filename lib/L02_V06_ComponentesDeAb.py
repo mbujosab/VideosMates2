@@ -34,8 +34,8 @@ def leyenda(rotulos, entradas, x_der, font_size=30):
     return filas
 
 
-def marco(mob, color=COLOR_ESCALAR):
-    return SurroundingRectangle(mob, color=color, buff=0.1, corner_radius=0.08, stroke_width=3)
+def marco(mob, color=COLOR_ESCALAR, buff=0.1):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
 
 
 def resalta(escena, mobs, color=COLOR_ESCALAR, factor=1.3, run_time=0.3):
@@ -367,12 +367,12 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
                     FadeIn(D[i][1]), FadeIn(D[i][3]), FadeIn(D[i][5])]
         
         with self.voiceover(text=tr("""En este vídeo veremos otra manera de calcular el producto de una matriz por un vector: fila a fila, con el producto punto.""",
-                                    """In this video we will see another way of computing the product of a matrix by a vector: row by row, with the dot product.""")) as tracker:
+                                    """In this video we will see another way of calculating the product of a matrix by a vector: row by row, with the dot product.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
         with self.voiceover(text=tr("""Como vimos en el vídeo anterior, Omega y sus dos amigos han hecho un examen parcial y otro final. <bookmark mark='m'/> Las notas de cada examen son una columna de esta matriz, <bookmark mark='p'/> y su producto por el vector de pesos da la nota del curso de cada alumno.""",
-                                    """As we saw in the previous video, Omega and two friends have taken a midterm exam and a final exam. <bookmark mark='m'/> The marks of each exam are a column of this matrix, <bookmark mark='p'/> and its product by the vector of weights gives each student's course mark.""")) as tracker:
+                                    """As we saw in the previous video, Omega and two friends have taken a midterm exam and a final exam. <bookmark mark='m'/> The marks of each exam are a column of this matrix, <bookmark mark='p'/> and the product of the matrix by the vector of weights gives each student's course mark.""")) as tracker:
             self.play(LaggedStart(*[FadeIn(c, shift=0.3*UP) for c in ley], lag_ratio=0.3), run_time=1.0)
             parpadea(self, ley[0])
             self.wait_until_bookmark("m")
@@ -392,7 +392,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         
         # cada término nace en su palabra: la nota del parcial y su peso, después la del final y su peso
         with self.voiceover(text=tr("""Su nota del curso es <bookmark mark='c'/> su nota del parcial por el peso del parcial, <bookmark mark='u'/> más su nota del final por el peso del final.""",
-                                    """Omega's course mark is <bookmark mark='c'/> the midterm mark times the weight of the midterm, <bookmark mark='u'/> plus the final mark times the weight of the final.""")) as tracker:
+                                    """Omega's course mark is <bookmark mark='c'/> the mark in the midterm times the weight of the midterm, <bookmark mark='u'/> plus the mark in the final times the weight of the final.""")) as tracker:
             self.wait_until_bookmark("c")
             fila_R = R.get_rows()[0]
             self.play(TransformFromCopy(fila_R[0], D[0][0]), TransformFromCopy(v23.get_entries()[0], D[0][2]), FadeIn(D[0][1]), run_time=0.9)
@@ -403,9 +403,9 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Es el producto punto de su fila de la matriz <bookmark mark='v'/> por el vector de pesos.<bookmark mark='v2'/>""",
-                                    """It is the dot product of Omega's row of the matrix <bookmark mark='v'/> and the vector of weights.""")) as tracker:
+                                    """It is the dot product of Omega's row of the matrix <bookmark mark='v'/> and the vector of weights.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("v")
-            caja_v = marco(v23, color=COLOR_C)
+            caja_v = marco(VGroup(*v23.get_entries()), color=COLOR_C)
             self.play(Create(caja_v), run_time=0.4)
         self.wait(0.8)
         
@@ -449,7 +449,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
                     [FadeIn(D[i][m]) for m in (1, 3, 5, 7, 9, 11)] + [TransformFromCopy(res.get_entries()[i], D[i][12])])
         
         with self.voiceover(text=tr("""Veamos otro ejemplo.<bookmark mark='v3'/>""",
-                                    """Let us look at another example.""")) as tracker:
+                                    """Let us look at another example.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
         self.wait(0.3)
         
@@ -471,13 +471,13 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
             cajas.append(marco(A.get_rows()[0]))
             self.play(Create(cajas[1]), run_time=0.4)
             self.wait_until_bookmark("v")
-            caja_b = marco(b, color=COLOR_C)
+            caja_b = marco(VGroup(*b.get_entries()), color=COLOR_C)
             self.play(Create(caja_b), run_time=0.4)
             self.play(*nace_punto(0), run_time=1.2)
         self.wait(0.8)
         
         with self.voiceover(text=tr("""La segunda, el de la segunda fila; <bookmark mark='t'/> y la tercera, el de la tercera.""",
-                                    """The second, that of the second row; <bookmark mark='t'/> and the third, that of the third.""")) as tracker:
+                                    """For the second component we use the second row; <bookmark mark='t'/> and for the third, the third row.""")) as tracker:
             for i, marca in ((1, None), (2, "t")):
                 if marca:
                     self.wait_until_bookmark(marca)
@@ -491,7 +491,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         # derecho en «es el producto punto», como en el resumen
         self.play(*[FadeOut(c_) for c_ in cajas + [caja_b]], FadeOut(D), run_time=0.5)
         with self.voiceover(text=tr("""La componente i-ésima del producto de una matriz por un vector <bookmark mark='d'/> es el producto punto de la fila correspondiente de la matriz por el vector.<bookmark mark='v3'/>""",
-                                    """The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(VGroup(*[GL.g[k] for k in GL(0)])), run_time=0.6)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*[GL.g[k] for t_ in range(1, 5) for k in GL(t_)])), FadeIn(ORD), run_time=0.8)
@@ -563,7 +563,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Lo que queda es una suma de productos de componentes: <bookmark mark='c'/> las de esa fila de la matriz <bookmark mark='v'/> por las del vector. <bookmark mark='n'/> Por la definición, <bookmark mark='l5'/> es su producto punto.""",
-                                    """What is left is a sum of products of components: <bookmark mark='c'/> those of that row of the matrix <bookmark mark='v'/> times those of the vector. <bookmark mark='n'/> By the definition, <bookmark mark='l5'/> it is their dot product.""")) as tracker:
+                                    """What is left is a sum of products: <bookmark mark='c'/> the components of that row of the matrix <bookmark mark='v'/> times the components of the vector. <bookmark mark='n'/> By the definition, <bookmark mark='l5'/> it is their dot product.""")) as tracker:
             self.wait_until_bookmark("c")
             # sin recuadros, que se pisaban (Marcos, 2026-12-05): cada grupo crece en su palabra, a la manera habitual
             # los paréntesis de (i|A) no se destacan (Marcos, 2026-12-09): solo i|A y el índice de la componente
@@ -625,7 +625,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         rot_f = Tex(tr("por filas", "by rows"), font_size=40).move_to([-5.0, LF[0].get_y(), 0])
         
         with self.voiceover(text=tr("""Tenemos entonces dos maneras de calcular el mismo producto.""",
-                                    """So we have two ways of computing the same product.""")) as tracker:
+                                    """So we have two ways of calculating the same product.""")) as tracker:
             self.play(Write(cabecera), FadeIn(A), FadeIn(b), run_time=1)
         self.wait(0.8)
         
@@ -641,7 +641,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Por filas, <bookmark mark='f'/> cada componente es el producto punto de la fila correspondiente por el vector.""",
-                                    """By rows, <bookmark mark='f'/> each component is the dot product of the corresponding row and the vector.""")) as tracker:
+                                    """By rows, <bookmark mark='f'/> each component is the dot product of the corresponding row and the vector.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(rot_f), *[FadeOut(c_) for c_ in cajas], run_time=0.5)
             self.wait_until_bookmark("f")
             cajas = [marco(fila_) for fila_ in A.get_rows()]
@@ -651,7 +651,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Las dos dan el mismo vector. <bookmark mark='p'/> La primera es la definición del producto; <bookmark mark='s'/> la segunda es una forma alternativa, en la que cada componente se calcula con un producto punto.""",
-                                    """Both give the same vector. <bookmark mark='p'/> The first is the definition of the product; <bookmark mark='s'/> the second is an alternative form, in which each component is computed with a dot product.""")) as tracker:
+                                    """Both give the same vector. <bookmark mark='p'/> The first is the definition of the product; <bookmark mark='s'/> the second is an alternative form, in which each component is calculated with a dot product.""")) as tracker:
             nuevas = [marco(res1, color=WHITE), marco(res2, color=WHITE)]
             self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.5)
             cajas = nuevas
@@ -699,7 +699,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         A_num = A.copy()
         
         with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila. Su producto por un vector se parece mucho al producto punto, y conviene no confundirlos.<bookmark mark='v2'/>""",
-                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product with a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
+                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product by a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
             self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
             self.wait_until_bookmark("u")
             caja = marco(A.get_rows()[0])
@@ -707,7 +707,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Sus columnas son vectores de una sola componente, <bookmark mark='c'/> así que la combinación lineal también lo es.""",
-                                    """Its columns are vectors with a single component, <bookmark mark='c'/> so the linear combination is one too.""")) as tracker:
+                                    """Its columns are vectors with a single component, <bookmark mark='c'/> so the linear combination is also a vector with a single component.""")) as tracker:
             # «Ab =» llega con los coeficientes: con las columnas sueltas se leería una igualdad falsa (auditoría 3, H3)
             self.play(FadeOut(caja), Transform(A.get_brackets()[0], SIS[0].copy()), Transform(A.get_brackets()[1], SIS[-1].copy()),
                       *[Transform(A.get_entries()[j], SIS[1 + 2*j].copy()) for j in range(3)],
@@ -731,7 +731,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
             cajas = [marco(A.get_rows()[0])]
             self.play(Create(cajas[-1]), FadeIn(LP[0]), FadeIn(LP[1]), FadeIn(LP[2]), run_time=0.5)
             self.wait_until_bookmark("v")
-            cajas.append(marco(b, color=COLOR_C))
+            cajas.append(marco(VGroup(*b.get_entries()), color=COLOR_C, buff=0.08))   # por dentro de los paréntesis, como la fila
             self.play(Create(cajas[-1]), run_time=0.4)
             self.play(FadeIn(LP[3]), *[TransformFromCopy(A.get_entries()[j], pf[4*j]) for j in range(3)],
                       *[TransformFromCopy(b.get_entries()[j], pf[4*j + 2]) for j in range(3)],
@@ -739,7 +739,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Atención: <bookmark mark='p'/> el producto de la matriz por el vector es un vector con una componente; <bookmark mark='n'/> el producto punto es un número.""",
-                                    """Note: <bookmark mark='p'/> the product of the matrix by the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.""")) as tracker:
+                                    """Note: <bookmark mark='p'/> the product of the matrix by the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.<bookmark mark='v3'/>""")) as tracker:
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.4)
             self.wait_until_bookmark("p")
             cajas = [marco(res, color=WHITE)]
@@ -752,8 +752,8 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
             self.play(FadeIn(dif, scale=1.3), run_time=0.5)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""Para pasar del vector al número, <bookmark mark='s'/> seleccionamos su componente.<bookmark mark='v8'/>""",
-                                    """To go from the vector to the number, <bookmark mark='s'/> we select its component.""")) as tracker:
+        with self.voiceover(text=tr("""Para pasar del vector al número, <bookmark mark='s'/> seleccionamos su única componente.<bookmark mark='v3'/>""",
+                                    """To go from the vector to the number, <bookmark mark='s'/> we select its only component.<bookmark mark='v2'/>""")) as tracker:
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
             self.wait_until_bookmark("s")
             self.play(FadeTransform(izq, izq_sel), FadeTransform(dif, igual), FadeOut(val_i), FadeOut(val_d), run_time=0.8)
@@ -852,12 +852,12 @@ class L02_V06_E01_Notas(MiEscenaConVoz):
                     FadeIn(D[i][1]), FadeIn(D[i][3]), FadeIn(D[i][5])]
         
         with self.voiceover(text=tr("""En este vídeo veremos otra manera de calcular el producto de una matriz por un vector: fila a fila, con el producto punto.""",
-                                    """In this video we will see another way of computing the product of a matrix by a vector: row by row, with the dot product.""")) as tracker:
+                                    """In this video we will see another way of calculating the product of a matrix by a vector: row by row, with the dot product.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
         with self.voiceover(text=tr("""Como vimos en el vídeo anterior, Omega y sus dos amigos han hecho un examen parcial y otro final. <bookmark mark='m'/> Las notas de cada examen son una columna de esta matriz, <bookmark mark='p'/> y su producto por el vector de pesos da la nota del curso de cada alumno.""",
-                                    """As we saw in the previous video, Omega and two friends have taken a midterm exam and a final exam. <bookmark mark='m'/> The marks of each exam are a column of this matrix, <bookmark mark='p'/> and its product by the vector of weights gives each student's course mark.""")) as tracker:
+                                    """As we saw in the previous video, Omega and two friends have taken a midterm exam and a final exam. <bookmark mark='m'/> The marks of each exam are a column of this matrix, <bookmark mark='p'/> and the product of the matrix by the vector of weights gives each student's course mark.""")) as tracker:
             self.play(LaggedStart(*[FadeIn(c, shift=0.3*UP) for c in ley], lag_ratio=0.3), run_time=1.0)
             parpadea(self, ley[0])
             self.wait_until_bookmark("m")
@@ -877,7 +877,7 @@ class L02_V06_E01_Notas(MiEscenaConVoz):
         
         # cada término nace en su palabra: la nota del parcial y su peso, después la del final y su peso
         with self.voiceover(text=tr("""Su nota del curso es <bookmark mark='c'/> su nota del parcial por el peso del parcial, <bookmark mark='u'/> más su nota del final por el peso del final.""",
-                                    """Omega's course mark is <bookmark mark='c'/> the midterm mark times the weight of the midterm, <bookmark mark='u'/> plus the final mark times the weight of the final.""")) as tracker:
+                                    """Omega's course mark is <bookmark mark='c'/> the mark in the midterm times the weight of the midterm, <bookmark mark='u'/> plus the mark in the final times the weight of the final.""")) as tracker:
             self.wait_until_bookmark("c")
             fila_R = R.get_rows()[0]
             self.play(TransformFromCopy(fila_R[0], D[0][0]), TransformFromCopy(v23.get_entries()[0], D[0][2]), FadeIn(D[0][1]), run_time=0.9)
@@ -888,9 +888,9 @@ class L02_V06_E01_Notas(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Es el producto punto de su fila de la matriz <bookmark mark='v'/> por el vector de pesos.<bookmark mark='v2'/>""",
-                                    """It is the dot product of Omega's row of the matrix <bookmark mark='v'/> and the vector of weights.""")) as tracker:
+                                    """It is the dot product of Omega's row of the matrix <bookmark mark='v'/> and the vector of weights.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("v")
-            caja_v = marco(v23, color=COLOR_C)
+            caja_v = marco(VGroup(*v23.get_entries()), color=COLOR_C)
             self.play(Create(caja_v), run_time=0.4)
         self.wait(0.8)
         
@@ -934,7 +934,7 @@ class L02_V06_E02_FilaAFila(MiEscenaConVoz):
                     [FadeIn(D[i][m]) for m in (1, 3, 5, 7, 9, 11)] + [TransformFromCopy(res.get_entries()[i], D[i][12])])
         
         with self.voiceover(text=tr("""Veamos otro ejemplo.<bookmark mark='v3'/>""",
-                                    """Let us look at another example.""")) as tracker:
+                                    """Let us look at another example.<bookmark mark='v3'/>""")) as tracker:
             self.play(Write(cabecera), run_time=1)
         self.wait(0.3)
         
@@ -956,13 +956,13 @@ class L02_V06_E02_FilaAFila(MiEscenaConVoz):
             cajas.append(marco(A.get_rows()[0]))
             self.play(Create(cajas[1]), run_time=0.4)
             self.wait_until_bookmark("v")
-            caja_b = marco(b, color=COLOR_C)
+            caja_b = marco(VGroup(*b.get_entries()), color=COLOR_C)
             self.play(Create(caja_b), run_time=0.4)
             self.play(*nace_punto(0), run_time=1.2)
         self.wait(0.8)
         
         with self.voiceover(text=tr("""La segunda, el de la segunda fila; <bookmark mark='t'/> y la tercera, el de la tercera.""",
-                                    """The second, that of the second row; <bookmark mark='t'/> and the third, that of the third.""")) as tracker:
+                                    """For the second component we use the second row; <bookmark mark='t'/> and for the third, the third row.""")) as tracker:
             for i, marca in ((1, None), (2, "t")):
                 if marca:
                     self.wait_until_bookmark(marca)
@@ -976,7 +976,7 @@ class L02_V06_E02_FilaAFila(MiEscenaConVoz):
         # derecho en «es el producto punto», como en el resumen
         self.play(*[FadeOut(c_) for c_ in cajas + [caja_b]], FadeOut(D), run_time=0.5)
         with self.voiceover(text=tr("""La componente i-ésima del producto de una matriz por un vector <bookmark mark='d'/> es el producto punto de la fila correspondiente de la matriz por el vector.<bookmark mark='v3'/>""",
-                                    """The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(VGroup(*[GL.g[k] for k in GL(0)])), run_time=0.6)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*[GL.g[k] for t_ in range(1, 5) for k in GL(t_)])), FadeIn(ORD), run_time=0.8)
@@ -1048,7 +1048,7 @@ class L02_V06_E03_Demostracion(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Lo que queda es una suma de productos de componentes: <bookmark mark='c'/> las de esa fila de la matriz <bookmark mark='v'/> por las del vector. <bookmark mark='n'/> Por la definición, <bookmark mark='l5'/> es su producto punto.""",
-                                    """What is left is a sum of products of components: <bookmark mark='c'/> those of that row of the matrix <bookmark mark='v'/> times those of the vector. <bookmark mark='n'/> By the definition, <bookmark mark='l5'/> it is their dot product.""")) as tracker:
+                                    """What is left is a sum of products: <bookmark mark='c'/> the components of that row of the matrix <bookmark mark='v'/> times the components of the vector. <bookmark mark='n'/> By the definition, <bookmark mark='l5'/> it is their dot product.""")) as tracker:
             self.wait_until_bookmark("c")
             # sin recuadros, que se pisaban (Marcos, 2026-12-05): cada grupo crece en su palabra, a la manera habitual
             # los paréntesis de (i|A) no se destacan (Marcos, 2026-12-09): solo i|A y el índice de la componente
@@ -1110,7 +1110,7 @@ class L02_V06_E04_DosManeras(MiEscenaConVoz):
         rot_f = Tex(tr("por filas", "by rows"), font_size=40).move_to([-5.0, LF[0].get_y(), 0])
         
         with self.voiceover(text=tr("""Tenemos entonces dos maneras de calcular el mismo producto.""",
-                                    """So we have two ways of computing the same product.""")) as tracker:
+                                    """So we have two ways of calculating the same product.""")) as tracker:
             self.play(Write(cabecera), FadeIn(A), FadeIn(b), run_time=1)
         self.wait(0.8)
         
@@ -1126,7 +1126,7 @@ class L02_V06_E04_DosManeras(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Por filas, <bookmark mark='f'/> cada componente es el producto punto de la fila correspondiente por el vector.""",
-                                    """By rows, <bookmark mark='f'/> each component is the dot product of the corresponding row and the vector.""")) as tracker:
+                                    """By rows, <bookmark mark='f'/> each component is the dot product of the corresponding row and the vector.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(rot_f), *[FadeOut(c_) for c_ in cajas], run_time=0.5)
             self.wait_until_bookmark("f")
             cajas = [marco(fila_) for fila_ in A.get_rows()]
@@ -1136,7 +1136,7 @@ class L02_V06_E04_DosManeras(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Las dos dan el mismo vector. <bookmark mark='p'/> La primera es la definición del producto; <bookmark mark='s'/> la segunda es una forma alternativa, en la que cada componente se calcula con un producto punto.""",
-                                    """Both give the same vector. <bookmark mark='p'/> The first is the definition of the product; <bookmark mark='s'/> the second is an alternative form, in which each component is computed with a dot product.""")) as tracker:
+                                    """Both give the same vector. <bookmark mark='p'/> The first is the definition of the product; <bookmark mark='s'/> the second is an alternative form, in which each component is calculated with a dot product.""")) as tracker:
             nuevas = [marco(res1, color=WHITE), marco(res2, color=WHITE)]
             self.play(*[FadeOut(c_) for c_ in cajas], *[Create(c_) for c_ in nuevas], run_time=0.5)
             cajas = nuevas
@@ -1184,7 +1184,7 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
         A_num = A.copy()
         
         with self.voiceover(text=tr("""Veamos un caso particular: <bookmark mark='u'/> una matriz con una sola fila. Su producto por un vector se parece mucho al producto punto, y conviene no confundirlos.<bookmark mark='v2'/>""",
-                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product with a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
+                                    """Let us look at a special case: <bookmark mark='u'/> a matrix with a single row. Its product by a vector looks very much like a dot product, and the two should not be confused.""")) as tracker:
             self.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
             self.wait_until_bookmark("u")
             caja = marco(A.get_rows()[0])
@@ -1192,7 +1192,7 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Sus columnas son vectores de una sola componente, <bookmark mark='c'/> así que la combinación lineal también lo es.""",
-                                    """Its columns are vectors with a single component, <bookmark mark='c'/> so the linear combination is one too.""")) as tracker:
+                                    """Its columns are vectors with a single component, <bookmark mark='c'/> so the linear combination is also a vector with a single component.""")) as tracker:
             # «Ab =» llega con los coeficientes: con las columnas sueltas se leería una igualdad falsa (auditoría 3, H3)
             self.play(FadeOut(caja), Transform(A.get_brackets()[0], SIS[0].copy()), Transform(A.get_brackets()[1], SIS[-1].copy()),
                       *[Transform(A.get_entries()[j], SIS[1 + 2*j].copy()) for j in range(3)],
@@ -1216,7 +1216,7 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
             cajas = [marco(A.get_rows()[0])]
             self.play(Create(cajas[-1]), FadeIn(LP[0]), FadeIn(LP[1]), FadeIn(LP[2]), run_time=0.5)
             self.wait_until_bookmark("v")
-            cajas.append(marco(b, color=COLOR_C))
+            cajas.append(marco(VGroup(*b.get_entries()), color=COLOR_C, buff=0.08))   # por dentro de los paréntesis, como la fila
             self.play(Create(cajas[-1]), run_time=0.4)
             self.play(FadeIn(LP[3]), *[TransformFromCopy(A.get_entries()[j], pf[4*j]) for j in range(3)],
                       *[TransformFromCopy(b.get_entries()[j], pf[4*j + 2]) for j in range(3)],
@@ -1224,7 +1224,7 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Atención: <bookmark mark='p'/> el producto de la matriz por el vector es un vector con una componente; <bookmark mark='n'/> el producto punto es un número.""",
-                                    """Note: <bookmark mark='p'/> the product of the matrix by the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.""")) as tracker:
+                                    """Note: <bookmark mark='p'/> the product of the matrix by the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.<bookmark mark='v3'/>""")) as tracker:
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.4)
             self.wait_until_bookmark("p")
             cajas = [marco(res, color=WHITE)]
@@ -1237,8 +1237,8 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
             self.play(FadeIn(dif, scale=1.3), run_time=0.5)
         self.wait(1.0)
         
-        with self.voiceover(text=tr("""Para pasar del vector al número, <bookmark mark='s'/> seleccionamos su componente.<bookmark mark='v8'/>""",
-                                    """To go from the vector to the number, <bookmark mark='s'/> we select its component.""")) as tracker:
+        with self.voiceover(text=tr("""Para pasar del vector al número, <bookmark mark='s'/> seleccionamos su única componente.<bookmark mark='v3'/>""",
+                                    """To go from the vector to the number, <bookmark mark='s'/> we select its only component.<bookmark mark='v2'/>""")) as tracker:
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.3)
             self.wait_until_bookmark("s")
             self.play(FadeTransform(izq, izq_sel), FadeTransform(dif, igual), FadeOut(val_i), FadeOut(val_d), run_time=0.8)

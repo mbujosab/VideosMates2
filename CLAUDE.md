@@ -132,7 +132,7 @@ selector, "componente a componente", etc.).
   PyPI y la definitiva (la 0.5.5 o la que la corrija) se publica en la **semana del 14 de diciembre de 2026**; hay una versión de
   prueba, `0.5.5rc1`, que solo se instala pidiéndola por su número. Hasta la definitiva el entorno de los vídeos se queda en la 0.2.2
   (no actualizarlo) y ningún vídeo enseña nada posterior (`desarrollo`, `idioma`, `Polinomio`, `fracciones`). Desde la 0.5.6 (aviso del 2026-11-24),
-  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. Las 0.5.11 a 0.5.13 (aviso del 2026-12-12) solo cambian mensajes de error (suma de Sistemas, índice de un selector que no existe), la ayuda de los selectores y añaden `texProducto` a `InvMatFC`; ninguna salida ni LaTeX de `tex`; la 0.5.14 (aviso del 2026-12-13) hace que `Homogenea` conserve las líneas de corte de las matrices construidas con marcas (`A.concatena(B, 1)`), y la 0.5.15 (mismo día) añade la clase `Interseccion` y corrige `S & R` con el subespacio nulo (ojo: `SubEspacio(A)` con una matriz es su espacio nulo; el generado por las columnas es `A.span()`); ninguna otra salida cambia; la 0.5.16 (mismo día) deja que `SEL` resuelva varios lados derechos a la vez (`SEL(A, B)`, atributo `soluciones`) y añade `aplicaPasos` (no usarlo como nombre de variable); con un solo lado derecho, nada cambia; la definitiva de PyPI será la 0.5.16 o la que la corrija. **El día de la
+  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. Las 0.5.11 a 0.5.13 (aviso del 2026-12-12) solo cambian mensajes de error (suma de Sistemas, índice de un selector que no existe), la ayuda de los selectores y añaden `texProducto` a `InvMatFC`; ninguna salida ni LaTeX de `tex`; la 0.5.14 (aviso del 2026-12-13) hace que `Homogenea` conserve las líneas de corte de las matrices construidas con marcas (`A.concatena(B, 1)`), y la 0.5.15 (mismo día) añade la clase `Interseccion` y corrige `S & R` con el subespacio nulo (ojo: `SubEspacio(A)` con una matriz es su espacio nulo; el generado por las columnas es `A.span()`); ninguna otra salida cambia; la 0.5.16 (mismo día) deja que `SEL` resuelva varios lados derechos a la vez (`SEL(A, B)`, atributo `soluciones`) y añade `aplicaPasos` (no usarlo como nombre de variable); con un solo lado derecho, nada cambia; las 0.5.17 a 0.5.19 (avisos del 2026-12-14) hacen que el selector `|` dé un `TypeError` claro cuando lo que lo acompaña no es un índice (antes devolvía `None`) y arreglan la eliminación y las operaciones con `Polinomio` (coeficiente de grado mayor leído como cero, `Polinomio(1)` toma la variable del otro); ninguna salida cambia; la definitiva de PyPI será la 0.5.19 o la que la corrija. **El día de la
   definitiva**: actualizar `nacal` en `~/.venvs/manim`, renderizar una escena de prueba **con fracciones** (desde la 0.5.5 las matrices
   y vectores con fracciones separan más sus filas; `fracciones('normal')` da el aspecto anterior) y comparar fotogramas, y poner al
   día esta nota. Si se vuelve a renderizar V01 con la versión nueva, la componente `0.11` de `Vector([sp.pi, fracc(3,4), 0, 0.11])`
@@ -737,11 +737,11 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Producto matriz-vector en inglés: «by», no «and»** (Marcos, 2026-12-14, como la tabla de vocabulario, filas 130 y
   146): «the product of a matrix by a vector», «the product of a vector by a matrix», también con «the» y «this»; cambiado
   en los `tr()` de L02-V04 a V10 y P00. El producto punto sigue con «and» («the dot product of a row ... and the vector»).
-- **Pendiente aparte (inglés)**: unificar en los `tr()` ingleses de L02-V04 y V05 «a compact way of writing» (y
-  «calculate», no «computing», en el anuncio de V05).
 - **L02-V05**: auditoría 5 aplicada y escucha de Marcos hecha (2026-12-11); el 2026-12-12 se quitó «En general» de los
   dos enunciados de la escena 5 (480p vuelto a montar); el 2026-12-13, auditoría 6 (lista para el HD) con H2 y H3 aplicados (marcas injertadas, sin tomas nuevas; Marcos escuchó el primer enunciado y vio el 480p ese día: bien). **Español cerrado**, a falta del HD. El HD, Marcos ha pedido no
-  renderizarlo todavía. Faltan el inglés con Azure y su auditoría, HD, ficha y miniatura.
+  renderizarlo todavía. **Inglés (2026-12-14)**: guion revisado (ocho arreglos), Azure 480p
+  (`../videoMath2/L02_V05_MatrixTimesVector_azure480p.mp4`, 4:56), informe `tmp/auditoria_L02V05_en_1.md`. **Marcos vio los 480p de los dos idiomas el 2026-12-14: bien.** Faltan HD,
+  ficha y miniatura.
 - **L02-V04** (`L02-V04-RectasYPlanos.org`): **español publicado el domingo 2026-12-13** (`zO7zypxwjNc`, adelantado
   del jueves 17 a petición de Marcos), con el HD del 2026-12-13 (retoques del 0**a** y de «pues ambos son puntos del plano»),
   tarjeta a L01-V03 y pantalla final. Inglés: tomas escuchadas y aprobadas por Marcos (2026-12-14); anuncio nuevo con
@@ -752,9 +752,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   tres repasos de Marcos (detalle en `Historial.md`): resumen «...es un vector de R uno: una lista con un solo número.»,
   «han hecho un examen parcial y otro final», panel presentado sin recitar las piezas, la matriz de una fila como sistema de
   vectores `[(1,); (2,); (3,);]` en la escena 5, «seleccionamos la fila primero»; tercer repaso: ejemplo `[1 2 3](2,1,1) = (7,)` en el resumen e indicación sostenida
-  de las piezas del panel. Azure 480p español 4:27. Falta que Marcos
-  lo vea y elija de oído las tomas (`tmp/escucha_L02V06/auditoria4/`); después, inglés con Azure, HD, ficha y miniatura.
-  **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10 (solo imagen;
+  de las piezas del panel. Azure 480p español 4:28. **Marcos vio los 480p de los dos idiomas el 2026-12-14: bien**
+  (las tres redacciones opcionales del inglés no se aplican); faltan HD, ficha y miniatura. **Inglés (2026-12-14)**:
+  guion revisado (siete arreglos de calcos y «calculate» por «compute», también en los `tr()` de L02-V05), Azure 480p
+  (`../videoMath2/L02_V06_ComponentsOfAb_azure480p.mp4`, 4:26), informe `tmp/auditoria_L02V06_en_1.md`.
+  **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10, salvo las letras
+  de la escena 1, que van con los colores del ejemplo (matriz blanca, pesos amarillos) (solo imagen;
   480p vuelto a montar, 4:55). Cachés deduplicadas el 2026-12-14 (copias `cache.json.antes_dedup_20261214`).
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
