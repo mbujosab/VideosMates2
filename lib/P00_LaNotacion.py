@@ -285,7 +285,7 @@ class P00_E03_Precio(EscenaP00):
             en_marca(self, "n", res_rot)
         
         with self.voiceover(text=tr("""Sin embargo, enseñamos que hay <bookmark mark='t'/> tres tipos de objetos: números, vectores y matrices. El producto punto de dos vectores es un número, y el producto de una matriz por un vector es un vector.""",
-                                    """Yet we teach that there are <bookmark mark='t'/> three kinds of objects: numbers, vectors and matrices. The dot product of two vectors is a number, and the product of a matrix and a vector is a vector.""")) as tracker:
+                                    """Yet we teach that there are <bookmark mark='t'/> three kinds of objects: numbers, vectors and matrices. The dot product of two vectors is a number, and the product of a matrix by a vector is a vector.""")) as tracker:
             en_marca(self, "t", tipos)
         
         with self.voiceover(pausa=2.5, text=tr("""La notación habitual salva la diferencia con dos identificaciones. <bookmark mark='a'/> Una matriz con una sola fila o una sola columna se trata como un vector. <bookmark mark='b'/> Y una matriz de orden uno se trata como un número.""",
@@ -613,7 +613,7 @@ class P00_E07_Producto(EscenaP00):
             en_marca(self, "l", larson, larson_n)
         
         with self.voiceover(text=tr("""El libro empieza por el producto de una matriz por un vector, <bookmark mark='m'/> y lo define como una combinación lineal de las columnas de la matriz. Es la definición que usa Strang. No describe un cálculo: dice lo que es el resultado.""",
-                                    """The book starts with the product of a matrix and a vector, <bookmark mark='m'/> and defines it as a linear combination of the columns of the matrix. It is the definition Strang uses. It does not describe a computation: it says what the result is.""")) as tracker:
+                                    """The book starts with the product of a matrix by a vector, <bookmark mark='m'/> and defines it as a linear combination of the columns of the matrix. It is the definition Strang uses. It does not describe a computation: it says what the result is.""")) as tracker:
             en_marca(self, "m", mv, mv_n)
         
         with self.voiceover(pausa=2.5, text=tr("""El producto de dos matrices <bookmark mark='d'/> se define columna a columna: cada columna del producto es la primera matriz por la columna correspondiente de la segunda. <bookmark mark='a'/> Es la igualdad que antes salía de la asociatividad. Ahora es la definición, y la asociatividad se demuestra a partir de ella.""",
@@ -693,7 +693,7 @@ class P00_E08_Demostraciones(EscenaP00):
                 nace(self, lineas[k][0], lineas[k + 1][0], PASOS[k][0], PASOS[k][1], extra=[FadeIn(reglas[k])])
         
         with self.voiceover(pausa=2.5, text=tr("""No ha aparecido ningún índice de suma. La suma está en una propiedad del producto de una matriz por un vector, que se demuestra una vez y después se usa. <bookmark mark='s'/> El argumento no es nuevo: Strang lo propone en un problema. Lo nuevo es que estas cuatro igualdades son la demostración completa.""",
-                                    """No summation index has appeared. The sum lives in a property of the product of a matrix and a vector, which is proved once and then used. <bookmark mark='s'/> The argument is not new: Strang suggests it in a problem. What is new is that these four equalities are the complete proof.""")) as tracker:
+                                    """No summation index has appeared. The sum lives in a property of the product of a matrix by a vector, which is proved once and then used. <bookmark mark='s'/> The argument is not new: Strang suggests it in a problem. What is new is that these four equalities are the complete proof.""")) as tracker:
             en_marca(self, "s", strang)
         
         with self.voiceover(text=tr("""<bookmark mark='t'/> La transpuesta de un producto se demuestra del mismo modo. <bookmark mark='s'/> Con sumatorios hay que decidir las componentes que intervienen cuando las matrices están transpuestas. <bookmark mark='n'/> Con el selector, cada paso aplica una regla: la transposición cambia de lado el selector, y cambia de lado el vector.""",

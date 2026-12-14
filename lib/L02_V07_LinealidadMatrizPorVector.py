@@ -351,7 +351,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En este vídeo veremos que el producto de una matriz por un vector <bookmark mark='l'/> también es lineal en el vector: <bookmark mark='s'/> se distribuye en las sumas de vectores, <bookmark mark='p'/> y es asociativo respecto al producto de un vector por un escalar.""",
-                                    """In this video we will see that the product of a matrix and a vector <bookmark mark='l'/> is also linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors, <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """In this video we will see that the product of a matrix by a vector <bookmark mark='l'/> is also linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors, <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.wait_until_bookmark("l")
             self.play(FadeIn(rot_m), run_time=0.4)
             self.wait_until_bookmark("s")
@@ -393,7 +393,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
                (S3(3, 5), S4(1, 8))]
         
         with self.voiceover(text=tr("""Empecemos por la suma de vectores. <bookmark mark='e'/> Queremos demostrar que el producto de una matriz por un vector <bookmark mark='r'/> se distribuye en ella.""",
-                                    """Let us start with vector addition. <bookmark mark='e'/> We want to prove that the product of a matrix and a vector <bookmark mark='r'/> distributes over the sum.""")) as tracker:
+                                    """Let us start with vector addition. <bookmark mark='e'/> We want to prove that the product of a matrix by a vector <bookmark mark='r'/> distributes over the sum.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("e")
             self.play(FadeIn(E.tex), run_time=0.8)
@@ -411,7 +411,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Contamos con dos reglas ya demostradas. <bookmark mark='r1'/> La primera dice que cada componente del producto de una matriz por un vector es el producto punto de la fila correspondiente de la matriz por el vector.""",
-                                    """We can use two rules that we have already proved. <bookmark mark='r1'/> The first rule says that each component of the product of a matrix and a vector is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """We can use two rules that we have already proved. <bookmark mark='r1'/> The first rule says that each component of the product of a matrix by a vector is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.8)
             self.wait_until_bookmark("r1")
             self.play(panel.enciende("filas"))
@@ -429,12 +429,12 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.pausa_para_pensar(invitacion=tr(r"Demuestre que $\Mat{A}(\Vect{b}+\Vect{c})=\Mat{A}\Vect{b}+\Mat{A}\Vect{c}$.",
                                              r"Prove that $\Mat{A}(\Vect{b}+\Vect{c})=\Mat{A}\Vect{b}+\Mat{A}\Vect{c}$."),
                                invitacion_voz=tr("Pause el vídeo e intente demostrar que el producto de una matriz por un vector se distribuye en la suma de vectores.",
-                                                 "Pause the video and try to prove that the product of a matrix and a vector distributes over vector addition."),
+                                                 "Pause the video and try to prove that the product of a matrix by a vector distributes over vector addition."),
                                al_invitar=lambda: panel.pista("filas", "punto_suma", "suma"))
         panel.quita_pista()
         
         with self.voiceover(text=tr("""Seleccionamos una componente cualquiera del lado izquierdo. <bookmark mark='k'/> Es una componente del producto de una matriz por un vector, <bookmark mark='l1'/> así que es el producto punto de la fila correspondiente por ese vector.""",
-                                    """We select any component of the left-hand side. <bookmark mark='k'/> It is a component of the product of a matrix and a vector, <bookmark mark='l1'/> so it is the dot product of the corresponding row and that vector.""")) as tracker:
+                                    """We select any component of the left-hand side. <bookmark mark='k'/> It is a component of the product of a matrix by a vector, <bookmark mark='l1'/> so it is the dot product of the corresponding row and that vector.""")) as tracker:
             self.play(*[TransformFromCopy(E.g[k], S0.g[3 + k]) for k in range(6)], run_time=0.9)
             self.play(*[FadeIn(S0.g[k]) for k in (0, 1, 2, 9)], run_time=0.6)   # el selector y sus paréntesis
             entera(self, S0)
@@ -448,7 +448,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Cada uno de ellos es, otra vez, <bookmark mark='l3'/> una componente del producto de la matriz por un vector.""",
-                                    """Each of those dot products is, again, <bookmark mark='l3'/> a component of the product of the matrix and a vector.""")) as tracker:
+                                    """Each of those dot products is, again, <bookmark mark='l3'/> a component of the product of the matrix by a vector.""")) as tracker:
             paso(self, panel, ["filas"], S2, S3, [], m23, [], marca="l3")
         self.wait(0.8)
         
@@ -462,7 +462,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         ext = [S0.tex, S4.tex[0][1:]]
         antes = senala(self, ext, factor=1.1)
         with self.voiceover(text=tr("""Así pues, el producto de una matriz por un vector <bookmark mark='e'/> se distribuye en la suma de vectores.""",
-                                    """So the product of a matrix and a vector <bookmark mark='e'/> distributes over vector addition.""")) as tracker:
+                                    """So the product of a matrix by a vector <bookmark mark='e'/> distributes over vector addition.""")) as tracker:
             self.wait(0.9)
             suelta(self, ext, antes)
             self.wait_until_bookmark("e")   # el enunciado, cuando la voz dice lo demostrado (Marcos, 2026-12-09)
@@ -567,7 +567,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Lo que queda entre paréntesis es <bookmark mark='l3'/> una componente del producto de la matriz por el vector. <bookmark mark='k'/> Y por la propiedad asociativa del selector, que sale de la definición del producto de un vector por un escalar, <bookmark mark='l4'/> desplazamos otra vez los paréntesis.<bookmark mark='v2'/>""",
-                                    """What is left inside the parentheses is <bookmark mark='l3'/> a component of the product of the matrix and the vector. <bookmark mark='k'/> And by the associative property of the selector, which follows from the definition of the product of a vector by a scalar, <bookmark mark='l4'/> we move the parentheses once more.""")) as tracker:
+                                    """What is left inside the parentheses is <bookmark mark='l3'/> a component of the product of the matrix by the vector. <bookmark mark='k'/> And by the associative property of the selector, which follows from the definition of the product of a vector by a scalar, <bookmark mark='l4'/> we move the parentheses once more.""")) as tracker:
             paso(self, panel, ["filas"], T2, T3, f23, m23, [], marca="l3")
             self.wait_until_bookmark("k")
             paso(self, panel, ["producto_d"], T3, T4, [], m34, [], marca="l4")
@@ -578,7 +578,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         ext = [T0.tex, T4.tex[0][1:]]
         antes = senala(self, ext, factor=1.1)
         with self.voiceover(text=tr("""Así pues, el producto de una matriz por un vector <bookmark mark='e'/> es asociativo respecto al producto de un vector por un escalar.<bookmark mark='v3'/>""",
-                                    """So the product of a matrix and a vector <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """So the product of a matrix by a vector <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.wait(0.9)
             suelta(self, ext, antes)
             self.wait_until_bookmark("e")   # el enunciado, cuando la voz dice lo demostrado (Marcos, 2026-12-09)
@@ -612,7 +612,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Y como el producto de la matriz por el vector es otro vector, <bookmark mark='i'/> podemos escribir el escalar a su izquierda.""",
-                                    """And since the product of the matrix and the vector is another vector, <bookmark mark='i'/> we can write the scalar on its left.""")) as tracker:
+                                    """And since the product of the matrix by the vector is another vector, <bookmark mark='i'/> we can write the scalar on its left.""")) as tracker:
             ab = [ch(k) for k in (12, 13, 14, 15)]
             antes = senala(self, ab, factor=1.15)
             self.wait_until_bookmark("i")
@@ -636,7 +636,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Ya hemos demostrado <bookmark mark='a'/> las dos reglas. <bookmark mark='l'/> Por tanto, el producto de una matriz por un vector es lineal en el vector.""",
-                                    """We have now proved <bookmark mark='a'/> both rules. <bookmark mark='l'/> Therefore, the product of a matrix and a vector is linear in the vector.""")) as tracker:
+                                    """We have now proved <bookmark mark='a'/> both rules. <bookmark mark='l'/> Therefore, the product of a matrix by a vector is linear in the vector.""")) as tracker:
             self.play(FadeOut(D3.tex), *[FadeOut(g_) for g_ in CH.g], run_time=0.5)
             self.wait_until_bookmark("a")
             self.play(FadeIn(GS.tex), run_time=0.6)
@@ -694,7 +694,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
             ST[0][k].set_color(c_)
         
         with self.voiceover(text=tr("""Una combinación lineal de vectores <bookmark mark='c'/> se escribe como <bookmark mark='m'/> el producto de una matriz por un vector: <bookmark mark='v'/> los vectores son las columnas de la matriz, <bookmark mark='k'/> y los coeficientes son las componentes del vector.""",
-                                    """A linear combination of vectors <bookmark mark='c'/> is written as <bookmark mark='m'/> the product of a matrix and a vector: <bookmark mark='v'/> the vectors are the columns of the matrix, <bookmark mark='k'/> and the coefficients are the components of the vector.""")) as tracker:
+                                    """A linear combination of vectors <bookmark mark='c'/> is written as <bookmark mark='m'/> the product of a matrix by a vector: <bookmark mark='v'/> the vectors are the columns of the matrix, <bookmark mark='k'/> and the coefficients are the components of the vector.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("c")
             self.play(FadeIn(PA[0][:15]), run_time=0.5)
@@ -744,7 +744,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de columnas.""",
-                                    """By the definition of the product of a matrix and a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of columns.""")) as tracker:
+                                    """By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of columns.""")) as tracker:
             nace_l(self, K0, K1, f01, m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.1)
             entera(self, K1)
         self.wait(0.8)
@@ -762,7 +762,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Hemos obtenido otra combinación lineal, con los mismos coeficientes. <bookmark mark='k'/> De nuevo, por la definición del producto de una matriz por un vector, <bookmark mark='l4'/> es el producto de una nueva matriz por el mismo vector.<bookmark mark='v3'/>""",
-                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix and a vector, <bookmark mark='l4'/> it is the product of a new matrix and the same vector.""")) as tracker:
+                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix by a vector, <bookmark mark='l4'/> it is the product of a new matrix and the same vector.""")) as tracker:
             cs = [VGroup(K3.g[K3(t, 8)], K3.g[K3(t, 9)]) for t in (1, 5)]
             resalta(self, cs, factor=1.3)
             self.wait_until_bookmark("k")
@@ -804,7 +804,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         llave = Brace(VGroup(filas[0], filas[1]), LEFT, color=COLOR_ESCALAR)
         
         with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector es lineal en el vector: <bookmark mark='s'/> se distribuye en las sumas de vectores <bookmark mark='p'/> y es asociativo respecto al producto de un vector por un escalar.<bookmark mark='v2'/>""",
-                                    """Let us sum up. The product of a matrix and a vector is linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """Let us sum up. The product of a matrix by a vector is linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.play(FadeIn(lineal), run_time=0.6)
             self.wait_until_bookmark("s")
@@ -820,7 +820,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos que el producto de una matriz por un vector también es lineal en la matriz.<bookmark mark='v2'/>""",
-                                    """In the next video we will see that the product of a matrix and a vector is also linear in the matrix.""")) as tracker:
+                                    """In the next video we will see that the product of a matrix by a vector is also linear in the matrix.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -865,7 +865,7 @@ class L02_V07_E01_Lineal(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En este vídeo veremos que el producto de una matriz por un vector <bookmark mark='l'/> también es lineal en el vector: <bookmark mark='s'/> se distribuye en las sumas de vectores, <bookmark mark='p'/> y es asociativo respecto al producto de un vector por un escalar.""",
-                                    """In this video we will see that the product of a matrix and a vector <bookmark mark='l'/> is also linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors, <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """In this video we will see that the product of a matrix by a vector <bookmark mark='l'/> is also linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors, <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.wait_until_bookmark("l")
             self.play(FadeIn(rot_m), run_time=0.4)
             self.wait_until_bookmark("s")
@@ -907,7 +907,7 @@ class L02_V07_E02_Suma(MiEscenaConVoz):
                (S3(3, 5), S4(1, 8))]
         
         with self.voiceover(text=tr("""Empecemos por la suma de vectores. <bookmark mark='e'/> Queremos demostrar que el producto de una matriz por un vector <bookmark mark='r'/> se distribuye en ella.""",
-                                    """Let us start with vector addition. <bookmark mark='e'/> We want to prove that the product of a matrix and a vector <bookmark mark='r'/> distributes over the sum.""")) as tracker:
+                                    """Let us start with vector addition. <bookmark mark='e'/> We want to prove that the product of a matrix by a vector <bookmark mark='r'/> distributes over the sum.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("e")
             self.play(FadeIn(E.tex), run_time=0.8)
@@ -925,7 +925,7 @@ class L02_V07_E02_Suma(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Contamos con dos reglas ya demostradas. <bookmark mark='r1'/> La primera dice que cada componente del producto de una matriz por un vector es el producto punto de la fila correspondiente de la matriz por el vector.""",
-                                    """We can use two rules that we have already proved. <bookmark mark='r1'/> The first rule says that each component of the product of a matrix and a vector is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """We can use two rules that we have already proved. <bookmark mark='r1'/> The first rule says that each component of the product of a matrix by a vector is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.8)
             self.wait_until_bookmark("r1")
             self.play(panel.enciende("filas"))
@@ -943,12 +943,12 @@ class L02_V07_E02_Suma(MiEscenaConVoz):
         self.pausa_para_pensar(invitacion=tr(r"Demuestre que $\Mat{A}(\Vect{b}+\Vect{c})=\Mat{A}\Vect{b}+\Mat{A}\Vect{c}$.",
                                              r"Prove that $\Mat{A}(\Vect{b}+\Vect{c})=\Mat{A}\Vect{b}+\Mat{A}\Vect{c}$."),
                                invitacion_voz=tr("Pause el vídeo e intente demostrar que el producto de una matriz por un vector se distribuye en la suma de vectores.",
-                                                 "Pause the video and try to prove that the product of a matrix and a vector distributes over vector addition."),
+                                                 "Pause the video and try to prove that the product of a matrix by a vector distributes over vector addition."),
                                al_invitar=lambda: panel.pista("filas", "punto_suma", "suma"))
         panel.quita_pista()
         
         with self.voiceover(text=tr("""Seleccionamos una componente cualquiera del lado izquierdo. <bookmark mark='k'/> Es una componente del producto de una matriz por un vector, <bookmark mark='l1'/> así que es el producto punto de la fila correspondiente por ese vector.""",
-                                    """We select any component of the left-hand side. <bookmark mark='k'/> It is a component of the product of a matrix and a vector, <bookmark mark='l1'/> so it is the dot product of the corresponding row and that vector.""")) as tracker:
+                                    """We select any component of the left-hand side. <bookmark mark='k'/> It is a component of the product of a matrix by a vector, <bookmark mark='l1'/> so it is the dot product of the corresponding row and that vector.""")) as tracker:
             self.play(*[TransformFromCopy(E.g[k], S0.g[3 + k]) for k in range(6)], run_time=0.9)
             self.play(*[FadeIn(S0.g[k]) for k in (0, 1, 2, 9)], run_time=0.6)   # el selector y sus paréntesis
             entera(self, S0)
@@ -962,7 +962,7 @@ class L02_V07_E02_Suma(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Cada uno de ellos es, otra vez, <bookmark mark='l3'/> una componente del producto de la matriz por un vector.""",
-                                    """Each of those dot products is, again, <bookmark mark='l3'/> a component of the product of the matrix and a vector.""")) as tracker:
+                                    """Each of those dot products is, again, <bookmark mark='l3'/> a component of the product of the matrix by a vector.""")) as tracker:
             paso(self, panel, ["filas"], S2, S3, [], m23, [], marca="l3")
         self.wait(0.8)
         
@@ -976,7 +976,7 @@ class L02_V07_E02_Suma(MiEscenaConVoz):
         ext = [S0.tex, S4.tex[0][1:]]
         antes = senala(self, ext, factor=1.1)
         with self.voiceover(text=tr("""Así pues, el producto de una matriz por un vector <bookmark mark='e'/> se distribuye en la suma de vectores.""",
-                                    """So the product of a matrix and a vector <bookmark mark='e'/> distributes over vector addition.""")) as tracker:
+                                    """So the product of a matrix by a vector <bookmark mark='e'/> distributes over vector addition.""")) as tracker:
             self.wait(0.9)
             suelta(self, ext, antes)
             self.wait_until_bookmark("e")   # el enunciado, cuando la voz dice lo demostrado (Marcos, 2026-12-09)
@@ -1081,7 +1081,7 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Lo que queda entre paréntesis es <bookmark mark='l3'/> una componente del producto de la matriz por el vector. <bookmark mark='k'/> Y por la propiedad asociativa del selector, que sale de la definición del producto de un vector por un escalar, <bookmark mark='l4'/> desplazamos otra vez los paréntesis.<bookmark mark='v2'/>""",
-                                    """What is left inside the parentheses is <bookmark mark='l3'/> a component of the product of the matrix and the vector. <bookmark mark='k'/> And by the associative property of the selector, which follows from the definition of the product of a vector by a scalar, <bookmark mark='l4'/> we move the parentheses once more.""")) as tracker:
+                                    """What is left inside the parentheses is <bookmark mark='l3'/> a component of the product of the matrix by the vector. <bookmark mark='k'/> And by the associative property of the selector, which follows from the definition of the product of a vector by a scalar, <bookmark mark='l4'/> we move the parentheses once more.""")) as tracker:
             paso(self, panel, ["filas"], T2, T3, f23, m23, [], marca="l3")
             self.wait_until_bookmark("k")
             paso(self, panel, ["producto_d"], T3, T4, [], m34, [], marca="l4")
@@ -1092,7 +1092,7 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
         ext = [T0.tex, T4.tex[0][1:]]
         antes = senala(self, ext, factor=1.1)
         with self.voiceover(text=tr("""Así pues, el producto de una matriz por un vector <bookmark mark='e'/> es asociativo respecto al producto de un vector por un escalar.<bookmark mark='v3'/>""",
-                                    """So the product of a matrix and a vector <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """So the product of a matrix by a vector <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.wait(0.9)
             suelta(self, ext, antes)
             self.wait_until_bookmark("e")   # el enunciado, cuando la voz dice lo demostrado (Marcos, 2026-12-09)
@@ -1126,7 +1126,7 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Y como el producto de la matriz por el vector es otro vector, <bookmark mark='i'/> podemos escribir el escalar a su izquierda.""",
-                                    """And since the product of the matrix and the vector is another vector, <bookmark mark='i'/> we can write the scalar on its left.""")) as tracker:
+                                    """And since the product of the matrix by the vector is another vector, <bookmark mark='i'/> we can write the scalar on its left.""")) as tracker:
             ab = [ch(k) for k in (12, 13, 14, 15)]
             antes = senala(self, ab, factor=1.15)
             self.wait_until_bookmark("i")
@@ -1150,7 +1150,7 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Ya hemos demostrado <bookmark mark='a'/> las dos reglas. <bookmark mark='l'/> Por tanto, el producto de una matriz por un vector es lineal en el vector.""",
-                                    """We have now proved <bookmark mark='a'/> both rules. <bookmark mark='l'/> Therefore, the product of a matrix and a vector is linear in the vector.""")) as tracker:
+                                    """We have now proved <bookmark mark='a'/> both rules. <bookmark mark='l'/> Therefore, the product of a matrix by a vector is linear in the vector.""")) as tracker:
             self.play(FadeOut(D3.tex), *[FadeOut(g_) for g_ in CH.g], run_time=0.5)
             self.wait_until_bookmark("a")
             self.play(FadeIn(GS.tex), run_time=0.6)
@@ -1208,7 +1208,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
             ST[0][k].set_color(c_)
         
         with self.voiceover(text=tr("""Una combinación lineal de vectores <bookmark mark='c'/> se escribe como <bookmark mark='m'/> el producto de una matriz por un vector: <bookmark mark='v'/> los vectores son las columnas de la matriz, <bookmark mark='k'/> y los coeficientes son las componentes del vector.""",
-                                    """A linear combination of vectors <bookmark mark='c'/> is written as <bookmark mark='m'/> the product of a matrix and a vector: <bookmark mark='v'/> the vectors are the columns of the matrix, <bookmark mark='k'/> and the coefficients are the components of the vector.""")) as tracker:
+                                    """A linear combination of vectors <bookmark mark='c'/> is written as <bookmark mark='m'/> the product of a matrix by a vector: <bookmark mark='v'/> the vectors are the columns of the matrix, <bookmark mark='k'/> and the coefficients are the components of the vector.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("c")
             self.play(FadeIn(PA[0][:15]), run_time=0.5)
@@ -1258,7 +1258,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de columnas.""",
-                                    """By the definition of the product of a matrix and a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of columns.""")) as tracker:
+                                    """By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of columns.""")) as tracker:
             nace_l(self, K0, K1, f01, m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.1)
             entera(self, K1)
         self.wait(0.8)
@@ -1276,7 +1276,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Hemos obtenido otra combinación lineal, con los mismos coeficientes. <bookmark mark='k'/> De nuevo, por la definición del producto de una matriz por un vector, <bookmark mark='l4'/> es el producto de una nueva matriz por el mismo vector.<bookmark mark='v3'/>""",
-                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix and a vector, <bookmark mark='l4'/> it is the product of a new matrix and the same vector.""")) as tracker:
+                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix by a vector, <bookmark mark='l4'/> it is the product of a new matrix and the same vector.""")) as tracker:
             cs = [VGroup(K3.g[K3(t, 8)], K3.g[K3(t, 9)]) for t in (1, 5)]
             resalta(self, cs, factor=1.3)
             self.wait_until_bookmark("k")
@@ -1318,7 +1318,7 @@ class L02_V07_E05_Resumen(MiEscenaConVoz):
         llave = Brace(VGroup(filas[0], filas[1]), LEFT, color=COLOR_ESCALAR)
         
         with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector es lineal en el vector: <bookmark mark='s'/> se distribuye en las sumas de vectores <bookmark mark='p'/> y es asociativo respecto al producto de un vector por un escalar.<bookmark mark='v2'/>""",
-                                    """Let us sum up. The product of a matrix and a vector is linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """Let us sum up. The product of a matrix by a vector is linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.play(FadeIn(lineal), run_time=0.6)
             self.wait_until_bookmark("s")
@@ -1334,7 +1334,7 @@ class L02_V07_E05_Resumen(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos que el producto de una matriz por un vector también es lineal en la matriz.<bookmark mark='v2'/>""",
-                                    """In the next video we will see that the product of a matrix and a vector is also linear in the matrix.""")) as tracker:
+                                    """In the next video we will see that the product of a matrix by a vector is also linear in the matrix.""")) as tracker:
             pass
         
         self.pausa_media()

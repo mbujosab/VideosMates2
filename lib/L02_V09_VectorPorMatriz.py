@@ -414,7 +414,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""El producto de este vector por la matriz <bookmark mark='c'/> es esa combinación lineal de las filas.<bookmark mark='v3'/>""",
-                                    """The product of this vector and the matrix <bookmark mark='c'/> is that linear combination of the rows.""")) as tracker:
+                                    """The product of this vector by the matrix <bookmark mark='c'/> is that linear combination of the rows.""")) as tracker:
             caja = marco(VGroup(a, N))
             self.play(Create(caja), run_time=0.6)
             self.wait_until_bookmark("c")
@@ -459,7 +459,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         lab_d = tx(r"\MV{A}{b}", font_size=44).next_to(der_e, UP, buff=0.3); lab_d[0][0].set_color(COLOR_MAT); lab_d[0][1].set_color(COLOR_VEC)
         
         with self.voiceover(text=tr("""El producto de un vector por una matriz <bookmark mark='c'/> es una combinación lineal de las filas de la matriz. <bookmark mark='k'/> Sus coeficientes son las componentes del vector.<bookmark mark='v3'/>""",
-                                    """The product of a vector and a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix. <bookmark mark='k'/> Its coefficients are the components of the vector.""")) as tracker:
+                                    """The product of a vector by a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix. <bookmark mark='k'/> Its coefficients are the components of the vector.""")) as tracker:
             self.play(Write(cabecera), FadeIn(izq), run_time=1.0)
             self.wait_until_bookmark("c")
             self.play(FadeIn(der), run_time=0.8)
@@ -500,7 +500,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         suelta(self, [av], antes)
         
         with self.voiceover(text=tr("""En cambio, en el producto de una matriz por un vector, <bookmark mark='v'/> escribimos el vector en vertical, <bookmark mark='c'/> para recordar que combinamos las columnas.<bookmark mark='v2'/>""",
-                                    """In the product of a matrix and a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> to remember that we combine the columns.""")) as tracker:
+                                    """In the product of a matrix by a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> to remember that we combine the columns.""")) as tracker:
             self.play(FadeIn(lab_d), FadeIn(der_e), run_time=0.6)
             self.wait_until_bookmark("v")
             antes = senala(self, [bv], factor=1.12)
@@ -539,7 +539,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Así, el producto de un vector por una matriz <bookmark mark='p'/> es el producto de la transpuesta por el vector.<bookmark mark='v3'/>""",
-                                    """Thus, the product of a vector and a matrix <bookmark mark='p'/> is the product of the transpose and the vector.""")) as tracker:
+                                    """Thus, the product of a vector by a matrix <bookmark mark='p'/> is the product of the transpose and the vector.""")) as tracker:
             self.play(FadeIn(E.trozo(0)), FadeIn(E.trozo(1)), run_time=0.6)
             self.wait_until_bookmark("p")
             self.play(FadeIn(E.trozo(2)), FadeIn(E.trozo(3)), FadeIn(E.trozo(4)), run_time=0.8)
@@ -584,7 +584,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> es una combinación lineal de las columnas de la transpuesta.""",
-                                    """By the definition of the product of a matrix and a vector, <bookmark mark='l1'/> it is a linear combination of the columns of the transpose.""")) as tracker:
+                                    """By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> it is a linear combination of the columns of the transpose.""")) as tracker:
             nace_l(self, K0, K1, [], m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.2)
             entera(self, K1)
         self.wait(0.8)
@@ -602,7 +602,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Y por la definición del producto de un vector por una matriz, <bookmark mark='l4'/> es el vector por la matriz.""",
-                                    """And by the definition of the product of a vector and a matrix, <bookmark mark='l4'/> it is the vector times the matrix.""")) as tracker:
+                                    """And by the definition of the product of a vector by a matrix, <bookmark mark='l4'/> it is the vector times the matrix.""")) as tracker:
             nace_l(self, K3, K4, [], m34, [], marca="l4", extra=[FadeIn(rk[3])], t_moviles=1.1)
             entera(self, K4)
         self.wait(0.6)
@@ -696,7 +696,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         m45 = igual_trozo(M4, 3, M5, 1) + igual_trozo(M4, 1, M5, 3)
         
         with self.voiceover(text=tr("""Cada componente del producto de un vector por una matriz <bookmark mark='d'/> es el producto punto del vector por la columna correspondiente de la matriz.<bookmark mark='v3'/>""",
-                                    """Each component of the product of a vector and a matrix <bookmark mark='d'/> is the dot product of the vector and the corresponding column of the matrix.""")) as tracker:
+                                    """Each component of the product of a vector by a matrix <bookmark mark='d'/> is the dot product of the vector and the corresponding column of the matrix.""")) as tracker:
             self.play(FadeIn(E.trozo(0)), run_time=0.6)
             self.wait_until_bookmark("d")
             self.play(*[FadeIn(E.trozo(t)) for t in (1, 2, 3, 4)], run_time=0.8)
@@ -753,7 +753,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         t1.shift(0.25*UP)
         
         with self.voiceover(text=tr("""Resumamos. El producto de un vector por una matriz <bookmark mark='c'/> es una combinación lineal de las filas de la matriz, con las componentes del vector como coeficientes.""",
-                                    """Let us sum up. The product of a vector and a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix, with the components of the vector as coefficients.""")) as tracker:
+                                    """Let us sum up. The product of a vector by a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix, with the components of the vector as coefficients.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("c")
             self.play(FadeIn(R1.tex), FadeIn(t1), run_time=0.8)
@@ -767,7 +767,7 @@ class L02_V09_VectorPorMatriz(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""En el próximo vídeo, <bookmark mark='i'/> esta igualdad con la transpuesta nos dará las propiedades del producto de un vector por una matriz.""",
-                                    """In the next video, <bookmark mark='i'/> this equality with the transpose will give us the properties of the product of a vector and a matrix.""")) as tracker:
+                                    """In the next video, <bookmark mark='i'/> this equality with the transpose will give us the properties of the product of a vector by a matrix.""")) as tracker:
             self.wait_until_bookmark("i")
             self.play(Create(marco(R2.tex)), run_time=0.6)
         self.wait(1.5)
@@ -864,7 +864,7 @@ class L02_V09_E01_Notas(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""El producto de este vector por la matriz <bookmark mark='c'/> es esa combinación lineal de las filas.<bookmark mark='v3'/>""",
-                                    """The product of this vector and the matrix <bookmark mark='c'/> is that linear combination of the rows.""")) as tracker:
+                                    """The product of this vector by the matrix <bookmark mark='c'/> is that linear combination of the rows.""")) as tracker:
             caja = marco(VGroup(a, N))
             self.play(Create(caja), run_time=0.6)
             self.wait_until_bookmark("c")
@@ -909,7 +909,7 @@ class L02_V09_E02_Definicion(MiEscenaConVoz):
         lab_d = tx(r"\MV{A}{b}", font_size=44).next_to(der_e, UP, buff=0.3); lab_d[0][0].set_color(COLOR_MAT); lab_d[0][1].set_color(COLOR_VEC)
         
         with self.voiceover(text=tr("""El producto de un vector por una matriz <bookmark mark='c'/> es una combinación lineal de las filas de la matriz. <bookmark mark='k'/> Sus coeficientes son las componentes del vector.<bookmark mark='v3'/>""",
-                                    """The product of a vector and a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix. <bookmark mark='k'/> Its coefficients are the components of the vector.""")) as tracker:
+                                    """The product of a vector by a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix. <bookmark mark='k'/> Its coefficients are the components of the vector.""")) as tracker:
             self.play(Write(cabecera), FadeIn(izq), run_time=1.0)
             self.wait_until_bookmark("c")
             self.play(FadeIn(der), run_time=0.8)
@@ -950,7 +950,7 @@ class L02_V09_E02_Definicion(MiEscenaConVoz):
         suelta(self, [av], antes)
         
         with self.voiceover(text=tr("""En cambio, en el producto de una matriz por un vector, <bookmark mark='v'/> escribimos el vector en vertical, <bookmark mark='c'/> para recordar que combinamos las columnas.<bookmark mark='v2'/>""",
-                                    """In the product of a matrix and a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> to remember that we combine the columns.""")) as tracker:
+                                    """In the product of a matrix by a vector, on the other hand, <bookmark mark='v'/> we write the vector vertically, <bookmark mark='c'/> to remember that we combine the columns.""")) as tracker:
             self.play(FadeIn(lab_d), FadeIn(der_e), run_time=0.6)
             self.wait_until_bookmark("v")
             antes = senala(self, [bv], factor=1.12)
@@ -989,7 +989,7 @@ class L02_V09_E03_Transpuesta(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Así, el producto de un vector por una matriz <bookmark mark='p'/> es el producto de la transpuesta por el vector.<bookmark mark='v3'/>""",
-                                    """Thus, the product of a vector and a matrix <bookmark mark='p'/> is the product of the transpose and the vector.""")) as tracker:
+                                    """Thus, the product of a vector by a matrix <bookmark mark='p'/> is the product of the transpose and the vector.""")) as tracker:
             self.play(FadeIn(E.trozo(0)), FadeIn(E.trozo(1)), run_time=0.6)
             self.wait_until_bookmark("p")
             self.play(FadeIn(E.trozo(2)), FadeIn(E.trozo(3)), FadeIn(E.trozo(4)), run_time=0.8)
@@ -1034,7 +1034,7 @@ class L02_V09_E03_Transpuesta(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> es una combinación lineal de las columnas de la transpuesta.""",
-                                    """By the definition of the product of a matrix and a vector, <bookmark mark='l1'/> it is a linear combination of the columns of the transpose.""")) as tracker:
+                                    """By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> it is a linear combination of the columns of the transpose.""")) as tracker:
             nace_l(self, K0, K1, [], m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.2)
             entera(self, K1)
         self.wait(0.8)
@@ -1052,7 +1052,7 @@ class L02_V09_E03_Transpuesta(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Y por la definición del producto de un vector por una matriz, <bookmark mark='l4'/> es el vector por la matriz.""",
-                                    """And by the definition of the product of a vector and a matrix, <bookmark mark='l4'/> it is the vector times the matrix.""")) as tracker:
+                                    """And by the definition of the product of a vector by a matrix, <bookmark mark='l4'/> it is the vector times the matrix.""")) as tracker:
             nace_l(self, K3, K4, [], m34, [], marca="l4", extra=[FadeIn(rk[3])], t_moviles=1.1)
             entera(self, K4)
         self.wait(0.6)
@@ -1146,7 +1146,7 @@ class L02_V09_E04_Componentes(MiEscenaConVoz):
         m45 = igual_trozo(M4, 3, M5, 1) + igual_trozo(M4, 1, M5, 3)
         
         with self.voiceover(text=tr("""Cada componente del producto de un vector por una matriz <bookmark mark='d'/> es el producto punto del vector por la columna correspondiente de la matriz.<bookmark mark='v3'/>""",
-                                    """Each component of the product of a vector and a matrix <bookmark mark='d'/> is the dot product of the vector and the corresponding column of the matrix.""")) as tracker:
+                                    """Each component of the product of a vector by a matrix <bookmark mark='d'/> is the dot product of the vector and the corresponding column of the matrix.""")) as tracker:
             self.play(FadeIn(E.trozo(0)), run_time=0.6)
             self.wait_until_bookmark("d")
             self.play(*[FadeIn(E.trozo(t)) for t in (1, 2, 3, 4)], run_time=0.8)
@@ -1203,7 +1203,7 @@ class L02_V09_E05_Resumen(MiEscenaConVoz):
         t1.shift(0.25*UP)
         
         with self.voiceover(text=tr("""Resumamos. El producto de un vector por una matriz <bookmark mark='c'/> es una combinación lineal de las filas de la matriz, con las componentes del vector como coeficientes.""",
-                                    """Let us sum up. The product of a vector and a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix, with the components of the vector as coefficients.""")) as tracker:
+                                    """Let us sum up. The product of a vector by a matrix <bookmark mark='c'/> is a linear combination of the rows of the matrix, with the components of the vector as coefficients.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("c")
             self.play(FadeIn(R1.tex), FadeIn(t1), run_time=0.8)
@@ -1217,7 +1217,7 @@ class L02_V09_E05_Resumen(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""En el próximo vídeo, <bookmark mark='i'/> esta igualdad con la transpuesta nos dará las propiedades del producto de un vector por una matriz.""",
-                                    """In the next video, <bookmark mark='i'/> this equality with the transpose will give us the properties of the product of a vector and a matrix.""")) as tracker:
+                                    """In the next video, <bookmark mark='i'/> this equality with the transpose will give us the properties of the product of a vector by a matrix.""")) as tracker:
             self.wait_until_bookmark("i")
             self.play(Create(marco(R2.tex)), run_time=0.6)
         self.wait(1.5)

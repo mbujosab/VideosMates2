@@ -730,6 +730,9 @@ Se van poniendo en orden desde V02 (V02-V13 es/en hechas el 2026-11-24; V13 espe
 Estado a 2026-12-10. El detalle de cada vídeo (versiones, tomas, copias de la caché, tiempos) está en `Historial.md`;
 consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va allí y aquí solo el estado.
 
+- **Producto matriz-vector en inglés: «by», no «and»** (Marcos, 2026-12-14, como la tabla de vocabulario, filas 130 y
+  146): «the product of a matrix by a vector», «the product of a vector by a matrix», también con «the» y «this»; cambiado
+  en los `tr()` de L02-V04 a V10 y P00. El producto punto sigue con «and» («the dot product of a row ... and the vector»).
 - **Pendiente aparte (inglés)**: unificar en los `tr()` ingleses de L02-V04 y V05 «a compact way of writing» (y
   «calculate», no «computing», en el anuncio de V05).
 - **L02-V05**: auditoría 5 aplicada y escucha de Marcos hecha (2026-12-11); el 2026-12-12 se quitó «En general» de los
@@ -737,9 +740,10 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   renderizarlo todavía. Faltan el inglés con Azure y su auditoría, HD, ficha y miniatura.
 - **L02-V04** (`L02-V04-RectasYPlanos.org`): **español publicado el domingo 2026-12-13** (`zO7zypxwjNc`, adelantado
   del jueves 17 a petición de Marcos), con el HD del 2026-12-13 (retoques del 0**a** y de «pues ambos son puntos del plano»),
-  tarjeta a L01-V03 y pantalla final. Inglés: Azure 480p (`../videoMath2/L02_V04_LinesAndPlanes_azure480p.mp4`, 3:32) con
-  los mismos retoques; falta la escucha de Marcos (tomas en `tmp/escucha_L02V04_en/` y `tmp/escucha_L02V04/puntos/`), el
-  HD inglés y los capítulos de `[en]`. Calendario del inglés: sábado 2026-12-19.
+  tarjeta a L01-V03 y pantalla final. Inglés: tomas escuchadas y aprobadas por Marcos (2026-12-14); anuncio nuevo con
+  «the product of a matrix by a vector» (t1 de tres, elegida por medida, en `tmp/escucha_L02V04_en/by/`), 480p (3:31) y HD
+  del 2026-12-14 (`../videoMath2/L02_V04_LinesAndPlanes.mp4`, 3:30; capítulos de `[en]` al día). Falta subirlo el sábado 2026-12-19 (tarjeta a L01-V03 en en «since
+  both are points», ~2:03 en el HD).
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
   inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. Encargos de auditoría externa

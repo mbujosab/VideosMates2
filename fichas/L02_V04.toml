@@ -1,7 +1,7 @@
 # Ficha de YouTube del vídeo L02 V04 (una sección por idioma).
 # Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
 #   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V04.toml es
-# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es del 2026-12-13; en: del 480p, a confirmar con su HD).
+# Los capítulos son los inicios de escena que imprime el bloque `montaje` (HD es del 2026-12-13; HD en del 2026-12-14).
 
 [comun]
 erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
@@ -52,7 +52,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
-# 480p inglés del 2026-12-11; falta el HD (capítulos a confirmar) y el id de L02-V03 en en «Previous video»
+# HD inglés del 2026-12-14 (empieza en: 6,0 / 54,783 / 94,9 / 125,883 / 153,017 / 166,483 / créditos 195,233)
 video = "../videoMath2/L02_V04_LinesAndPlanes.mp4"
 subtitulos = "../videoMath2/L02_V04_LinesAndPlanes.srt"
 idioma = "en"
@@ -69,12 +69,12 @@ Fourth video of the second lecture of the linear algebra course.
 
 00:00 Title
 00:06 One vector
-00:55 Two vectors
-01:35 In space
+00:54 Two vectors
+01:34 In space
 02:05 A third vector
-02:32 With more components
-02:45 Key takeaways
-03:14 Closing credits
+02:33 With more components
+02:46 Key takeaways
+03:15 Closing credits
 
 We start with a single vector of two components: its linear combinations are its scalar multiples, and they form a line through the origin (or a single point, if it is the zero vector). With two vectors, if neither is a scalar multiple of the other, we can reach any point in the plane. Then we move on to vectors of three components: two vectors give a plane through the origin, and a third one that is not a linear combination of them lets us leave the plane and reach the whole space. This video illustrates these ideas with drawings; it does not prove them.
 

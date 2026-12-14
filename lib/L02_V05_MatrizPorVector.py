@@ -190,7 +190,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         LET[0].set_color(WHITE); LET[1].set_color(COLOR_ESCALAR)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
-                                    """In this video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
+                                    """In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
@@ -240,7 +240,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""El producto de la matriz por el vector <bookmark mark='d'/> es, por definición, esa misma combinación lineal.""",
-                                    """The product of the matrix and the vector <bookmark mark='d'/> is, by definition, that same linear combination.""")) as tracker:
+                                    """The product of the matrix by the vector <bookmark mark='d'/> is, by definition, that same linear combination.""")) as tracker:
             rv_ = [N, w]; a1 = senala(self, rv_, factor=1.1)
             self.wait_until_bookmark("d")
             suelta(self, rv_, a1)
@@ -521,7 +521,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         
         self.pausa_para_pensar(invitacion=tr(r"Calcule $\MV{A}{b}$.", r"Compute $\MV{A}{b}$."),
                                invitacion_voz=tr("Pause el vídeo y calcule el producto de la matriz por el vector.",
-                                                 "Pause the video and compute the product of the matrix and the vector."),
+                                                 "Pause the video and compute the product of the matrix by the vector."),
                                al_invitar=lambda: self.play(FadeIn(L1[0]), run_time=0.5))
         
         with self.voiceover(text=tr("""El producto es la combinación lineal <bookmark mark='c'/> de las tres columnas de la matriz, <bookmark mark='k'/> con las componentes del vector como coeficientes.""",
@@ -709,7 +709,7 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         VGroup(G1, G2).arrange(RIGHT, buff=2.6).move_to([0, -2.45, 0])
         
         with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector <bookmark mark='d'/> es la combinación lineal de las columnas de la matriz cuyos coeficientes son las componentes del vector.""",
-                                    """Let us sum up. The product of a matrix and a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
+                                    """Let us sum up. The product of a matrix by a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
             self.play(Write(cabecera), FadeIn(DEF[0]), run_time=1)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*DEF[1:])), FadeIn(rot), run_time=0.8)
@@ -790,7 +790,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         LET[0].set_color(WHITE); LET[1].set_color(COLOR_ESCALAR)
         
         with self.voiceover(text=tr("""En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.""",
-                                    """In this video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
+                                    """In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
@@ -840,7 +840,7 @@ class L02_V05_E01_Notas(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""El producto de la matriz por el vector <bookmark mark='d'/> es, por definición, esa misma combinación lineal.""",
-                                    """The product of the matrix and the vector <bookmark mark='d'/> is, by definition, that same linear combination.""")) as tracker:
+                                    """The product of the matrix by the vector <bookmark mark='d'/> is, by definition, that same linear combination.""")) as tracker:
             rv_ = [N, w]; a1 = senala(self, rv_, factor=1.1)
             self.wait_until_bookmark("d")
             suelta(self, rv_, a1)
@@ -1121,7 +1121,7 @@ class L02_V05_E04_Ejemplo(MiEscenaConVoz):
         
         self.pausa_para_pensar(invitacion=tr(r"Calcule $\MV{A}{b}$.", r"Compute $\MV{A}{b}$."),
                                invitacion_voz=tr("Pause el vídeo y calcule el producto de la matriz por el vector.",
-                                                 "Pause the video and compute the product of the matrix and the vector."),
+                                                 "Pause the video and compute the product of the matrix by the vector."),
                                al_invitar=lambda: self.play(FadeIn(L1[0]), run_time=0.5))
         
         with self.voiceover(text=tr("""El producto es la combinación lineal <bookmark mark='c'/> de las tres columnas de la matriz, <bookmark mark='k'/> con las componentes del vector como coeficientes.""",
@@ -1309,7 +1309,7 @@ class L02_V05_E06_Resumen(MiEscenaConVoz):
         VGroup(G1, G2).arrange(RIGHT, buff=2.6).move_to([0, -2.45, 0])
         
         with self.voiceover(text=tr("""Resumamos. El producto de una matriz por un vector <bookmark mark='d'/> es la combinación lineal de las columnas de la matriz cuyos coeficientes son las componentes del vector.""",
-                                    """Let us sum up. The product of a matrix and a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
+                                    """Let us sum up. The product of a matrix by a vector <bookmark mark='d'/> is the linear combination of the columns of the matrix whose coefficients are the components of the vector.""")) as tracker:
             self.play(Write(cabecera), FadeIn(DEF[0]), run_time=1)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*DEF[1:])), FadeIn(rot), run_time=0.8)

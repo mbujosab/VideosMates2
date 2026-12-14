@@ -548,7 +548,7 @@ class L02_V04_RectasYPlanos(MiEscena3DConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.<bookmark mark='v2'/>""",
-                                    """In the next video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
+                                    """In the next video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -972,7 +972,7 @@ class L02_V04_E06_Resumen(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.<bookmark mark='v2'/>""",
-                                    """In the next video we will see a compact way of writing a linear combination: the product of a matrix and a vector.""")) as tracker:
+                                    """In the next video we will see a compact way of writing a linear combination: the product of a matrix by a vector.""")) as tracker:
             pass
         
         self.pausa_media()

@@ -156,7 +156,7 @@ same inquiry».
    are matrices: a matrix with a single column and a matrix of order one. The first is not a vector, and
    the second is not a number.
 2. Yet we teach that there are three kinds of objects: numbers, vectors and matrices. The dot product of
-   two vectors is a number, and the product of a matrix and a vector is a vector.
+   two vectors is a number, and the product of a matrix by a vector is a vector.
 3. The usual notation bridges the gap with two identifications. A matrix with a single row or a single
    column is treated as a vector. And a matrix of order one is treated as a number.
 4. We find them in the best textbooks. The objection is not to those books, but to a convention shared by
@@ -381,7 +381,7 @@ Cita: Strang, pp. 71-72, «ways to multiply». (7) Polya, pp. 138-139: «expresi
 1. The fourth decision affects the definitions. This is the usual definition of the product of matrices.
    It tells how to compute each component, and nothing else. It does not show the relation between the
    columns of the product and the columns of the first factor.
-2. The book starts with the product of a matrix and a vector, and defines it as a linear combination of
+2. The book starts with the product of a matrix by a vector, and defines it as a linear combination of
    the columns of the matrix. It is the definition Strang uses. It does not describe a computation: it
    says what the result is.
 3. The product of two matrices is defined column by column: each column of the product is the first matrix
@@ -436,7 +436,7 @@ distributiva, «empate».
    moves to the third matrix. What remains is a product of matrices times a vector, and for that product
    the property has already been proved, just once, using linearity. And by the definition of the product,
    the selector comes back out.
-3. No summation index has appeared. The sum lives in a property of the product of a matrix and a vector,
+3. No summation index has appeared. The sum lives in a property of the product of a matrix by a vector,
    which is proved once and then used. The argument is not new: Strang suggests it in a problem. What is
    new is that these four equalities are the complete proof.
 4. The transpose of a product is proved in the same way. With summations we have to decide which
@@ -1031,7 +1031,7 @@ with self.voiceover(pausa=2.5, text=tr("""Por tanto, estos resultados son matric
     en_marca(self, "n", res_rot)
 
 with self.voiceover(text=tr("""Sin embargo, enseñamos que hay <bookmark mark='t'/> tres tipos de objetos: números, vectores y matrices. El producto punto de dos vectores es un número, y el producto de una matriz por un vector es un vector.""",
-                            """Yet we teach that there are <bookmark mark='t'/> three kinds of objects: numbers, vectors and matrices. The dot product of two vectors is a number, and the product of a matrix and a vector is a vector.""")) as tracker:
+                            """Yet we teach that there are <bookmark mark='t'/> three kinds of objects: numbers, vectors and matrices. The dot product of two vectors is a number, and the product of a matrix by a vector is a vector.""")) as tracker:
     en_marca(self, "t", tipos)
 
 with self.voiceover(pausa=2.5, text=tr("""La notación habitual salva la diferencia con dos identificaciones. <bookmark mark='a'/> Una matriz con una sola fila o una sola columna se trata como un vector. <bookmark mark='b'/> Y una matriz de orden uno se trata como un número.""",
@@ -1367,7 +1367,7 @@ with self.voiceover(text=tr("""La cuarta decisión afecta a las definiciones. <b
     en_marca(self, "l", larson, larson_n)
 
 with self.voiceover(text=tr("""El libro empieza por el producto de una matriz por un vector, <bookmark mark='m'/> y lo define como una combinación lineal de las columnas de la matriz. Es la definición que usa Strang. No describe un cálculo: dice lo que es el resultado.""",
-                            """The book starts with the product of a matrix and a vector, <bookmark mark='m'/> and defines it as a linear combination of the columns of the matrix. It is the definition Strang uses. It does not describe a computation: it says what the result is.""")) as tracker:
+                            """The book starts with the product of a matrix by a vector, <bookmark mark='m'/> and defines it as a linear combination of the columns of the matrix. It is the definition Strang uses. It does not describe a computation: it says what the result is.""")) as tracker:
     en_marca(self, "m", mv, mv_n)
 
 with self.voiceover(pausa=2.5, text=tr("""El producto de dos matrices <bookmark mark='d'/> se define columna a columna: cada columna del producto es la primera matriz por la columna correspondiente de la segunda. <bookmark mark='a'/> Es la igualdad que antes salía de la asociatividad. Ahora es la definición, y la asociatividad se demuestra a partir de ella.""",
@@ -1449,7 +1449,7 @@ with self.voiceover(pausa=2.5, text=tr("""Por la definición del producto, <book
         nace(self, lineas[k][0], lineas[k + 1][0], PASOS[k][0], PASOS[k][1], extra=[FadeIn(reglas[k])])
 
 with self.voiceover(pausa=2.5, text=tr("""No ha aparecido ningún índice de suma. La suma está en una propiedad del producto de una matriz por un vector, que se demuestra una vez y después se usa. <bookmark mark='s'/> El argumento no es nuevo: Strang lo propone en un problema. Lo nuevo es que estas cuatro igualdades son la demostración completa.""",
-                            """No summation index has appeared. The sum lives in a property of the product of a matrix and a vector, which is proved once and then used. <bookmark mark='s'/> The argument is not new: Strang suggests it in a problem. What is new is that these four equalities are the complete proof.""")) as tracker:
+                            """No summation index has appeared. The sum lives in a property of the product of a matrix by a vector, which is proved once and then used. <bookmark mark='s'/> The argument is not new: Strang suggests it in a problem. What is new is that these four equalities are the complete proof.""")) as tracker:
     en_marca(self, "s", strang)
 
 with self.voiceover(text=tr("""<bookmark mark='t'/> La transpuesta de un producto se demuestra del mismo modo. <bookmark mark='s'/> Con sumatorios hay que decidir las componentes que intervienen cuando las matrices están transpuestas. <bookmark mark='n'/> Con el selector, cada paso aplica una regla: la transposición cambia de lado el selector, y cambia de lado el vector.""",

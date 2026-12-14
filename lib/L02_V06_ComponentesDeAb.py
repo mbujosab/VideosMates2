@@ -347,7 +347,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
                     FadeIn(D[i][1]), FadeIn(D[i][3]), FadeIn(D[i][5])]
         
         with self.voiceover(text=tr("""En este vídeo veremos otra manera de calcular el producto de una matriz por un vector: fila a fila, con el producto punto.""",
-                                    """In this video we will see another way of computing the product of a matrix and a vector: row by row, with the dot product.""")) as tracker:
+                                    """In this video we will see another way of computing the product of a matrix by a vector: row by row, with the dot product.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
@@ -471,7 +471,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         # derecho en «es el producto punto», como en el resumen
         self.play(*[FadeOut(c_) for c_ in cajas + [caja_b]], FadeOut(D), run_time=0.5)
         with self.voiceover(text=tr("""La componente i-ésima del producto de una matriz por un vector <bookmark mark='d'/> es el producto punto de la fila correspondiente de la matriz por el vector.<bookmark mark='v3'/>""",
-                                    """The i-th component of the product of a matrix and a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
             self.play(FadeIn(VGroup(*[GL.g[k] for k in GL(0)])), run_time=0.6)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*[GL.g[k] for t_ in range(1, 5) for k in GL(t_)])), FadeIn(ORD), run_time=0.8)
@@ -509,7 +509,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         a45 = [B5(2, 0)]
         
         with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='d'/> Contamos con tres definiciones: <bookmark mark='d1'/> la del producto de una matriz por un vector, <bookmark mark='d2'/> la de la suma de vectores <bookmark mark='d3'/> y la del producto punto.""",
-                                    """Let us prove it. <bookmark mark='d'/> We can use three definitions: <bookmark mark='d1'/> that of the product of a matrix and a vector, <bookmark mark='d2'/> that of vector addition <bookmark mark='d3'/> and that of the dot product.""")) as tracker:
+                                    """Let us prove it. <bookmark mark='d'/> We can use three definitions: <bookmark mark='d1'/> that of the product of a matrix by a vector, <bookmark mark='d2'/> that of vector addition <bookmark mark='d3'/> and that of the dot product.""")) as tracker:
             self.play(Write(cabecera), FadeIn(E.tex), run_time=1)
             self.wait_until_bookmark("d")
             self.play(FadeIn(panel.izq), run_time=0.6)
@@ -533,7 +533,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         panel.quita_pista()
         
         with self.voiceover(text=tr("""Partimos del lado izquierdo. Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de las columnas de la matriz.""",
-                                    """We start from the left-hand side. By the definition of the product of a matrix and a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of the columns of the matrix.""")) as tracker:
+                                    """We start from the left-hand side. By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of the columns of the matrix.""")) as tracker:
             self.play(*[TransformFromCopy(E.g[i], B0.g[i]) for i in range(len(B0.g))], run_time=0.9)
             entera(self, B0)
             paso(self, panel, ["mv"], B0, B1, f01, m01, a01, marca="l1")
@@ -716,7 +716,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Atención: <bookmark mark='p'/> el producto de la matriz por el vector es un vector con una componente; <bookmark mark='n'/> el producto punto es un número.""",
-                                    """Note: <bookmark mark='p'/> the product of the matrix and the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.""")) as tracker:
+                                    """Note: <bookmark mark='p'/> the product of the matrix by the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.""")) as tracker:
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.4)
             self.wait_until_bookmark("p")
             cajas = [marco(res, color=WHITE)]
@@ -753,7 +753,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         
         # el lado izquierdo en «La componente», el derecho en «es el producto punto» (marca i injertada sin sintetizar)
         with self.voiceover(text=tr("""Resumamos. <bookmark mark='i'/> La componente i-ésima del producto de una matriz por un vector <bookmark mark='d'/> es el producto punto de la fila correspondiente de la matriz por el vector.""",
-                                    """Let us sum up. <bookmark mark='i'/> The i-th component of the product of a matrix and a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """Let us sum up. <bookmark mark='i'/> The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("i")
             self.play(FadeIn(VGroup(*[GL.g[k] for k in GL(0)])), run_time=0.6)
@@ -781,7 +781,7 @@ class L02_V06_ComponentesDeAb(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos las propiedades del producto de una matriz por un vector.<bookmark mark='v3'/>""",
-                                    """In the next video we will see the properties of the product of a matrix and a vector.""")) as tracker:
+                                    """In the next video we will see the properties of the product of a matrix by a vector.""")) as tracker:
             pass
         
         self.pausa_media()
@@ -825,7 +825,7 @@ class L02_V06_E01_Notas(MiEscenaConVoz):
                     FadeIn(D[i][1]), FadeIn(D[i][3]), FadeIn(D[i][5])]
         
         with self.voiceover(text=tr("""En este vídeo veremos otra manera de calcular el producto de una matriz por un vector: fila a fila, con el producto punto.""",
-                                    """In this video we will see another way of computing the product of a matrix and a vector: row by row, with the dot product.""")) as tracker:
+                                    """In this video we will see another way of computing the product of a matrix by a vector: row by row, with the dot product.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
@@ -949,7 +949,7 @@ class L02_V06_E02_FilaAFila(MiEscenaConVoz):
         # derecho en «es el producto punto», como en el resumen
         self.play(*[FadeOut(c_) for c_ in cajas + [caja_b]], FadeOut(D), run_time=0.5)
         with self.voiceover(text=tr("""La componente i-ésima del producto de una matriz por un vector <bookmark mark='d'/> es el producto punto de la fila correspondiente de la matriz por el vector.<bookmark mark='v3'/>""",
-                                    """The i-th component of the product of a matrix and a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
             self.play(FadeIn(VGroup(*[GL.g[k] for k in GL(0)])), run_time=0.6)
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*[GL.g[k] for t_ in range(1, 5) for k in GL(t_)])), FadeIn(ORD), run_time=0.8)
@@ -987,7 +987,7 @@ class L02_V06_E03_Demostracion(MiEscenaConVoz):
         a45 = [B5(2, 0)]
         
         with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='d'/> Contamos con tres definiciones: <bookmark mark='d1'/> la del producto de una matriz por un vector, <bookmark mark='d2'/> la de la suma de vectores <bookmark mark='d3'/> y la del producto punto.""",
-                                    """Let us prove it. <bookmark mark='d'/> We can use three definitions: <bookmark mark='d1'/> that of the product of a matrix and a vector, <bookmark mark='d2'/> that of vector addition <bookmark mark='d3'/> and that of the dot product.""")) as tracker:
+                                    """Let us prove it. <bookmark mark='d'/> We can use three definitions: <bookmark mark='d1'/> that of the product of a matrix by a vector, <bookmark mark='d2'/> that of vector addition <bookmark mark='d3'/> and that of the dot product.""")) as tracker:
             self.play(Write(cabecera), FadeIn(E.tex), run_time=1)
             self.wait_until_bookmark("d")
             self.play(FadeIn(panel.izq), run_time=0.6)
@@ -1011,7 +1011,7 @@ class L02_V06_E03_Demostracion(MiEscenaConVoz):
         panel.quita_pista()
         
         with self.voiceover(text=tr("""Partimos del lado izquierdo. Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de las columnas de la matriz.""",
-                                    """We start from the left-hand side. By the definition of the product of a matrix and a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of the columns of the matrix.""")) as tracker:
+                                    """We start from the left-hand side. By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of the columns of the matrix.""")) as tracker:
             self.play(*[TransformFromCopy(E.g[i], B0.g[i]) for i in range(len(B0.g))], run_time=0.9)
             entera(self, B0)
             paso(self, panel, ["mv"], B0, B1, f01, m01, a01, marca="l1")
@@ -1194,7 +1194,7 @@ class L02_V06_E05_UnaFila(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Atención: <bookmark mark='p'/> el producto de la matriz por el vector es un vector con una componente; <bookmark mark='n'/> el producto punto es un número.""",
-                                    """Note: <bookmark mark='p'/> the product of the matrix and the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.""")) as tracker:
+                                    """Note: <bookmark mark='p'/> the product of the matrix by the vector is a vector with one component; <bookmark mark='n'/> the dot product is a number.""")) as tracker:
             self.play(*[FadeOut(c_) for c_ in cajas], run_time=0.4)
             self.wait_until_bookmark("p")
             cajas = [marco(res, color=WHITE)]
@@ -1231,7 +1231,7 @@ class L02_V06_E06_Resumen(MiEscenaConVoz):
         
         # el lado izquierdo en «La componente», el derecho en «es el producto punto» (marca i injertada sin sintetizar)
         with self.voiceover(text=tr("""Resumamos. <bookmark mark='i'/> La componente i-ésima del producto de una matriz por un vector <bookmark mark='d'/> es el producto punto de la fila correspondiente de la matriz por el vector.""",
-                                    """Let us sum up. <bookmark mark='i'/> The i-th component of the product of a matrix and a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+                                    """Let us sum up. <bookmark mark='i'/> The i-th component of the product of a matrix by a vector <bookmark mark='d'/> is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
             self.wait_until_bookmark("i")
             self.play(FadeIn(VGroup(*[GL.g[k] for k in GL(0)])), run_time=0.6)
@@ -1259,7 +1259,7 @@ class L02_V06_E06_Resumen(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""En el próximo vídeo veremos las propiedades del producto de una matriz por un vector.<bookmark mark='v3'/>""",
-                                    """In the next video we will see the properties of the product of a matrix and a vector.""")) as tracker:
+                                    """In the next video we will see the properties of the product of a matrix by a vector.""")) as tracker:
             pass
         
         self.pausa_media()

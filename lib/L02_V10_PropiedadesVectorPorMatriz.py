@@ -365,7 +365,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         VGroup(plan[0], flechas[0], plan[1], flechas[1], plan[2]).arrange(RIGHT, buff=0.35).move_to([0, -3.0, 0])
         
         with self.voiceover(text=tr("""En este vídeo veremos las propiedades del producto de un vector por una matriz.""",
-                                    """In this video we will see the properties of the product of a vector and a matrix.""")) as tracker:
+                                    """In this video we will see the properties of the product of a vector by a matrix.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
@@ -427,7 +427,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Con esta regla demostraremos todas las propiedades, y siempre del mismo modo: <bookmark mark='a'/> transponemos la matriz, <bookmark mark='b'/> aplicamos una propiedad ya demostrada del producto de una matriz por un vector, <bookmark mark='c'/> y quitamos la transposición.""",
-                                    """With this rule we will prove all the properties, always in the same way: <bookmark mark='a'/> we transpose the matrix, <bookmark mark='b'/> we apply a property already proved for the product of a matrix and a vector, <bookmark mark='c'/> and we remove the transposition.""")) as tracker:
+                                    """With this rule we will prove all the properties, always in the same way: <bookmark mark='a'/> we transpose the matrix, <bookmark mark='b'/> we apply a property already proved for the product of a matrix by a vector, <bookmark mark='c'/> and we remove the transposition.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(FadeIn(plan[0]), run_time=0.5)
             self.wait_until_bookmark("b")
@@ -640,13 +640,13 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         panel = Panel(self, ["regla"], ["mv_sv", "mv_ev"], T_REGLA, T_MV)
         
         enuncia(self, Es, tr("""Veamos ahora la suma de vectores. <bookmark mark='e'/> Queremos demostrar que el producto de un vector por una matriz <bookmark mark='r'/> se distribuye en ella.""",
-                             """Let us now look at vector addition. <bookmark mark='e'/> We want to prove that the product of a vector and a matrix <bookmark mark='r'/> distributes over the sum."""),
+                             """Let us now look at vector addition. <bookmark mark='e'/> We want to prove that the product of a vector by a matrix <bookmark mark='r'/> distributes over the sum."""),
                 extra=[ns], antes=[Write(cabecera)])
         self.wait(0.8)
         
         # el panel: las propiedades que usan las dos demostraciones, siempre a la vista (Marcos, 2026-12-12)
         with self.voiceover(text=tr("""Contamos con la regla de reescritura <bookmark mark='d'/> y con dos propiedades ya demostradas del producto de una matriz por un vector: <bookmark mark='s'/> es distributivo respecto a la suma de vectores, <bookmark mark='x'/> y asociativo respecto al producto de un vector por un escalar.""",
-                                    """We can use the rewriting rule <bookmark mark='d'/> and two properties we have already proved for the product of a matrix and a vector: <bookmark mark='s'/> it is distributive over vector addition, <bookmark mark='x'/> and associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """We can use the rewriting rule <bookmark mark='d'/> and two properties we have already proved for the product of a matrix by a vector: <bookmark mark='s'/> it is distributive over vector addition, <bookmark mark='x'/> and associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.5)
             self.play(*panel.enciende("regla"), run_time=0.5)
             self.wait_until_bookmark("d")
@@ -668,7 +668,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
              P2, P3, panel, ["regla"], fijos=T(P2, P3, (3, 3)), moviles=T(P2, P3, (2, 1), (1, 2), (5, 4), (4, 5)), espera=0.6)
         
         cierra_cadena(self, P0, P3, Es, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> se distribuye en la suma de vectores.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> distributes over vector addition."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> distributes over vector addition."""))
         self.wait(1.0)
         limpia(self, [cabecera, *sello, *panel.mobs()])
         
@@ -699,7 +699,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
              Q2, Q3, panel, ["regla"], fijos=T(Q2, Q3, (1, 1), (2, 2), (5, 5)), moviles=T(Q2, Q3, (4, 3), (3, 4)), espera=0.6)
         
         cierra_cadena(self, Q0, Q3, Ep, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> es asociativo respecto al producto de un vector por un escalar.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar."""))
         self.wait(0.8)
         
         # el resumen de la linealidad, con las dos propiedades en pantalla (Marcos, 2026-12-12)
@@ -707,7 +707,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         F1, F2 = e_sv(54), e_ev(54)
         VGroup(F1.tex, F2.tex).arrange(DOWN, buff=1.0).move_to([0, 0.2, 0])
         with self.voiceover(text=tr("""Ya hemos demostrado las dos reglas. <bookmark mark='l'/> Por tanto, el producto de un vector por una matriz es lineal en el vector.""",
-                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector and a matrix is linear in the vector.""")) as tracker:
+                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector by a matrix is linear in the vector.""")) as tracker:
             self.play(FadeIn(F1.tex), FadeIn(F2.tex), run_time=0.8)
             self.wait_until_bookmark("l")
             self.play(Indicate(cabecera, color=COLOR_ESCALAR, scale_factor=1.15), run_time=1.2)
@@ -752,7 +752,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Para demostrarlas contamos con la regla de reescritura, <bookmark mark='s'/> con la transpuesta de una suma de matrices <bookmark mark='m'/> y la de una matriz multiplicada por un escalar, <bookmark mark='p'/> y con la linealidad en la matriz del producto de una matriz por un vector.""",
-                                    """To prove them we can use the rewriting rule, <bookmark mark='s'/> the transpose of a sum of matrices <bookmark mark='m'/> and the transpose of a matrix multiplied by a scalar, <bookmark mark='p'/> and the linearity in the matrix of the product of a matrix and a vector.""")) as tracker:
+                                    """To prove them we can use the rewriting rule, <bookmark mark='s'/> the transpose of a sum of matrices <bookmark mark='m'/> and the transpose of a matrix multiplied by a scalar, <bookmark mark='p'/> and the linearity in the matrix of the product of a matrix by a vector.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.5)
             self.play(*panel.enciende("regla"), run_time=0.5)
             self.wait_until_bookmark("s")
@@ -789,7 +789,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
              R3, R4, panel, ["regla"], fijos=T(R3, R4, (3, 3)), moviles=T(R3, R4, (2, 1), (1, 2), (5, 4), (4, 5)), espera=0.6)
         
         cierra_cadena(self, R0, R4, Es, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> se distribuye en la suma de matrices.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> distributes over matrix addition."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> distributes over matrix addition."""))
         self.wait(1.0)
         limpia(self, [cabecera, *sello, *panel.mobs()])
         
@@ -824,7 +824,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
              S3, S4, panel, ["regla"], fijos=T(S3, S4, (1, 1), (2, 2), (5, 5)), moviles=T(S3, S4, (4, 3), (3, 4)), espera=0.6)
         
         cierra_cadena(self, S0, S4, Ep, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> es asociativo respecto al producto de una matriz por un escalar.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> is associative with respect to the product of a matrix by a scalar."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> is associative with respect to the product of a matrix by a scalar."""))
         self.wait(0.8)
         
         # el resumen de la linealidad, con las dos propiedades en pantalla (Marcos, 2026-12-12)
@@ -832,7 +832,7 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         F1, F2 = e_sm(54), e_em(54)
         VGroup(F1.tex, F2.tex).arrange(DOWN, buff=1.0).move_to([0, 0.2, 0])
         with self.voiceover(text=tr("""Ya hemos demostrado las dos reglas. <bookmark mark='l'/> Por tanto, el producto de un vector por una matriz es lineal en la matriz.""",
-                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector and a matrix is linear in the matrix.""")) as tracker:
+                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector by a matrix is linear in the matrix.""")) as tracker:
             self.play(FadeIn(F1.tex), FadeIn(F2.tex), run_time=0.8)
             self.wait_until_bookmark("l")
             self.play(Indicate(cabecera, color=COLOR_ESCALAR, scale_factor=1.15), run_time=1.2)
@@ -920,14 +920,14 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""El producto de un vector por una matriz es lineal en el vector <bookmark mark='m'/> y lineal en la matriz.""",
-                                    """The product of a vector and a matrix is linear in the vector <bookmark mark='m'/> and linear in the matrix.""")) as tracker:
+                                    """The product of a vector by a matrix is linear in the vector <bookmark mark='m'/> and linear in the matrix.""")) as tracker:
             self.play(FadeIn(t_v), FadeIn(r_sv.tex), FadeIn(r_ev.tex), run_time=0.8)
             self.wait_until_bookmark("m")
             self.play(FadeIn(t_m), FadeIn(r_sm.tex), FadeIn(r_em.tex), run_time=0.8)
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Son propiedades análogas a las del producto de una matriz por un vector, <bookmark mark='t'/> y todas se deducen de la misma regla: transponer la matriz, o quitar la transposición, cambia de lado el vector.<bookmark mark='v4'/>""",
-                                    """These properties are analogous to those of the product of a matrix and a vector, <bookmark mark='t'/> and they all follow from the same rule: transposing the matrix, or removing the transposition, moves the vector to the other side.""")) as tracker:
+                                    """These properties are analogous to those of the product of a matrix by a vector, <bookmark mark='t'/> and they all follow from the same rule: transposing the matrix, or removing the transposition, moves the vector to the other side.""")) as tracker:
             self.wait_until_bookmark("t")
             self.play(FadeIn(r_t.tex), run_time=0.6)
             self.play(Create(marco(r_t.tex)), run_time=0.6)
@@ -983,7 +983,7 @@ class L02_V10_E01_Herramienta(MiEscenaConVoz):
         VGroup(plan[0], flechas[0], plan[1], flechas[1], plan[2]).arrange(RIGHT, buff=0.35).move_to([0, -3.0, 0])
         
         with self.voiceover(text=tr("""En este vídeo veremos las propiedades del producto de un vector por una matriz.""",
-                                    """In this video we will see the properties of the product of a vector and a matrix.""")) as tracker:
+                                    """In this video we will see the properties of the product of a vector by a matrix.""")) as tracker:
             self.play(Write(titulo), run_time=1.2)
         self.wait(0.8)   # respiro tras el arranque
         
@@ -1045,7 +1045,7 @@ class L02_V10_E01_Herramienta(MiEscenaConVoz):
         self.wait(1.0)
         
         with self.voiceover(text=tr("""Con esta regla demostraremos todas las propiedades, y siempre del mismo modo: <bookmark mark='a'/> transponemos la matriz, <bookmark mark='b'/> aplicamos una propiedad ya demostrada del producto de una matriz por un vector, <bookmark mark='c'/> y quitamos la transposición.""",
-                                    """With this rule we will prove all the properties, always in the same way: <bookmark mark='a'/> we transpose the matrix, <bookmark mark='b'/> we apply a property already proved for the product of a matrix and a vector, <bookmark mark='c'/> and we remove the transposition.""")) as tracker:
+                                    """With this rule we will prove all the properties, always in the same way: <bookmark mark='a'/> we transpose the matrix, <bookmark mark='b'/> we apply a property already proved for the product of a matrix by a vector, <bookmark mark='c'/> and we remove the transposition.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(FadeIn(plan[0]), run_time=0.5)
             self.wait_until_bookmark("b")
@@ -1258,13 +1258,13 @@ class L02_V10_E04_LinealVector(MiEscenaConVoz):
         panel = Panel(self, ["regla"], ["mv_sv", "mv_ev"], T_REGLA, T_MV)
         
         enuncia(self, Es, tr("""Veamos ahora la suma de vectores. <bookmark mark='e'/> Queremos demostrar que el producto de un vector por una matriz <bookmark mark='r'/> se distribuye en ella.""",
-                             """Let us now look at vector addition. <bookmark mark='e'/> We want to prove that the product of a vector and a matrix <bookmark mark='r'/> distributes over the sum."""),
+                             """Let us now look at vector addition. <bookmark mark='e'/> We want to prove that the product of a vector by a matrix <bookmark mark='r'/> distributes over the sum."""),
                 extra=[ns], antes=[Write(cabecera)])
         self.wait(0.8)
         
         # el panel: las propiedades que usan las dos demostraciones, siempre a la vista (Marcos, 2026-12-12)
         with self.voiceover(text=tr("""Contamos con la regla de reescritura <bookmark mark='d'/> y con dos propiedades ya demostradas del producto de una matriz por un vector: <bookmark mark='s'/> es distributivo respecto a la suma de vectores, <bookmark mark='x'/> y asociativo respecto al producto de un vector por un escalar.""",
-                                    """We can use the rewriting rule <bookmark mark='d'/> and two properties we have already proved for the product of a matrix and a vector: <bookmark mark='s'/> it is distributive over vector addition, <bookmark mark='x'/> and associative with respect to the product of a vector by a scalar.""")) as tracker:
+                                    """We can use the rewriting rule <bookmark mark='d'/> and two properties we have already proved for the product of a matrix by a vector: <bookmark mark='s'/> it is distributive over vector addition, <bookmark mark='x'/> and associative with respect to the product of a vector by a scalar.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.5)
             self.play(*panel.enciende("regla"), run_time=0.5)
             self.wait_until_bookmark("d")
@@ -1286,7 +1286,7 @@ class L02_V10_E04_LinealVector(MiEscenaConVoz):
              P2, P3, panel, ["regla"], fijos=T(P2, P3, (3, 3)), moviles=T(P2, P3, (2, 1), (1, 2), (5, 4), (4, 5)), espera=0.6)
         
         cierra_cadena(self, P0, P3, Es, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> se distribuye en la suma de vectores.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> distributes over vector addition."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> distributes over vector addition."""))
         self.wait(1.0)
         limpia(self, [cabecera, *sello, *panel.mobs()])
         
@@ -1317,7 +1317,7 @@ class L02_V10_E04_LinealVector(MiEscenaConVoz):
              Q2, Q3, panel, ["regla"], fijos=T(Q2, Q3, (1, 1), (2, 2), (5, 5)), moviles=T(Q2, Q3, (4, 3), (3, 4)), espera=0.6)
         
         cierra_cadena(self, Q0, Q3, Ep, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> es asociativo respecto al producto de un vector por un escalar.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> is associative with respect to the product of a vector by a scalar."""))
         self.wait(0.8)
         
         # el resumen de la linealidad, con las dos propiedades en pantalla (Marcos, 2026-12-12)
@@ -1325,7 +1325,7 @@ class L02_V10_E04_LinealVector(MiEscenaConVoz):
         F1, F2 = e_sv(54), e_ev(54)
         VGroup(F1.tex, F2.tex).arrange(DOWN, buff=1.0).move_to([0, 0.2, 0])
         with self.voiceover(text=tr("""Ya hemos demostrado las dos reglas. <bookmark mark='l'/> Por tanto, el producto de un vector por una matriz es lineal en el vector.""",
-                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector and a matrix is linear in the vector.""")) as tracker:
+                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector by a matrix is linear in the vector.""")) as tracker:
             self.play(FadeIn(F1.tex), FadeIn(F2.tex), run_time=0.8)
             self.wait_until_bookmark("l")
             self.play(Indicate(cabecera, color=COLOR_ESCALAR, scale_factor=1.15), run_time=1.2)
@@ -1370,7 +1370,7 @@ class L02_V10_E05_LinealMatriz(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Para demostrarlas contamos con la regla de reescritura, <bookmark mark='s'/> con la transpuesta de una suma de matrices <bookmark mark='m'/> y la de una matriz multiplicada por un escalar, <bookmark mark='p'/> y con la linealidad en la matriz del producto de una matriz por un vector.""",
-                                    """To prove them we can use the rewriting rule, <bookmark mark='s'/> the transpose of a sum of matrices <bookmark mark='m'/> and the transpose of a matrix multiplied by a scalar, <bookmark mark='p'/> and the linearity in the matrix of the product of a matrix and a vector.""")) as tracker:
+                                    """To prove them we can use the rewriting rule, <bookmark mark='s'/> the transpose of a sum of matrices <bookmark mark='m'/> and the transpose of a matrix multiplied by a scalar, <bookmark mark='p'/> and the linearity in the matrix of the product of a matrix by a vector.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.5)
             self.play(*panel.enciende("regla"), run_time=0.5)
             self.wait_until_bookmark("s")
@@ -1407,7 +1407,7 @@ class L02_V10_E05_LinealMatriz(MiEscenaConVoz):
              R3, R4, panel, ["regla"], fijos=T(R3, R4, (3, 3)), moviles=T(R3, R4, (2, 1), (1, 2), (5, 4), (4, 5)), espera=0.6)
         
         cierra_cadena(self, R0, R4, Es, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> se distribuye en la suma de matrices.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> distributes over matrix addition."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> distributes over matrix addition."""))
         self.wait(1.0)
         limpia(self, [cabecera, *sello, *panel.mobs()])
         
@@ -1442,7 +1442,7 @@ class L02_V10_E05_LinealMatriz(MiEscenaConVoz):
              S3, S4, panel, ["regla"], fijos=T(S3, S4, (1, 1), (2, 2), (5, 5)), moviles=T(S3, S4, (4, 3), (3, 4)), espera=0.6)
         
         cierra_cadena(self, S0, S4, Ep, tr("""Así pues, el producto de un vector por una matriz <bookmark mark='e'/> es asociativo respecto al producto de una matriz por un escalar.""",
-                                            """So the product of a vector and a matrix <bookmark mark='e'/> is associative with respect to the product of a matrix by a scalar."""))
+                                            """So the product of a vector by a matrix <bookmark mark='e'/> is associative with respect to the product of a matrix by a scalar."""))
         self.wait(0.8)
         
         # el resumen de la linealidad, con las dos propiedades en pantalla (Marcos, 2026-12-12)
@@ -1450,7 +1450,7 @@ class L02_V10_E05_LinealMatriz(MiEscenaConVoz):
         F1, F2 = e_sm(54), e_em(54)
         VGroup(F1.tex, F2.tex).arrange(DOWN, buff=1.0).move_to([0, 0.2, 0])
         with self.voiceover(text=tr("""Ya hemos demostrado las dos reglas. <bookmark mark='l'/> Por tanto, el producto de un vector por una matriz es lineal en la matriz.""",
-                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector and a matrix is linear in the matrix.""")) as tracker:
+                                    """We have now proved both rules. <bookmark mark='l'/> Therefore, the product of a vector by a matrix is linear in the matrix.""")) as tracker:
             self.play(FadeIn(F1.tex), FadeIn(F2.tex), run_time=0.8)
             self.wait_until_bookmark("l")
             self.play(Indicate(cabecera, color=COLOR_ESCALAR, scale_factor=1.15), run_time=1.2)
@@ -1538,14 +1538,14 @@ class L02_V10_E07_Resumen(MiEscenaConVoz):
         self.wait(0.6)
         
         with self.voiceover(text=tr("""El producto de un vector por una matriz es lineal en el vector <bookmark mark='m'/> y lineal en la matriz.""",
-                                    """The product of a vector and a matrix is linear in the vector <bookmark mark='m'/> and linear in the matrix.""")) as tracker:
+                                    """The product of a vector by a matrix is linear in the vector <bookmark mark='m'/> and linear in the matrix.""")) as tracker:
             self.play(FadeIn(t_v), FadeIn(r_sv.tex), FadeIn(r_ev.tex), run_time=0.8)
             self.wait_until_bookmark("m")
             self.play(FadeIn(t_m), FadeIn(r_sm.tex), FadeIn(r_em.tex), run_time=0.8)
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Son propiedades análogas a las del producto de una matriz por un vector, <bookmark mark='t'/> y todas se deducen de la misma regla: transponer la matriz, o quitar la transposición, cambia de lado el vector.<bookmark mark='v4'/>""",
-                                    """These properties are analogous to those of the product of a matrix and a vector, <bookmark mark='t'/> and they all follow from the same rule: transposing the matrix, or removing the transposition, moves the vector to the other side.""")) as tracker:
+                                    """These properties are analogous to those of the product of a matrix by a vector, <bookmark mark='t'/> and they all follow from the same rule: transposing the matrix, or removing the transposition, moves the vector to the other side.""")) as tracker:
             self.wait_until_bookmark("t")
             self.play(FadeIn(r_t.tex), run_time=0.6)
             self.play(Create(marco(r_t.tex)), run_time=0.6)
