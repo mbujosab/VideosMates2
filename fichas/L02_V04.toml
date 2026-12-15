@@ -52,6 +52,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
+youtube = "T81VVs6soM8"   # subido por la API el 2026-12-15
 # HD inglés del 2026-12-14 (empieza en: 6,0 / 54,783 / 94,9 / 125,883 / 153,017 / 166,483 / créditos 195,233)
 video = "../videoMath2/L02_V04_LinesAndPlanes.mp4"
 subtitulos = "../videoMath2/L02_V04_LinesAndPlanes.srt"

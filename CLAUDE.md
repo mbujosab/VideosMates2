@@ -691,7 +691,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V01 | El producto punto                       | `PQo3GPQ1TPc` | `gcULJkUWARo` |
 | L02-V02 | Linealidad del producto punto           | `7ny6z_KdxXQ` | `E8wsvGDd7ew` |
 | L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
-| L02-V04 | Rectas y planos                         | `zO7zypxwjNc` |               |
+| L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -742,12 +742,9 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   renderizarlo todavía. **Inglés (2026-12-14)**: guion revisado (ocho arreglos), Azure 480p
   (`../videoMath2/L02_V05_MatrixTimesVector_azure480p.mp4`, 4:56), informe `tmp/auditoria_L02V05_en_1.md`. **Marcos vio los 480p de los dos idiomas el 2026-12-14: bien.** Faltan HD,
   ficha y miniatura.
-- **L02-V04** (`L02-V04-RectasYPlanos.org`): **español publicado el domingo 2026-12-13** (`zO7zypxwjNc`, adelantado
-  del jueves 17 a petición de Marcos), con el HD del 2026-12-13 (retoques del 0**a** y de «pues ambos son puntos del plano»),
-  tarjeta a L01-V03 y pantalla final. Inglés: tomas escuchadas y aprobadas por Marcos (2026-12-14); anuncio nuevo con
-  «the product of a matrix by a vector» (t1 de tres, elegida por medida, en `tmp/escucha_L02V04_en/by/`), 480p (3:31) y HD
-  del 2026-12-14 (`../videoMath2/L02_V04_LinesAndPlanes.mp4`, 3:30; capítulos de `[en]` al día). Falta subirlo el sábado 2026-12-19 (tarjeta a L01-V03 en en «since
-  both are points», ~2:03 en el HD).
+- **L02-V04** (`L02-V04-RectasYPlanos.org`): **publicado en los dos idiomas**: español el 2026-12-13 (`zO7zypxwjNc`),
+  inglés el martes 2026-12-15 (`T81VVs6soM8`, adelantado del sábado 19 a petición de Marcos), con tarjetas y pantallas
+  finales en Studio (`Tarjetas.org`).
 - **L02-V06**: auditoría externa 4 hecha el 2026-12-14 (`tmp/auditoria_L02V06_fila_a_fila_4.md`) y aplicada ese día con
   tres repasos de Marcos (detalle en `Historial.md`): resumen «...es un vector de R uno: una lista con un solo número.»,
   «han hecho un examen parcial y otro final», panel presentado sin recitar las piezas, la matriz de una fila como sistema de
