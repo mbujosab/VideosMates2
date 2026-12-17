@@ -78,7 +78,7 @@ Twelfth video of the first lecture of the linear algebra course.
 
 A matrix is square if it has as many rows as columns, and diagonal if its components outside the main diagonal are zero; zero matrices and identity matrices are particular cases. A matrix is symmetric if it is equal to its transpose. We prove that every symmetric matrix is square and, with the criterion of equality component by component, that its components mirror each other across the main diagonal. Finally, an exercise: every square diagonal matrix is symmetric; hence identity matrices are symmetric.
 
-Corresponding book section (Section 1.4.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.1.4.6 (the book is in Spanish)
+Corresponding book section (Section 1.4.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#subsection.1.4.6
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.4-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

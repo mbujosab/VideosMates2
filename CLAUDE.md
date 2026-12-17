@@ -563,8 +563,8 @@ Escribir las frases nuevas ya en la forma buena.
   a V01, música, licencia, fuentes) y miniatura; **V01-V04 también, el mismo día**, con fichas nuevas
   (`fichas/L01_V01.toml`...; sin `subtitulos`: los suyos, de 2026-10-13, no se tocan) y `actualizar --solo-metadatos`
   (metadatos anteriores en `tmp/metadatos_V01-V04_antes.txt`; capítulos los de la descripción anterior; «Zeta» suena en
-  los cuatro en español y en V03-V04 en inglés, no en V01-V02 en). Las fichas inglesas dicen «(the book is in Spanish)»
-  tras el enlace al libro. Al borrar y volver a subir subtítulos, YouTube tarda unos segundos
+  los cuatro en español y en V03-V04 en inglés, no en V01-V02 en). Las fichas inglesas enlazan desde el 2026-12-17 a la edición inglesa del libro
+  (`libro-en.pdf`, lecciones 1 a 10, mismas anclas que `libro.pdf`; las lecciones 11 en adelante, a `libro.pdf` con «(the book is in Spanish)»). Al borrar y volver a subir subtítulos, YouTube tarda unos segundos
   en liberar la pista (409 `captionExists`): el script reintenta. Resumen de una línea, ordinal del vídeo,
   capítulos, enlace a la sección del libro y a los notebooks; categoría
   Educación; listas «Curso de Álgebra Lineal» (es) y «Linear Algebra
@@ -773,8 +773,14 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   panel de la escena 2 presentado en una locución (única toma nueva), org limpio. La unión E1→E2 (1,8 s)
   se queda. Segundo repaso de Marcos ese día: el enunciado sube al hueco entre los paneles (escenas 2 y 3; junto a la
   cadena parecía parte de ella) y la escena 4 acaba juntando el principio y el final de la cadena en el centro,
-  recuadrados, sin los pasos intermedios; **tomas escuchadas por Marcos: bien**. Azure 480p español 5:44. Faltan su
-  visionado de este último retoque, inglés con Azure, HD, ficha y miniatura. **Por valorar**: el enunciado pegado a la
+  recuadrados, sin los pasos intermedios; **tomas escuchadas por Marcos: bien**. Azure 480p español 5:44. **Inglés
+  (2026-12-17)**: guion revisado (seis arreglos de calcos; «get», no «obtain»), Azure 480p
+  (`../videoMath2/L02_V07_MatrixVectorLinearity_azure480p.mp4`, 5:47), informe `tmp/auditoria_L02V07_en_1.md`, tomas
+  retocadas en `tmp/escucha_L02V07_en/`. **Marcos vio el inglés ese día** y pidió tres retoques de imagen, aplicados a los
+  dos idiomas sin tomas nuevas: 2,0 s antes del resumen, las dos **c** señaladas en «el mismo vector de coeficientes» del
+  resumen (marca injertada; como ya son amarillas, crecen y el resto de la fórmula se atenúa: `destaca`, usada también en el
+  preámbulo de la escena 4) y las dos reglas recuadradas del final de la escena 3 más juntas (480p: es 5:45, en 5:48).
+  Faltan su visionado de estos retoques, HD, ficha y miniatura. **Por valorar**: el enunciado pegado a la
   cadena viene del molde; L02-V06 (enunciado en y = 0,75, cadena desde −0,15) y L02-V08 (1,15 y 0,25) lo tienen igual
   (L02-V02, publicado, también).
   **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y

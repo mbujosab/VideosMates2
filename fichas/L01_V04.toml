@@ -84,7 +84,7 @@ Fourth video of the first lecture of the linear algebra course.
 
 Multiplying a vector by a scalar is defined component by component, and the selector operator writes it for Rn: this gives the second rule of symbolic calculation, the associativity of the selector with respect to the product, which lets the parentheses be moved. To interpret it geometrically, the video first presents a graphical method to multiply any two real numbers with a line parallel to the diagonal of a rectangle, which respects the sign rules. With this method both components of a vector in R2 are multiplied by the same number: the vector gets longer, shorter or reverses direction, and all its multiples lie on a line through the origin. The same happens in R3. This presentation of the product of real numbers is not common in other linear algebra videos or textbooks.
 
-Corresponding book section (Section 1.2): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.2 (the book is in Spanish)
+Corresponding book section (Section 1.2): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.1.2
 The book does not cover the geometric interpretation, only the algebraic properties of the operations.
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.2-Eng.ipynb

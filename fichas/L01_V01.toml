@@ -69,7 +69,7 @@ First video of the first lecture of the linear algebra course.
 
 A vector in Rn is an ordered list of n real numbers: order matters, so two vectors are equal only if their lists are identical. Since what counts is the list, the same vector can be written horizontally or vertically, always in parentheses and, horizontally, with a comma after each number; this tells a number in parentheses apart from a vector in R1. Vectors are named with bold lowercase letters, and a bold zero is the zero vector. For the components, instead of the usual subscript, the course uses the selector operator: a vertical bar between the vector and the position, which can act from the right or from the left.
 
-Corresponding book section (Section 1.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.1 (the book is in Spanish)
+Corresponding book section (Section 1.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.1.1
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.1-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

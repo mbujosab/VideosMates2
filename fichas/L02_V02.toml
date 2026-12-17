@@ -79,7 +79,7 @@ Second video of the second lecture of the linear algebra course.
 
 We start with the shopping of two days: the cost of the two baskets together is the sum of the two costs, and buying twice as much costs twice as much. We prove the two rules for the first vector with the definitions of the operations on vectors and properties of real numbers; the second argument follows from the symmetry of the dot product. Finally we see that (a·b)c and a(b·c) are, in general, different vectors: with three vectors we need to know which vectors are multiplied together.
 
-Corresponding book section (Section 2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.2.1 (the book is in Spanish)
+Corresponding book section (Section 2.1): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.2.1
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.1-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

@@ -74,7 +74,7 @@ Eleventh video of the first lecture of the linear algebra course.
 
 From a matrix A we build another matrix B whose columns are the rows of A: B is the transpose of A; each column of the transpose is the row of A with the same index, and its order is reversed. The transpose of a column matrix is a row matrix. From the definition we prove the rewriting rule "transposing, or removing the transposition, moves the indices to the other side", and that the rows of the transpose are the columns of the matrix. Finally, an exercise: the transpose of the transpose is the original matrix.
 
-Corresponding book section (Section 1.4.5): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.1.4.5 (the book is in Spanish)
+Corresponding book section (Section 1.4.5): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#subsection.1.4.5
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.4-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

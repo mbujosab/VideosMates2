@@ -70,7 +70,7 @@ Second video of the first lecture of the linear algebra course.
 
 Two vectors with the same number of components are added component by component: the first component of the sum is the sum of the first components, and so on. To define addition in Rn without writing out the whole list, the selector operator is used: the i-th component of the sum is the sum of the i-th components. This gives the first rule of symbolic calculation, the distributive property of the selector over addition. With it, the video proves step by step that the order of the summands does not change the sum: it starts from the i-th component of one side and reaches that of the other using only this rule and the commutativity of the real numbers.
 
-Corresponding book section (Section 1.2): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.2 (the book is in Spanish)
+Corresponding book section (Section 1.2): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.1.2
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.2-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

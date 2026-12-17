@@ -77,7 +77,7 @@ Fifth video of the first lecture of the linear algebra course.
 
 This video does not follow a section of the book: it shows with ruler and compass, in the manner of the Greek geometers, the properties of the real numbers that Section 1.2 takes for granted, and that the next video will use to study the operations with vectors. The properties are illustrated, not proved; and the geometric construction turns out to be cumbersome, which is where the modern way of operating with symbols comes from.
 
-Corresponding book section: https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.2 (the book is in Spanish)
+Corresponding book section: https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.1.2
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.2-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

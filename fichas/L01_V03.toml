@@ -75,7 +75,7 @@ Third video of the first lecture of the linear algebra course.
 
 In R2 each vector is read as a point of the plane, with its components as coordinates, and is marked with an arrow from the origin. Adding two vectors means following the directions of one arrow and then those of the other; since addition is commutative, the order does not matter and the two paths form a parallelogram whose diagonal is the sum. The same happens in R3, and in Rn it works as a sketch, even though it can no longer be drawn. The video stresses that a vector is represented by the point, and the arrow is only an aid. And that what matters is not the picture but the rules it comes from: the selector distributes over addition, and addition of real numbers is commutative.
 
-Corresponding book section (Section 1.2): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.2 (the book is in Spanish)
+Corresponding book section (Section 1.2): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.1.2
 The book does not cover the geometric interpretation, only the algebraic properties of the operations.
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.2-Eng.ipynb

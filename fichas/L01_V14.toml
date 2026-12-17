@@ -78,7 +78,7 @@ Fourteenth video of the first lecture of the linear algebra course.
 
 In an example, each row of the sum of two matrices is the sum of their rows, and each row of the product by a scalar is the scalar times the row. We prove it for any matrix using the definitions of matrix addition and vector addition: the row selector, like the column selector, distributes over sums and is associative with the product by a scalar; that is, it is a linear operator. Then we prove that transposition is linear too: adding first and transposing afterwards gives the same as transposing first and adding afterwards, and the same holds for the product by a scalar.
 
-Corresponding book sections (Sections 1.5.3 and 1.5.4): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.1.5.3 (the book is in Spanish)
+Corresponding book sections (Sections 1.5.3 and 1.5.4): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#subsection.1.5.3
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.5-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/

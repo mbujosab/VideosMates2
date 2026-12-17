@@ -75,7 +75,7 @@ Fifteenth and last video of the first lecture of the linear algebra course.
 
 With the selector on the right, by the definition of the product by a scalar we can move the parentheses; with the selector on the left, the scalar and the selector interchange their positions. We want moving the parentheses to be enough in that case too, so we adopt a convention: the scalar on the right means, by definition, the same as on the left. We prove that, with this convention, moving the parentheses is enough again, and we extend it to matrices: the row selector and transposition. These rules express that the selector is associative with respect to scalar multiplication.
 
-Corresponding book sections (Sections 1.4.4 and 1.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#section.1.6 (the book is in Spanish)
+Corresponding book sections (Sections 1.4.4 and 1.6): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#section.1.6
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.5-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
