@@ -41,6 +41,8 @@ $=\Vect{a}$ entra en «da», con las dos $\Vect{a}$ resaltadas; en el segundo, $
 la identidad» y $\Mat{A}_{|j}$ sigue resaltada hasta «basta multiplicarla». Azure 480p 4:55; el resumen empieza en 246,8 y los
 créditos en 280,2. Copias: =tmp/L02-V05-MatrizPorVector.antes_auditoria6_20261213.org= y =cache.json.antes_v05_auditoria6_20261213=.
 
+*Arranque de la escena 5 y colores de los ejemplos (Marcos, 2026-12-17)*: la escena 5 ya no empieza con la identidad de orden tres: en «la matriz identidad por un vector» aparece $\Mat{I}\Vect{a}$ y en «una matriz por una columna de la identidad», $\Mat{A}(\Mat{I}_{|j})$ (marca =j= injertada en la toma que había, en los dos idiomas); al empezar el primer caso la $\Mat{I}$ se convierte en la matriz, la $\Vect{a}$ en el vector del ejemplo y la otra expresión desaparece. Las expresiones simbólicas que acompañan a un ejemplo llevan sus colores (matriz blanca, vector amarillo): letras de la escena 4 y fórmulas generales y condición de la escena 5. La definición (escena 2) y el resumen no cambian. Copia anterior en =tmp/L02-V05-MatrizPorVector.antes_arranque_casos_20261217.org=.
+
 * Matriz por vector - L02 V05
 
 Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (=Cap02-CombinacionesLineales.tex=, líneas 357-550 a 2026-12-10:
@@ -930,10 +932,10 @@ cabecera = Tex(tr("Un ejemplo", "An example"), font_size=44).set_color(COLOR_TIT
 A = matriz(A_COLS); b = vector_col(B_EJ, COLOR_ESCALAR)
 nA, nb = con_nombre(r"\Mat{A}=", A), con_nombre(r"\Vect{b}=", b)
 VGroup(nA, nb).arrange(RIGHT, buff=1.4).move_to([0, 1.55, 0])
-nA[0][0][0].set_color(COLOR_MAT); nb[0][0][0].set_color(COLOR_VEC)
+nb[0][0][0].set_color(COLOR_ESCALAR)   # las letras, con los colores del ejemplo: matriz blanca, vector amarillo (Marcos, 2026-12-17)
 c = [vector_col(col) for col in A_COLS]
 k = [coef(x) for x in B_EJ]
-AB_ = tx(r"\MV{A}{b}"); AB_[0][0].set_color(COLOR_MAT); AB_[0][1].set_color(COLOR_VEC)
+AB_ = tx(r"\MV{A}{b}"); AB_[0][1].set_color(COLOR_ESCALAR)
 L1 = [AB_, tx("="), c[0], k[0], tx("+"), c[1], k[1], tx("+"), c[2], k[2]]
 fila(L1, pegados=(2, 5, 8)).move_to([-0.4, -0.55, 0])
 p = [vector_col([x*kk for x in col]) for col, kk in zip(A_COLS, B_EJ)]
@@ -998,19 +1000,31 @@ VGroup(*L1, *L2).set_x(0)   # el caso entero centrado (auditoría H2)
 G1 = tx(r"\MV{I}{a}=\Vect{a}", font_size=56).move_to([0, -2.0, 0])   # más arriba: la condición cabe debajo (auditoría 4, H1)
 cond1 = Tex(tr(r"$\Mat{I}$ de orden $n$, \quad $\Vect{a}\in\R[n]$", r"$\Mat{I}$ of order $n$, \quad $\Vect{a}\in\R[n]$"),
             tex_template=myTemplate, font_size=40).move_to([0, -2.9, 0])
+# las fórmulas generales, con los colores de los ejemplos (Marcos, 2026-12-17): matrices blancas, vectores amarillos
+G1[0][1].set_color(COLOR_ESCALAR); G1[0][3].set_color(COLOR_ESCALAR); cond1[0][10].set_color(COLOR_ESCALAR)
+# arranque (Marcos, 2026-12-17): las dos operaciones que la voz nombra, cada una en su palabra; después la I se convierte
+# en la identidad de orden tres, la a en el vector del ejemplo, y A(I|j) desaparece
+S1 = tx(r"\MV{I}{a}", font_size=72); S1[0][1].set_color(COLOR_ESCALAR)
+S2 = MathTex(r"\Mat{A}", r"\VectCpE{I}{j}", tex_template=myTemplate, font_size=72); S2[1][1:4].set_color(COLOR_ESCALAR)
+VGroup(S1, S2).arrange(RIGHT, buff=3.0).move_to([0, 0.4, 0])
 
 # transición a los dos casos (Marcos, 2026-12-03)
-with self.voiceover(text=tr("""Veamos ahora dos casos sencillos: <bookmark mark='i'/> la matriz identidad por un vector, y una matriz por una columna de la identidad.<bookmark mark='v2'/>""",
-                            """Let us now look at two simple cases: <bookmark mark='i'/> the identity matrix times a vector, and a matrix times a column of the identity.<bookmark mark='v2'/>""")) as tracker:
+with self.voiceover(text=tr("""Veamos ahora dos casos sencillos: <bookmark mark='i'/> la matriz identidad por un vector, <bookmark mark='j'/> y una matriz por una columna de la identidad.<bookmark mark='v2'/>""",
+                            """Let us now look at two simple cases: <bookmark mark='i'/> the identity matrix times a vector, <bookmark mark='j'/> and a matrix times a column of the identity.<bookmark mark='v2'/>""")) as tracker:
     self.play(Write(cabecera), run_time=1)
     self.wait_until_bookmark("i")
-    self.play(FadeIn(I3), run_time=0.8)   # la escena no empieza vacía
+    self.play(FadeIn(S1), run_time=0.6)
+    self.wait_until_bookmark("j")
+    self.play(FadeIn(S2), run_time=0.6)
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Multipliquemos la matriz identidad de orden tres <bookmark mark='v'/> por este vector. <bookmark mark='d'/> Como siempre, es una combinación lineal de las columnas de la matriz.""",
                             """Let us multiply the identity matrix of order three <bookmark mark='v'/> by this vector. <bookmark mark='d'/> As always, the product is a linear combination of the columns of the matrix.<bookmark mark='v2'/>""")) as tracker:
+    # la I se convierte en la matriz, la a va a su lado y A(I|j) se va; en «este vector», la a se convierte en el vector
+    self.remove(S1); self.add(*S1[0])
+    self.play(ReplacementTransform(S1[0][0], I3), S1[0][1].animate.move_to(v), FadeOut(S2), run_time=1.0)
     self.wait_until_bookmark("v")
-    self.play(FadeIn(v), run_time=0.6)
+    self.play(ReplacementTransform(S1[0][1], v), run_time=0.6)
     self.wait_until_bookmark("d")
     self.play(FadeIn(L1[2]), FadeIn(L1[5]), FadeIn(L1[8]), *[FadeIn(x.get_brackets()) for x in e_],
               *[TransformFromCopy(I3.get_columns()[j][i], e_[j].get_entries()[i]) for j in range(3) for i in range(3)],
@@ -1104,6 +1118,7 @@ suelta(self, col_, a2)
 # Auditoría 3, H1: de cuatro locuciones a dos; el ejemplo se queda a su tamaño, debajo la fórmula general grande y la
 # condición de órdenes solo en pantalla, legible; sin el desarrollo general (lo dice el ejemplo).
 G2 = MathTex(r"\Mat{A}", r"\VectCpE{I}{j}", "=", r"\VectC{A}{j}", tex_template=myTemplate, font_size=64).move_to([0, -1.25, 0])
+G2[1][1:4].set_color(COLOR_ESCALAR)   # la columna de la identidad, amarilla como en el ejemplo (Marcos, 2026-12-17)
 cond = Tex(tr(r"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ de orden $n$", r"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ of order $n$"),
            tex_template=myTemplate, font_size=40).move_to([0, -2.65, 0])
 

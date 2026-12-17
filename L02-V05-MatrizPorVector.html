@@ -1,0 +1,1714 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+<!-- 2026-12-17 jue 19:24 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lección 2 del curso - Vídeo 5: matriz por vector</title>
+<meta name="author" content="Marcos Bujosa" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="https://mbujosab.github.io/css/algebra-lineal.css">
+<script src="https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Lección 2 del curso - Vídeo 5: matriz por vector</h1>
+<nav class="blocknav" aria-label="Webs de Álgebra Lineal">
+  <div class="container">
+    <a href="https://mbujosab.github.io/CursoDeAlgebraLineal/">Libro</a>
+    <a href="https://mbujosab.github.io/MatematicasII/">Material de clase</a>
+    <a href="https://mbujosab.github.io/nacal-Jupyter-Notebooks/">Notebooks</a>
+    <a href="https://mbujosab.github.io/VideosMates2/" aria-current="page">Vídeos</a>
+    <a href="https://mbujosab.github.io/nacallib/">NAcAL</a>
+    <a href="https://mbujosab.github.io/nacal-latex-package/">Paquete de LaTeX</a>
+    <a href="https://mbujosab.github.io/">Marcos Bujosa</a>
+  </div>
+</nav>
+<div id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org420d281">1. Matriz por vector - L02 V05</a>
+<ul>
+<li><a href="#org2117367">1.1. Guion (escenas)</a></li>
+<li><a href="#orgd76d7cd">1.2. Narración, escena por escena</a>
+<ul>
+<li><a href="#org34e1316">1.2.1. Escena 1 - Las notas del curso</a></li>
+<li><a href="#orgacd58a1">1.2.2. Escena 2 - Definición</a></li>
+<li><a href="#orgc85aad9">1.2.3. Escena 3 - Cuándo está definido el producto</a></li>
+<li><a href="#orgc43315c">1.2.4. Escena 4 - Un ejemplo</a></li>
+<li><a href="#org4c52780">1.2.5. Escena 5 - Dos casos sencillos</a></li>
+<li><a href="#orgdb5003a">1.2.6. Escena 6 - Resumen y anuncio</a></li>
+</ul>
+</li>
+<li><a href="#org5766518">1.3. Inglés</a></li>
+</ul>
+</li>
+<li><a href="#org8cff93a">2. Código</a>
+<ul>
+<li><a href="#org2f61b86">2.1. Ensamblado de los ficheros de python (uno por idioma)</a></li>
+<li><a href="#org2e8c97f">2.2. Clases de las escenas</a></li>
+<li><a href="#orgb4426c8">2.3. Título del vídeo</a></li>
+<li><a href="#org23f782d">2.4. Utilidades del vídeo</a></li>
+<li><a href="#org8017029">2.5. Código de cada escena</a>
+<ul>
+<li><a href="#org8474097">2.5.1. Portada (escena 0)</a></li>
+<li><a href="#orgaa7d6b5">2.5.2. Escena 1 - Las notas del curso</a></li>
+<li><a href="#orgde5bbad">2.5.3. Escena 2 - Definición</a></li>
+<li><a href="#orgfea5aeb">2.5.4. Escena 3 - Cuándo está definido el producto</a></li>
+<li><a href="#org074a8aa">2.5.5. Escena 4 - Un ejemplo</a></li>
+<li><a href="#org418f4cf">2.5.6. Escena 5 - Dos casos sencillos</a></li>
+<li><a href="#org76b5905">2.5.7. Escena 6 - Resumen y anuncio</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org410a870">3. Trozos comunes de código</a></li>
+<li><a href="#org7eb0b75">4. Rodando: 1,2,3&hellip; ¡acción!</a>
+<ul>
+<li><a href="#org6c345a2">4.1. Generamos un fichero <code>mpeg</code> por cada escena</a></li>
+<li><a href="#orgc9e4b3e">4.2. Montaje: concatenar las escenas, música de entrada y salida, subtítulos</a></li>
+<li><a href="#org8c46ad1">4.3. Comprobar las uniones y los subtítulos</a></li>
+<li><a href="#org323cd80">4.4. Extraer el guion (la narración) para revisarlo</a></li>
+<li><a href="#org82ba282">4.5. Tangle desde la terminal (sin abrir Emacs)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p>
+<b>Definición sin paréntesis (Marcos, 2026-12-06)</b>: \(\MV{A}{b}=\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n\), en la escena 2 y en el resumen, como en L02-V06, cuya demostración aprovecha así la notación (los paréntesis no hacen falta: escalar a la derecha). Solo pantalla. Copia anterior en <code>tmp/L02-V05-MatrizPorVector.antes_def_sin_parentesis_20261206.org</code>.
+</p>
+
+<p>
+<b>Las notas del curso (2026-12-09; encargo <code>tmp/HANDOFF_L02_notas_personajes_V03_opus.md</code>, parte A)</b>: la cena (que aparecía en
+cinco vídeos) deja paso a tres alumnos con dos exámenes, pesos 0,4 y 0,6 y nota del curso (8, 7, 10) (desde esa noche, parcial (3, 4, 5), final (8, 9, 10) y nota (6, 7, 8)); coeficientes a la
+derecha de cada columna desde la escena 1, como en la definición. La escena 1 enseña ahora para qué sirve el producto: las
+notas de los exámenes quedan en la matriz y el criterio de ponderación en el vector (los pesos pasan a 0,2 y 0,8: la matriz es la misma y cambia el vector de pesos), y con cien
+alumnos la escritura es la misma (Np / Mw). En la escena 2, «Dos letras bastan para indicar toda la operación.»; en la
+3, la matriz de notas y tres pesos como contraejemplo. Rótulos de las filas: Omega, Delta y Theta (parte B,
+elegidos por Marcos el 2026-12-09), sin texto, así que no dependen del idioma. Seis tomas nuevas de Tristan, elegidas por medida entre tres tiradas, en
+<code>tmp/escucha_L02V05/notas/</code>; copias <code>cache.json.antes_notas_20261209</code> y <code>tmp/L02-V05-MatrizPorVector.antes_notas_20261209.org</code>.
+Inglés: solo los <code>tr()</code>.
+</p>
+
+<p>
+<b>Auditoría 5 (<code>tmp/auditoria_L02V05_matriz_por_vector_5.md</code>), H1-H3 y dos detalles de H5 aplicados el 2026-12-10 (Marcos)</b>, sin
+tomas nuevas: «nota del curso» a la derecha del resultado (encima quedaba pegado bajo «peso 0,6»); la regla recordada en la
+escena 2 se escribe con las piezas de la definición, \(\VectC{A}{1}b_1=b_1\VectC{A}{1}\) (con \(\Vect{b}\lambda=\lambda\Vect{b}\), la
+\(\Vect{b}\) era a la vez el vector de coeficientes y «el vector» de la regla); en \(\Mat{N}\Vect{p}\) cada letra crece en su palabra
+(marcas <code>n</code> y <code>p</code> injertadas en la toma v3); los recuadros de la segunda pareja y su sumando cambian a la vez; los coeficientes
+crecen un 30 % en «Cada coeficiente». Azure 480p 4:56, mismos «empieza en». Copias: <code>tmp/L02-V05-MatrizPorVector.antes_auditoria5_20261210.org</code>
+y <code>cache.json.antes_v05_auditoria5_20261210</code>. H4 aplicado ese día a propuesta de Marcos: fila de abajo de la escena 1 a escala 1,02 y «nota del curso» en dos líneas
+a la derecha del resultado. Escucha de Marcos de las ocho frases del apartado 9 del informe: bien todas (también «pesos» /
+«ponderaciones», H7); el arranque se queda con solo el título. Apartados antiguos de este org puestos al día el 2026-12-11.
+</p>
+
+<p>
+<b>Sin «En general» (Marcos, 2026-12-12)</b> en los dos enunciados de la escena 5: lo que dicen es cierto siempre. El primero
+reutiliza el recorte del 2026-12-03 (<code>...-corte-7a774ce4.mp3</code>); el segundo es una toma nueva, tirada única (<code>...-b58365ed.mp3</code>).
+</p>
+
+<p>
+<b>Auditoría 6 (<code>tmp/auditoria_L02V05_matriz_por_vector_6.md</code>), H2 y H3 aplicados el 2026-12-13 (Marcos, que escuchó el primer
+enunciado: bien)</b>, con marcas injertadas y sin tomas nuevas: en el primer enunciado, \(\Mat{I}\Vect{a}\) aparece al empezar y
+\(=\Vect{a}\) entra en «da», con las dos \(\Vect{a}\) resaltadas; en el segundo, \((\Mat{I}_{|j})\) se señala en «por una columna de
+la identidad» y \(\Mat{A}_{|j}\) sigue resaltada hasta «basta multiplicarla». Azure 480p 4:55; el resumen empieza en 246,8 y los
+créditos en 280,2. Copias: <code>tmp/L02-V05-MatrizPorVector.antes_auditoria6_20261213.org</code> y <code>cache.json.antes_v05_auditoria6_20261213</code>.
+</p>
+
+<p>
+<b>Arranque de la escena 5 y colores de los ejemplos (Marcos, 2026-12-17)</b>: la escena 5 ya no empieza con la identidad de orden tres: en «la matriz identidad por un vector» aparece \(\Mat{I}\Vect{a}\) y en «una matriz por una columna de la identidad», \(\Mat{A}(\Mat{I}_{|j})\) (marca <code>j</code> injertada en la toma que había, en los dos idiomas); al empezar el primer caso la \(\Mat{I}\) se convierte en la matriz, la \(\Vect{a}\) en el vector del ejemplo y la otra expresión desaparece. Las expresiones simbólicas que acompañan a un ejemplo llevan sus colores (matriz blanca, vector amarillo): letras de la escena 4 y fórmulas generales y condición de la escena 5. La definición (escena 2) y el resumen no cambian. Copia anterior en <code>tmp/L02-V05-MatrizPorVector.antes_arranque_casos_20261217.org</code>.
+</p>
+<div id="outline-container-org420d281" class="outline-2">
+<h2 id="org420d281"><span class="section-number-2">1.</span> Matriz por vector - L02 V05</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Quinto vídeo de la lección 2. Cubre la Sección 2.2.2 del libro (<code>Cap02-CombinacionesLineales.tex</code>, líneas 357-550 a 2026-12-10:
+definición del producto de una matriz por un vector, el ejemplo y los dos casos especiales, \(\Mat{I}\Vect{a}=\Vect{a}\)
+y \(\Mat{A}(\Mat{I}_{|j})=\Mat{A}_{|j}\)). Las componentes de \(\Mat{A}\Vect{b}\) como productos punto son el vídeo
+siguiente (L02-V06); la linealidad en el vector, L02-V07 (Sección 2.2.3).
+</p>
+
+<p>
+<b>Renumerado el 2026-12-03</b>: era L02-V04 (vídeo nuevo «Rectas y planos» delante); los informes y encargos anteriores
+(<code>tmp/auditoria_L02V04_*</code>, <code>tmp/HANDOFF_L02V04_*</code>) conservan el número viejo.
+</p>
+
+<p>
+<b>Guion propuesto por la sesión de Fable (encargo <code>tmp/HANDOFF_L02V04_opus.md</code>, 2026-12-02), sin aprobar frase a frase
+por Marcos.</b> Código escrito el mismo día y, por indicación de Marcos, renderizado directamente con Azure (el encargo
+pedía gTTS: con la voz buena se evalúa mejor).
+</p>
+
+<p>
+Ficheros: <code>./lib/L02_V05_MatrizPorVector.py</code> (español) y <code>../videoMath2/lib/L02_V05_MatrixTimesVector.py</code> (inglés).
+Título: «Matriz por vector» / «Matrix times vector» (en YouTube, «Matriz por vector | Álgebra lineal 2.5»).
+</p>
+
+<p>
+Idea en una frase: <i>el producto de una matriz por un vector es la combinación lineal de las columnas de la matriz
+cuyos coeficientes son las componentes del vector</i>.
+</p>
+
+<p>
+Decisiones del guion (para que Marcos las valide):
+</p>
+<ol class="org-ol">
+<li>El vídeo abre con las notas de dos exámenes (hasta el 2026-12-09, la cena de V03) y la matriz nace de guardar las
+notas como columnas (se construye en pantalla: el vídeo se sostiene solo).</li>
+<li>Coeficientes a la derecha (libro), justificados con una frase y el recuerdo de la regla del escalar a la derecha,
+escrita con las piezas de la definición, \(\VectC{A}{1}b_1=b_1\VectC{A}{1}\) (auditoría 5, H2; antes \(\Vect{b}\lambda=\lambda\Vect{b}\)).</li>
+<li>Condición de órdenes dicha con «tantas columnas como componentes» y un contraejemplo.</li>
+<li>Los dos casos especiales entran aquí, cada uno con ejemplo numérico antes de la fórmula general; sin demostración con
+panel: son un cálculo directo.</li>
+<li>No se enseña código de NAcAL (regla de <code>CLAUDE.md</code>), aunque el libro lo muestre.</li>
+<li>El ejercicio del libro que reescribe \(2\Vect{x}+2\Vect{y}+2\Vect{z}=\Vect{0}\) como producto queda fuera.</li>
+</ol>
+
+<p>
+Cambios respecto al guion del encargo (al escribir el código, 2026-12-02):
+</p>
+<ol class="org-ol">
+<li><b>Ninguna letra suelta en la voz</b> (como V03): «Tomemos una matriz y un vector», «esta matriz», «la segunda columna de
+la identidad»; las letras \(\Mat{A}\), \(\Vect{b}\) y \(\Mat{I}\) solo en pantalla. Con letras, «matriz A y» hace sinalefa
+(«ai») y la regla de la serie pide evitarlo.</li>
+<li><b>Escena 1</b> (sustituido el 2026-12-09; auditoría 5, H6): los pesos van <b>a la derecha</b> de cada vector desde la escena 1,
+como en la definición (encargo de Marcos del 2026-12-09), aunque L02-V03 escribe los coeficientes a la izquierda y la
+frase que lo justifica llega en la escena 2. Funciona porque cada peso nace bajo su examen y viaja al lado de su
+vector: no hay duda de qué multiplica a qué, y la escena 2 lo explica con la misma disposición a la vista. (La
+primera versión, con la cena, los dejaba a la izquierda.)
+Los puntos 3 a 6 usan la numeración anterior a la escena «Cuándo está definido el producto»: desde la auditoría 2,
+las escenas 3, 4 y 5 de esos puntos son la 4, la 5 y la 6.</li>
+<li><b>Escena 2</b>: «Su producto es la combinación lineal&#x2026;» en dos locuciones («Tomemos una matriz y un vector.» y la
+definición); la condición de órdenes se escribe \(\Mat{A}\in\mathbb{R}^{m\times n}\), como en V12 (con <code>\Matdim</code>, como el libro, el \(m\times n\) debajo de la letra salía demasiado pequeño para señalar las \(n\)).</li>
+<li><b>Escena 3</b>: «&#x2026;con las componentes del vector como coeficientes» en vez de leer «uno, dos y menos tres» (se ven).</li>
+<li><b>Escena 4</b>: una frase que enlaza el ejemplo con la definición («Como siempre, es una combinación lineal de las
+columnas de la matriz.») y, en el segundo caso, «Las columnas multiplicadas por cero dan el vector nulo, así que
+solo queda la que se multiplica por uno» (el libro lo justifica así en la solución del ejercicio); la columna de la
+identidad lleva su nombre, \(\Mat{I}_{|2}\), debajo, para que se lea la fórmula general.</li>
+<li><b>Escena 5</b>: «Esto ocurre con&#x2026;» y las dos fórmulas de los casos, cada una en su frase.</li>
+</ol>
+
+<p>
+<b>Auditoría externa 2 (<code>tmp/auditoria_L02V04_2.md</code>), aplicada entera el 2026-12-02 por indicación de Marcos</b>: H1, sin
+igualdades a medias (en la definición y en el ejemplo, columnas atenuadas y sin el igual ni los «+» hasta que llegan los
+coeficientes; el nombre \(\Mat{I}_{|2}\) encima de su vector); H2, «con ese mismo número de columnas» y «multiplicar la
+matriz por la columna correspondiente de la identidad»; H3, «combinación lineal» y «coeficientes» construidos en la escena
+1 y «por la componente correspondiente del vector»; H4, la condición de órdenes en una escena propia con la cena y el
+contraejemplo con la matriz de la cena (tres filas: tantas filas como componentes y aun así no está definido); H5, «igual
+que el vector está a la derecha de la matriz. Así, en las demostraciones, bastará desplazar los paréntesis» (sin «orden de
+los factores»); H6, la locución larga de la escena de los casos partida en tres, con respiros, y el desarrollo numérico
+retirado; H7, coeficientes separados del paréntesis; H8, la condición en el resumen y su rótulo en blanco; H9, leyenda a
+34 pt, rótulos a 36 y «esté definido» en lugar de «exista». No aplicado: la redacción de la definición (pregunta 2 del
+informe: la decide Marcos de oído) ni los paréntesis de \((\Mat{A}_{|1})\) (H9, «o dejarlo»); «Dicho de otro modo, todo
+vector&#x2026;» se queda (H9 la proponía solo si había que aligerar, y H6 ya aligera la escena). Ocho tomas nuevas, cada una
+elegida por medida entre tres tiradas (<code>tmp/escucha_L02V05/auditoria2/</code>); «Cada columna de la identidad tiene&#x2026;» es un
+trozo de la toma anterior.
+</p>
+
+<p>
+<b>Repaso de Marcos del 2026-12-03</b>: las indicaciones son las habituales de la serie (la pieza crece y pasa a amarillo,
+utilidades <code>senala</code> / <code>suelta</code>); solo se enmarcan las parejas columna y coeficiente, como aprobó Marcos en la escena 1. La
+razón de los coeficientes a la derecha vuelve a la propuesta que pasó Marcos («en el mismo orden que en el producto. Esta
+escritura nos convendrá en algunas demostraciones» y, aparte, la forma habitual a la izquierda); frase de transición al
+empezar los casos; el caso de la identidad dice lo que se ve en sus dos líneas; «Esto ocurre con cualquier vector&#x2026;»
+queda en la conclusión (trozo de la toma anterior); «multiplicar la matriz, por la derecha, por&#x2026;»; en el resumen,
+«selecciona». Siete tomas nuevas elegidas por medida entre tres tiradas (<code>tmp/escucha_L02V05/repaso_20261203/</code>).
+</p>
+
+<p>
+<b>Recetas realistas (Marcos, 2026-12-03; parte D de <code>tmp/HANDOFF_L02V04_rectas_y_planos_opus.md</code>)</b>: cada columna es la
+receta de una ración, con patatas y huevos en unidades y aceite en cucharadas: tortilla \((2,1,3)\), ensalada campera
+\((1,1,2)\); con dos raciones de tortilla y tres de ensalada, \((7,5,12)\). Rótulo «por ración» en pantalla, y la voz dice
+«ración de tortilla» / «de ensalada» donde cuenta ingredientes. La presentación de las recetas dice que son por ración (las cucharadas, solo en pantalla: Marcos) (la misma locución que V03); el contraejemplo de la escena 3 sigue con la matriz de la cena. Tomas nuevas (tres tiradas, elegidas por medida) en
+<code>tmp/escucha_recetas_20261203/</code>; copia de la caché en <code>cache.json.antes_recetas_20261203</code>.
+</p>
+
+<p>
+Colores: \(\Vect{t}\) <code>COLOR_A</code>, \(\Vect{e}\) <code>COLOR_B</code> (V03); coeficientes y componentes del vector que multiplica, en
+<code>COLOR_ESCALAR</code>; la matriz en blanco.
+</p>
+
+<p>
+<b>Auditoría 3 (<code>tmp/auditoria_L02V04_3.md</code>), aplicada el 2026-12-03 (encargo <code>tmp/HANDOFF_L02V04_auditoria3_opus.md</code>)</b>: H1, el
+caso general de la columna de la identidad pasa de cuatro locuciones a dos («En general, una matriz por una columna de la
+identidad da la columna correspondiente de la matriz.» y «Así pues, para seleccionar una columna de una matriz, basta
+multiplicarla por esa columna de la identidad.»; con «seleccionar &#x2026; es lo mismo que» Tristan pausaba 360-440 ms antes de
+«es» en las tres tiradas), con el ejemplo a su tamaño, A(I|j) = A|j grande y la condición de órdenes solo en pantalla; H2, el
+contraejemplo justo tras la condición (mismas tomas); H3, sin tanto «escribir»; H4, fuera «Dicho de otro modo&#x2026;»; H5, «el
+número de raciones de cada plato»; H6, la línea de la cena sin «= 2t + 3e» y el resumen mayor. Cinco tomas nuevas, cada una
+elegida por medida entre tres tiradas (marcas v2 en el org), en <code>tmp/escucha_L02V05/auditoria3/</code>; copia de la caché en
+<code>cache.json.antes_v04_auditoria3_20261203</code>. Inglés: solo los <code>tr()</code>.
+</p>
+
+<p>
+<b>Auditoría 4 (<code>tmp/auditoria_L02V05_matriz_por_vector_4.md</code>), aplicada el 2026-12-04 (encargo
+<code>tmp/HANDOFF_L02V05_auditoria4_opus.md</code>)</b>: H1, «En general, la matriz identidad por un vector da ese mismo vector» (tirada 1 de
+tres, en <code>tmp/escucha_L02V05/auditoria4/</code>; marca g injertada) y la condición «I de orden n, a ∈ ℝⁿ» bajo \(\Mat{I}\Vect{a}=\Vect{a}\);
+H2, el contraejemplo baja al 30 % antes de «El resultado&#x2026;» y las tres filas se recorren con su componente del resultado
+(marcas n, f injertadas); H3, en la escena 2 se resalta \(\Mat{A}\Vect{b}\) solo hasta «Esta escritura» y entonces el lado
+derecho de la definición (marca w), y en «a cualquier lado» aparece \(\Vect{b}\lambda=\lambda\Vect{b}\) (marca a); H4, rótulo
+«ingredientes» sobre \((7,5,12)\); H6, resaltados sin roces (la combinación de la escena 1 solo con color, factores menores en las
+escenas 1 y 2) y \((5,7,9)\) en <code>COLOR_ESCALAR</code> en el primer caso. H5 (última frase de la escena 5) queda para el oído de Marcos.
+Una toma nueva; copia de la caché en <code>cache.json.antes_v05_auditoria4_20261204</code>.
+</p>
+
+<p>
+<b>Componentes otra vez con subíndice (Marcos, 2026-12-05 por la tarde)</b>: vistas en la demostración de L02-V06, las componentes
+con selector llenaban la cadena de paréntesis; vuelven \(b_1\), &#x2026;, \(b_n\) (regla del estilo en <code>CLAUDE.md</code>). Copia del org con
+el selector en <code>tmp/L02-V05-MatrizPorVector.antes_sin_selector_20261205.org</code>.
+</p>
+
+<p>
+<b>Componentes con el selector (Marcos, 2026-12-05; convenio de la serie en <code>CLAUDE.md</code>, encargo
+<code>tmp/HANDOFF_L02V06_auditoria3_opus.md</code>, punto 9)</b>: en la definición, la forma habitual y el resumen, las componentes de
+\(\Vect{b}\) se escriben \(\eleVRpE{b}{1}\), &#x2026;, \(\eleVRpE{b}{n}\) (antes \(b_1\), &#x2026;, \(b_n\), como el libro), y el vector simbólico de
+la escena 2 lleva \(\eleVR{b}{1}\), &#x2026;, \(\eleVR{b}{n}\). La definición de la escena 2 cabe a 50 pt; la del resumen baja de 60 a 56
+pt (a 60 tocaba los bordes). Solo código, ninguna toma nueva (2527 mp3 antes y después). Azure 480p 4:38 (277,5 s); copia del org
+anterior en <code>tmp/L02-V05-MatrizPorVector.antes_selector_20261205.org</code>.
+</p>
+</div>
+<div id="outline-container-org2117367" class="outline-3">
+<h3 id="org2117367"><span class="section-number-3">1.1.</span> Guion (escenas)</h3>
+<div class="outline-text-3" id="text-1-1">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Escena</th>
+<th scope="col" class="org-left">Contenido</th>
+<th scope="col" class="org-left">Pausas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">0</td>
+<td class="org-left">Portada</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">Arranque; las notas del curso: datos en la matriz, criterio en el vector; cien alumnos</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">Definición; el vector a la derecha de la matriz; coeficientes a la derecha</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">Cuándo está definido el producto (con las notas); contraejemplo</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">Un ejemplo para calcular (el del libro)</td>
+<td class="org-left">1</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">Dos casos sencillos: la identidad por un vector; una matriz por una columna de la identidad</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">Resumen y anuncio de las componentes con el producto punto</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Duración prevista: 4-5 minutos.
+</p>
+</div>
+</div>
+<div id="outline-container-orgd76d7cd" class="outline-3">
+<h3 id="orgd76d7cd"><span class="section-number-3">1.2.</span> Narración, escena por escena</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+Entre corchetes, lo que ocurre en pantalla en esa palabra (las marcas están en el código).
+</p>
+</div>
+<div id="outline-container-org34e1316" class="outline-4">
+<h4 id="org34e1316"><span class="section-number-4">1.2.1.</span> Escena 1 - Las notas del curso</h4>
+<div class="outline-text-4" id="text-1-2-1">
+<p>
+(2026-12-09: sustituye a la cena; la anterior, en <code>descartes/ZZ_Basura_L02_V05.org</code>. Notas: parcial (3, 4, 5), final (8, 9, 10))
+</p>
+<ol class="org-ol">
+<li>«En este vídeo veremos una forma compacta de escribir una combinación lineal: el producto de una matriz por un vector.»</li>
+<li>«Omega y sus dos amigos han hecho dos exámenes: [el parcial, con los alumnos] un parcial [el final] y un final.
+[los dos vectores] Las notas de cada examen forman un vector, [los alumnos] con una componente por alumno.»</li>
+<li>«En la nota del curso, cada examen tiene [«peso 0,4», «peso 0,6»] un peso. [los sumandos] Multiplicamos cada vector por
+su peso [más, igual y (6, 7, 8), «nota del curso» a su derecha] y sumamos los resultados: [llave: combinación lineal]
+es una combinación lineal de los dos vectores, [los pesos] y los pesos son sus coeficientes.» (v5)</li>
+<li>«Guardemos las notas [las columnas de la matriz] como columnas de una matriz [el vector de pesos] y los pesos en un
+vector.» (v3; sin coma tras «matriz»: Tristan pausaba en ella)</li>
+<li>«El producto de la matriz por el vector [la matriz y el vector; después el igual y la combinación] es, por definición,
+esa misma combinación lineal.»</li>
+<li>«Cada columna de la matriz se multiplica [cada columna y su componente, enmarcadas, y su sumando, a la vez] por la
+componente correspondiente del vector, [el signo más y el resultado] y se suman los resultados.»</li>
+<li>«Así, [la matriz] las notas de los exámenes quedan en la matriz [el vector] y el criterio de ponderación en el vector.
+Con otra ponderación, [lo de la derecha al 30 %; la matriz] la matriz es la misma: [pesos 0,2 y 0,8] cambiamos el
+vector de pesos [resultado (7, 8, 9)] y obtenemos otras notas del curso.» (v3; frase de Marcos, 2026-12-09)</li>
+<li>«Con una clase de [la matriz crece hacia abajo, «100 alumnos»] cien alumnos, [Np] la escritura es la misma: el
+producto de [N] una matriz de notas por [p] un vector de ponderaciones.» (v3; cada letra en su palabra: auditoría 5, H3)</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgacd58a1" class="outline-4">
+<h4 id="orgacd58a1"><span class="section-number-4">1.2.2.</span> Escena 2 - Definición</h4>
+<div class="outline-text-4" id="text-1-2-2">
+<ol class="org-ol">
+<li>«Tomemos una matriz [el vector] y un vector.»</li>
+<li>«Su producto [las columnas viajan a la suma] es la combinación lineal de las columnas de la matriz [las componentes
+viajan a la derecha de cada columna] cuyos coeficientes son las componentes del vector.»
+«Dos letras bastan para indicar toda la operación.» [Ab, señalado] (2026-12-09; v3)</li>
+<li>«El vector [la b de Ab y el vector] va a la derecha de la matriz.» (v3; sin «y en vertical, para recordar que operamos
+con las columnas»: Marcos, 2026-12-09)</li>
+<li>«Cada coeficiente va también [los coeficientes, que crecen un 30 %; sus columnas] a la derecha de su columna, [Ab] en
+el mismo orden que en el producto. [el lado derecho de la definición] Esta escritura nos convendrá en algunas
+demostraciones.»</li>
+<li>«Pero como el escalar puede escribirse [A|1 b<sub>1</sub> = b<sub>1</sub> A|1] a cualquier lado del vector, también podemos escribir los
+coeficientes [los coeficientes pasan a la izquierda, en una línea nueva] a la izquierda, que es la forma habitual.»
+(propuesta que pasó Marcos el 2026-12-03; la regla, con las piezas de la definición: auditoría 5, H2)</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgc85aad9" class="outline-4">
+<h4 id="orgc85aad9"><span class="section-number-4">1.2.3.</span> Escena 3 - Cuándo está definido el producto</h4>
+<div class="outline-text-4" id="text-1-2-3">
+<ol class="org-ol">
+<li>«Para que el producto esté definido, [las dos columnas] la matriz debe tener tantas columnas [las dos componentes] como
+componentes tiene el vector: [cada columna con su coeficiente] un coeficiente por cada columna.» [órdenes: las dos n]</li>
+<li>«Con dos columnas [el vector] y tres coeficientes, en cambio, [el tercer coeficiente] un coeficiente se queda sin
+columna, [aspa] así que el producto no está definido.» (el motivo, en la voz: Marcos, 2026-12-03) (la matriz de notas;
+justo tras la condición: auditoría 3, H2)</li>
+<li>[el contraejemplo, al 30 %] «El resultado es un vector [el resultado] con tantas componentes [cada fila con su componente del
+resultado, enmarcadas] como filas tiene la matriz.» [las dos m] (auditoría 4, H2)</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgc43315c" class="outline-4">
+<h4 id="orgc43315c"><span class="section-number-4">1.2.4.</span> Escena 4 - Un ejemplo</h4>
+<div class="outline-text-4" id="text-1-2-4">
+<ol class="org-ol">
+<li>«Tomemos ahora esta matriz y este vector.»</li>
+<li>Tarjeta de pausa: «Pause el vídeo y calcule el producto de la matriz por el vector.»</li>
+<li>«El producto es la combinación lineal [las columnas] de las tres columnas de la matriz, [los coeficientes] con las
+componentes del vector como coeficientes.»</li>
+<li>«Multiplicamos [los productos] cada columna por su coeficiente [el resultado] y sumamos componente a componente.»</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org4c52780" class="outline-4">
+<h4 id="org4c52780"><span class="section-number-4">1.2.5.</span> Escena 5 - Dos casos sencillos</h4>
+<div class="outline-text-4" id="text-1-2-5">
+<ol class="org-ol">
+<li>«Veamos ahora dos casos sencillos: [la identidad] la matriz identidad por un vector, y una matriz por una columna de la
+identidad.» (transición: Marcos, 2026-12-03; el segundo caso no usa la identidad entera, solo una columna)</li>
+<li>«Multipliquemos la matriz identidad de orden tres [el vector] por este vector. [el desarrollo] Como siempre, es una
+combinación lineal de las columnas de la matriz.»</li>
+<li>«Cada columna de la identidad tiene [los unos] un solo uno. Al multiplicarla por su coeficiente, el coeficiente [los
+productos] queda en la posición de ese uno, [sus ceros] y las demás componentes son cero.»
+«Al sumar los tres vectores, [el resultado; el vector de partida y el resultado] obtenemos el vector de partida.»</li>
+<li>«[Ia, con «I de orden n, a ∈ ℝⁿ» debajo] La matriz identidad por un vector [= a; las dos a, resaltadas] da ese mismo
+vector.» (auditoría 4, H1; antes «Esto ocurre con cualquier vector&#x2026;»; sin «En general» desde el 2026-12-12)
+(fuera «Dicho de otro modo, todo vector es combinación lineal&#x2026;»: auditoría 3, H4)</li>
+<li>«Pasemos al segundo caso: multipliquemos esta matriz [la columna y su nombre] por la segunda columna de la identidad.»</li>
+<li>«Su producto es esta combinación lineal de las columnas de la matriz.»</li>
+<li>«Las columnas multiplicadas por cero dan el vector nulo, [la que queda] así que solo queda la que se multiplica por
+uno: [el resultado; la columna de la matriz, resaltada] el producto selecciona esa columna de la matriz.»</li>
+<li>«[A(I|j), con la condición de órdenes debajo] Una matriz [(I|j)] por una columna de la identidad [= A|j, resaltada] da la
+columna correspondiente de la matriz.» (auditoría 3, H1: el ejemplo se queda a su tamaño; sin el desarrollo general)</li>
+<li>«Así pues, para seleccionar una columna de una matriz, [(I|j)] basta multiplicarla, por la derecha, por la
+columna correspondiente de la identidad.» (v3; «por la derecha»: Marcos, 2026-12-09)</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-orgdb5003a" class="outline-4">
+<h4 id="orgdb5003a"><span class="section-number-4">1.2.6.</span> Escena 6 - Resumen y anuncio</h4>
+<div class="outline-text-4" id="text-1-2-6">
+<ol class="org-ol">
+<li>«Resumamos. El producto de una matriz por un vector [la definición] es la combinación lineal de las columnas de la
+matriz cuyos coeficientes son las componentes del vector.»</li>
+<li>«Para que el producto esté definido, la matriz debe tener tantas columnas como componentes tiene el vector.» [órdenes]</li>
+<li>«La matriz identidad por un vector da ese mismo vector, [segunda fórmula] y una matriz por una columna de la identidad
+selecciona la columna correspondiente de la matriz.»</li>
+<li>«En el próximo vídeo veremos otra manera de calcular las componentes de este producto: con el producto punto.»</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-org5766518" class="outline-3">
+<h3 id="org5766518"><span class="section-number-3">1.3.</span> Inglés</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+«matrix times vector», «linear combination», «coefficients», «component by component», «zero vector», «identity
+matrix», «of order three» (<code>../CursoDeAlgebraLineal-SRC/vocabulario-es-en.org</code>). Notas: «midterm» y «final», «marks»
+(inglés británico, como Ollie), «course mark», «weights»; letras de la escena 1, \(\Mat{M}\Vect{w}\) (en español
+\(\Mat{N}\Vect{p}\)).
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org8cff93a" class="outline-2">
+<h2 id="org8cff93a"><span class="section-number-2">2.</span> Código</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+La narración está dos veces en este fichero (arriba, en prosa, y en los <code>tr()</code>): si se cambia una, cambiar las dos.
+</p>
+</div>
+<div id="outline-container-org2f61b86" class="outline-3">
+<h3 id="org2f61b86"><span class="section-number-3">2.1.</span> Ensamblado de los ficheros de python (uno por idioma)</h3>
+<div class="outline-text-3" id="text-2-1">
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 1 </span>Fichero de python del vídeo en español</label><pre class="src src-python" id="org778c25e"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "es")
+</span>
+&lt;&lt;T&#237;tulo <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Utilidades <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Clases de las escenas&gt;&gt;
+</pre>
+</div>
+
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 2 </span>Fichero de python del vídeo en inglés</label><pre class="src src-python" id="org29868a4"><span style="font-weight: bold;">from</span> vm2comun <span style="font-weight: bold;">import</span> *   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#243;dulo com&#250;n generado desde Comunes.org (LANG = "en")
+</span>
+&lt;&lt;T&#237;tulo <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Utilidades <span style="font-weight: bold;">del</span> v&#237;deo&gt;&gt;
+
+&lt;&lt;Clases de las escenas&gt;&gt;
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2e8c97f" class="outline-3">
+<h3 id="org2e8c97f"><span class="section-number-3">2.2.</span> Clases de las escenas</h3>
+<div class="outline-text-3" id="text-2-2">
+<div class="org-src-container">
+<label class="org-src-name"><span class="listing-number">Listado de programa 3 </span>Vídeo completo y escenas separadas</label><pre class="src src-python" id="org8ad39e0"><span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_MatrizPorVector</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Portada&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Las notas&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Definici&#243;n&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Cu&#225;ndo est&#225; definido&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Un ejemplo&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Dos casos&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        &lt;&lt;Resumen&gt;&gt;
+
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(mob) <span style="font-weight: bold;">for</span> mob <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects])  <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">borrado de todo
+</span>
+        <span style="font-weight: bold;">self</span>.creditos_finales()
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E00_Portada</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Portada&gt;&gt;
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E01_Notas</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Las notas&gt;&gt;
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E02_Definicion</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Definici&#243;n&gt;&gt;
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E03_Condicion</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Cu&#225;ndo est&#225; definido&gt;&gt;
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E04_Ejemplo</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Un ejemplo&gt;&gt;
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E05_Casos</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Dos casos&gt;&gt;
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">L02_V05_E06_Resumen</span>(MiEscenaConVoz):
+    <span style="font-weight: bold;">def</span> <span style="font-weight: bold;">construct</span>(<span style="font-weight: bold;">self</span>):
+        &lt;&lt;Resumen&gt;&gt;
+
+
+<span style="font-weight: bold;">class</span> <span style="font-weight: bold; text-decoration: underline;">ZCreditosFinales</span>(CreditosFinales):   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">manim solo renderiza clases definidas en este fichero
+</span>    <span style="font-weight: bold;">pass</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb4426c8" class="outline-3">
+<h3 id="orgb4426c8"><span class="section-number-3">2.3.</span> Título del vídeo</h3>
+<div class="outline-text-3" id="text-2-3">
+<div class="org-src-container">
+<pre class="src src-python" id="orge1b69d8"><span style="font-weight: bold; font-style: italic;">TITULO</span> = tr(<span style="font-style: italic;">"Matriz por vector"</span>, <span style="font-style: italic;">"Matrix times vector"</span>)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org23f782d" class="outline-3">
+<h3 id="org23f782d"><span class="section-number-3">2.4.</span> Utilidades del vídeo</h3>
+<div class="outline-text-3" id="text-2-4">
+<p>
+De L02-V03: <code>vector_col</code>, <code>con_nombre</code>, <code>leyenda</code>, <code>marco</code>, <code>resalta</code>, <code>apaga</code>, <code>tx</code>, <code>fila</code>. Nuevas: <code>matriz</code> (una
+matriz numérica dada por sus columnas, con las filas a la misma altura que las de <code>vector_col</code>), <code>coef</code> (un
+coeficiente; si es negativo, entre paréntesis) y <code>vector_sim</code> (un vector de componentes simbólicas).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org32c72f0"><span style="font-weight: bold; font-style: italic;">PARCIAL</span> = [3, 4, 5]     <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">notas del parcial de los tres alumnos (2026-12-09: las notas del curso sustituyen a la cena;
+</span>                        <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">notas cambiadas ese d&#237;a para que las medias de L02-V09 salgan distintas y enteras)
+</span><span style="font-weight: bold; font-style: italic;">FINAL</span> = [8, 9, 10]      <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">notas del final
+</span><span style="font-weight: bold; font-style: italic;">PESOS</span> = [0.4, 0.6]      <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">nota del curso (6, 7, 8)
+</span><span style="font-weight: bold; font-style: italic;">PESOS2</span> = [0.2, 0.8]     <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">otros pesos: (7, 8, 9)
+</span><span style="font-weight: bold; font-style: italic;">A_COLS</span> = [[1, 1, 1], [1, 0, 1], [-2, 2, 1]]   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el ejemplo del libro: columnas de A
+</span><span style="font-weight: bold; font-style: italic;">B_EJ</span> = [1, 2, -3]                             <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">y b; A b = (9, -5, 0)
+</span><span style="font-weight: bold; font-style: italic;">V_ID</span> = [5, 7, 9]                              <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el vector que multiplica la identidad
+</span><span style="font-weight: bold; font-style: italic;">IDENT</span> = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">vector_col</span>(valores, color=WHITE, escala=0.8):
+    <span style="font-style: italic;">"""Un vector num&#233;rico en vertical, entre par&#233;ntesis, con sus componentes accesibles."""</span>
+    <span style="font-weight: bold; font-style: italic;">v</span> = IntegerMatrix([[x] <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> valores], v_buff=0.62, left_bracket=<span style="font-style: italic;">"("</span>, right_bracket=<span style="font-style: italic;">")"</span>)
+    v.get_entries().set_color(color)
+    <span style="font-weight: bold;">return</span> v.scale(escala)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">matriz</span>(columnas, colores=<span style="font-weight: bold; text-decoration: underline;">None</span>, escala=0.8, h_buff=0.95):
+    <span style="font-style: italic;">"""Una matriz num&#233;rica dada por sus columnas, entre corchetes (filas a la altura de las de vector_col)."""</span>
+    <span style="font-weight: bold; font-style: italic;">m</span> = IntegerMatrix([<span style="font-weight: bold;">list</span>(f) <span style="font-weight: bold;">for</span> f <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(*columnas)], v_buff=0.62, h_buff=h_buff, left_bracket=<span style="font-style: italic;">"["</span>, right_bracket=<span style="font-style: italic;">"]"</span>)
+    <span style="font-weight: bold;">for</span> col, c <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(m.get_columns(), colores <span style="font-weight: bold;">or</span> []):
+        col.set_color(c)
+    <span style="font-weight: bold;">return</span> m.scale(escala)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">decimal</span>(v):
+    <span style="font-style: italic;">"""Un entero sin decimales (8, no 8,0); si no, una cifra decimal, en espa&#241;ol con coma (0,4), en ingl&#233;s con punto."""</span>
+    <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">abs</span>(v - <span style="font-weight: bold;">round</span>(v)) &lt; 0.05:
+        <span style="font-weight: bold;">return</span> <span style="font-weight: bold;">str</span>(<span style="font-weight: bold;">int</span>(<span style="font-weight: bold;">round</span>(v)))
+    <span style="font-weight: bold; font-style: italic;">t</span> = f<span style="font-style: italic;">"</span>{v:.1f}<span style="font-style: italic;">"</span>
+    <span style="font-weight: bold;">return</span> t.replace(<span style="font-style: italic;">"."</span>, <span style="font-style: italic;">"{,}"</span>) <span style="font-weight: bold;">if</span> LANG == <span style="font-style: italic;">"es"</span> <span style="font-weight: bold;">else</span> t
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">nota</span>(pesos):
+    <span style="font-style: italic;">"""La nota del curso de cada alumno con estos pesos (enteros con los pesos del v&#237;deo)."""</span>
+    <span style="font-weight: bold;">return</span> [<span style="font-weight: bold;">int</span>(<span style="font-weight: bold;">round</span>(pesos[0]*a + pesos[1]*b_)) <span style="font-weight: bold;">for</span> a, b_ <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(PARCIAL, FINAL)]
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">vector_dec</span>(valores, color=WHITE, escala=0.8):
+    <span style="font-style: italic;">"""Un vector de n&#250;meros con decimales (los pesos) en vertical, entre par&#233;ntesis, como vector_col."""</span>
+    <span style="font-weight: bold; font-style: italic;">v</span> = Matrix([[decimal(x)] <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> valores], v_buff=0.62, left_bracket=<span style="font-style: italic;">"("</span>, right_bracket=<span style="font-style: italic;">")"</span>,
+               element_to_mobject=<span style="font-weight: bold;">lambda</span> t: MathTex(t, tex_template=myTemplate))
+    v.get_entries().set_color(color)
+    <span style="font-weight: bold;">return</span> v.scale(escala)
+
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Colores de las letras en las f&#243;rmulas generales, como en L02-V06 a V10 (Marcos, 2026-12-14): la matriz en naranja y el
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">vector, con sus componentes, en azul (antes blanco y amarillo, que se distingu&#237;an poco). Los n&#250;meros de los ejemplos no
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cambian: los coeficientes siguen en amarillo.
+</span><span style="font-weight: bold; font-style: italic;">COLOR_MAT</span>, <span style="font-weight: bold; font-style: italic;">COLOR_VEC</span> = COLOR_B, COLOR_A
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">vector_sim</span>(textos, color=WHITE, escala=0.8):
+    <span style="font-style: italic;">"""Un vector de componentes simb&#243;licas (b_1, ..., b_n) en vertical, entre par&#233;ntesis."""</span>
+    <span style="font-weight: bold; font-style: italic;">v</span> = Matrix([[t] <span style="font-weight: bold;">for</span> t <span style="font-weight: bold;">in</span> textos], v_buff=0.62, left_bracket=<span style="font-style: italic;">"("</span>, right_bracket=<span style="font-style: italic;">")"</span>,
+               element_to_mobject=<span style="font-weight: bold;">lambda</span> t: MathTex(t, tex_template=myTemplate))
+    v.get_entries().set_color(color)
+    <span style="font-weight: bold;">return</span> v.scale(escala)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">con_nombre</span>(tex, mob, font_size=48):
+    <span style="font-weight: bold;">return</span> VGroup(MathTex(tex, tex_template=myTemplate, font_size=font_size), mob).arrange(RIGHT, buff=0.2)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">leyenda</span>(rotulos, v, x_der, font_size=34):
+    <span style="font-style: italic;">"""R&#243;tulos alineados a la derecha en x_der, cada uno a la altura de su componente de v (como en V08)."""</span>
+    <span style="font-weight: bold; font-style: italic;">filas</span> = VGroup(*[Tex(r, font_size=font_size) <span style="font-weight: bold;">for</span> r <span style="font-weight: bold;">in</span> rotulos])
+    <span style="font-weight: bold;">for</span> f, e <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(filas, v.get_entries()):
+        f.move_to([x_der - f.width/2, e.get_y(), 0])
+    <span style="font-weight: bold;">return</span> filas
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">marco</span>(mob, color=COLOR_ESCALAR):
+    <span style="font-weight: bold;">return</span> SurroundingRectangle(mob, color=color, buff=0.1, corner_radius=0.08, stroke_width=3)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">resalta</span>(escena, mobs, color=COLOR_ESCALAR, factor=1.3, run_time=0.3):
+    <span style="font-style: italic;">"""Resaltado inmediato y sostenido (color y tama&#241;o), sin la subida lenta de Indicate."""</span>
+    escena.play(*[x.animate.set_color(color).scale(factor) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> mobs], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">apaga</span>(escena, mobs, color=WHITE, factor=1.3, run_time=0.3):
+    escena.play(*[x.animate.set_color(color).scale(1/factor) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> mobs], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">senala</span>(escena, mobs, factor=1.2, run_time=0.25):
+    <span style="font-style: italic;">"""La indicaci&#243;n habitual de la serie (m&#225;s grande y en amarillo, sin recuadro). Devuelve copias del estado anterior
+    para que suelta() devuelva a cada pieza su color y su tama&#241;o (tambi&#233;n a las columnas de colores)."""</span>
+    <span style="font-weight: bold; font-style: italic;">antes</span> = [x.copy() <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> mobs]
+    escena.play(*[x.animate.set_color(COLOR_ESCALAR).scale(factor) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> mobs], run_time=run_time)
+    <span style="font-weight: bold;">return</span> antes
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">suelta</span>(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) <span style="font-weight: bold;">for</span> x, a <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(mobs, antes)], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">tx</span>(t, color=WHITE, font_size=48):
+    <span style="font-weight: bold;">return</span> MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">coef</span>(k, font_size=48):
+    <span style="font-style: italic;">"""Un coeficiente num&#233;rico; si es negativo, entre par&#233;ntesis (nunca &#171;+ &#8722;3&#187;)."""</span>
+    <span style="font-weight: bold;">return</span> tx(<span style="font-weight: bold;">str</span>(k) <span style="font-weight: bold;">if</span> k &gt;= 0 <span style="font-weight: bold;">else</span> rf<span style="font-style: italic;">"(</span>{k}<span style="font-style: italic;">)"</span>, COLOR_ESCALAR, font_size)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">fila</span>(piezas, pegados=(), buff=0.22, buff_pegado=0.12):   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">0.12: el coeficiente no toca el par&#233;ntesis (auditor&#237;a 2, H7)
+</span>    <span style="font-style: italic;">"""Las piezas en fila; entre la pieza k y la k+1 poco espacio si k est&#225; en pegados (columna y su coeficiente)."""</span>
+    <span style="font-weight: bold; font-style: italic;">g</span> = VGroup(*piezas)
+    <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(1, <span style="font-weight: bold;">len</span>(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado <span style="font-weight: bold;">if</span> k-1 <span style="font-weight: bold;">in</span> pegados <span style="font-weight: bold;">else</span> buff)
+    <span style="font-weight: bold;">for</span> p <span style="font-weight: bold;">in</span> piezas:   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">alineadas en altura por el centro
+</span>        p.set_y(piezas[0].get_y())
+    <span style="font-weight: bold;">return</span> g
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">bajo</span>(piezas, ref, y):
+    <span style="font-style: italic;">"""Una fila que contin&#250;a otra: su primer glifo (un igual) queda bajo ref, a la altura y."""</span>
+    <span style="font-weight: bold; font-style: italic;">g</span> = VGroup(*piezas).set_y(y)
+    g.shift((ref.get_x() - piezas[0].get_x())*RIGHT)
+    <span style="font-weight: bold;">return</span> g
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">alumnos</span>(entradas, x_der, alto=0.45):
+    <span style="font-style: italic;">"""Omega y sus dos amigos (&#916; y &#920;, Comunes.org) como r&#243;tulos de las filas: cada uno alineado a la derecha en x_der,
+    a la altura de su componente. No dependen del idioma (2026-12-09, elegidos por Marcos)."""</span>
+    <span style="font-weight: bold; font-style: italic;">g</span> = VGroup(omega(alto=alto), delta(alto=alto), theta(alto=alto))
+    <span style="font-weight: bold;">for</span> c, e <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(g, entradas):
+        c.move_to([x_der - c[0].width/2, e.get_y(), 0])
+    <span style="font-weight: bold;">return</span> g
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">saluda</span>(escena, criaturas, run_time=0.6):
+    <span style="font-style: italic;">"""Las criaturas crecen un instante y vuelven (sin cambiar de color: el amarillo es de la indicaci&#243;n habitual)."""</span>
+    escena.play(*[c.animate(rate_func=there_and_back).scale(1.3) <span style="font-weight: bold;">for</span> c <span style="font-weight: bold;">in</span> criaturas], run_time=run_time)
+
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">nace_vector</span>(origenes, destino, run_time=1.0):
+    <span style="font-style: italic;">"""Las componentes de destino nacen de copias de las de los origenes (una lista de mobjects por componente) y
+    sus par&#233;ntesis aparecen."""</span>
+    <span style="font-weight: bold;">return</span> [FadeIn(destino.get_brackets())] + [TransformFromCopy(VGroup(*o), d)
+                                               <span style="font-weight: bold;">for</span> o, d <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(origenes, destino.get_entries())]
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8017029" class="outline-3">
+<h3 id="org8017029"><span class="section-number-3">2.5.</span> Código de cada escena</h3>
+<div class="outline-text-3" id="text-2-5">
+</div>
+<div id="outline-container-org8474097" class="outline-4">
+<h4 id="org8474097"><span class="section-number-4">2.5.1.</span> Portada (escena 0)</h4>
+<div class="outline-text-4" id="text-2-5-1">
+<div class="org-src-container">
+<pre class="src src-python" id="org4f86106"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">portada</span> = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(<span style="font-weight: bold;">min</span>(portada.width, config.frame_width*0.9))
+<span style="font-weight: bold;">self</span>.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+<span style="font-weight: bold;">self</span>.wait(4.5)
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgaa7d6b5" class="outline-4">
+<h4 id="orgaa7d6b5"><span class="section-number-4">2.5.2.</span> Escena 1 - Las notas del curso</h4>
+<div class="outline-text-4" id="text-2-5-2">
+<p>
+Escena nueva del 2026-12-09 (encargo <code>tmp/HANDOFF_L02_notas_personajes_V03_opus.md</code>, parte A; la cena está en
+<code>descartes/ZZ_Basura_L02_V05.org</code>). Tres alumnos (filas) y dos exámenes (columnas); pesos 0,4 y 0,6, nota del curso
+(6, 7, 8). Arriba, los dos vectores de notas con cada alumno a la izquierda de su fila (Omega, Delta y Theta,
+que aparecen al decir «Omega y sus dos amigos») y el peso de cada examen debajo; abajo, el producto y la
+combinación lineal, con los coeficientes a la derecha de cada columna, como en la definición. Después, las dos ideas
+de la escena: los datos en la matriz y el criterio en el vector (cambian los pesos a 0,2 y 0,8 y solo cambia el
+vector; lo de la derecha del igual, al 30 % mientras cambia), y la misma escritura con cien alumnos. Toda la fila se
+coloca antes de mostrar nada.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orgb8d1c1a"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">titulo</span> = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+<span style="font-weight: bold; font-style: italic;">vp</span>, <span style="font-weight: bold; font-style: italic;">vf</span> = vector_col(PARCIAL, COLOR_A, escala=1.0), vector_col(FINAL, COLOR_B, escala=1.0)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">filas separadas: caben los personajes
+</span>VGroup(vp, vf).arrange(RIGHT, buff=1.9).move_to([0.9, 1.2, 0])
+<span style="font-weight: bold; font-style: italic;">rot_p</span> = Tex(tr(<span style="font-style: italic;">"parcial"</span>, <span style="font-style: italic;">"midterm"</span>), font_size=36).set_color(COLOR_A).next_to(vp, UP, buff=0.25)
+<span style="font-weight: bold; font-style: italic;">rot_f</span> = Tex(tr(<span style="font-style: italic;">"final"</span>, <span style="font-style: italic;">"final"</span>), font_size=36).set_color(COLOR_B).next_to(vf, UP, buff=0.25)
+rot_f.align_to(rot_p, DOWN)
+<span style="font-weight: bold; font-style: italic;">ley</span> = alumnos(vp.get_entries(), vp.get_left()[0] - 0.35, alto=0.55)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Omega, &#916; y &#920; como r&#243;tulos de fila
+</span><span style="font-weight: bold; font-style: italic;">pesos</span> = [VGroup(Tex(tr(<span style="font-style: italic;">"peso"</span>, <span style="font-style: italic;">"weight"</span>), font_size=34), tx(decimal(x), COLOR_ESCALAR, 40)).arrange(RIGHT, buff=0.15)
+         <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> PESOS]
+<span style="font-weight: bold;">for</span> pe, v <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(pesos, (vp, vf)):
+    pe.next_to(v, DOWN, buff=0.25)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la fila de abajo: [p f](0,4; 0,6) = p 0,4 + f 0,6 = (6, 7, 8), coeficientes a la derecha de su columna
+</span><span style="font-weight: bold; font-style: italic;">N</span> = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B])
+<span style="font-weight: bold; font-style: italic;">w</span> = vector_dec(PESOS, COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">P</span> = [N, w, tx(<span style="font-style: italic;">"="</span>), vector_col(PARCIAL, COLOR_A), tx(decimal(PESOS[0]), COLOR_ESCALAR), tx(<span style="font-style: italic;">"+"</span>),
+     vector_col(FINAL, COLOR_B), tx(decimal(PESOS[1]), COLOR_ESCALAR), tx(<span style="font-style: italic;">"="</span>), vector_col(nota(PESOS))]   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">(6, 7, 8)
+</span>fila(P, pegados=(0, 3, 6))
+VGroup(*P).scale(1.02).move_to([-0.8, -1.8, 0])   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">fila grande (auditor&#237;a 5, H4); sitio a la derecha para el r&#243;tulo
+</span><span style="font-weight: bold; font-style: italic;">llave</span> = Brace(VGroup(*P[3:8]), DOWN, color=COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">rot_cl</span> = Tex(tr(<span style="font-style: italic;">"combinaci&#243;n lineal"</span>, <span style="font-style: italic;">"linear combination"</span>), font_size=36).set_color(COLOR_ESCALAR).next_to(llave, DOWN, buff=0.12)
+<span style="font-weight: bold; font-style: italic;">rot_nota</span> = VGroup(Tex(tr(<span style="font-style: italic;">"nota del"</span>, <span style="font-style: italic;">"course"</span>), font_size=34), Tex(tr(<span style="font-style: italic;">"curso"</span>, <span style="font-style: italic;">"mark"</span>), font_size=34)).arrange(DOWN, buff=0.12).next_to(P[9], RIGHT, buff=0.45)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">en dos l&#237;neas y a la derecha (Marcos, 2026-12-10): as&#237; cabe con la fila grande
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">los mismos pesos, cambiados (0,2 y 0,8; nota (7, 8, 9)): copias creadas ya en su sitio, destinos de Transform
+</span><span style="font-weight: bold; font-style: italic;">w2</span> = vector_dec(PESOS2, COLOR_ESCALAR).move_to(w)
+<span style="font-weight: bold; font-style: italic;">k2</span> = [tx(decimal(x), COLOR_ESCALAR).move_to(P[k]) <span style="font-weight: bold;">for</span> x, k <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(PESOS2, (4, 7))]
+<span style="font-weight: bold; font-style: italic;">res2</span> = vector_col(nota(PESOS2)).move_to(P[9])
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cien alumnos: la matriz crece hacia abajo; debajo, las dos letras
+</span><span style="font-weight: bold; font-style: italic;">NG</span> = Matrix([[<span style="font-weight: bold;">str</span>(a), <span style="font-weight: bold;">str</span>(b_)] <span style="font-weight: bold;">for</span> a, b_ <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(PARCIAL, FINAL)] + [[r<span style="font-style: italic;">"\vdots"</span>, r<span style="font-style: italic;">"\vdots"</span>], [<span style="font-style: italic;">"5"</span>, <span style="font-style: italic;">"5"</span>]],
+            v_buff=0.62, h_buff=0.95, left_bracket=<span style="font-style: italic;">"["</span>, right_bracket=<span style="font-style: italic;">"]"</span>).scale(0.8)
+<span style="font-weight: bold;">for</span> col, c <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(NG.get_columns(), (COLOR_A, COLOR_B)):
+    col.set_color(c)
+<span style="font-weight: bold; font-style: italic;">wG</span> = vector_dec(PESOS2, COLOR_ESCALAR)
+VGroup(NG, wG).arrange(RIGHT, buff=0.12).move_to([0.6, 0.75, 0])
+<span style="font-weight: bold; font-style: italic;">llave_g</span> = Brace(NG, LEFT)
+<span style="font-weight: bold; font-style: italic;">rot_g</span> = Tex(tr(<span style="font-style: italic;">"100 alumnos"</span>, <span style="font-style: italic;">"100 students"</span>), font_size=36).next_to(llave_g, LEFT, buff=0.15)
+<span style="font-weight: bold; font-style: italic;">LET</span> = MathTex(tr(r<span style="font-style: italic;">"\Mat{N}"</span>, r<span style="font-style: italic;">"\Mat{M}"</span>), tr(r<span style="font-style: italic;">"\Vect{p}"</span>, r<span style="font-style: italic;">"\Vect{w}"</span>), tex_template=myTemplate, font_size=80)
+LET.arrange(RIGHT, buff=0.08).move_to([0.6, -2.05, 0])
+LET[1].set_color(COLOR_ESCALAR)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">M blanca (sus columnas ya tienen color) y w amarilla, como el vector de pesos (Marcos, 2026-12-14)
+</span>
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""En este v&#237;deo veremos una forma compacta de escribir una combinaci&#243;n lineal: el producto de una matriz por un vector."""</span>,
+                            <span style="font-style: italic;">"""In this video we will see a compact way of writing a linear combination: the product of a matrix by a vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(titulo), run_time=1.2)
+<span style="font-weight: bold;">self</span>.wait(0.8)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">respiro tras el arranque
+</span>
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Omega y sus dos amigos han hecho dos ex&#225;menes: &lt;bookmark mark='p'/&gt; un parcial &lt;bookmark mark='f'/&gt; y un final. &lt;bookmark mark='v'/&gt; Las notas de cada examen forman un vector, &lt;bookmark mark='a'/&gt; con una componente por alumno."""</span>,
+                            <span style="font-style: italic;">"""Omega and two friends have taken two exams: &lt;bookmark mark='p'/&gt; a midterm &lt;bookmark mark='f'/&gt; and a final. &lt;bookmark mark='v'/&gt; The marks of each exam form a vector, &lt;bookmark mark='a'/&gt; with one component per student."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(LaggedStart(*[FadeIn(c, shift=0.3*UP) <span style="font-weight: bold;">for</span> c <span style="font-weight: bold;">in</span> ley], lag_ratio=0.3), run_time=1.0)
+    parpadea(<span style="font-weight: bold;">self</span>, ley[0])
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(vp), FadeIn(rot_p), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"f"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(vf), FadeIn(rot_f), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"v"</span>)
+    <span style="font-weight: bold; font-style: italic;">v_</span> = [vp, vf]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, v_, factor=1.08)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"a"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, v_, a1)
+    saluda(<span style="font-weight: bold;">self</span>, ley)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">&#171;combinaci&#243;n lineal&#187; y &#171;coeficientes&#187; se construyen aqu&#237;: quien llegue suelto no las conoce (auditor&#237;a 2, H3)
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""En la nota del curso, cada examen tiene &lt;bookmark mark='w'/&gt; un peso. &lt;bookmark mark='m'/&gt; Multiplicamos cada vector por su peso &lt;bookmark mark='s'/&gt; y sumamos los resultados: &lt;bookmark mark='l'/&gt; es una combinaci&#243;n lineal de los dos vectores, &lt;bookmark mark='k'/&gt; y los pesos son sus coeficientes.&lt;bookmark mark='v5'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""For the course mark, each exam carries &lt;bookmark mark='w'/&gt; a weight. &lt;bookmark mark='m'/&gt; We multiply each vector by its weight &lt;bookmark mark='s'/&gt; and add the results: &lt;bookmark mark='l'/&gt; this is a linear combination of the two vectors, &lt;bookmark mark='k'/&gt; and the weights are its coefficients."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"w"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[FadeIn(pe) <span style="font-weight: bold;">for</span> pe <span style="font-weight: bold;">in</span> pesos], run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"m"</span>)
+    <span style="font-weight: bold;">self</span>.play(TransformFromCopy(vp, P[3]), TransformFromCopy(pesos[0][1], P[4]),
+              TransformFromCopy(vf, P[6]), TransformFromCopy(pesos[1][1], P[7]), run_time=1.0)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"s"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(P[5]), FadeIn(P[8]), FadeIn(rot_nota),
+              *nace_vector([[P[3].get_entries()[i], P[6].get_entries()[i], P[4], P[7]] <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], P[9]), run_time=1.0)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"l"</span>)
+    <span style="font-weight: bold;">self</span>.play(GrowFromCenter(llave), FadeIn(rot_cl), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"k"</span>)
+    resalta(<span style="font-weight: bold;">self</span>, [P[4], P[7]], factor=1.3)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+apaga(<span style="font-weight: bold;">self</span>, [P[4], P[7]], color=COLOR_ESCALAR, factor=1.3)
+<span style="font-weight: bold;">self</span>.wait(0.4)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Guardemos las notas &lt;bookmark mark='m'/&gt; como columnas de una matriz &lt;bookmark mark='v'/&gt; y los pesos en un vector.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""Let us store the marks &lt;bookmark mark='m'/&gt; as the columns of a matrix &lt;bookmark mark='v'/&gt; and the weights in a vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeOut(llave), FadeOut(rot_cl), run_time=0.4)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"m"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(N.get_brackets()), *[TransformFromCopy(v.get_entries()[k], N.get_columns()[c][k])
+                                          <span style="font-weight: bold;">for</span> c, v <span style="font-weight: bold;">in</span> ((0, vp), (1, vf)) <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], run_time=1.2)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"v"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(w.get_brackets()), TransformFromCopy(pesos[0][1], w.get_entries()[0]),
+              TransformFromCopy(pesos[1][1], w.get_entries()[1]), run_time=1.0)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""El producto de la matriz por el vector &lt;bookmark mark='d'/&gt; es, por definici&#243;n, esa misma combinaci&#243;n lineal."""</span>,
+                            <span style="font-style: italic;">"""The product of the matrix by the vector &lt;bookmark mark='d'/&gt; is, by definition, that same linear combination."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;">rv_</span> = [N, w]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, rv_, factor=1.1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, rv_, a1)
+    <span style="font-weight: bold; font-style: italic;">cl_</span> = [VGroup(*P[3:8])]
+    <span style="font-weight: bold;">self</span>.play(FadeIn(P[2]), run_time=0.5)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la combinaci&#243;n ya est&#225; escrita: solo falta el igual
+</span>    <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, cl_, factor=1.0)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">solo color: crecida, tocaba el igual (auditor&#237;a 4, H6)
+</span><span style="font-weight: bold;">self</span>.wait(0.8)
+suelta(<span style="font-weight: bold;">self</span>, cl_, a2)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cada columna con su componente y con su sumando, por parejas; despu&#233;s la suma y el resultado
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">recuadros separados: uno juntando la columna y su componente abarcar&#237;a tambi&#233;n la otra columna
+</span><span style="font-weight: bold; font-style: italic;">sumandos</span> = [VGroup(P[3], P[4]), VGroup(P[6], P[7])]
+<span style="font-weight: bold; font-style: italic;">parejas</span> = [[N.get_columns()[c], w.get_entries()[c]] <span style="font-weight: bold;">for</span> c <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(2)]
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Cada columna de la matriz se multiplica &lt;bookmark mark='p'/&gt; por la componente correspondiente del vector, &lt;bookmark mark='s'/&gt; y se suman los resultados."""</span>,
+                            <span style="font-style: italic;">"""Each column of the matrix is multiplied &lt;bookmark mark='p'/&gt; by the corresponding component of the vector, &lt;bookmark mark='s'/&gt; and the results are added."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la columna y su componente, enmarcadas; su sumando, con la indicaci&#243;n habitual (Marcos, 2026-12-03)
+</span>    <span style="font-weight: bold; font-style: italic;">cajas</span> = [marco(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> parejas[0]]
+    <span style="font-weight: bold;">self</span>.play(*[Create(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], run_time=0.4)
+    <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, [sumandos[0]], factor=1.08)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    <span style="font-weight: bold; font-style: italic;">nuevas</span> = [marco(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> parejas[1]]
+    <span style="font-weight: bold; font-style: italic;">a2</span> = [sumandos[1].copy()]   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">recuadros y sumando cambian a la vez (auditor&#237;a 5, H5)
+</span>    <span style="font-weight: bold;">self</span>.play(*[FadeOut(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], *[Create(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> nuevas], Transform(sumandos[0], a1[0]),
+              sumandos[1].animate.set_color(COLOR_ESCALAR).scale(1.08), run_time=0.4)
+    <span style="font-weight: bold; font-style: italic;">cajas</span> = nuevas
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"s"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], run_time=0.3)
+    suelta(<span style="font-weight: bold;">self</span>, [sumandos[1]], a2)
+    <span style="font-weight: bold; font-style: italic;">fin_</span> = [P[5], P[9]]; <span style="font-weight: bold; font-style: italic;">a3</span> = senala(<span style="font-weight: bold;">self</span>, fin_, factor=1.25)
+<span style="font-weight: bold;">self</span>.wait(1.5)
+suelta(<span style="font-weight: bold;">self</span>, fin_, a3)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el resultado, nacido de copias (nace_vector), queda con sus glifos en la escena dos veces y sale en negrita al
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">atenuarlo y volverlo a encender: se cambia por uno limpio en el mismo sitio, sin que se note
+</span><span style="font-weight: bold; font-style: italic;">limpio</span> = vector_col(nota(PESOS)).move_to(P[9])
+<span style="font-weight: bold;">self</span>.remove(*P[9].get_family()); <span style="font-weight: bold; font-style: italic;">P</span>[9] = limpio; <span style="font-weight: bold;">self</span>.add(limpio)
+<span style="font-weight: bold;">self</span>.wait(0.4)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">primera idea (redacci&#243;n de Marcos, 2026-12-09: &#171;datos&#187; dec&#237;a poco y &#171;solo cambia el vector&#187; no dec&#237;a cu&#225;l): las notas de
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">los ex&#225;menes en la matriz y el criterio de ponderaci&#243;n en el vector; con otra ponderaci&#243;n la matriz es la misma, cambia
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el vector de pesos (lo de la derecha del igual, al 30 %: sin igualdad falsa) y despu&#233;s las notas del curso
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""As&#237;, &lt;bookmark mark='d'/&gt; las notas de los ex&#225;menes quedan en la matriz &lt;bookmark mark='c'/&gt; y el criterio de ponderaci&#243;n en el vector. Con otra ponderaci&#243;n, &lt;bookmark mark='q'/&gt; la matriz es la misma: &lt;bookmark mark='x'/&gt; cambiamos el vector de pesos &lt;bookmark mark='s'/&gt; y obtenemos otras notas del curso.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""So &lt;bookmark mark='d'/&gt; the exam marks stay in the matrix, &lt;bookmark mark='c'/&gt; and the weights in the vector. With a different weighting, &lt;bookmark mark='q'/&gt; the matrix is the same: &lt;bookmark mark='x'/&gt; we change the vector of weights &lt;bookmark mark='s'/&gt; and get different course marks.&lt;bookmark mark='v3'/&gt;"""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(pe) <span style="font-weight: bold;">for</span> pe <span style="font-weight: bold;">in</span> pesos], run_time=0.4)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">los pesos de arriba ya est&#225;n en el vector
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    <span style="font-weight: bold; font-style: italic;">n_</span> = [N]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, n_, factor=1.1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, n_, a1)
+    <span style="font-weight: bold; font-style: italic;">w_</span> = [w]; <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, w_, factor=1.15)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"q"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, w_, a2)
+    <span style="font-weight: bold; font-style: italic;">n_</span> = [N]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, n_, factor=1.1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"x"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, n_, a1)
+    <span style="font-weight: bold; font-style: italic;">der</span> = VGroup(*P[2:])
+    <span style="font-weight: bold;">self</span>.play(der.animate.set_opacity(0.3), run_time=0.3)
+    <span style="font-weight: bold;">for</span> m_ <span style="font-weight: bold;">in</span> k2 + [res2]:
+        m_.set_opacity(0.3)
+    <span style="font-weight: bold;">self</span>.play(Transform(w, w2), Transform(P[4], k2[0]), Transform(P[7], k2[1]), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"s"</span>)
+    <span style="font-weight: bold;">self</span>.play(Transform(P[9], res2), run_time=0.5)
+    <span style="font-weight: bold;">self</span>.play(der.animate.set_opacity(1), run_time=0.3)
+    <span style="font-weight: bold; font-style: italic;">r_</span> = [P[9]]; <span style="font-weight: bold; font-style: italic;">a3</span> = senala(<span style="font-weight: bold;">self</span>, r_, factor=1.15)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+suelta(<span style="font-weight: bold;">self</span>, r_, a3)
+<span style="font-weight: bold;">self</span>.wait(0.6)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">segunda idea: con cien alumnos, la misma escritura
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Con una clase de &lt;bookmark mark='c'/&gt; cien alumnos, &lt;bookmark mark='g'/&gt; la escritura es la misma: el producto de &lt;bookmark mark='n'/&gt; una matriz de notas por &lt;bookmark mark='p'/&gt; un vector de ponderaciones.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""With a class of &lt;bookmark mark='c'/&gt; a hundred students, &lt;bookmark mark='g'/&gt; the notation is the same: the product of &lt;bookmark mark='n'/&gt; a matrix of marks by &lt;bookmark mark='p'/&gt; a vector of weights."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> [vp, vf, rot_p, rot_f, ley, rot_nota] + P[2:]], run_time=0.5)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold;">self</span>.play(Transform(N, NG), Transform(w, wG), GrowFromCenter(llave_g), FadeIn(rot_g), run_time=1.2)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"g"</span>)
+    <span style="font-weight: bold;">self</span>.play(TransformFromCopy(N, LET[0]), TransformFromCopy(w, LET[1]), run_time=1.0)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cada letra en su palabra (auditor&#237;a 5, H3; marcas n y p injertadas en la toma que hab&#237;a)
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"n"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cada una crece hacia fuera, para no pisar a la otra
+</span>    <span style="font-weight: bold; font-style: italic;">n_</span> = [LET[0]]; <span style="font-weight: bold; font-style: italic;">a1</span> = [LET[0].copy()]
+    <span style="font-weight: bold;">self</span>.play(LET[0].animate.set_color(COLOR_ESCALAR).scale(1.3, about_edge=RIGHT), run_time=0.25)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"p"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, n_, a1)
+    <span style="font-weight: bold; font-style: italic;">l_</span> = [LET[1]]; <span style="font-weight: bold; font-style: italic;">a1</span> = [LET[1].copy()]
+    <span style="font-weight: bold;">self</span>.play(LET[1].animate.scale(1.3, about_edge=LEFT), run_time=0.25)
+<span style="font-weight: bold;">self</span>.wait(1.2)
+suelta(<span style="font-weight: bold;">self</span>, l_, a1)
+
+<span style="font-weight: bold;">self</span>.wait(1.3)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">entre escenas, 1,3 s (Marcos, 2026-12-09: pausas m&#225;s cortas)</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgde5bbad" class="outline-4">
+<h4 id="orgde5bbad"><span class="section-number-4">2.5.3.</span> Escena 2 - Definición</h4>
+<div class="outline-text-4" id="text-2-5-3">
+<p>
+Arriba la matriz escrita por columnas y el vector con sus componentes en columna; en medio la definición, que nace de
+ellos (las columnas viajan a la suma y las componentes a la derecha de cada columna); debajo, la misma combinación con
+los coeficientes a la izquierda y, más abajo, el recuerdo \(\Vect{b}\lambda=\lambda\Vect{b}\). Los órdenes y el contraejemplo están
+en la escena 3.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orgb9ff163"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Definici&#243;n"</span>, <span style="font-style: italic;">"Definition"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">TA</span> = MathTex(r<span style="font-style: italic;">"\Mat{A}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\big["</span>, r<span style="font-style: italic;">"\VectC{A}{1}"</span>, r<span style="font-style: italic;">"\;\;\VectC{A}{2}"</span>, r<span style="font-style: italic;">"\;\;\cdots"</span>, r<span style="font-style: italic;">"\;\;\VectC{A}{n}"</span>, r<span style="font-style: italic;">"\big]"</span>,
+             tex_template=myTemplate, font_size=50)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">tama&#241;os de la auditor&#237;a 1 (H1)
+</span><span style="font-weight: bold; font-style: italic;">vb</span> = vector_sim([<span style="font-style: italic;">"b_1"</span>, <span style="font-style: italic;">"b_2"</span>, r<span style="font-style: italic;">"\vdots"</span>, <span style="font-style: italic;">"b_n"</span>], COLOR_VEC, escala=0.85)
+<span style="font-weight: bold; font-style: italic;">TB</span> = con_nombre(r<span style="font-style: italic;">"\Vect{b}="</span>, vb, font_size=50)
+TB[0][0][0].set_color(COLOR_VEC); TA[0].set_color(COLOR_MAT)
+<span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (3, 4, 6):
+    TA[k][0].set_color(COLOR_MAT)
+VGroup(TA, TB).arrange(RIGHT, buff=1.6).move_to([0, 1.95, 0])
+<span style="font-weight: bold; font-style: italic;">DEF</span> = MathTex(r<span style="font-style: italic;">"\MV{A}{b}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\VectC{A}{1}"</span>, <span style="font-style: italic;">"b_1"</span>, <span style="font-style: italic;">"+"</span>, r<span style="font-style: italic;">"\VectC{A}{2}"</span>, <span style="font-style: italic;">"b_2"</span>, <span style="font-style: italic;">"+"</span>, r<span style="font-style: italic;">"\cdots"</span>, <span style="font-style: italic;">"+"</span>,
+              r<span style="font-style: italic;">"\VectC{A}{n}"</span>, <span style="font-style: italic;">"b_n"</span>, tex_template=myTemplate, font_size=50).move_to([0, 0.15, 0])
+<span style="font-weight: bold; font-style: italic;">ALT</span> = MathTex(<span style="font-style: italic;">"="</span>, <span style="font-style: italic;">"b_1"</span>, r<span style="font-style: italic;">"\VectC{A}{1}"</span>, <span style="font-style: italic;">"+"</span>, <span style="font-style: italic;">"b_2"</span>, r<span style="font-style: italic;">"\VectC{A}{2}"</span>, <span style="font-style: italic;">"+"</span>, r<span style="font-style: italic;">"\cdots"</span>, <span style="font-style: italic;">"+"</span>, <span style="font-style: italic;">"b_n"</span>,
+              r<span style="font-style: italic;">"\VectC{A}{n}"</span>, tex_template=myTemplate, font_size=50)
+bajo(<span style="font-weight: bold;">list</span>(ALT), DEF[1], -1.0)
+<span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (3, 6, 11):
+    DEF[k].set_color(COLOR_VEC)
+<span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (1, 4, 9):
+    ALT[k].set_color(COLOR_VEC)
+DEF[0][0].set_color(COLOR_MAT); DEF[0][1].set_color(COLOR_VEC)
+<span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (2, 5, 10):
+    DEF[k][0].set_color(COLOR_MAT); ALT[k][0].set_color(COLOR_MAT)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la definici&#243;n baja un poco: la escena acaba en la igualdad de los dos lados (la condici&#243;n est&#225; en la escena siguiente)
+</span>VGroup(DEF).shift(0.3*DOWN); VGroup(ALT).shift(0.3*DOWN)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">recuerdo de la regla del escalar a la derecha (L01-V15), bajo la l&#237;nea de la forma habitual (auditor&#237;a 4, H3)
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">con las piezas de la definici&#243;n (auditor&#237;a 5, H2): con b &#955; = &#955; b, la b era a la vez el vector de coeficientes y &#171;el vector&#187; de la regla
+</span><span style="font-weight: bold; font-style: italic;">REC</span> = MathTex(r<span style="font-style: italic;">"\VectC{A}{j}"</span>, <span style="font-style: italic;">"b_j"</span>, <span style="font-style: italic;">"="</span>, <span style="font-style: italic;">"b_j"</span>, r<span style="font-style: italic;">"\VectC{A}{j}"</span>, tex_template=myTemplate, font_size=40).move_to([0, -2.75, 0])
+REC[1].set_color(COLOR_VEC); REC[3].set_color(COLOR_VEC); REC[0][0].set_color(COLOR_MAT); REC[4][0].set_color(COLOR_MAT)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Tomemos una matriz &lt;bookmark mark='b'/&gt; y un vector."""</span>,
+                            <span style="font-style: italic;">"""Take a matrix &lt;bookmark mark='b'/&gt; and a vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(TA), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"b"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(TB), run_time=0.6)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Su producto &lt;bookmark mark='d'/&gt; es la combinaci&#243;n lineal de las columnas de la matriz &lt;bookmark mark='c'/&gt; cuyos coeficientes son las componentes del vector."""</span>,
+                            <span style="font-style: italic;">"""Their product &lt;bookmark mark='d'/&gt; is the linear combination of the columns of the matrix &lt;bookmark mark='c'/&gt; whose coefficients are the components of the vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">sin el igual ni los &#171;+&#187; y con las columnas atenuadas hasta que llegan los coeficientes: &#171;Ab = (A|1) + ...&#187; sola se
+</span>    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">leer&#237;a como una igualdad falsa (auditor&#237;a 2, H1)
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(DEF[0]), *[TransformFromCopy(TA[o], DEF[d]) <span style="font-weight: bold;">for</span> o, d <span style="font-weight: bold;">in</span> ((3, 2), (4, 5), (5, 8), (6, 10))], run_time=1.2)
+    <span style="font-weight: bold;">self</span>.play(*[DEF[k].animate.set_opacity(0.4) <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (2, 5, 8, 10)], run_time=0.3)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[TransformFromCopy(vb.get_entries()[o], DEF[d]) <span style="font-weight: bold;">for</span> o, d <span style="font-weight: bold;">in</span> ((0, 3), (1, 6), (3, 11))],
+              *[DEF[k].animate.set_opacity(1) <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (2, 5, 8, 10)], *[FadeIn(DEF[k]) <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (1, 4, 7, 9)], run_time=1.2)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">primera idea de la escena 1, aqu&#237; con la definici&#243;n (encargo del 2026-12-09): las dos letras del lado izquierdo
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Dos letras bastan para indicar toda la operaci&#243;n.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""Two letters are enough to denote the whole operation."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;">ab_</span> = [DEF[0]]; <span style="font-weight: bold; font-style: italic;">a0</span> = senala(<span style="font-weight: bold;">self</span>, ab_, factor=1.25)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+suelta(<span style="font-weight: bold;">self</span>, ab_, a0)
+<span style="font-weight: bold;">self</span>.wait(0.4)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">sin tanto &#171;escribir&#187; (auditor&#237;a 3, H3)
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Marcos, 2026-12-09: sin &#171;y en vertical, para recordar que operamos con las columnas&#187; (aqu&#237; solo hay letras y no se
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">entiende; se explicar&#225; en el v&#237;deo del vector por una matriz)
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""El vector &lt;bookmark mark='v'/&gt; va a la derecha de la matriz.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""The vector &lt;bookmark mark='v'/&gt; goes to the right of the matrix.&lt;bookmark mark='v2'/&gt;"""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"v"</span>)
+    <span style="font-weight: bold; font-style: italic;">v_</span> = [vb, DEF[0][1]]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, v_, factor=1.15)
+<span style="font-weight: bold;">self</span>.wait(0.6)
+suelta(<span style="font-weight: bold;">self</span>, v_, a1)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la raz&#243;n y la forma habitual, en dos locuciones (propuesta que pas&#243; Marcos el 2026-12-03); la forma de la izquierda
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">nace en &#171;a la izquierda&#187;
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Cada coeficiente va tambi&#233;n &lt;bookmark mark='c'/&gt; a la derecha de su columna, &lt;bookmark mark='o'/&gt; en el mismo orden que en el producto. &lt;bookmark mark='w'/&gt; Esta escritura nos convendr&#225; en algunas demostraciones.&lt;bookmark mark='v2'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""Each coefficient also goes &lt;bookmark mark='c'/&gt; to the right of its column, &lt;bookmark mark='o'/&gt; in the same order as in the product. &lt;bookmark mark='w'/&gt; This way of writing will be convenient in some proofs."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;">k_</span> = [DEF[k] <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (3, 6, 11)]; <span style="font-weight: bold; font-style: italic;">a1</span> = [x.copy() <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> k_]   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">crecen y pasan a amarillo (auditor&#237;a 5, H5; azules desde el 2026-12-14);
+</span>    <span style="font-weight: bold;">self</span>.play(*[x.animate.set_color(COLOR_ESCALAR).scale(1.3, about_edge=LEFT) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> k_], run_time=0.25)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">hacia la derecha, para no pisar el sub&#237;ndice de la columna
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold; font-style: italic;">c_</span> = [DEF[k] <span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (2, 5, 10)]; <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, c_, factor=1.08)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">factores menores: no se pisan (auditor&#237;a 4, H6)
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"o"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, k_ + c_, a1 + a2)
+    <span style="font-weight: bold; font-style: italic;">ab_</span> = [DEF[0]]; <span style="font-weight: bold; font-style: italic;">a3</span> = senala(<span style="font-weight: bold;">self</span>, ab_, factor=1.25)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">&#171;Esta escritura&#187; es el lado derecho de la definici&#243;n (auditor&#237;a 4, H3); Ab, solo en &#171;en el producto&#187;
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"w"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, ab_, a3)
+    <span style="font-weight: bold; font-style: italic;">der_</span> = [VGroup(*DEF[2:])]; <span style="font-weight: bold; font-style: italic;">a4</span> = [der_[0].copy()]
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">crece desde su borde izquierdo: crecido desde el centro tocaba el igual
+</span>    <span style="font-weight: bold;">self</span>.play(der_[0].animate.set_color(COLOR_ESCALAR).scale(1.08, about_edge=LEFT), run_time=0.25)
+<span style="font-weight: bold;">self</span>.wait(0.6)
+suelta(<span style="font-weight: bold;">self</span>, der_, a4)
+<span style="font-weight: bold;">self</span>.wait(0.4)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Pero como el escalar puede escribirse &lt;bookmark mark='a'/&gt; a cualquier lado del vector, tambi&#233;n podemos escribir los coeficientes &lt;bookmark mark='l'/&gt; a la izquierda, que es la forma habitual."""</span>,
+                            <span style="font-style: italic;">"""But since the scalar may be written &lt;bookmark mark='a'/&gt; on either side of the vector, we can also write the coefficients &lt;bookmark mark='l'/&gt; on the left, which is the usual form."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"a"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(REC), run_time=0.5)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la regla recordada, a la vista (auditor&#237;a 4, H3)
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"l"</span>)
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">las columnas y los signos bajan; los coeficientes pasan a la izquierda por arriba de su columna
+</span>    <span style="font-weight: bold;">self</span>.play(FadeIn(ALT[0]), *[TransformFromCopy(DEF[o], ALT[d]) <span style="font-weight: bold;">for</span> o, d <span style="font-weight: bold;">in</span> ((2, 2), (5, 5), (10, 10), (4, 3), (7, 6), (8, 7), (9, 8))],
+              *[TransformFromCopy(DEF[o], ALT[d], path_arc=-1.2) <span style="font-weight: bold;">for</span> o, d <span style="font-weight: bold;">in</span> ((3, 1), (6, 4), (11, 9))], run_time=1.4)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">self</span>.wait(1.3)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">entre escenas, 1,3 s (Marcos, 2026-12-09: pausas m&#225;s cortas)</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfea5aeb" class="outline-4">
+<h4 id="orgfea5aeb"><span class="section-number-4">2.5.4.</span> Escena 3 - Cuándo está definido el producto</h4>
+<div class="outline-text-4" id="text-2-5-4">
+<p>
+Escena nueva (auditoría 2, H4): la condición de órdenes, con el ejemplo de las notas (hasta el 2026-12-09, la cena), que
+ya tiene los números. Arriba, la matriz de notas por los pesos (0,4; 0,6) = (6, 7, 8); en «tantas columnas» se señalan las dos columnas; en «como componentes», las dos componentes del
+vector; y debajo aparecen los órdenes con las dos \(n\). En la segunda frase, las tres filas y las tres componentes del
+resultado, y la línea de las \(m\). Contraejemplo: la misma matriz de notas (tres filas, dos columnas) por tres pesos (0,2; 0,3; 0,5), un vector de
+tres componentes, que tiene tantas <b>filas</b> como componentes y aun así no está definido.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org00ad550"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Cu&#225;ndo est&#225; definido el producto"</span>, <span style="font-style: italic;">"When the product is defined"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">R</span> = matriz([PARCIAL, FINAL], [COLOR_A, COLOR_B], escala=0.9); <span style="font-weight: bold; font-style: italic;">v23</span> = vector_dec(PESOS, COLOR_ESCALAR, escala=0.9)
+<span style="font-weight: bold; font-style: italic;">res</span> = vector_col(nota(PESOS), escala=0.9)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">(6, 7, 8): las notas del curso
+</span><span style="font-weight: bold; font-style: italic;">FP</span> = [R, v23, tx(<span style="font-style: italic;">"="</span>), res]
+fila(FP, pegados=(0,)).move_to([0, 1.55, 0])
+<span style="font-weight: bold; font-style: italic;">ORD</span> = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=50) <span style="font-weight: bold;">for</span> f <span style="font-weight: bold;">in</span>
+               (r<span style="font-style: italic;">"\Mat{A}\in\R[m\times n]"</span>, r<span style="font-style: italic;">"\Vect{b}\in\R[n]"</span>, r<span style="font-style: italic;">"\MV{A}{b}\in\R[m]"</span>)]).arrange(RIGHT, buff=1.4).move_to([0, -0.35, 0])
+<span style="font-weight: bold; font-style: italic;">CM</span> = matriz([PARCIAL, FINAL], escala=0.9)
+<span style="font-weight: bold; font-style: italic;">cv</span> = vector_dec([0.2, 0.3, 0.5], COLOR_ESCALAR, escala=0.9)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">tres pesos para dos ex&#225;menes
+</span><span style="font-weight: bold; font-style: italic;">CX</span> = VGroup(CM, cv).arrange(RIGHT, buff=0.08).move_to([-1.2, -2.35, 0])
+<span style="font-weight: bold; font-style: italic;">no_def</span> = Tex(tr(<span style="font-style: italic;">"no est&#225; definido"</span>, <span style="font-style: italic;">"not defined"</span>), font_size=44).set_color(RED).next_to(CX, RIGHT, buff=0.7)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Para que el producto est&#233; definido, &lt;bookmark mark='k'/&gt; la matriz debe tener tantas columnas &lt;bookmark mark='q'/&gt; como componentes tiene el vector: &lt;bookmark mark='u'/&gt; un coeficiente por cada columna."""</span>,
+                            <span style="font-style: italic;">"""For the product to be defined, &lt;bookmark mark='k'/&gt; the matrix must have as many columns &lt;bookmark mark='q'/&gt; as the vector has components: &lt;bookmark mark='u'/&gt; one coefficient for each column."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(VGroup(*FP)), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"k"</span>)
+    <span style="font-weight: bold; font-style: italic;">cl_</span> = <span style="font-weight: bold;">list</span>(R.get_columns()); <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, cl_, factor=1.15)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(ORD[0]), run_time=0.4)
+    resalta(<span style="font-weight: bold;">self</span>, [ORD[0][0][5]], factor=1.4)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"q"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, cl_, a1)
+    <span style="font-weight: bold; font-style: italic;">en_</span> = <span style="font-weight: bold;">list</span>(v23.get_entries()); <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, en_, factor=1.3)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(ORD[1]), run_time=0.4)
+    resalta(<span style="font-weight: bold;">self</span>, [ORD[1][0][3]], factor=1.4)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"u"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, en_, a2)
+    <span style="font-weight: bold; font-style: italic;">cajas</span> = []
+    <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(2):   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">cada columna con su coeficiente, una pareja tras otra (enmarcadas, como en la escena 1)
+</span>        <span style="font-weight: bold; font-style: italic;">nuevas</span> = [marco(R.get_columns()[j]), marco(v23.get_entries()[j])]
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], *[Create(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> nuevas], run_time=0.4)
+        <span style="font-weight: bold; font-style: italic;">cajas</span> = nuevas
+        <span style="font-weight: bold;">self</span>.wait(0.3)
+<span style="font-weight: bold;">self</span>.play(*[FadeOut(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], run_time=0.3)
+<span style="font-weight: bold;">self</span>.wait(0.7)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Con dos columnas &lt;bookmark mark='t'/&gt; y tres coeficientes, en cambio, &lt;bookmark mark='u'/&gt; un coeficiente se queda sin columna, &lt;bookmark mark='x'/&gt; as&#237; que el producto no est&#225; definido."""</span>,
+                            <span style="font-style: italic;">"""With two columns &lt;bookmark mark='t'/&gt; and three coefficients, on the other hand, &lt;bookmark mark='u'/&gt; one coefficient is left without a column, &lt;bookmark mark='x'/&gt; so the product is not defined."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(CM), run_time=0.4)
+    <span style="font-weight: bold; font-style: italic;">cm_</span> = <span style="font-weight: bold;">list</span>(CM.get_columns()); <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, cm_, factor=1.15)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"t"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, cm_, a1)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(cv), run_time=0.5)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"u"</span>)
+    <span style="font-weight: bold; font-style: italic;">sobra_</span> = [cv.get_entries()[2]]; <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, sobra_, factor=1.4)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el tercer coeficiente, sin columna
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"x"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, sobra_, a2)
+    <span style="font-weight: bold; font-style: italic;">aspa</span> = Cross(CX, stroke_color=RED, stroke_width=6)
+    <span style="font-weight: bold;">self</span>.play(Create(aspa), FadeIn(no_def), run_time=0.6)
+<span style="font-weight: bold;">self</span>.wait(1.5)
+<span style="font-weight: bold;">self</span>.wait(0.5)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el contraejemplo, justo tras la condici&#243;n (auditor&#237;a 3, H2)
+</span>
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el contraejemplo se suelta antes de hablar del resultado: si no, &#171;el resultado&#187; tiene dos candidatos (auditor&#237;a 4, H2)
+</span><span style="font-weight: bold;">self</span>.play(*[x.animate.set_opacity(0.3) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> (CM, cv, aspa, no_def)], run_time=0.4)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">las filas, una tras otra con su componente del resultado, enmarcadas como las parejas columna-coeficiente (auditor&#237;a 4, H2;
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">marcas n y f injertadas en la toma que hab&#237;a)
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""El resultado es un vector &lt;bookmark mark='n'/&gt; con tantas componentes &lt;bookmark mark='f'/&gt; como filas tiene la matriz."""</span>,
+                            <span style="font-style: italic;">"""The result is a vector &lt;bookmark mark='n'/&gt; with as many components &lt;bookmark mark='f'/&gt; as the matrix has rows."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;">r_</span> = [res]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, r_, factor=1.15)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"f"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, r_, a1)
+    <span style="font-weight: bold; font-style: italic;">cajas</span> = []
+    <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3):
+        <span style="font-weight: bold; font-style: italic;">nuevas</span> = [marco(R.get_rows()[i]), marco(res.get_entries()[i])]
+        <span style="font-weight: bold;">self</span>.play(*[FadeOut(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], *[Create(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> nuevas], run_time=0.3)
+        <span style="font-weight: bold; font-style: italic;">cajas</span> = nuevas
+        <span style="font-weight: bold;">self</span>.wait(0.25)
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(c_) <span style="font-weight: bold;">for</span> c_ <span style="font-weight: bold;">in</span> cajas], FadeIn(ORD[2]), run_time=0.4)
+    resalta(<span style="font-weight: bold;">self</span>, [ORD[0][0][3], ORD[2][0][4]], factor=1.4)
+<span style="font-weight: bold;">self</span>.wait(1.3)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">entre escenas, 1,3 s (Marcos, 2026-12-09: pausas m&#225;s cortas)</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org074a8aa" class="outline-4">
+<h4 id="org074a8aa"><span class="section-number-4">2.5.5.</span> Escena 4 - Un ejemplo</h4>
+<div class="outline-text-4" id="text-2-5-5">
+<p>
+El ejemplo del libro, \(\Mat{A}\) con columnas \((1,1,1)\), \((1,0,1)\), \((-2,2,1)\) y \(\Vect{b}=(1,2,-3)\); el producto es
+\((9,-5,0)\). Tarjeta de pausa con el cálculo (una sola pausa, sin pista). La cuenta en dos líneas: la combinación (las
+columnas copiadas de la matriz, los coeficientes del vector) y los productos y su suma.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="orga0e0ca1"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Un ejemplo"</span>, <span style="font-style: italic;">"An example"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">A</span> = matriz(A_COLS); <span style="font-weight: bold; font-style: italic;">b</span> = vector_col(B_EJ, COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">nA</span>, <span style="font-weight: bold; font-style: italic;">nb</span> = con_nombre(r<span style="font-style: italic;">"\Mat{A}="</span>, A), con_nombre(r<span style="font-style: italic;">"\Vect{b}="</span>, b)
+VGroup(nA, nb).arrange(RIGHT, buff=1.4).move_to([0, 1.55, 0])
+nb[0][0][0].set_color(COLOR_ESCALAR)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">las letras, con los colores del ejemplo: matriz blanca, vector amarillo (Marcos, 2026-12-17)
+</span><span style="font-weight: bold; font-style: italic;">c</span> = [vector_col(col) <span style="font-weight: bold;">for</span> col <span style="font-weight: bold;">in</span> A_COLS]
+<span style="font-weight: bold; font-style: italic;">k</span> = [coef(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> B_EJ]
+<span style="font-weight: bold; font-style: italic;">AB_</span> = tx(r<span style="font-style: italic;">"\MV{A}{b}"</span>); AB_[0][1].set_color(COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">L1</span> = [AB_, tx(<span style="font-style: italic;">"="</span>), c[0], k[0], tx(<span style="font-style: italic;">"+"</span>), c[1], k[1], tx(<span style="font-style: italic;">"+"</span>), c[2], k[2]]
+fila(L1, pegados=(2, 5, 8)).move_to([-0.4, -0.55, 0])
+<span style="font-weight: bold; font-style: italic;">p</span> = [vector_col([x*kk <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> col]) <span style="font-weight: bold;">for</span> col, kk <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(A_COLS, B_EJ)]
+<span style="font-weight: bold; font-style: italic;">res</span> = vector_col([<span style="font-weight: bold;">sum</span>(col[i]*kk <span style="font-weight: bold;">for</span> col, kk <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(A_COLS, B_EJ)) <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)])
+<span style="font-weight: bold; font-style: italic;">L2</span> = [tx(<span style="font-style: italic;">"="</span>), p[0], tx(<span style="font-style: italic;">"+"</span>), p[1], tx(<span style="font-style: italic;">"+"</span>), p[2], tx(<span style="font-style: italic;">"="</span>), res]
+fila(L2); bajo(L2, L1[1], -2.55)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Tomemos ahora esta matriz y este vector."""</span>,
+                            <span style="font-style: italic;">"""Now take this matrix and this vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(nA), FadeIn(nb), run_time=1)
+<span style="font-weight: bold;">self</span>.wait(0.6)
+
+<span style="font-weight: bold;">self</span>.pausa_para_pensar(invitacion=tr(r<span style="font-style: italic;">"Calcule $\MV{A}{b}$."</span>, r<span style="font-style: italic;">"Calculate $\MV{A}{b}$."</span>),
+                       invitacion_voz=tr(<span style="font-style: italic;">"Pause el v&#237;deo y calcule el producto de la matriz por el vector."</span>,
+                                         <span style="font-style: italic;">"Pause the video and calculate the product of the matrix by the vector."</span>),
+                       al_invitar=<span style="font-weight: bold;">lambda</span>: <span style="font-weight: bold;">self</span>.play(FadeIn(L1[0]), run_time=0.5))
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""El producto es la combinaci&#243;n lineal &lt;bookmark mark='c'/&gt; de las tres columnas de la matriz, &lt;bookmark mark='k'/&gt; con las componentes del vector como coeficientes."""</span>,
+                            <span style="font-style: italic;">"""The product is the linear combination &lt;bookmark mark='c'/&gt; of the three columns of the matrix, &lt;bookmark mark='k'/&gt; with the components of the vector as coefficients."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">como en la definici&#243;n: columnas atenuadas, sin el igual ni los &#171;+&#187;, hasta que llegan los coeficientes (auditor&#237;a 2, H1)
+</span>    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[FadeIn(cc.get_brackets()) <span style="font-weight: bold;">for</span> cc <span style="font-weight: bold;">in</span> c],
+              *[TransformFromCopy(A.get_columns()[j][i], c[j].get_entries()[i]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3) <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)],
+              run_time=1.2)
+    <span style="font-weight: bold;">self</span>.play(*[cc.animate.set_opacity(0.4) <span style="font-weight: bold;">for</span> cc <span style="font-weight: bold;">in</span> c], run_time=0.3)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"k"</span>)
+    <span style="font-weight: bold;">self</span>.play(*[TransformFromCopy(b.get_entries()[j], k[j]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], *[cc.animate.set_opacity(1) <span style="font-weight: bold;">for</span> cc <span style="font-weight: bold;">in</span> c],
+              FadeIn(L1[1]), FadeIn(L1[4]), FadeIn(L1[7]), run_time=1.0)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Multiplicamos &lt;bookmark mark='m'/&gt; cada columna por su coeficiente &lt;bookmark mark='s'/&gt; y sumamos componente a componente."""</span>,
+                            <span style="font-style: italic;">"""We multiply &lt;bookmark mark='m'/&gt; each column by its coefficient &lt;bookmark mark='s'/&gt; and add component by component."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"m"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(L2[0]), FadeIn(L2[2]), FadeIn(L2[4]),
+              *<span style="font-weight: bold;">sum</span>([nace_vector([[c[j].get_entries()[i], k[j]] <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], p[j]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], []), run_time=1.2)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"s"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(L2[6]), *nace_vector([[p[j].get_entries()[i] <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)] <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], res), run_time=1.0)
+<span style="font-weight: bold;">self</span>.wait(1.3)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">entre escenas, 1,3 s (Marcos, 2026-12-09: pausas m&#225;s cortas)</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org418f4cf" class="outline-4">
+<h4 id="org418f4cf"><span class="section-number-4">2.5.6.</span> Escena 5 - Dos casos sencillos</h4>
+<div class="outline-text-4" id="text-2-5-6">
+<p>
+Primero la identidad por un vector concreto, \((5,7,9)\), y después la fórmula general \(\Mat{I}\Vect{a}=\Vect{a}\); después
+la matriz del ejemplo por la segunda columna de la identidad, con su nombre \(\Mat{I}_{|2}\) debajo, y la fórmula general
+\(\Mat{A}(\Mat{I}_{|j})=\Mat{A}_{|j}\). Los sumandos con coeficiente cero se atenúan al 55 %.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org470ef9d"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Dos casos sencillos"</span>, <span style="font-style: italic;">"Two simple cases"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">sello</span> = <span style="font-weight: bold;">list</span>(<span style="font-weight: bold;">self</span>.mobjects)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el sello de autor&#237;a de creditos(): se queda
+</span><span style="font-weight: bold; font-style: italic;">I3</span> = matriz(IDENT); <span style="font-weight: bold; font-style: italic;">v</span> = vector_col(V_ID, COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">e_</span> = [vector_col(col) <span style="font-weight: bold;">for</span> col <span style="font-weight: bold;">in</span> IDENT]
+<span style="font-weight: bold; font-style: italic;">kv</span> = [coef(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> V_ID]
+<span style="font-weight: bold; font-style: italic;">L1</span> = [I3, v, tx(<span style="font-style: italic;">"="</span>), e_[0], kv[0], tx(<span style="font-style: italic;">"+"</span>), e_[1], kv[1], tx(<span style="font-style: italic;">"+"</span>), e_[2], kv[2]]
+fila(L1, pegados=(0, 3, 6, 9)).move_to([0, 1.45, 0])
+<span style="font-weight: bold; font-style: italic;">pv</span> = [vector_col([x*kk <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> col]) <span style="font-weight: bold;">for</span> col, kk <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">zip</span>(IDENT, V_ID)]
+<span style="font-weight: bold; font-style: italic;">rv</span> = vector_col(V_ID, COLOR_ESCALAR)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el mismo vector que v, del mismo color (auditor&#237;a 4, H6)
+</span><span style="font-weight: bold; font-style: italic;">L2</span> = [tx(<span style="font-style: italic;">"="</span>), pv[0], tx(<span style="font-style: italic;">"+"</span>), pv[1], tx(<span style="font-style: italic;">"+"</span>), pv[2], tx(<span style="font-style: italic;">"="</span>), rv]
+fila(L2); bajo(L2, L1[2], -0.5)
+VGroup(*L1, *L2).set_x(0)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el caso entero centrado (auditor&#237;a H2)
+</span><span style="font-weight: bold; font-style: italic;">G1</span> = tx(r<span style="font-style: italic;">"\MV{I}{a}=\Vect{a}"</span>, font_size=56).move_to([0, -2.0, 0])   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">m&#225;s arriba: la condici&#243;n cabe debajo (auditor&#237;a 4, H1)
+</span><span style="font-weight: bold; font-style: italic;">cond1</span> = Tex(tr(r<span style="font-style: italic;">"$\Mat{I}$ de orden $n$, \quad $\Vect{a}\in\R[n]$"</span>, r<span style="font-style: italic;">"$\Mat{I}$ of order $n$, \quad $\Vect{a}\in\R[n]$"</span>),
+            tex_template=myTemplate, font_size=40).move_to([0, -2.9, 0])
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">las f&#243;rmulas generales, con los colores de los ejemplos (Marcos, 2026-12-17): matrices blancas, vectores amarillos
+</span>G1[0][1].set_color(COLOR_ESCALAR); G1[0][3].set_color(COLOR_ESCALAR); cond1[0][10].set_color(COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">arranque (Marcos, 2026-12-17): las dos operaciones que la voz nombra, cada una en su palabra; despu&#233;s la I se convierte
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">en la identidad de orden tres, la a en el vector del ejemplo, y A(I|j) desaparece
+</span><span style="font-weight: bold; font-style: italic;">S1</span> = tx(r<span style="font-style: italic;">"\MV{I}{a}"</span>, font_size=72); S1[0][1].set_color(COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">S2</span> = MathTex(r<span style="font-style: italic;">"\Mat{A}"</span>, r<span style="font-style: italic;">"\VectCpE{I}{j}"</span>, tex_template=myTemplate, font_size=72); S2[1][1:4].set_color(COLOR_ESCALAR)
+VGroup(S1, S2).arrange(RIGHT, buff=3.0).move_to([0, 0.4, 0])
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">transici&#243;n a los dos casos (Marcos, 2026-12-03)
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Veamos ahora dos casos sencillos: &lt;bookmark mark='i'/&gt; la matriz identidad por un vector, &lt;bookmark mark='j'/&gt; y una matriz por una columna de la identidad.&lt;bookmark mark='v2'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""Let us now look at two simple cases: &lt;bookmark mark='i'/&gt; the identity matrix times a vector, &lt;bookmark mark='j'/&gt; and a matrix times a column of the identity.&lt;bookmark mark='v2'/&gt;"""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"i"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(S1), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"j"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(S2), run_time=0.6)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Multipliquemos la matriz identidad de orden tres &lt;bookmark mark='v'/&gt; por este vector. &lt;bookmark mark='d'/&gt; Como siempre, es una combinaci&#243;n lineal de las columnas de la matriz."""</span>,
+                            <span style="font-style: italic;">"""Let us multiply the identity matrix of order three &lt;bookmark mark='v'/&gt; by this vector. &lt;bookmark mark='d'/&gt; As always, the product is a linear combination of the columns of the matrix.&lt;bookmark mark='v2'/&gt;"""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la I se convierte en la matriz, la a va a su lado y A(I|j) se va; en &#171;este vector&#187;, la a se convierte en el vector
+</span>    <span style="font-weight: bold;">self</span>.remove(S1); <span style="font-weight: bold;">self</span>.add(*S1[0])
+    <span style="font-weight: bold;">self</span>.play(ReplacementTransform(S1[0][0], I3), S1[0][1].animate.move_to(v), FadeOut(S2), run_time=1.0)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"v"</span>)
+    <span style="font-weight: bold;">self</span>.play(ReplacementTransform(S1[0][1], v), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(L1[2]), FadeIn(L1[5]), FadeIn(L1[8]), *[FadeIn(x.get_brackets()) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> e_],
+              *[TransformFromCopy(I3.get_columns()[j][i], e_[j].get_entries()[i]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3) <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)],
+              *[TransformFromCopy(v.get_entries()[j], kv[j]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], run_time=1.2)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">lo que se ve en las dos l&#237;neas, paso a paso (propuesta que pas&#243; Marcos el 2026-12-03; antes &#171;coloca un coeficiente en
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">su posici&#243;n, y obtenemos el mismo vector&#187;, que se entend&#237;a mal)
+</span><span style="font-weight: bold; font-style: italic;">unos_</span> = [e_[j].get_entries()[j] <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)]
+<span style="font-weight: bold; font-style: italic;">ceros_</span> = [pv[j].get_entries()[i] <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3) <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3) <span style="font-weight: bold;">if</span> i != j]
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Cada columna de la identidad tiene &lt;bookmark mark='u'/&gt; un solo uno. Al multiplicarla por su coeficiente, el coeficiente &lt;bookmark mark='q'/&gt; queda en la posici&#243;n de ese uno, &lt;bookmark mark='z'/&gt; y las dem&#225;s componentes son cero."""</span>,
+                            <span style="font-style: italic;">"""Each column of the identity has &lt;bookmark mark='u'/&gt; a single component equal to one. When we multiply it by its coefficient, the coefficient &lt;bookmark mark='q'/&gt; ends up in the position of that one, &lt;bookmark mark='z'/&gt; and the other components are zero."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"u"</span>)
+    <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, unos_, factor=1.4)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"q"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, unos_, a1)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(L2[0]), FadeIn(L2[2]), FadeIn(L2[4]),
+              *<span style="font-weight: bold;">sum</span>([nace_vector([[e_[j].get_entries()[i], kv[j]] <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], pv[j]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], []), run_time=1.2)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"z"</span>)
+    <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, ceros_, factor=1.3)
+<span style="font-weight: bold;">self</span>.wait(0.6)
+suelta(<span style="font-weight: bold;">self</span>, ceros_, a2)
+<span style="font-weight: bold;">self</span>.wait(0.4)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Al sumar los tres vectores, &lt;bookmark mark='o'/&gt; obtenemos el vector de partida.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""Adding the three vectors, &lt;bookmark mark='o'/&gt; we get the vector we started with."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"o"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(L2[6]), *nace_vector([[pv[j].get_entries()[i] <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)] <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], rv), run_time=1.0)
+    <span style="font-weight: bold; font-style: italic;">vv_</span> = [v, rv]; <span style="font-weight: bold; font-style: italic;">a3</span> = senala(<span style="font-weight: bold;">self</span>, vv_, factor=1.15)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+suelta(<span style="font-weight: bold;">self</span>, vv_, a3)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">sin &#171;En general&#187; (Marcos, 2026-12-12: lo que se dice es cierto siempre); la condici&#243;n, solo en pantalla (auditor&#237;a 4, H1)
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">auditor&#237;a 6, H2 (2026-12-13): &#171;= a&#187; entra en &#171;da&#187;, como en el segundo enunciado, y las dos a crecen a la vez
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""La matriz identidad por un vector &lt;bookmark mark='d'/&gt; da ese mismo vector."""</span>,
+                            <span style="font-style: italic;">"""The identity matrix times a vector &lt;bookmark mark='d'/&gt; gives that same vector."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(G1[0][:2]), FadeIn(cond1), run_time=0.8)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(G1[0][2:]), run_time=0.6)
+    <span style="font-weight: bold; font-style: italic;">aa_</span> = [G1[0][1], G1[0][3]]; <span style="font-weight: bold; font-style: italic;">a4</span> = senala(<span style="font-weight: bold;">self</span>, aa_, factor=1.2)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+suelta(<span style="font-weight: bold;">self</span>, aa_, a4)
+<span style="font-weight: bold;">self</span>.wait(0.3)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">fuera &#171;Dicho de otro modo, todo vector...&#187; (auditor&#237;a 3, H4)
+</span>
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">segundo caso: una matriz de columnas f&#225;ciles de distinguir (unos, pares, m&#250;ltiplos de tres; Marcos, 2026-12-02)
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">por la segunda columna de la identidad
+</span><span style="font-weight: bold; font-style: italic;">A_SEL</span> = [[1, 1, 1], [2, 4, 6], [3, 6, 9]]
+<span style="font-weight: bold; font-style: italic;">A2</span> = matriz(A_SEL); <span style="font-weight: bold; font-style: italic;">u</span> = vector_col([0, 1, 0], COLOR_ESCALAR)
+<span style="font-weight: bold; font-style: italic;">c</span> = [vector_col(col) <span style="font-weight: bold;">for</span> col <span style="font-weight: bold;">in</span> A_SEL]
+<span style="font-weight: bold; font-style: italic;">ku</span> = [coef(x) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> (0, 1, 0)]
+<span style="font-weight: bold; font-style: italic;">M1</span> = [A2, u, tx(<span style="font-style: italic;">"="</span>), c[0], ku[0], tx(<span style="font-style: italic;">"+"</span>), c[1], ku[1], tx(<span style="font-style: italic;">"+"</span>), c[2], ku[2]]
+<span style="font-weight: bold; font-style: italic;">M2</span> = [tx(<span style="font-style: italic;">"="</span>), vector_col(A_SEL[1])]
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el resultado en la misma l&#237;nea (Marcos, 2026-12-03): aqu&#237; no hay paso intermedio que pida una segunda l&#237;nea
+</span>fila(M1 + M2, pegados=(0, 3, 6, 9)).move_to([0, 1.2, 0])
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">el nombre del vector: atenuado y unido a &#233;l por una llave, encima, para que se lea como aclaraci&#243;n y no como otro
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">s&#237;mbolo de la operaci&#243;n (Marcos, 2026-12-14; como en L02-V10). Encima: debajo se le&#237;a I|2 = (2,4,6) (auditor&#237;a 2, H1)
+</span><span style="font-weight: bold; font-style: italic;">llave_u</span> = Brace(u, UP, buff=0.1, color=GRAY_C).set_stroke(width=0)
+<span style="font-weight: bold; font-style: italic;">nombre_u</span> = VGroup(llave_u, tx(r<span style="font-style: italic;">"\VectC{I}{2}"</span>, font_size=42).set_color(GRAY_C).next_to(llave_u, UP, buff=0.1))
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Pasemos al segundo caso: multipliquemos esta matriz &lt;bookmark mark='u'/&gt; por la segunda columna de la identidad."""</span>,
+                            <span style="font-style: italic;">"""Let us move on to the second case: we multiply this matrix &lt;bookmark mark='u'/&gt; by the second column of the identity."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(*[FadeOut(m) <span style="font-weight: bold;">for</span> m <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">self</span>.mobjects <span style="font-weight: bold;">if</span> m <span style="font-weight: bold;">is</span> <span style="font-weight: bold;">not</span> cabecera <span style="font-weight: bold;">and</span> m <span style="font-weight: bold;">not</span> <span style="font-weight: bold;">in</span> sello], run_time=0.5)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(A2), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"u"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(u), FadeIn(nombre_u), run_time=0.6)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Su producto es esta combinaci&#243;n lineal de las columnas de la matriz."""</span>,
+                            <span style="font-style: italic;">"""Their product is this linear combination of the columns of the matrix."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(M1[2]), FadeIn(M1[5]), FadeIn(M1[8]), *[FadeIn(x.get_brackets()) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> c],
+              *[TransformFromCopy(A2.get_columns()[j][i], c[j].get_entries()[i]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3) <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)],
+              *[TransformFromCopy(u.get_entries()[j], ku[j]) <span style="font-weight: bold;">for</span> j <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], run_time=1.2)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Las columnas multiplicadas por cero dan el vector nulo, &lt;bookmark mark='s'/&gt; as&#237; que solo queda la que se multiplica por uno: &lt;bookmark mark='e'/&gt; el producto selecciona esa columna de la matriz."""</span>,
+                            <span style="font-style: italic;">"""The columns multiplied by zero give the zero vector, &lt;bookmark mark='s'/&gt; so only the column multiplied by one remains: &lt;bookmark mark='e'/&gt; the product selects that column of the matrix."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(*[x.animate.set_opacity(0.55) <span style="font-weight: bold;">for</span> x <span style="font-weight: bold;">in</span> (c[0], ku[0], c[2], ku[2])], run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"s"</span>)
+    <span style="font-weight: bold; font-style: italic;">queda_</span> = [VGroup(c[1], ku[1])]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, queda_, factor=1.15)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"e"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, queda_, a1)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(M2[0]), *nace_vector([[c[1].get_entries()[i]] <span style="font-weight: bold;">for</span> i <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">range</span>(3)], M2[1]), run_time=1.0)
+    <span style="font-weight: bold; font-style: italic;">col_</span> = [A2.get_columns()[1]]; <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, col_, factor=1.15)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+suelta(<span style="font-weight: bold;">self</span>, col_, a2)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Cierre paralelo al de L02-V01 (Marcos, 2026-12-02): all&#237; el producto punto por una columna de la identidad selecciona una
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">componente; aqu&#237; el producto de la matriz por ella selecciona una columna, que es aplicar el selector por la derecha.
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Auditor&#237;a 3, H1: de cuatro locuciones a dos; el ejemplo se queda a su tama&#241;o, debajo la f&#243;rmula general grande y la
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">condici&#243;n de &#243;rdenes solo en pantalla, legible; sin el desarrollo general (lo dice el ejemplo).
+</span><span style="font-weight: bold; font-style: italic;">G2</span> = MathTex(r<span style="font-style: italic;">"\Mat{A}"</span>, r<span style="font-style: italic;">"\VectCpE{I}{j}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\VectC{A}{j}"</span>, tex_template=myTemplate, font_size=64).move_to([0, -1.25, 0])
+G2[1][1:4].set_color(COLOR_ESCALAR)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la columna de la identidad, amarilla como en el ejemplo (Marcos, 2026-12-17)
+</span><span style="font-weight: bold; font-style: italic;">cond</span> = Tex(tr(r<span style="font-style: italic;">"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ de orden $n$"</span>, r<span style="font-style: italic;">"$\Mat{A}\in\R[m\times n]$, \quad $\Mat{I}$ of order $n$"</span>),
+           tex_template=myTemplate, font_size=40).move_to([0, -2.65, 0])
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">auditor&#237;a 6, H3 (2026-12-13): la columna de la identidad se se&#241;ala en su palabra (marca c), y A|j sigue resaltada
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">hasta &#171;basta multiplicarla&#187; (antes se apagaba un segundo entre las dos locuciones)
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Una matriz &lt;bookmark mark='c'/&gt; por una columna de la identidad &lt;bookmark mark='d'/&gt; da la columna correspondiente de la matriz."""</span>,
+                            <span style="font-style: italic;">"""A matrix &lt;bookmark mark='c'/&gt; times a column of the identity &lt;bookmark mark='d'/&gt; gives the corresponding column of the matrix.&lt;bookmark mark='v3'/&gt;"""</span>)) <span style="font-weight: bold;">as</span> tracker:   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">sin &#171;En general&#187; (Marcos, 2026-12-12)
+</span>    <span style="font-weight: bold;">self</span>.play(FadeIn(G2[0]), FadeIn(G2[1]), FadeIn(cond), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"c"</span>)
+    <span style="font-weight: bold; font-style: italic;">ij_</span> = [G2[1]]; <span style="font-weight: bold; font-style: italic;">a0</span> = senala(<span style="font-weight: bold;">self</span>, ij_, factor=1.2)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, ij_, a0)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(G2[2]), FadeIn(G2[3]), run_time=0.6)
+    <span style="font-weight: bold; font-style: italic;">aj_</span> = [G2[3]]; <span style="font-weight: bold; font-style: italic;">a1</span> = senala(<span style="font-weight: bold;">self</span>, aj_, factor=1.2)
+<span style="font-weight: bold;">self</span>.wait(0.8)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""As&#237; pues, &lt;bookmark mark='s'/&gt; para seleccionar una columna de una matriz, &lt;bookmark mark='m'/&gt; basta multiplicarla, por la derecha, por la columna correspondiente de la identidad.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""So, &lt;bookmark mark='s'/&gt; to select a column of a matrix, &lt;bookmark mark='m'/&gt; we only need to multiply the matrix, on the right, by the corresponding column of the identity."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"m"</span>)
+    suelta(<span style="font-weight: bold;">self</span>, aj_, a1)
+    <span style="font-weight: bold; font-style: italic;">fac_</span> = [G2[1]]; <span style="font-weight: bold; font-style: italic;">a2</span> = senala(<span style="font-weight: bold;">self</span>, fac_, factor=1.2)
+<span style="font-weight: bold;">self</span>.wait(1.5)
+suelta(<span style="font-weight: bold;">self</span>, fac_, a2)
+
+<span style="font-weight: bold;">self</span>.wait(1.3)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">entre escenas, 1,3 s (Marcos, 2026-12-09: pausas m&#225;s cortas)</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org76b5905" class="outline-4">
+<h4 id="org76b5905"><span class="section-number-4">2.5.7.</span> Escena 6 - Resumen y anuncio</h4>
+<div class="outline-text-4" id="text-2-5-7">
+<div class="org-src-container">
+<pre class="src src-python" id="org75a63d4"><span style="font-weight: bold;">self</span>.creditos()
+<span style="font-weight: bold; font-style: italic;">cabecera</span> = Tex(tr(<span style="font-style: italic;">"Resumen"</span>, <span style="font-style: italic;">"Key Takeaways"</span>), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+<span style="font-weight: bold; font-style: italic;">DEF</span> = MathTex(r<span style="font-style: italic;">"\MV{A}{b}"</span>, <span style="font-style: italic;">"="</span>, r<span style="font-style: italic;">"\VectC{A}{1}"</span>, <span style="font-style: italic;">"b_1"</span>, <span style="font-style: italic;">"+"</span>, r<span style="font-style: italic;">"\VectC{A}{2}"</span>, <span style="font-style: italic;">"b_2"</span>, <span style="font-style: italic;">"+"</span>, r<span style="font-style: italic;">"\cdots"</span>, <span style="font-style: italic;">"+"</span>,
+              r<span style="font-style: italic;">"\VectC{A}{n}"</span>, <span style="font-style: italic;">"b_n"</span>, tex_template=myTemplate, font_size=60).move_to([0, 1.85, 0])   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">mayor (auditor&#237;a 3, H6)
+</span><span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (3, 6, 11):
+    DEF[k].set_color(COLOR_VEC)
+DEF[0][0].set_color(COLOR_MAT); DEF[0][1].set_color(COLOR_VEC)
+<span style="font-weight: bold;">for</span> k <span style="font-weight: bold;">in</span> (2, 5, 10):
+    DEF[k][0].set_color(COLOR_MAT)
+<span style="font-weight: bold; font-style: italic;">rot</span> = Tex(tr(<span style="font-style: italic;">"combinaci&#243;n lineal de las columnas"</span>, <span style="font-style: italic;">"linear combination of the columns"</span>), font_size=44)
+rot.next_to(DEF, DOWN, buff=0.4)   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">blanco: el amarillo es el de los coeficientes (auditor&#237;a 2, H8)
+</span><span style="font-weight: bold; font-style: italic;">ORD</span> = VGroup(*[MathTex(f, tex_template=myTemplate, font_size=54) <span style="font-weight: bold;">for</span> f <span style="font-weight: bold;">in</span>
+               (r<span style="font-style: italic;">"\Mat{A}\in\R[m\times n]"</span>, r<span style="font-style: italic;">"\Vect{b}\in\R[n]"</span>, r<span style="font-style: italic;">"\MV{A}{b}\in\R[m]"</span>)]).arrange(RIGHT, buff=1.3).move_to([0, -0.5, 0])
+<span style="font-weight: bold; font-style: italic;">G1</span>, <span style="font-weight: bold; font-style: italic;">G2</span> = tx(r<span style="font-style: italic;">"\MV{I}{a}=\Vect{a}"</span>, font_size=62), tx(r<span style="font-style: italic;">"\Mat{A}\VectCpE{I}{j}=\VectC{A}{j}"</span>, font_size=62)
+VGroup(G1, G2).arrange(RIGHT, buff=2.6).move_to([0, -2.45, 0])
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Resumamos. El producto de una matriz por un vector &lt;bookmark mark='d'/&gt; es la combinaci&#243;n lineal de las columnas de la matriz cuyos coeficientes son las componentes del vector."""</span>,
+                            <span style="font-style: italic;">"""Let us sum up. The product of a matrix by a vector &lt;bookmark mark='d'/&gt; is the linear combination of the columns of the matrix whose coefficients are the components of the vector.&lt;bookmark mark='v3'/&gt;"""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(Write(cabecera), FadeIn(DEF[0]), run_time=1)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"d"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(VGroup(*DEF[1:])), FadeIn(rot), run_time=0.8)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la condici&#243;n de &#243;rdenes tambi&#233;n en el resumen: V05, V06 y la lecci&#243;n 3 la dan por sabida (auditor&#237;a 2, H8)
+</span><span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""Para que el producto est&#233; definido, la matriz debe tener tantas columnas como componentes tiene el vector.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""For the product to be defined, the matrix must have as many columns as the vector has components."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(ORD), run_time=0.8)
+    resalta(<span style="font-weight: bold;">self</span>, [ORD[0][0][5], ORD[1][0][3]], factor=1.4)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""La matriz identidad por un vector da ese mismo vector, &lt;bookmark mark='j'/&gt; y una matriz por una columna de la identidad selecciona la columna correspondiente de la matriz.&lt;bookmark mark='v3'/&gt;"""</span>,
+                            <span style="font-style: italic;">"""The identity matrix times a vector gives that same vector, &lt;bookmark mark='j'/&gt; and a matrix times a column of the identity selects the corresponding column of the matrix."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">self</span>.play(FadeIn(G1), run_time=0.6)
+    <span style="font-weight: bold;">self</span>.wait_until_bookmark(<span style="font-style: italic;">"j"</span>)
+    <span style="font-weight: bold;">self</span>.play(FadeIn(G2), run_time=0.6)
+<span style="font-weight: bold;">self</span>.wait(1.0)
+
+<span style="font-weight: bold;">with</span> <span style="font-weight: bold;">self</span>.voiceover(text=tr(<span style="font-style: italic;">"""En el pr&#243;ximo v&#237;deo veremos otra manera de calcular las componentes de este producto: con el producto punto."""</span>,
+                            <span style="font-style: italic;">"""In the next video we will see another way of calculating the components of this product: with the dot product."""</span>)) <span style="font-weight: bold;">as</span> tracker:
+    <span style="font-weight: bold;">pass</span>
+
+<span style="font-weight: bold;">self</span>.pausa_media()
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org410a870" class="outline-2">
+<h2 id="org410a870"><span class="section-number-2">3.</span> Trozos comunes de código</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Viven en <code>Comunes.org</code>, que se tangle a <code>lib/vm2comun.py</code> (y a <code>../videoMath2/lib/vm2comun.py</code>). Si <code>vm2comun.py</code> no
+existe o está anticuado, tangle primero <code>Comunes.org</code>.
+</p>
+</div>
+</div>
+<div id="outline-container-org7eb0b75" class="outline-2">
+<h2 id="org7eb0b75"><span class="section-number-2">4.</span> Rodando: 1,2,3&hellip; ¡acción!</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Los bloques <code>rodando</code>, <code>rodandoHD</code>, <code>montaje</code>, <code>fotogramas</code> y <code>guion</code> son copia de los de
+<code>L02-V02-LinealidadProductoPunto.org</code>. Montaje de las pruebas: <code>tmp/montaje_l02v05_{es,en}.sh</code>.
+</p>
+</div>
+<div id="outline-container-org6c345a2" class="outline-3">
+<h3 id="org6c345a2"><span class="section-number-3">4.1.</span> Generamos un fichero <code>mpeg</code> por cada escena</h3>
+<div class="outline-text-3" id="text-4-1">
+<div class="org-src-container">
+<pre class="src src-bash" id="org79892aa">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
+<span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"$escena"</span> | <span style="font-weight: bold; font-style: italic;">VOZ</span>=$<span style="font-weight: bold; font-style: italic;">voz</span> ~/.venvs/manim/bin/manim -pql $<span style="font-weight: bold; font-style: italic;">fichero</span>.py --disable_caching
+</pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-bash" id="orgeb0ed02">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold;">cd</span> ../videoMath2/lib || <span style="font-weight: bold;">cd</span> lib
+<span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"$escena"</span> | <span style="font-weight: bold; font-style: italic;">VOZ</span>=$<span style="font-weight: bold; font-style: italic;">voz</span> ~/.venvs/manim/bin/manim -qh $<span style="font-weight: bold; font-style: italic;">fichero</span>.py --disable_caching
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc9e4b3e" class="outline-3">
+<h3 id="orgc9e4b3e"><span class="section-number-3">4.2.</span> Montaje: concatenar las escenas, música de entrada y salida, subtítulos</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen <code>volumen</code>) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena <code>cierre</code> (bajo la voz, con
+<code>volumen_voz</code>), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con <code>loudnorm</code> en una pasada, que
+subía el volumen poco a poco al empezar). Los <code>.srt</code> de las escenas se desplazan y se
+funden en un único <code>video.srt</code> junto al mp4 (para subirlo a YouTube).
+</p>
+
+<p>
+<code>escenas</code> es la lista ordenada de clases; <code>cierre</code> la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash" id="orge2424c9"><span style="font-weight: bold;">export</span> <span style="font-weight: bold; font-style: italic;">LC_ALL</span>=C   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">decimales con punto para bc y printf
+</span>[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
+<span style="font-weight: bold; font-style: italic;">dir</span>=$<span style="font-weight: bold; font-style: italic;">raiz</span>/lib/media/videos/$<span style="font-weight: bold; font-style: italic;">fichero</span>/$<span style="font-weight: bold; font-style: italic;">calidad</span>
+<span style="font-weight: bold; font-style: italic;">tmp</span>=$<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/$<span style="font-weight: bold; font-style: italic;">video</span>; mkdir -p $<span style="font-weight: bold; font-style: italic;">tmp</span>; rm -f $<span style="font-weight: bold; font-style: italic;">tmp</span>/seg_*.mp4
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">1. Un segmento por escena, con audio y v&#237;deo de la misma duraci&#243;n exacta
+</span><span style="font-weight: bold; font-style: italic;">i</span>=0; <span style="font-weight: bold; font-style: italic;">lista</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">offsets</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">T</span>=0; <span style="font-weight: bold; font-style: italic;">T0</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">Tc</span>=<span style="font-style: italic;">""</span>
+<span style="font-weight: bold;">for</span> esc<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">escenas</span>; <span style="font-weight: bold;">do</span>
+  <span style="font-weight: bold; font-style: italic;">seg</span>=$(<span style="font-weight: bold;">printf "%s/seg_%02d.mp4" $tmp $i</span>)
+  <span style="font-weight: bold; font-style: italic;">dur</span>=$(<span style="font-weight: bold;">ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4</span>)
+  <span style="font-weight: bold; font-style: italic;">fps</span>=$(<span style="font-weight: bold;">ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4</span>)
+  <span style="font-weight: bold;">if</span> ffprobe -loglevel error -select_streams a -show_entries <span style="font-weight: bold; font-style: italic;">stream</span>=codec_type -of <span style="font-weight: bold; font-style: italic;">csv</span>=<span style="font-weight: bold; font-style: italic;">p</span>=0 $<span style="font-weight: bold; font-style: italic;">dir</span>/$<span style="font-weight: bold; font-style: italic;">esc</span>.mp4 | grep -q audio; <span style="font-weight: bold;">then</span>
+    ffmpeg -loglevel error -y -i $<span style="font-weight: bold; font-style: italic;">dir</span>/$<span style="font-weight: bold; font-style: italic;">esc</span>.mp4 -af <span style="font-style: italic;">"aresample=48000,apad"</span> -ac 2 -t $<span style="font-weight: bold; font-style: italic;">dur</span> -r $<span style="font-weight: bold; font-style: italic;">fps</span> -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $<span style="font-weight: bold; font-style: italic;">seg</span>
+  <span style="font-weight: bold;">else</span>
+    ffmpeg -loglevel error -y -i $<span style="font-weight: bold; font-style: italic;">dir</span>/$<span style="font-weight: bold; font-style: italic;">esc</span>.mp4 -f lavfi -i <span style="font-weight: bold; font-style: italic;">anullsrc</span>=<span style="font-weight: bold; font-style: italic;">r</span>=48000:<span style="font-weight: bold; font-style: italic;">cl</span>=stereo -map 0:v -map 1:a -t $<span style="font-weight: bold; font-style: italic;">dur</span> -r $<span style="font-weight: bold; font-style: italic;">fps</span> -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $<span style="font-weight: bold; font-style: italic;">seg</span>
+  <span style="font-weight: bold;">fi</span>
+  <span style="font-weight: bold; font-style: italic;">d</span>=$(<span style="font-weight: bold;">ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg</span>)
+  <span style="font-weight: bold; font-style: italic;">offsets</span>=<span style="font-style: italic;">"$offsets $T"</span>; [ <span style="font-style: italic;">"$esc"</span> = <span style="font-style: italic;">"$cierre"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">Tc</span>=$<span style="font-weight: bold; font-style: italic;">T</span>
+  <span style="font-weight: bold;">printf</span> <span style="font-style: italic;">"%2d  %-55s %8.3f s  (empieza en %8.3f)\n"</span> $<span style="font-weight: bold; font-style: italic;">i</span> $<span style="font-weight: bold; font-style: italic;">esc</span> $<span style="font-weight: bold; font-style: italic;">d</span> $<span style="font-weight: bold; font-style: italic;">T</span>
+  <span style="font-weight: bold; font-style: italic;">T</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T+$d"</span>); [ -z <span style="font-style: italic;">"$T0"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">T0</span>=$<span style="font-weight: bold; font-style: italic;">d</span>; <span style="font-weight: bold; font-style: italic;">dl</span>=$<span style="font-weight: bold; font-style: italic;">d</span>
+  <span style="font-weight: bold; font-style: italic;">lista</span>=<span style="font-style: italic;">"$lista $seg"</span>; <span style="font-weight: bold; font-style: italic;">i</span>=$(<span style="font-weight: bold;">(i+1</span>))
+<span style="font-weight: bold;">done</span>
+<span style="font-weight: bold; font-style: italic;">n</span>=$<span style="font-weight: bold; font-style: italic;">i</span>; <span style="font-weight: bold; font-style: italic;">Tl</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T-$dl"</span>); [ -z <span style="font-style: italic;">"$Tc"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">Tc</span>=$<span style="font-weight: bold; font-style: italic;">Tl</span>
+<span style="font-weight: bold;">printf</span> <span style="font-style: italic;">"Duraci&#243;n total %.3f s; m&#250;sica hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (cr&#233;ditos)\n"</span> $<span style="font-weight: bold; font-style: italic;">T</span> $<span style="font-weight: bold; font-style: italic;">T0</span> $<span style="font-weight: bold; font-style: italic;">Tc</span> $<span style="font-weight: bold; font-style: italic;">Tl</span>
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">2. Concatenaci&#243;n recodificada, voz normalizada, m&#250;sica de entrada y salida, fundido final
+</span><span style="font-weight: bold; font-style: italic;">inputs</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">fc</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold; font-style: italic;">k</span>=0
+<span style="font-weight: bold;">for</span> seg<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">lista</span>; <span style="font-weight: bold;">do</span> <span style="font-weight: bold; font-style: italic;">inputs</span>=<span style="font-style: italic;">"$inputs -i $seg"</span>; <span style="font-weight: bold; font-style: italic;">fc</span>=<span style="font-style: italic;">"$fc[$k:v][$k:a]"</span>; <span style="font-weight: bold; font-style: italic;">k</span>=$(<span style="font-weight: bold;">(k+1</span>)); <span style="font-weight: bold;">done</span>
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+</span><span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">(loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB m&#225;s baja.)
+</span><span style="font-weight: bold; font-style: italic;">ia</span>=<span style="font-style: italic;">""</span>; <span style="font-weight: bold;">for</span> k<span style="font-weight: bold;"> in</span> $(<span style="font-weight: bold;">seq 0 $((n-1</span>))); <span style="font-weight: bold;">do</span> <span style="font-weight: bold; font-style: italic;">ia</span>=<span style="font-style: italic;">"$ia[$k:a]"</span>; <span style="font-weight: bold;">done</span>
+<span style="font-weight: bold; font-style: italic;">I</span>=$(<span style="font-weight: bold;">ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2&gt;&amp;1 | awk '$1=="I:"{v=$2} END{print v}'</span>)
+<span style="font-weight: bold; font-style: italic;">ganancia</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "-16 - ($I</span><span style="font-style: italic;">)"</span>); <span style="font-weight: bold;">printf</span> <span style="font-style: italic;">"Voz: %s LUFS; ganancia %.2f dB\n"</span> $<span style="font-weight: bold; font-style: italic;">I</span> $<span style="font-weight: bold; font-style: italic;">ganancia</span>
+<span style="font-weight: bold; font-style: italic;">fin_m1</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T0+5"</span>); <span style="font-weight: bold; font-style: italic;">tfade</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T-6"</span>)
+<span style="font-weight: bold; font-style: italic;">dur_m2</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$Tl-$Tc"</span>); <span style="font-weight: bold; font-style: italic;">ms_m2</span>=$(<span style="font-weight: bold;">printf "%.0f" $(bc -l &lt;&lt;&lt; "$Tc*1000"</span>)); <span style="font-weight: bold; font-style: italic;">fade_m2</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$dur_m2-1"</span>)
+<span style="font-weight: bold; font-style: italic;">fin_m3</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$T-$Tc"</span>); <span style="font-weight: bold; font-style: italic;">ms_m3</span>=$(<span style="font-weight: bold;">printf "%.0f" $(bc -l &lt;&lt;&lt; "$Tl*1000"</span>))
+ffmpeg -loglevel error -y $<span style="font-weight: bold; font-style: italic;">inputs</span> -i $<span style="font-weight: bold; font-style: italic;">musica</span> -i $<span style="font-weight: bold; font-style: italic;">musica</span> -i $<span style="font-weight: bold; font-style: italic;">musica</span> -filter_complex <span style="font-style: italic;">"
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$(</span><span style="font-weight: bold;">(n+1</span><span style="font-style: italic;">)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$(</span><span style="font-weight: bold;">(n+2</span><span style="font-style: italic;">)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]"</span> <span style="font-style: italic;">\</span>
+  -map <span style="font-style: italic;">"[v]"</span> -map <span style="font-style: italic;">"[a]"</span> -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $<span style="font-weight: bold; font-style: italic;">raiz</span>/$<span style="font-weight: bold; font-style: italic;">video</span>.mp4
+<span style="font-weight: bold;">echo</span> <span style="font-style: italic;">"V&#237;deo: $raiz/$video.mp4"</span>
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">3. Subt&#237;tulos: desplazar el srt de cada escena y fundirlos en uno
+</span><span style="font-weight: bold; font-style: italic;">ESCENAS</span>=<span style="font-style: italic;">"$escenas"</span> <span style="font-weight: bold; font-style: italic;">OFFSETS</span>=<span style="font-style: italic;">"$offsets"</span> python3 - <span style="font-style: italic;">"$dir"</span> <span style="font-style: italic;">"$raiz/$video.srt"</span> &lt;&lt;<span style="font-style: italic;">'EOF'</span><span style="font-weight: bold;">
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) &lt; 3 or "--&gt;" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("--&gt;")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --&gt; {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subt&#237;tulos: {salida} ({k-1} entradas)")
+EOF</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org8c46ad1" class="outline-3">
+<h3 id="org8c46ad1"><span class="section-number-3">4.3.</span> Comprobar las uniones y los subtítulos</h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime <a href="#orge2424c9">No description for this link</a>) para mirar que no haya parones ni desfases.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash" id="orga54c49c">[ <span style="font-style: italic;">"$idioma"</span> = <span style="font-style: italic;">"en"</span> ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">raiz</span>=../videoMath2 || <span style="font-weight: bold; font-style: italic;">raiz</span>=.
+mkdir -p $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas
+<span style="font-weight: bold;">for</span> t<span style="font-weight: bold;"> in</span> $<span style="font-weight: bold; font-style: italic;">tiempos</span>; <span style="font-weight: bold;">do</span>
+  <span style="font-weight: bold;">for</span> dt<span style="font-weight: bold;"> in</span> -0.1 0.1; <span style="font-weight: bold;">do</span>
+    <span style="font-weight: bold; font-style: italic;">ti</span>=$(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$t+$dt"</span>); [ $(<span style="font-weight: bold;">bc -l &lt;&lt;&lt; "$ti &lt; 0"</span>) = 1 ] &amp;&amp; <span style="font-weight: bold; font-style: italic;">ti</span>=0
+    ffmpeg -loglevel error -y -ss $<span style="font-weight: bold; font-style: italic;">ti</span> -i $<span style="font-weight: bold; font-style: italic;">raiz</span>/$<span style="font-weight: bold; font-style: italic;">video</span>.mp4 -frames:v 1 $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas/$(<span style="font-weight: bold;">printf "%08.2f" $ti</span>).png
+  <span style="font-weight: bold;">done</span>
+<span style="font-weight: bold;">done</span>
+ls $<span style="font-weight: bold; font-style: italic;">raiz</span>/tmp/fotogramas
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org323cd80" class="outline-3">
+<h3 id="org323cd80"><span class="section-number-3">4.4.</span> Extraer el guion (la narración) para revisarlo</h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+Recorre el fichero de python y saca, escena por escena, los textos
+<code>tr(...)</code> del idioma pedido: en prosa la narración (los que están dentro
+de <code>self.voiceover</code>) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en <code>LANG</code>, lee siempre el fichero español (<code>./lib/</code>).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python" id="org839def7"><span style="font-weight: bold;">import</span> ast, textwrap
+
+<span style="font-weight: bold; font-style: italic;">arbol</span> = ast.parse(<span style="font-weight: bold;">open</span>(f<span style="font-style: italic;">"lib/</span>{fichero}<span style="font-style: italic;">.py"</span>, encoding=<span style="font-style: italic;">"utf-8"</span>).read())
+<span style="font-weight: bold; font-style: italic;">idx</span>   = 0 <span style="font-weight: bold;">if</span> idioma == <span style="font-style: italic;">"es"</span> <span style="font-weight: bold;">else</span> 1
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">texto</span>(nodo):
+    <span style="font-weight: bold;">try</span>:
+        <span style="font-weight: bold;">return</span> ast.literal_eval(nodo)
+    <span style="font-weight: bold;">except</span> <span style="font-weight: bold; text-decoration: underline;">Exception</span>:
+        <span style="font-weight: bold;">return</span> ast.unparse(nodo)
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">es_tr</span>(n):
+    <span style="font-weight: bold;">return</span> (<span style="font-weight: bold;">isinstance</span>(n, ast.Call) <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">isinstance</span>(n.func, ast.Name)
+            <span style="font-weight: bold;">and</span> n.func.<span style="font-weight: bold;">id</span> == <span style="font-style: italic;">"tr"</span> <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">len</span>(n.args) &gt;= 2)
+
+<span style="font-weight: bold;">def</span> <span style="font-weight: bold;">es_borrado</span>(stmt):
+    <span style="font-weight: bold;">return</span> ast.unparse(stmt).startswith(<span style="font-style: italic;">"self.play(*[FadeOut(mob) for mob in self.mobjects])"</span>)
+
+<span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">Primera clase con construct(): la del v&#237;deo completo.
+</span><span style="font-weight: bold; font-style: italic;">construct</span> = <span style="font-weight: bold;">next</span>(f <span style="font-weight: bold;">for</span> c <span style="font-weight: bold;">in</span> arbol.body <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">isinstance</span>(c, ast.ClassDef)
+                 <span style="font-weight: bold;">for</span> f <span style="font-weight: bold;">in</span> c.body <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">isinstance</span>(f, ast.FunctionDef) <span style="font-weight: bold;">and</span> f.name == <span style="font-style: italic;">"construct"</span>)
+
+<span style="font-weight: bold; font-style: italic;">escena</span>, <span style="font-weight: bold; font-style: italic;">items</span> = 0, []   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">la portada es la escena 0
+</span><span style="font-weight: bold;">def</span> <span style="font-weight: bold;">volcar</span>():
+    <span style="font-weight: bold;">global</span> items
+    <span style="font-weight: bold;">if</span> items:
+        <span style="font-weight: bold;">print</span>(f<span style="font-style: italic;">"==== </span>{'Escena' <span style="font-weight: bold;">if</span> idioma == 'es' <span style="font-weight: bold;">else</span> 'Scene'}<span style="font-style: italic;"> </span>{escena}<span style="font-style: italic;"> ====</span><span style="font-weight: bold; text-decoration: underline;">\n</span><span style="font-style: italic;">"</span>)
+        <span style="font-weight: bold;">for</span> tipo, t <span style="font-weight: bold;">in</span> items:
+            <span style="font-weight: bold;">if</span> tipo == <span style="font-style: italic;">"voz"</span>:
+                <span style="font-weight: bold;">print</span>(textwrap.fill(t, 72), <span style="font-style: italic;">"</span><span style="font-weight: bold; text-decoration: underline;">\n</span><span style="font-style: italic;">"</span>)
+            <span style="font-weight: bold;">else</span>:
+                <span style="font-weight: bold;">print</span>(f<span style="font-style: italic;">"    [</span>{t}<span style="font-style: italic;">]</span><span style="font-weight: bold; text-decoration: underline;">\n</span><span style="font-style: italic;">"</span>)
+    <span style="font-weight: bold; font-style: italic;">items</span> = []
+
+<span style="font-weight: bold;">for</span> stmt <span style="font-weight: bold;">in</span> construct.body:
+    <span style="font-weight: bold;">if</span> es_borrado(stmt):
+        volcar(); <span style="font-weight: bold; font-style: italic;">escena</span> += 1; <span style="font-weight: bold;">continue</span>
+    <span style="font-weight: bold; font-style: italic;">en_voz</span> = <span style="font-weight: bold;">set</span>()
+    <span style="font-weight: bold;">for</span> n <span style="font-weight: bold;">in</span> ast.walk(stmt):
+        <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">isinstance</span>(n, ast.Call) <span style="font-weight: bold;">and</span> <span style="font-weight: bold;">isinstance</span>(n.func, ast.Attribute) <span style="font-weight: bold;">and</span> n.func.attr == <span style="font-style: italic;">"voiceover"</span>:
+            <span style="font-weight: bold; font-style: italic;">en_voz</span> |= {<span style="font-weight: bold;">id</span>(s) <span style="font-weight: bold;">for</span> s <span style="font-weight: bold;">in</span> ast.walk(n) <span style="font-weight: bold;">if</span> es_tr(s)}
+    <span style="font-weight: bold;">for</span> n <span style="font-weight: bold;">in</span> <span style="font-weight: bold;">sorted</span>((n <span style="font-weight: bold;">for</span> n <span style="font-weight: bold;">in</span> ast.walk(stmt) <span style="font-weight: bold;">if</span> es_tr(n)), key=<span style="font-weight: bold;">lambda</span> n: (n.lineno, n.col_offset)):
+        items.append((<span style="font-style: italic;">"voz"</span> <span style="font-weight: bold;">if</span> <span style="font-weight: bold;">id</span>(n) <span style="font-weight: bold;">in</span> en_voz <span style="font-weight: bold;">else</span> <span style="font-style: italic;">"pantalla"</span>, texto(n.args[idx])))
+volcar()
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org82ba282" class="outline-3">
+<h3 id="org82ba282"><span class="section-number-3">4.5.</span> Tangle desde la terminal (sin abrir Emacs)</h3>
+<div class="outline-text-3" id="text-4-5">
+<div class="org-src-container">
+<pre class="src src-bash">emacs --batch -l org --eval <span style="font-style: italic;">'(org-babel-tangle-file "Comunes.org")'</span>   <span style="font-weight: bold; font-style: italic;"># </span><span style="font-weight: bold; font-style: italic;">solo si cambi&#243; el c&#243;digo com&#250;n
+</span>emacs --batch -l org --eval <span style="font-style: italic;">'(org-babel-tangle-file "L02-V05-MatrizPorVector.org")'</span>
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: Marcos Bujosa</p>
+<p class="date">Created: 2026-12-17 jue 19:24</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

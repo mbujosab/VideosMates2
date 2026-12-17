@@ -128,15 +128,18 @@ selector, "componente a componente", etc.).
 
 ## Entorno
 
-- **NAcAL en los vídeos** (`encargo-desde-nacal.md`, 2026-11-15; calendario adelantado el 2026-11-21): los alumnos tienen la 0.2.2 de
-  PyPI y la definitiva (la 0.5.5 o la que la corrija) se publica en la **semana del 14 de diciembre de 2026**; hay una versión de
-  prueba, `0.5.5rc1`, que solo se instala pidiéndola por su número. Hasta la definitiva el entorno de los vídeos se queda en la 0.2.2
-  (no actualizarlo) y ningún vídeo enseña nada posterior (`desarrollo`, `idioma`, `Polinomio`, `fracciones`). Desde la 0.5.6 (aviso del 2026-11-24),
-  `desarrollo(..., por_linea=N)` cuenta matrices por línea, no pasos (un antiguo `por_linea=N` es ahora `N+1`). La 0.5.7 y la 0.5.8 (aviso del 2026-11-27) solo cambian mensajes de error de `T`; ninguna salida. La 0.5.9 (aviso del 2026-11-29) solo cambia los mensajes de error de la matriz no cuadrada y de la matriz singular; ninguna salida. La 0.5.10 (aviso del 2026-12-01) solo añade `en_funcion_de` (de `EAfin` y `SEL`, para la Sección 12.3 del libro); ninguna salida. Las 0.5.11 a 0.5.13 (aviso del 2026-12-12) solo cambian mensajes de error (suma de Sistemas, índice de un selector que no existe), la ayuda de los selectores y añaden `texProducto` a `InvMatFC`; ninguna salida ni LaTeX de `tex`; la 0.5.14 (aviso del 2026-12-13) hace que `Homogenea` conserve las líneas de corte de las matrices construidas con marcas (`A.concatena(B, 1)`), y la 0.5.15 (mismo día) añade la clase `Interseccion` y corrige `S & R` con el subespacio nulo (ojo: `SubEspacio(A)` con una matriz es su espacio nulo; el generado por las columnas es `A.span()`); ninguna otra salida cambia; la 0.5.16 (mismo día) deja que `SEL` resuelva varios lados derechos a la vez (`SEL(A, B)`, atributo `soluciones`) y añade `aplicaPasos` (no usarlo como nombre de variable); con un solo lado derecho, nada cambia; las 0.5.17 a 0.5.19 (avisos del 2026-12-14) hacen que el selector `|` dé un `TypeError` claro cuando lo que lo acompaña no es un índice (antes devolvía `None`) y arreglan la eliminación y las operaciones con `Polinomio` (coeficiente de grado mayor leído como cero, `Polinomio(1)` toma la variable del otro); ninguna salida cambia; la definitiva de PyPI será la 0.5.19 o la que la corrija. **El día de la
-  definitiva**: actualizar `nacal` en `~/.venvs/manim`, renderizar una escena de prueba **con fracciones** (desde la 0.5.5 las matrices
-  y vectores con fracciones separan más sus filas; `fracciones('normal')` da el aspecto anterior) y comparar fotogramas, y poner al
-  día esta nota. Si se vuelve a renderizar V01 con la versión nueva, la componente `0.11` de `Vector([sp.pi, fracc(3,4), 0, 0.11])`
-  saldrá como 11/100 (desde la 0.3.0 los decimales pasan a racionales): escribirla a mano en `MathTex` o aceptar la fracción. Los nombres de la librería pueden revisarse: no enseñar
+- **NAcAL en los vídeos**: la versión definitiva, la **0.5.19**, está en PyPI desde el 2026-12-17
+  (`aviso-version-0.5.19-publicada-en-pypi-desde-nacal.md`) y ese día se instaló en `~/.venvs/manim` (antes, la 0.2.2;
+  historia de las versiones intermedias en `Historial.md`). Es la que tienen los alumnos: lo posterior a la 0.2.2
+  (`desarrollo`, `idioma`, `Polinomio`, `fracciones`, `en_funcion_de`, `Interseccion`, `aplicaPasos`) ya puede
+  enseñarse; lo que NAcAL añada después vuelve a estar solo en el equipo de Marcos hasta otra publicación. Dos
+  diferencias de salida respecto a la 0.2.2, comprobadas el 2026-12-17: las matrices y vectores con fracciones separan
+  más sus filas (`\\[0.6ex]`; `fracciones('normal')` da el aspecto anterior) y los decimales pasan a racionales (la
+  componente `0.11` de `Vector([sp.pi, fracc(3,4), 0, 0.11])` de V01 sale como 11/100: si se vuelve a renderizar V01,
+  escribirla a mano en `MathTex` o aceptar la fracción). De los vídeos hechos con este entorno, solo `vm2comun.py`
+  usa `nacal` (`VectorR2`/`VectorR3`, con enteros). Recordatorios: `desarrollo(..., por_linea=N)` cuenta matrices por
+  línea; `SubEspacio(A)` con una matriz es su espacio nulo (el generado por las columnas es `A.span()`); no usar
+  `aplicaPasos` como nombre de variable. Los nombres de la librería pueden revisarse: no enseñar
   en pantalla llamadas con nombres en español (`SEL`, `InvMat`...) ni escribir vídeos con mucho código (X03) hasta que Marcos decida.
   **Único código de NAcAL en pantalla** (Marcos, 2026-11-16): las dos líneas de la introducción del libro en la escena 9 del vídeo
   de la notación (`Vector([...])`, `Matrix([...])`); NAcAL garantiza que `Vector`, `Matrix`, `|` y `.n` no cambiarán de nombre. Nada más:
@@ -692,6 +695,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V02 | Linealidad del producto punto           | `7ny6z_KdxXQ` | `E8wsvGDd7ew` |
 | L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
 | L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
+| L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` |               |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -741,7 +745,14 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   dos enunciados de la escena 5 (480p vuelto a montar); el 2026-12-13, auditoría 6 (lista para el HD) con H2 y H3 aplicados (marcas injertadas, sin tomas nuevas; Marcos escuchó el primer enunciado y vio el 480p ese día: bien). **Español cerrado**, a falta del HD. El HD, Marcos ha pedido no
   renderizarlo todavía. **Inglés (2026-12-14)**: guion revisado (ocho arreglos), Azure 480p
   (`../videoMath2/L02_V05_MatrixTimesVector_azure480p.mp4`, 4:56), informe `tmp/auditoria_L02V05_en_1.md`. **Marcos vio los 480p de los dos idiomas el 2026-12-14: bien.** Faltan HD,
-  ficha y miniatura.
+  ficha y miniatura. **2026-12-17**: la escena 5 arranca con `Ia` y `A(I|j)`, cada una en su palabra, que se
+  convierten en el primer ejemplo; las letras de la escena 4 y las fórmulas generales de la escena 5 llevan los colores de
+  sus ejemplos (matriz blanca, vector amarillo). Solo imagen (marca injertada); 480p de los dos idiomas vueltos a montar
+  (4:55 y 4:56); **Marcos los vio ese día: «Perfecto», se sube**. HD de los dos idiomas del 2026-12-17
+  (`L02_V05_MatrizPorVector.mp4`, 4:56; `../videoMath2/L02_V05_MatrixTimesVector.mp4`, 4:57), ficha `fichas/L02_V05.toml`
+  y miniaturas `miniaturas/L02_V05_{es,en}.png` (vistas y aprobadas por Marcos el 2026-12-17). **Español publicado el
+  jueves 2026-12-17** (`oeXxoVnB-Ek`), con tres tarjetas hacia atrás, pantalla final, y tarjeta y vídeo siguiente en
+  L02-V04 es (`Tarjetas.org`). **Inglés: el sábado 19 a las 15:00**; pasos en `tmp/HANDOFF_subida_L02V05_opus.md`.
 - **L02-V04** (`L02-V04-RectasYPlanos.org`): **publicado en los dos idiomas**: español el 2026-12-13 (`zO7zypxwjNc`),
   inglés el martes 2026-12-15 (`T81VVs6soM8`, adelantado del sábado 19 a petición de Marcos), con tarjetas y pantallas
   finales en Studio (`Tarjetas.org`).
@@ -756,6 +767,18 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10, salvo las letras
   de la escena 1, que van con los colores del ejemplo (matriz blanca, pesos amarillos) (solo imagen;
   480p vuelto a montar, 4:55). Cachés deduplicadas el 2026-12-14 (copias `cache.json.antes_dedup_20261214`).
+- **L02-V07**: auditoría externa 1 (2026-12-14, `tmp/auditoria_L02V07_1.md`: funciona, retoques pequeños) aplicada el
+  2026-12-17 con las indicaciones de Marcos (detalle en `Historial.md`): mismas ayudas (colores y recuadros) en los dos
+  grupos de reglas de la escena 1, indicación sostenida del panel, el «=» llega con la línea, órdenes en la escena 4,
+  panel de la escena 2 presentado en una locución (única toma nueva), org limpio. La unión E1→E2 (1,8 s)
+  se queda. Segundo repaso de Marcos ese día: el enunciado sube al hueco entre los paneles (escenas 2 y 3; junto a la
+  cadena parecía parte de ella) y la escena 4 acaba juntando el principio y el final de la cadena en el centro,
+  recuadrados, sin los pasos intermedios; **tomas escuchadas por Marcos: bien**. Azure 480p español 5:44. Faltan su
+  visionado de este último retoque, inglés con Azure, HD, ficha y miniatura. **Por valorar**: el enunciado pegado a la
+  cadena viene del molde; L02-V06 (enunciado en y = 0,75, cadena desde −0,15) y L02-V08 (1,15 y 0,25) lo tienen igual
+  (L02-V02, publicado, también).
+  **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y
+  **c** naranjas); anotado en su encargo, `tmp/HANDOFF_L02V08_auditoria1_es.md`, pregunta 7.
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
   inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. Encargos de auditoría externa
@@ -778,7 +801,7 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
   copiar) están en `Historial.md`, apartado «Avisos del libro para las lecciones siguientes»: leer el de la lección
-  antes de escribir su guion. El último `libro.pdf` publicado es el del 2026-12-13 (361 páginas).
+  antes de escribir su guion. El último `libro.pdf` publicado es el del 2026-12-17 (363 páginas).
 - **Personajes**: Omega y sus dos amigos Delta (Δ, `DELTA_COLOR`) y Theta (Θ, `THETA_COLOR`), en `Comunes.org`; la
   voz no los nombra.
 - **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.

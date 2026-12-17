@@ -284,6 +284,24 @@ def motivo_l02_v04(idioma):      # los múltiplos de un vector (una recta) y las
     g = VGroup(c1, c2).arrange(RIGHT, buff=1.6, aligned_edge=DOWN)
     return g
 
+def motivo_l02_v05(idioma):      # la definición (matriz naranja, vector azul) y el ejemplo de las notas: [p f](0,4; 0,6) = (6, 7, 8)
+    g = MathTex(r"\MV{A}{b}", "=", r"\VectC{A}{1}", "b_1", "+", r"\cdots", "+", r"\VectC{A}{n}", "b_n",
+                tex_template=myTemplate, font_size=84)
+    g[0][0].set_color(COLOR_B); g[0][1].set_color(COLOR_A)
+    for i in (2, 7):
+        g[i][0].set_color(COLOR_B)
+    for i in (3, 8):
+        g[i].set_color(COLOR_A)
+    d = (lambda x: x.replace(".", "{,}")) if idioma == "es" else (lambda x: x)
+    col = lambda v: r"\begin{pmatrix}" + r"\\".join(v) + r"\end{pmatrix}"
+    n = MathTex(r"\begin{bmatrix}3&8\\4&9\\5&10\end{bmatrix}", col((d("0.4"), d("0.6"))), "=", col(("6", "7", "8")),
+                tex_template=myTemplate, font_size=72)
+    for gl in n[0]:              # las cifras (no los trozos del corchete): columna izquierda azul, derecha naranja
+        if gl.height < 0.25*n[0].height and abs(gl.get_x() - n[0].get_x()) < 0.42*n[0].width:
+            gl.set_color(COLOR_A if gl.get_x() < n[0].get_x() else COLOR_B)
+    n[1][1:-1].set_color(COLOR_ESCALAR)
+    return VGroup(g, n).arrange(DOWN, buff=0.6)
+
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
      motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
@@ -291,6 +309,7 @@ MOTIVOS["L02_V01"] = motivo_l02_v01
 MOTIVOS["L02_V02"] = motivo_l02_v02
 MOTIVOS["L02_V03"] = motivo_l02_v03
 MOTIVOS["L02_V04"] = motivo_l02_v04
+MOTIVOS["L02_V05"] = motivo_l02_v05
 ESCALA_EXTRA = {"L01_V11": 0.9, "L02_V04": 1.12}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 

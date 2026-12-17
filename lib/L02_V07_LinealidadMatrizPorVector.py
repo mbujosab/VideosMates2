@@ -2,51 +2,9 @@ from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es
 
 TITULO = tr("Matriz por vector: lineal en el vector", "Matrix times vector: linear in the vector")
 
-T_EJ = [2, 1, 3]    # una ración de tortilla: patatas, huevos, cucharadas de aceite (V03, V05, V06)
-E_EJ = [1, 1, 2]    # una ración de ensalada campera
-B_EJ = [2, 3]       # raciones del sábado
-C_EJ = [1, 1]       # raciones del domingo
-
-
-def por_R(v):
-    """La matriz de recetas por un vector de raciones."""
-    return [t*v[0] + e*v[1] for t, e in zip(T_EJ, E_EJ)]
-
-
-BC_EJ = [x + y for x, y in zip(B_EJ, C_EJ)]      # (3, 4)
-DOS_B = [2*x for x in B_EJ]                      # (4, 6)
-RB, RC, RBC, R2B = por_R(B_EJ), por_R(C_EJ), por_R(BC_EJ), por_R(DOS_B)   # (7,5,12), (3,2,5), (10,7,17), (14,10,24)
-MES = [2*x + 3*y for x, y in zip(B_EJ, C_EJ)]    # (7, 9): dos cenas como la del sábado y tres como la del domingo
-RMES = por_R(MES)                                # (23, 16, 39)
-assert RBC == [x + y for x, y in zip(RB, RC)] and R2B == [2*x for x in RB] and RMES == [2*x + 3*y for x, y in zip(RB, RC)]
 COLOR_LAMBDA = COLOR_ESCALAR
 COLOR_M = COLOR_B   # la matriz, que está fija (como el vector fijo de L02-V02)
 
-
-def vector_col(valores, color=WHITE, escala=0.8):
-    """Un vector numérico en vertical, entre paréntesis, con sus componentes accesibles."""
-    v = IntegerMatrix([[x] for x in valores], v_buff=0.62, left_bracket="(", right_bracket=")")
-    v.get_entries().set_color(color)
-    return v.scale(escala)
-
-
-def matriz(columnas, color=WHITE, escala=0.8, h_buff=0.95):
-    """Una matriz numérica dada por sus columnas, entre corchetes."""
-    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=0.62, h_buff=h_buff, left_bracket="[", right_bracket="]")
-    m.get_entries().set_color(color)
-    return m.scale(escala)
-
-
-def con_nombre(tex, mob, font_size=48):
-    return VGroup(MathTex(tex, tex_template=myTemplate, font_size=font_size), mob).arrange(RIGHT, buff=0.2)
-
-
-def leyenda(rotulos, entradas, x_der, font_size=32):
-    """Rótulos alineados a la derecha en x_der, cada uno a la altura de su componente (entradas)."""
-    filas = VGroup(*[Tex(r, font_size=font_size) for r in rotulos])
-    for f, e in zip(filas, entradas):
-        f.move_to([x_der - f.width/2, e.get_y(), 0])
-    return filas
 
 
 def marco(mob, color=COLOR_ESCALAR):
@@ -72,52 +30,22 @@ def suelta(escena, mobs, antes, run_time=0.25):
     escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
 
 
-def cantinela(escena, pasos, factor=1.06, color=COLOR_ESCALAR, cola=0.6):
-    """En cada marca se resalta la expresión entera que nombra el verbo y se sostiene hasta la marca siguiente; entonces
-    vuelve a su color y tamaño (L02-V02). pasos = [(marca, [mobjects])]."""
-    previo = []
-    for marca, mobs in pasos:
-        escena.wait_until_bookmark(marca)
-        if previo:
-            escena.play(*[Transform(m, g) for m, g in previo], run_time=0.12)
-        previo = [(m, m.copy()) for m in mobs]
-        escena.play(*[m.animate.set_color(color).scale(factor) for m in mobs], run_time=0.13)
-    escena.wait(cola)
-    escena.play(*[Transform(m, g) for m, g in previo], run_time=0.25)
-
-
 def tx(t, color=WHITE, font_size=48):
     return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
 
-
-def coef(k, font_size=48):
-    return tx(str(k), COLOR_ESCALAR, font_size)
-
-
-def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
-    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados."""
-    g = VGroup(*piezas)
-    for k in range(1, len(piezas)):
-        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
-    for p in piezas:
-        p.set_y(piezas[0].get_y())
-    return g
 
 
 CAMPANITA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonidos", "campanita.wav")   # suena al subir un contador
 
 # trozos de las fórmulas (glifos contados con una imagen numerada, 2026-12-07)
-MA, MB, MR, VB, VC, LAM, PUNTO, CD = r"\Mat{A}", r"\Mat{B}", r"\Mat{R}", r"\Vect{b}", r"\Vect{c}", r"\lambda", r"\cdot", r"\cdots"
-VK = r"{\Vect{c}}"                                               # el vector de coeficientes de la escena 5 (amarillo)
+MA, MB, VB, VC, LAM, PUNTO, CD = r"\Mat{A}", r"\Mat{B}", r"\Vect{b}", r"\Vect{c}", r"\lambda", r"\cdot", r"\cdots"
+VK = r"{\Vect{c}}"                                               # el vector de coeficientes de la escena 4 (amarillo)
 BL, BR = r"\big(", r"\big)"                                      # paréntesis de fuera
 FI = r"\VectFpE{A}{i}"                                           # ( i | A ): 5 glifos
 FIs = r"\VectFpE*{A}{i}"                                         # el mismo, con paréntesis pequeños (dentro de otros)
 def LI(v): return rf"\elemLp{{\MV{{A}}{{{v}}}}}{{i}}"            # i | ( A v ): 6 glifos
 P0 = r"\elemL{\big(\Mat{A}(\Vect{b}+\Vect{c})\big)}{i}"          # i | ( A ( b + c ) ): 10 glifos
 P4 = r"\elemLp{\MV{A}{b}+\MV{A}{c}}{i}"                          # i | ( A b + A c ): 9 glifos
-Q0 = r"\elemL{\big(\Mat{A}(\lambda\Vect{b})\big)}{i}"            # i | ( A ( λ b ) ): 9 glifos
-Q3 = r"\lambda\big(\elemLp*{\MV{A}{b}}{i}\big)"                  # λ ( i | ( A b ) ): 9 glifos
-Q4 = r"\elemL{\big(\lambda(\MV{A}{b})\big)}{i}"                  # i | ( λ ( A b ) ): 9 glifos
 R0 = r"\elemL{\big(\Mat{A}(\Vect{b}\lambda)\big)}{i}"            # i | ( A ( b λ ) ): 9 glifos
 R3 = r"\big(\elemLp*{\MV{A}{b}}{i}\big)\lambda"                  # ( i | ( A b ) ) λ: 9 glifos
 R4 = r"\elemL{\big((\MV{A}{b})\lambda\big)}{i}"                  # i | ( ( A b ) λ ): 9 glifos
@@ -128,11 +56,9 @@ C4 = r"\begin{bmatrix}\Mat{A}\VectCpE*{B}{1};&\cdots&\Mat{A}\VectCpE*{B}{n};\end
 
 # color de cada glifo de cada trozo, por papel (como en L02-V02): la matriz, fija, naranja; b azul; c verde; el escalar
 # y los coeficientes, amarillo
-COLORES = {MA: {0: COLOR_M}, MR: {0: COLOR_M}, VB: {0: COLOR_A}, VC: {0: COLOR_C}, LAM: {0: COLOR_LAMBDA}, "2": {0: COLOR_LAMBDA},
+COLORES = {MA: {0: COLOR_M}, VB: {0: COLOR_A}, VC: {0: COLOR_C}, LAM: {0: COLOR_LAMBDA},
            VK: {0: COLOR_ESCALAR}, FI: {3: COLOR_M}, FIs: {3: COLOR_M}, LI("b"): {3: COLOR_M, 4: COLOR_A}, LI("c"): {3: COLOR_M, 4: COLOR_C},
            P0: {3: COLOR_M, 5: COLOR_A, 7: COLOR_C}, P4: {3: COLOR_M, 4: COLOR_A, 6: COLOR_M, 7: COLOR_C},
-           Q0: {3: COLOR_M, 5: COLOR_LAMBDA, 6: COLOR_A}, Q3: {0: COLOR_LAMBDA, 5: COLOR_M, 6: COLOR_A},
-           Q4: {3: COLOR_LAMBDA, 5: COLOR_M, 6: COLOR_A},
            R0: {3: COLOR_M, 5: COLOR_A, 6: COLOR_LAMBDA}, R3: {4: COLOR_M, 5: COLOR_A, 8: COLOR_LAMBDA},
            R4: {4: COLOR_M, 5: COLOR_A, 7: COLOR_LAMBDA},
            C1: {0: COLOR_M, 5: COLOR_ESCALAR, 6: COLOR_ESCALAR, 15: COLOR_ESCALAR, 16: COLOR_ESCALAR},
@@ -174,11 +100,13 @@ def igual_trozo(lo, to, ld, td):
     return list(zip(lo(to), ld(td)))
 
 
-def nace_l(escena, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, extra=(), t_fijos=0.8, t_moviles=0.9, tenue=False):
-    """Una línea nace de la anterior (L02-V02). Índices de glifos de lo y ld. Primero el igual y lo que no cambia
-    (fijos); en la marca viaja lo que el paso mueve (moviles) y surge lo nuevo (aparecen). Con tenue=True, lo que no
-    cambia baja atenuado y sin el igual, que aparece (y lo fijo se enciende) cuando llega lo que el paso mueve: lo fijo
-    solo no se lee como una igualdad. Comprueba que cada glifo del destino tiene origen o aparece."""
+def nace_l(escena, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, extra=(), t_fijos=0.8, t_moviles=0.9, tenue=False,
+           con_moviles=()):
+    """Una línea nace de la anterior (L02-V02). Índices de glifos de lo y ld. Primero lo que no cambia (fijos), que
+    baja atenuado si tenue=True; en la marca viaja lo que el paso mueve (moviles) y surge lo nuevo (aparecen). El igual
+    llega con lo que el paso mueve, salvo que haya fijos sin atenuar: un igual solo bajo la cadena, mientras la voz
+    nombra la regla, es un signo colgado (auditoría 1, 2026-12-17). con_moviles: animaciones que van a la vez que lo
+    que el paso mueve. Comprueba que cada glifo del destino tiene origen o aparece."""
     destino = list(range(len(ld.g)))
     igual = ld(0)   # la línea empieza por su igual
     cubiertos = sorted({j for _, j in fijos} | {j for _, j in moviles} | set(aparecen) | set(igual))
@@ -186,9 +114,12 @@ def nace_l(escena, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, extra=
     if tenue:
         for _, j in fijos:
             ld.g[j].set_opacity(0.3)
-    escena.play(*extra, *[FadeIn(ld.g[j]) for j in ([] if tenue else igual)],
-                *[TransformFromCopy(lo.g[i], ld.g[j]) for i, j in fijos], run_time=t_fijos)
-    enciende = ([FadeIn(ld.g[j]) for j in igual] + [ld.g[j].animate.set_opacity(1) for _, j in fijos]) if tenue else []
+    igual_ya = bool(fijos) and not tenue
+    antes_ = [*extra, *[FadeIn(ld.g[j]) for j in (igual if igual_ya else [])],
+              *[TransformFromCopy(lo.g[i], ld.g[j]) for i, j in fijos]]
+    if antes_:
+        escena.play(*antes_, run_time=t_fijos)
+    enciende = ([] if igual_ya else [FadeIn(ld.g[j]) for j in igual]) + ([ld.g[j].animate.set_opacity(1) for _, j in fijos] if tenue else [])
     if marca is not None:
         escena.wait_until_bookmark(marca)
     vistos, sobran, anims = {j for _, j in fijos}, [], []
@@ -198,7 +129,7 @@ def nace_l(escena, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, extra=
             anims.append(Transform(viajero, ld.g[j].copy()))
         else:
             vistos.add(j); anims.append(TransformFromCopy(lo.g[i], ld.g[j]))
-    escena.play(*anims, *enciende, *[FadeIn(ld.g[j]) for j in aparecen], run_time=t_moviles)
+    escena.play(*anims, *enciende, *con_moviles, *[FadeIn(ld.g[j]) for j in aparecen], run_time=t_moviles)
     escena.remove(*sobran)
 
 
@@ -222,9 +153,7 @@ def coloca_cadena(lineas, y_sup=0.15, salto=0.7, sangria=0.6, ancho_max=12.6, x_
 
 PIEZAS = {"filas":      r"\elemLp{\MV{A}{b}}{i}=\VectFpE{A}{i}\cdot\Vect{b}",
           "punto_suma": r"\Vect{x}\cdot(\Vect{y}+\Vect{z})=\Vect{x}\cdot\Vect{y}+\Vect{x}\cdot\Vect{z}",
-          "punto_esc":  r"\Vect{x}\cdot(\lambda\Vect{z})=\lambda(\Vect{x}\cdot\Vect{z})",
           "suma":       r"\elemLp{\Vect{x}+\Vect{y}}{i}=\eleVL{x}{i}+\eleVL{y}{i}",
-          "producto":   r"\elemLp{\lambda\Vect{x}}{i}=\lambda\eleVLpE{x}{i}",
           # con el escalar a la derecha (escena del escalar): basta desplazar los paréntesis
           "punto_esc_d": r"\Vect{x}\cdot(\Vect{z}\lambda)=(\Vect{x}\cdot\Vect{z})\lambda",
           "producto_d":  r"\elemLp{\Vect{x}\lambda}{i}=\eleVLpE{x}{i}\lambda"}
@@ -252,8 +181,19 @@ class Panel:
         """Al nombrarla al presentar el panel: la pieza crece un instante."""
         return Indicate(self.piezas[clave], color=COLOR_ESCALAR, scale_factor=1.12, run_time=run_time)
 
-    def senala(self, clave):
-        return Indicate(self.piezas[clave], color=COLOR_RESULTADO, scale_factor=1.12)
+    def anim_sostiene(self, claves, factor=1.1):
+        """Animaciones que señalan las piezas de forma sostenida (amarillas y algo mayores, creciendo desde su borde
+        izquierdo para no salirse de la pantalla) y copias del estado anterior, para `suelta` (L02-V06)."""
+        antes = [self.piezas[c].copy() for c in claves]
+        return antes, [self.piezas[c].animate.set_color(COLOR_ESCALAR).scale(factor, about_edge=LEFT) for c in claves]
+
+    def sostiene(self, claves, factor=1.1, run_time=0.25):
+        antes, anims = self.anim_sostiene(claves, factor)
+        self.escena.play(*anims, run_time=run_time)
+        return antes
+
+    def suelta(self, claves, antes, run_time=0.25):
+        self.escena.play(*[Transform(self.piezas[c], a) for c, a in zip(claves, antes)], run_time=run_time)
 
     def pista(self, *claves):
         """Las piezas que hacen falta pasan a amarillo y se recuadran."""
@@ -282,12 +222,23 @@ class Panel:
         self.contadores[clave] = nuevo
 
 
-def paso(escena, panel, claves, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, t_moviles=1.1, tenue=False):
-    """Un paso con panel (orden de V06): la pieza parpadea mientras se copia lo que no cambia, en la marca viaja lo
-    que el paso mueve y, con la línea completa, suben los contadores con la campanita."""
-    nace_l(escena, lo, ld, fijos, moviles, aparecen, marca=marca, extra=[panel.senala(c) for c in claves],
-           t_moviles=t_moviles, tenue=tenue)
+def paso(escena, panel, claves, lo, ld, fijos=(), moviles=(), aparecen=(), marca=None, t_moviles=1.1, tenue=False,
+         en_marca=False, hasta=None):
+    """Un paso con panel (L02-V06; Marcos, 2026-12-14). La pieza del panel queda señalada (amarilla y algo mayor) todo
+    el tiempo que la voz habla de ella: desde ya (o, con en_marca=True, desde la marca, a la vez que viaja lo que el
+    paso mueve) hasta que la voz acaba la frase (o hasta la marca `hasta`, si la locución sigue con otro paso).
+    Entonces la pieza vuelve y suben los contadores con la campanita."""
+    if en_marca:
+        antes, con = panel.anim_sostiene(claves)
+    else:
+        antes, con = panel.sostiene(claves), []
+    nace_l(escena, lo, ld, fijos, moviles, aparecen, marca=marca, t_moviles=t_moviles, tenue=tenue, con_moviles=con)
     entera(escena, ld)
+    if hasta is not None:
+        escena.wait_until_bookmark(hasta)
+    else:
+        escena.wait(max(0.1, escena.current_tracker.get_remaining_duration()))
+    panel.suelta(claves, antes)
     for c in claves:
         panel.cuenta(c)
 
@@ -328,8 +279,15 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
 
         self.creditos()
         titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
-        PS = tx(r"\Vect{x}\cdot(\Vect{y}+\Vect{z})=\Vect{x}\cdot\Vect{y}+\Vect{x}\cdot\Vect{z}", font_size=44)
-        PE = tx(r"\Vect{x}\cdot(\lambda\Vect{z})=\lambda(\Vect{x}\cdot\Vect{z})", font_size=44)
+        PS = tx(r"\Vect{x}\cdot(\Vect{y}+\Vect{z})=\Vect{x}\cdot\Vect{y}+\Vect{x}\cdot\Vect{z}", font_size=44)   # 15 glifos
+        PE = tx(r"\Vect{x}\cdot(\lambda\Vect{z})=\lambda(\Vect{x}\cdot\Vect{z})", font_size=44)                       # 13 glifos
+        # Marcos, 2026-12-17: las mismas ayudas en los dos grupos de reglas (colores por papel y recuadro en la suma y en el
+        # producto por un escalar). El vector fijo, como la matriz; los sumandos, como b y c
+        assert len(PS[0]) == 15 and len(PE[0]) == 13
+        for m_, cs_ in ((PS, {0: COLOR_M, 3: COLOR_A, 5: COLOR_C, 8: COLOR_M, 10: COLOR_A, 12: COLOR_M, 14: COLOR_C}),
+                        (PE, {0: COLOR_M, 3: COLOR_LAMBDA, 4: COLOR_C, 7: COLOR_LAMBDA, 9: COLOR_M, 11: COLOR_C})):
+            for k_, c_ in cs_.items():
+                m_[0][k_].set_color(c_)
         GS, GE = ley_suma(), ley_escalar()
         XP, XM = -3.4, 3.4
         for m_, x, y in ((PS, XP, 0.9), (PE, XP, -0.3), (GS.tex, XM, 0.9), (GE.tex, XM, -0.3)):
@@ -338,6 +296,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         rot_m = Tex(tr("Lineal en el vector", "Linear in the vector"), font_size=38).set_color(COLOR_ESCALAR).move_to([XM, 2.0, 0])
         ORD = tx(r"\Mat{A}\in\R[m\times n],\quad\Vect{b},\,\Vect{c}\in\R[n]", font_size=36).move_to([XM, -1.6, 0])
         cm = [marco(GS.tex[0][1:6], color=WHITE), marco(GE.tex[0][1:5], color=WHITE)]
+        cp = [marco(PS[0][2:7], color=WHITE), marco(PE[0][2:6], color=WHITE)]
         
         with self.voiceover(text=tr("""Ya vimos que el producto punto <bookmark mark='l'/> es lineal en cada uno de sus dos vectores: <bookmark mark='s'/> se distribuye en las sumas, <bookmark mark='p'/> y podemos sacar el escalar.""",
                                     """We have already seen that the dot product <bookmark mark='l'/> is linear in each of its two vectors: <bookmark mark='s'/> it distributes over sums, <bookmark mark='p'/> and we can factor out the scalar.""")) as tracker:
@@ -345,10 +304,11 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
             self.wait_until_bookmark("l")
             self.play(FadeIn(rot_p), run_time=0.4)
             self.wait_until_bookmark("s")
-            self.play(FadeIn(PS), run_time=0.5)
+            self.play(FadeIn(PS), Create(cp[0]), run_time=0.5)
             self.wait_until_bookmark("p")
-            self.play(FadeIn(PE), run_time=0.5)
-        self.wait(1.0)
+            self.play(FadeOut(cp[0]), FadeIn(PE), Create(cp[1]), run_time=0.5)
+        self.play(FadeOut(cp[1]), run_time=0.3)
+        self.wait(0.7)
         
         with self.voiceover(text=tr("""En este vídeo veremos que el producto de una matriz por un vector <bookmark mark='l'/> también es lineal en el vector: <bookmark mark='s'/> se distribuye en las sumas de vectores, <bookmark mark='p'/> y es asociativo respecto al producto de un vector por un escalar.""",
                                     """In this video we will see that the product of a matrix by a vector <bookmark mark='l'/> is also linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors, <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
@@ -359,15 +319,15 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
             self.wait_until_bookmark("p")
             self.play(FadeOut(cm[0]), FadeIn(GE.tex), Create(cm[1]), run_time=0.5)
         self.play(FadeOut(cm[1]), run_time=0.3)
-        self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
+        self.wait(1.3)   # con el fundido del recuadro, 1,8 s: tiempo para mirar la última regla sin él (Marcos, 2026-12-17)
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
 
         self.creditos()
-        cabecera = Tex(tr("Se distribuye en las sumas", "Distributive over addition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+        cabecera = Tex(tr("Se distribuye en las sumas de vectores", "Distributive over vector addition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         panel = Panel(self, ["filas", "punto_suma"], ["suma"])
         E = ley_suma(font_size=42)
-        E.tex.move_to([0, 1.0, 0])
+        E.tex.move_to([0, 2.1, 0])   # arriba, en el hueco entre los paneles: separado de la cadena, no parece parte de ella (Marcos, 2026-12-17)
         S0 = Linea([P0])
         S1 = Linea(["=", FI, PUNTO, "(", VB, "+", VC, ")"])
         S2 = Linea(["=", FI, PUNTO, VB, "+", FI, PUNTO, VC])
@@ -410,17 +370,14 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
             suelta(self, lados, antes)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Contamos con dos reglas ya demostradas. <bookmark mark='r1'/> La primera dice que cada componente del producto de una matriz por un vector es el producto punto de la fila correspondiente de la matriz por el vector.""",
-                                    """We can use two rules that we have already proved. <bookmark mark='r1'/> The first rule says that each component of the product of a matrix by a vector is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+        # Auditoría 1 y Marcos, 2026-12-17: el panel se presenta en una sola locución, sin recitar cada regla entera (la de las
+        # filas la dice completa el primer paso)
+        with self.voiceover(text=tr("""Contamos con dos reglas ya demostradas: <bookmark mark='r1'/> cada componente del producto de una matriz por un vector es un producto punto, <bookmark mark='r2'/> y el producto punto se distribuye en las sumas. <bookmark mark='d1'/> Y contamos también con la definición de la suma de vectores.""",
+                                    """We can use two rules that we have already proved: <bookmark mark='r1'/> each component of the product of a matrix by a vector is a dot product, <bookmark mark='r2'/> and the dot product distributes over sums. <bookmark mark='d1'/> And we can also use the definition of vector addition.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.8)
-            self.wait_until_bookmark("r1")
-            self.play(panel.enciende("filas"))
-        self.wait(0.6)
-        
-        with self.voiceover(text=tr("""La segunda, que <bookmark mark='r2'/> el producto punto se distribuye en las sumas. <bookmark mark='d1'/> Y contamos también con la definición de la suma de vectores.""",
-                                    """The second rule says that <bookmark mark='r2'/> the dot product distributes over sums. <bookmark mark='d1'/> And we can also use the definition of vector addition.""")) as tracker:
-            self.wait_until_bookmark("r2")
-            self.play(panel.enciende("punto_suma"))
+            for marca_, clave_ in (("r1", "filas"), ("r2", "punto_suma")):
+                self.wait_until_bookmark(marca_)
+                self.play(panel.enciende(clave_))
             self.wait_until_bookmark("d1")
             self.play(FadeIn(panel.der), run_time=0.6)
             self.play(panel.enciende("suma"))
@@ -478,7 +435,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         # Con el escalar a la derecha (Marcos, 2026-12-07): en toda la cadena basta desplazar los paréntesis; nada se cruza
         panel = Panel(self, ["filas", "punto_esc_d"], ["producto_d"])
         E = Linea([MA, "(", VB, LAM, ")", "=", "(", MA, VB, ")", LAM], 42)    # A ( b λ ) = ( A b ) λ
-        E.tex.move_to([0, 1.0, 0])
+        E.tex.move_to([0, 2.1, 0])   # arriba, en el hueco entre los paneles: separado de la cadena, no parece parte de ella (Marcos, 2026-12-17)
         X1 = Linea([MA, "(", LAM, VB, ")"], 42)                               # A ( λ b ), de donde nace
         X1.tex.shift(E.g[E.ini[0]].get_center() - X1.g[X1.ini[0]].get_center())
         T0 = Linea([R0])
@@ -515,12 +472,12 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         with self.voiceover(text=tr("""Veamos ahora el producto de un vector por un escalar.<bookmark mark='v2'/>""",
                                     """Now let us look at the product of a vector by a scalar.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
+            self.play(FadeIn(X1.tex), run_time=0.8)   # auditoría 1: la escena no empieza con la pantalla vacía
         self.wait(0.3)
         
         # Marcos, 2026-12-09: una sola frase, «..., así que lo escribimos a la derecha», que cierre bien
         with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector, <bookmark mark='d'/> así que lo escribimos a la derecha.<bookmark mark='v4'/>""",
                                     """Remember that the scalar may be written on either side of the vector, <bookmark mark='d'/> so we write it on the right.""")) as tracker:
-            self.play(FadeIn(X1.tex), run_time=0.8)
             self.remove(X1.tex); self.add(*X1.g)
             self.wait_until_bookmark("d")
             # λ pasa al otro lado de b (por encima) y b ocupa su sitio
@@ -561,15 +518,13 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
             self.play(*[TransformFromCopy(E.g[k], T0.g[3 + k]) for k in range(5)], run_time=0.8)
             self.play(*[FadeIn(T0.g[k]) for k in (0, 1, 2, 8)], run_time=0.5)
             entera(self, T0)
-            paso(self, panel, ["filas"], T0, T1, f01, m01, a01, marca="l1", tenue=True)
-            self.wait_until_bookmark("k")
+            paso(self, panel, ["filas"], T0, T1, f01, m01, a01, marca="l1", tenue=True, en_marca=True, hasta="k")
             paso(self, panel, ["punto_esc_d"], T1, T2, [], m12, [], marca="l2")
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Lo que queda entre paréntesis es <bookmark mark='l3'/> una componente del producto de la matriz por el vector. <bookmark mark='k'/> Y por la propiedad asociativa del selector, que sale de la definición del producto de un vector por un escalar, <bookmark mark='l4'/> desplazamos otra vez los paréntesis.<bookmark mark='v2'/>""",
                                     """What is left inside the parentheses is <bookmark mark='l3'/> a component of the product of the matrix by the vector. <bookmark mark='k'/> And by the associative property of the selector, which follows from the definition of the product of a vector by a scalar, <bookmark mark='l4'/> we move the parentheses once more.""")) as tracker:
-            paso(self, panel, ["filas"], T2, T3, f23, m23, [], marca="l3")
-            self.wait_until_bookmark("k")
+            paso(self, panel, ["filas"], T2, T3, f23, m23, [], marca="l3", tenue=True, hasta="k")
             paso(self, panel, ["producto_d"], T3, T4, [], m34, [], marca="l4")
         self.wait(1.0)
         
@@ -639,7 +594,8 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
                                     """We have now proved <bookmark mark='a'/> both rules. <bookmark mark='l'/> Therefore, the product of a matrix by a vector is linear in the vector.""")) as tracker:
             self.play(FadeOut(D3.tex), *[FadeOut(g_) for g_ in CH.g], run_time=0.5)
             self.wait_until_bookmark("a")
-            self.play(FadeIn(GS.tex), run_time=0.6)
+            # auditoría 1: «las dos reglas» = el recuadro pasa a rodear las dos
+            self.play(FadeIn(GS.tex), Transform(caja_ge, marco(VGroup(GS.tex, GE.tex))), run_time=0.6)
             self.wait_until_bookmark("l")
             self.play(FadeTransform(cabecera, cabecera2), run_time=0.8)
         self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
@@ -690,6 +646,8 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         for k in (3, 4, 13, 14, 17):
             PA[0][k].set_color(COLOR_ESCALAR)
         ST = tx(r"\Mat{A}(\Mat{B}\Vect{c})=" + C4, font_size=46).move_to([0, -0.9, 0])
+        # auditoría 1: los órdenes, escritos (la condición no se dice en la voz)
+        ORD = tx(r"\Mat{A}\in\R[p\times m],\quad\Mat{B}\in\R[m\times n],\quad\Vect{c}\in\R[n]", font_size=36).move_to([0, -2.3, 0])
         for k, c_ in ((0, COLOR_M), (3, COLOR_ESCALAR), (7, COLOR_M), (17, COLOR_M), (25, COLOR_ESCALAR)):
             ST[0][k].set_color(c_)
         
@@ -716,7 +674,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
             self.wait_until_bookmark("a")
             self.play(FadeIn(ST[0][:5]), run_time=0.5)
             self.wait_until_bookmark("r")
-            self.play(FadeIn(ST[0][5:]), run_time=0.6)
+            self.play(FadeIn(ST[0][5:]), FadeIn(ORD), run_time=0.6)
             self.wait_until_bookmark("c")
             cc = [ST[0][3], ST[0][25]]
             resalta(self, cc, factor=1.4)
@@ -724,7 +682,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         apaga(self, cc, color=COLOR_ESCALAR, factor=1.4)
         
         with self.voiceover(text=tr("""Los vectores que se combinan son ahora <bookmark mark='v'/> las columnas de una nueva matriz: <bookmark mark='p'/> los productos de la matriz 'A' por cada columna de la matriz B.<bookmark mark='v2'/>""",
-                                    """The vectors being combined are now <bookmark mark='v'/> the columns of a new matrix: <bookmark mark='p'/> the products of the matrix A and each column of the matrix B.""")) as tracker:
+                                    """The vectors being combined are now <bookmark mark='v'/> the columns of a new matrix: <bookmark mark='p'/> the products of the matrix A by each column of the matrix B.""")) as tracker:
             self.wait_until_bookmark("v")
             nueva = [ST[0][6:25]]
             antes = senala(self, nueva, factor=1.08)
@@ -735,17 +693,17 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         suelta(self, prods, antes)
         self.wait(0.6)
-        self.play(FadeOut(PA), FadeOut(ST), run_time=0.6)
+        self.play(FadeOut(PA), FadeOut(ST), FadeOut(ORD), run_time=0.6)
         
         with self.voiceover(text=tr("""Veamos por qué. <bookmark mark='a'/> Partimos del producto de la matriz por la combinación lineal.""",
-                                    """Let us see why. <bookmark mark='a'/> We start from the product of the matrix and the linear combination.""")) as tracker:
+                                    """Let us see why. <bookmark mark='a'/> We start from the product of the matrix by the linear combination.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(FadeIn(K0.tex), run_time=0.7)
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de columnas.""",
                                     """By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of columns.""")) as tracker:
-            nace_l(self, K0, K1, f01, m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.1)
+            nace_l(self, K0, K1, f01, m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.1, tenue=True)
             entera(self, K1)
         self.wait(0.8)
         
@@ -762,7 +720,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Hemos obtenido otra combinación lineal, con los mismos coeficientes. <bookmark mark='k'/> De nuevo, por la definición del producto de una matriz por un vector, <bookmark mark='l4'/> es el producto de una nueva matriz por el mismo vector.<bookmark mark='v3'/>""",
-                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix by a vector, <bookmark mark='l4'/> it is the product of a new matrix and the same vector.""")) as tracker:
+                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix by a vector, <bookmark mark='l4'/> it is the product of a new matrix by the same vector.""")) as tracker:
             cs = [VGroup(K3.g[K3(t, 8)], K3.g[K3(t, 9)]) for t in (1, 5)]
             resalta(self, cs, factor=1.3)
             self.wait_until_bookmark("k")
@@ -773,7 +731,7 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         
         # Marcos, 2026-12-09: la narración pide decir cómo es esa nueva matriz
         with self.voiceover(text=tr("""Cada una de sus columnas es <bookmark mark='p'/> el producto de la matriz 'A' por la columna correspondiente de la matriz B.""",
-                                    """Each of its columns is <bookmark mark='p'/> the product of the matrix A and the corresponding column of the matrix B.""")) as tracker:
+                                    """Each of its columns is <bookmark mark='p'/> the product of the matrix A by the corresponding column of the matrix B.""")) as tracker:
             self.wait_until_bookmark("p")
             prods = [VGroup(*[K4.g[K4(1, k)] for k in range(a_, a_ + 6)]) for a_ in (1, 11)]
             antes = senala(self, prods, factor=1.07)
@@ -783,7 +741,13 @@ class L02_V07_LinealidadMatrizPorVector(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Así pues, una matriz por una combinación lineal de vectores es otra combinación lineal, con el mismo vector de coeficientes.""",
                                     """So a matrix times a linear combination of vectors is another linear combination, with the same vector of coefficients.""")) as tracker:
-            self.play(Indicate(K0.tex, color=COLOR_ESCALAR), Create(marco(K4.tex)), run_time=1.2)
+            # Marcos, 2026-12-17: los pasos intermedios se retiran, el principio y el final de la cadena se juntan en el centro
+            # y se recuadra la igualdad demostrada
+            FIN = Linea([MA, "(", MB, VK, ")", "=", C4], 46).tex.move_to([0, 0, 0])
+            self.play(*[FadeOut(m_) for m_ in (K1.tex, K2.tex, K3.tex, *rk)], run_time=0.6)
+            self.play(ReplacementTransform(K0.tex[0], FIN[0][:5]), ReplacementTransform(K4.tex[0], FIN[0][5:]), run_time=1.2)
+            self.remove(K0.tex, K4.tex, *FIN[0]); self.add(FIN)
+            self.play(Create(marco(FIN)), run_time=0.6)
         self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 
         self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
@@ -842,8 +806,15 @@ class L02_V07_E01_Lineal(MiEscenaConVoz):
     def construct(self):
         self.creditos()
         titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
-        PS = tx(r"\Vect{x}\cdot(\Vect{y}+\Vect{z})=\Vect{x}\cdot\Vect{y}+\Vect{x}\cdot\Vect{z}", font_size=44)
-        PE = tx(r"\Vect{x}\cdot(\lambda\Vect{z})=\lambda(\Vect{x}\cdot\Vect{z})", font_size=44)
+        PS = tx(r"\Vect{x}\cdot(\Vect{y}+\Vect{z})=\Vect{x}\cdot\Vect{y}+\Vect{x}\cdot\Vect{z}", font_size=44)   # 15 glifos
+        PE = tx(r"\Vect{x}\cdot(\lambda\Vect{z})=\lambda(\Vect{x}\cdot\Vect{z})", font_size=44)                       # 13 glifos
+        # Marcos, 2026-12-17: las mismas ayudas en los dos grupos de reglas (colores por papel y recuadro en la suma y en el
+        # producto por un escalar). El vector fijo, como la matriz; los sumandos, como b y c
+        assert len(PS[0]) == 15 and len(PE[0]) == 13
+        for m_, cs_ in ((PS, {0: COLOR_M, 3: COLOR_A, 5: COLOR_C, 8: COLOR_M, 10: COLOR_A, 12: COLOR_M, 14: COLOR_C}),
+                        (PE, {0: COLOR_M, 3: COLOR_LAMBDA, 4: COLOR_C, 7: COLOR_LAMBDA, 9: COLOR_M, 11: COLOR_C})):
+            for k_, c_ in cs_.items():
+                m_[0][k_].set_color(c_)
         GS, GE = ley_suma(), ley_escalar()
         XP, XM = -3.4, 3.4
         for m_, x, y in ((PS, XP, 0.9), (PE, XP, -0.3), (GS.tex, XM, 0.9), (GE.tex, XM, -0.3)):
@@ -852,6 +823,7 @@ class L02_V07_E01_Lineal(MiEscenaConVoz):
         rot_m = Tex(tr("Lineal en el vector", "Linear in the vector"), font_size=38).set_color(COLOR_ESCALAR).move_to([XM, 2.0, 0])
         ORD = tx(r"\Mat{A}\in\R[m\times n],\quad\Vect{b},\,\Vect{c}\in\R[n]", font_size=36).move_to([XM, -1.6, 0])
         cm = [marco(GS.tex[0][1:6], color=WHITE), marco(GE.tex[0][1:5], color=WHITE)]
+        cp = [marco(PS[0][2:7], color=WHITE), marco(PE[0][2:6], color=WHITE)]
         
         with self.voiceover(text=tr("""Ya vimos que el producto punto <bookmark mark='l'/> es lineal en cada uno de sus dos vectores: <bookmark mark='s'/> se distribuye en las sumas, <bookmark mark='p'/> y podemos sacar el escalar.""",
                                     """We have already seen that the dot product <bookmark mark='l'/> is linear in each of its two vectors: <bookmark mark='s'/> it distributes over sums, <bookmark mark='p'/> and we can factor out the scalar.""")) as tracker:
@@ -859,10 +831,11 @@ class L02_V07_E01_Lineal(MiEscenaConVoz):
             self.wait_until_bookmark("l")
             self.play(FadeIn(rot_p), run_time=0.4)
             self.wait_until_bookmark("s")
-            self.play(FadeIn(PS), run_time=0.5)
+            self.play(FadeIn(PS), Create(cp[0]), run_time=0.5)
             self.wait_until_bookmark("p")
-            self.play(FadeIn(PE), run_time=0.5)
-        self.wait(1.0)
+            self.play(FadeOut(cp[0]), FadeIn(PE), Create(cp[1]), run_time=0.5)
+        self.play(FadeOut(cp[1]), run_time=0.3)
+        self.wait(0.7)
         
         with self.voiceover(text=tr("""En este vídeo veremos que el producto de una matriz por un vector <bookmark mark='l'/> también es lineal en el vector: <bookmark mark='s'/> se distribuye en las sumas de vectores, <bookmark mark='p'/> y es asociativo respecto al producto de un vector por un escalar.""",
                                     """In this video we will see that the product of a matrix by a vector <bookmark mark='l'/> is also linear in the vector: <bookmark mark='s'/> it distributes over sums of vectors, <bookmark mark='p'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
@@ -873,15 +846,15 @@ class L02_V07_E01_Lineal(MiEscenaConVoz):
             self.wait_until_bookmark("p")
             self.play(FadeOut(cm[0]), FadeIn(GE.tex), Create(cm[1]), run_time=0.5)
         self.play(FadeOut(cm[1]), run_time=0.3)
-        self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
+        self.wait(1.3)   # con el fundido del recuadro, 1,8 s: tiempo para mirar la última regla sin él (Marcos, 2026-12-17)
 
 class L02_V07_E02_Suma(MiEscenaConVoz):
     def construct(self):
         self.creditos()
-        cabecera = Tex(tr("Se distribuye en las sumas", "Distributive over addition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+        cabecera = Tex(tr("Se distribuye en las sumas de vectores", "Distributive over vector addition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
         panel = Panel(self, ["filas", "punto_suma"], ["suma"])
         E = ley_suma(font_size=42)
-        E.tex.move_to([0, 1.0, 0])
+        E.tex.move_to([0, 2.1, 0])   # arriba, en el hueco entre los paneles: separado de la cadena, no parece parte de ella (Marcos, 2026-12-17)
         S0 = Linea([P0])
         S1 = Linea(["=", FI, PUNTO, "(", VB, "+", VC, ")"])
         S2 = Linea(["=", FI, PUNTO, VB, "+", FI, PUNTO, VC])
@@ -924,17 +897,14 @@ class L02_V07_E02_Suma(MiEscenaConVoz):
             suelta(self, lados, antes)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Contamos con dos reglas ya demostradas. <bookmark mark='r1'/> La primera dice que cada componente del producto de una matriz por un vector es el producto punto de la fila correspondiente de la matriz por el vector.""",
-                                    """We can use two rules that we have already proved. <bookmark mark='r1'/> The first rule says that each component of the product of a matrix by a vector is the dot product of the corresponding row of the matrix and the vector.""")) as tracker:
+        # Auditoría 1 y Marcos, 2026-12-17: el panel se presenta en una sola locución, sin recitar cada regla entera (la de las
+        # filas la dice completa el primer paso)
+        with self.voiceover(text=tr("""Contamos con dos reglas ya demostradas: <bookmark mark='r1'/> cada componente del producto de una matriz por un vector es un producto punto, <bookmark mark='r2'/> y el producto punto se distribuye en las sumas. <bookmark mark='d1'/> Y contamos también con la definición de la suma de vectores.""",
+                                    """We can use two rules that we have already proved: <bookmark mark='r1'/> each component of the product of a matrix by a vector is a dot product, <bookmark mark='r2'/> and the dot product distributes over sums. <bookmark mark='d1'/> And we can also use the definition of vector addition.""")) as tracker:
             self.play(FadeIn(panel.izq), run_time=0.8)
-            self.wait_until_bookmark("r1")
-            self.play(panel.enciende("filas"))
-        self.wait(0.6)
-        
-        with self.voiceover(text=tr("""La segunda, que <bookmark mark='r2'/> el producto punto se distribuye en las sumas. <bookmark mark='d1'/> Y contamos también con la definición de la suma de vectores.""",
-                                    """The second rule says that <bookmark mark='r2'/> the dot product distributes over sums. <bookmark mark='d1'/> And we can also use the definition of vector addition.""")) as tracker:
-            self.wait_until_bookmark("r2")
-            self.play(panel.enciende("punto_suma"))
+            for marca_, clave_ in (("r1", "filas"), ("r2", "punto_suma")):
+                self.wait_until_bookmark(marca_)
+                self.play(panel.enciende(clave_))
             self.wait_until_bookmark("d1")
             self.play(FadeIn(panel.der), run_time=0.6)
             self.play(panel.enciende("suma"))
@@ -992,7 +962,7 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
         # Con el escalar a la derecha (Marcos, 2026-12-07): en toda la cadena basta desplazar los paréntesis; nada se cruza
         panel = Panel(self, ["filas", "punto_esc_d"], ["producto_d"])
         E = Linea([MA, "(", VB, LAM, ")", "=", "(", MA, VB, ")", LAM], 42)    # A ( b λ ) = ( A b ) λ
-        E.tex.move_to([0, 1.0, 0])
+        E.tex.move_to([0, 2.1, 0])   # arriba, en el hueco entre los paneles: separado de la cadena, no parece parte de ella (Marcos, 2026-12-17)
         X1 = Linea([MA, "(", LAM, VB, ")"], 42)                               # A ( λ b ), de donde nace
         X1.tex.shift(E.g[E.ini[0]].get_center() - X1.g[X1.ini[0]].get_center())
         T0 = Linea([R0])
@@ -1029,12 +999,12 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
         with self.voiceover(text=tr("""Veamos ahora el producto de un vector por un escalar.<bookmark mark='v2'/>""",
                                     """Now let us look at the product of a vector by a scalar.""")) as tracker:
             self.play(Write(cabecera), run_time=1)
+            self.play(FadeIn(X1.tex), run_time=0.8)   # auditoría 1: la escena no empieza con la pantalla vacía
         self.wait(0.3)
         
         # Marcos, 2026-12-09: una sola frase, «..., así que lo escribimos a la derecha», que cierre bien
         with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector, <bookmark mark='d'/> así que lo escribimos a la derecha.<bookmark mark='v4'/>""",
                                     """Remember that the scalar may be written on either side of the vector, <bookmark mark='d'/> so we write it on the right.""")) as tracker:
-            self.play(FadeIn(X1.tex), run_time=0.8)
             self.remove(X1.tex); self.add(*X1.g)
             self.wait_until_bookmark("d")
             # λ pasa al otro lado de b (por encima) y b ocupa su sitio
@@ -1075,15 +1045,13 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
             self.play(*[TransformFromCopy(E.g[k], T0.g[3 + k]) for k in range(5)], run_time=0.8)
             self.play(*[FadeIn(T0.g[k]) for k in (0, 1, 2, 8)], run_time=0.5)
             entera(self, T0)
-            paso(self, panel, ["filas"], T0, T1, f01, m01, a01, marca="l1", tenue=True)
-            self.wait_until_bookmark("k")
+            paso(self, panel, ["filas"], T0, T1, f01, m01, a01, marca="l1", tenue=True, en_marca=True, hasta="k")
             paso(self, panel, ["punto_esc_d"], T1, T2, [], m12, [], marca="l2")
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Lo que queda entre paréntesis es <bookmark mark='l3'/> una componente del producto de la matriz por el vector. <bookmark mark='k'/> Y por la propiedad asociativa del selector, que sale de la definición del producto de un vector por un escalar, <bookmark mark='l4'/> desplazamos otra vez los paréntesis.<bookmark mark='v2'/>""",
                                     """What is left inside the parentheses is <bookmark mark='l3'/> a component of the product of the matrix by the vector. <bookmark mark='k'/> And by the associative property of the selector, which follows from the definition of the product of a vector by a scalar, <bookmark mark='l4'/> we move the parentheses once more.""")) as tracker:
-            paso(self, panel, ["filas"], T2, T3, f23, m23, [], marca="l3")
-            self.wait_until_bookmark("k")
+            paso(self, panel, ["filas"], T2, T3, f23, m23, [], marca="l3", tenue=True, hasta="k")
             paso(self, panel, ["producto_d"], T3, T4, [], m34, [], marca="l4")
         self.wait(1.0)
         
@@ -1153,7 +1121,8 @@ class L02_V07_E03_Escalar(MiEscenaConVoz):
                                     """We have now proved <bookmark mark='a'/> both rules. <bookmark mark='l'/> Therefore, the product of a matrix by a vector is linear in the vector.""")) as tracker:
             self.play(FadeOut(D3.tex), *[FadeOut(g_) for g_ in CH.g], run_time=0.5)
             self.wait_until_bookmark("a")
-            self.play(FadeIn(GS.tex), run_time=0.6)
+            # auditoría 1: «las dos reglas» = el recuadro pasa a rodear las dos
+            self.play(FadeIn(GS.tex), Transform(caja_ge, marco(VGroup(GS.tex, GE.tex))), run_time=0.6)
             self.wait_until_bookmark("l")
             self.play(FadeTransform(cabecera, cabecera2), run_time=0.8)
         self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
@@ -1204,6 +1173,8 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         for k in (3, 4, 13, 14, 17):
             PA[0][k].set_color(COLOR_ESCALAR)
         ST = tx(r"\Mat{A}(\Mat{B}\Vect{c})=" + C4, font_size=46).move_to([0, -0.9, 0])
+        # auditoría 1: los órdenes, escritos (la condición no se dice en la voz)
+        ORD = tx(r"\Mat{A}\in\R[p\times m],\quad\Mat{B}\in\R[m\times n],\quad\Vect{c}\in\R[n]", font_size=36).move_to([0, -2.3, 0])
         for k, c_ in ((0, COLOR_M), (3, COLOR_ESCALAR), (7, COLOR_M), (17, COLOR_M), (25, COLOR_ESCALAR)):
             ST[0][k].set_color(c_)
         
@@ -1230,7 +1201,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
             self.wait_until_bookmark("a")
             self.play(FadeIn(ST[0][:5]), run_time=0.5)
             self.wait_until_bookmark("r")
-            self.play(FadeIn(ST[0][5:]), run_time=0.6)
+            self.play(FadeIn(ST[0][5:]), FadeIn(ORD), run_time=0.6)
             self.wait_until_bookmark("c")
             cc = [ST[0][3], ST[0][25]]
             resalta(self, cc, factor=1.4)
@@ -1238,7 +1209,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         apaga(self, cc, color=COLOR_ESCALAR, factor=1.4)
         
         with self.voiceover(text=tr("""Los vectores que se combinan son ahora <bookmark mark='v'/> las columnas de una nueva matriz: <bookmark mark='p'/> los productos de la matriz 'A' por cada columna de la matriz B.<bookmark mark='v2'/>""",
-                                    """The vectors being combined are now <bookmark mark='v'/> the columns of a new matrix: <bookmark mark='p'/> the products of the matrix A and each column of the matrix B.""")) as tracker:
+                                    """The vectors being combined are now <bookmark mark='v'/> the columns of a new matrix: <bookmark mark='p'/> the products of the matrix A by each column of the matrix B.""")) as tracker:
             self.wait_until_bookmark("v")
             nueva = [ST[0][6:25]]
             antes = senala(self, nueva, factor=1.08)
@@ -1249,17 +1220,17 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         self.wait(0.8)
         suelta(self, prods, antes)
         self.wait(0.6)
-        self.play(FadeOut(PA), FadeOut(ST), run_time=0.6)
+        self.play(FadeOut(PA), FadeOut(ST), FadeOut(ORD), run_time=0.6)
         
         with self.voiceover(text=tr("""Veamos por qué. <bookmark mark='a'/> Partimos del producto de la matriz por la combinación lineal.""",
-                                    """Let us see why. <bookmark mark='a'/> We start from the product of the matrix and the linear combination.""")) as tracker:
+                                    """Let us see why. <bookmark mark='a'/> We start from the product of the matrix by the linear combination.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(FadeIn(K0.tex), run_time=0.7)
         self.wait(0.6)
         
         with self.voiceover(text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='l1'/> lo que hay entre paréntesis es una combinación lineal de columnas.""",
                                     """By the definition of the product of a matrix by a vector, <bookmark mark='l1'/> what is inside the parentheses is a linear combination of columns.""")) as tracker:
-            nace_l(self, K0, K1, f01, m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.1)
+            nace_l(self, K0, K1, f01, m01, a01, marca="l1", extra=[FadeIn(rk[0])], t_moviles=1.1, tenue=True)
             entera(self, K1)
         self.wait(0.8)
         
@@ -1276,7 +1247,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         self.wait(0.8)
         
         with self.voiceover(text=tr("""Hemos obtenido otra combinación lineal, con los mismos coeficientes. <bookmark mark='k'/> De nuevo, por la definición del producto de una matriz por un vector, <bookmark mark='l4'/> es el producto de una nueva matriz por el mismo vector.<bookmark mark='v3'/>""",
-                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix by a vector, <bookmark mark='l4'/> it is the product of a new matrix and the same vector.""")) as tracker:
+                                    """We have obtained another linear combination, with the same coefficients. <bookmark mark='k'/> Again, by the definition of the product of a matrix by a vector, <bookmark mark='l4'/> it is the product of a new matrix by the same vector.""")) as tracker:
             cs = [VGroup(K3.g[K3(t, 8)], K3.g[K3(t, 9)]) for t in (1, 5)]
             resalta(self, cs, factor=1.3)
             self.wait_until_bookmark("k")
@@ -1287,7 +1258,7 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         
         # Marcos, 2026-12-09: la narración pide decir cómo es esa nueva matriz
         with self.voiceover(text=tr("""Cada una de sus columnas es <bookmark mark='p'/> el producto de la matriz 'A' por la columna correspondiente de la matriz B.""",
-                                    """Each of its columns is <bookmark mark='p'/> the product of the matrix A and the corresponding column of the matrix B.""")) as tracker:
+                                    """Each of its columns is <bookmark mark='p'/> the product of the matrix A by the corresponding column of the matrix B.""")) as tracker:
             self.wait_until_bookmark("p")
             prods = [VGroup(*[K4.g[K4(1, k)] for k in range(a_, a_ + 6)]) for a_ in (1, 11)]
             antes = senala(self, prods, factor=1.07)
@@ -1297,7 +1268,13 @@ class L02_V07_E04_Combinacion(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Así pues, una matriz por una combinación lineal de vectores es otra combinación lineal, con el mismo vector de coeficientes.""",
                                     """So a matrix times a linear combination of vectors is another linear combination, with the same vector of coefficients.""")) as tracker:
-            self.play(Indicate(K0.tex, color=COLOR_ESCALAR), Create(marco(K4.tex)), run_time=1.2)
+            # Marcos, 2026-12-17: los pasos intermedios se retiran, el principio y el final de la cadena se juntan en el centro
+            # y se recuadra la igualdad demostrada
+            FIN = Linea([MA, "(", MB, VK, ")", "=", C4], 46).tex.move_to([0, 0, 0])
+            self.play(*[FadeOut(m_) for m_ in (K1.tex, K2.tex, K3.tex, *rk)], run_time=0.6)
+            self.play(ReplacementTransform(K0.tex[0], FIN[0][:5]), ReplacementTransform(K4.tex[0], FIN[0][5:]), run_time=1.2)
+            self.remove(K0.tex, K4.tex, *FIN[0]); self.add(FIN)
+            self.play(Create(marco(FIN)), run_time=0.6)
         self.wait(1.3)   # entre escenas, 1,3 s (Marcos, 2026-12-09: pausas más cortas)
 
 class L02_V07_E05_Resumen(MiEscenaConVoz):

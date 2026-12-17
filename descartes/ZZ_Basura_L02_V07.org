@@ -256,3 +256,84 @@ self.wait(0.3)
 self.pausa_media()
 #+END_SRC
 
+
+* Utilidades sin uso retiradas del org el 2026-12-17 (limpieza tras la auditoría 1)
+
+Datos de la cena, =vector_col=, =matriz=, =con_nombre=, =leyenda=, =cantinela=, =coef= y =fila=; además los trozos
+=MR=, =Q0=, =Q3=, =Q4= (cadena con el escalar a la izquierda) y las piezas =punto_esc= y =producto= del panel.
+
+#+BEGIN_SRC python :eval no :tangle no
+T_EJ = [2, 1, 3]    # una ración de tortilla: patatas, huevos, cucharadas de aceite (V03, V05, V06)
+E_EJ = [1, 1, 2]    # una ración de ensalada campera
+B_EJ = [2, 3]       # raciones del sábado
+C_EJ = [1, 1]       # raciones del domingo
+
+
+def por_R(v):
+    """La matriz de recetas por un vector de raciones."""
+    return [t*v[0] + e*v[1] for t, e in zip(T_EJ, E_EJ)]
+
+
+BC_EJ = [x + y for x, y in zip(B_EJ, C_EJ)]      # (3, 4)
+DOS_B = [2*x for x in B_EJ]                      # (4, 6)
+RB, RC, RBC, R2B = por_R(B_EJ), por_R(C_EJ), por_R(BC_EJ), por_R(DOS_B)   # (7,5,12), (3,2,5), (10,7,17), (14,10,24)
+MES = [2*x + 3*y for x, y in zip(B_EJ, C_EJ)]    # (7, 9): dos cenas como la del sábado y tres como la del domingo
+RMES = por_R(MES)                                # (23, 16, 39)
+assert RBC == [x + y for x, y in zip(RB, RC)] and R2B == [2*x for x in RB] and RMES == [2*x + 3*y for x, y in zip(RB, RC)]
+
+def vector_col(valores, color=WHITE, escala=0.8):
+    """Un vector numérico en vertical, entre paréntesis, con sus componentes accesibles."""
+    v = IntegerMatrix([[x] for x in valores], v_buff=0.62, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(color)
+    return v.scale(escala)
+
+
+def matriz(columnas, color=WHITE, escala=0.8, h_buff=0.95):
+    """Una matriz numérica dada por sus columnas, entre corchetes."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=0.62, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    m.get_entries().set_color(color)
+    return m.scale(escala)
+
+
+def con_nombre(tex, mob, font_size=48):
+    return VGroup(MathTex(tex, tex_template=myTemplate, font_size=font_size), mob).arrange(RIGHT, buff=0.2)
+
+
+def leyenda(rotulos, entradas, x_der, font_size=32):
+    """Rótulos alineados a la derecha en x_der, cada uno a la altura de su componente (entradas)."""
+    filas = VGroup(*[Tex(r, font_size=font_size) for r in rotulos])
+    for f, e in zip(filas, entradas):
+        f.move_to([x_der - f.width/2, e.get_y(), 0])
+    return filas
+
+
+def cantinela(escena, pasos, factor=1.06, color=COLOR_ESCALAR, cola=0.6):
+    """En cada marca se resalta la expresión entera que nombra el verbo y se sostiene hasta la marca siguiente; entonces
+    vuelve a su color y tamaño (L02-V02). pasos = [(marca, [mobjects])]."""
+    previo = []
+    for marca, mobs in pasos:
+        escena.wait_until_bookmark(marca)
+        if previo:
+            escena.play(*[Transform(m, g) for m, g in previo], run_time=0.12)
+        previo = [(m, m.copy()) for m in mobs]
+        escena.play(*[m.animate.set_color(color).scale(factor) for m in mobs], run_time=0.13)
+    escena.wait(cola)
+    escena.play(*[Transform(m, g) for m, g in previo], run_time=0.25)
+
+
+
+def coef(k, font_size=48):
+    return tx(str(k), COLOR_ESCALAR, font_size)
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+#+END_SRC
