@@ -871,3 +871,95 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
   inglés e `index.html` exportado (sin push); aviso a los Notebooks sin commit. En Studio: tarjetas a 0:31 (L02-V03 en),
   1:47 (V15 en) y 2:55 (V12 en); pantalla final con lista y suscribirse desde 4:42:00; en L02-V04 en, tarjeta a 3:07 y
   L02-V05 en como vídeo siguiente desde 3:16:00 (`Tarjetas.org`).
+- **Limpieza del 2026-12-19** (a petición de Marcos, con L02-V05 en ya publicado): borrados los renders de L02-V02 a
+  L02-V05 en los dos idiomas (`lib/media/videos/`, 1,2 GB), 62 copias `cache.json.antes_*` de vídeos publicados y las
+  dedup anteriores (0,9 GB; se conservan las de L02-V06 a V10, P00 y las generales del 2026-12-06 y 09), los 480p de
+  prueba de L02-V02 a V05 y el HD inglés de L02-V05 anterior a los arcos. Cachés deduplicadas (es 20 → 17 MB, en 13 →
+  11 MB; copias `cache.json.antes_dedup_20261219`); render de prueba de `L02_V09_E03_Condicion` en los dos idiomas sin
+  ningún mp3 nuevo. Se conservan todos los mp3, y los mp4 y srt finales.
+- **L02-V10, puesta al día antes de su auditoría** (2026-12-19): indicación sostenida del panel en las seis cadenas
+  (`paso` con `Panel.sostiene`/`suelta`: la pieza queda amarilla y algo mayor desde que la voz la nombra hasta que acaba
+  la frase, y entonces sube el contador; marca `n` injertada en «Partimos del lado izquierdo. Al transponer...», 3:24 y
+  5:07, para no señalar la regla antes de nombrarla) y al presentar cada panel (`Panel.presenta`, 1:19, 2:19, 3:10 y
+  4:42); en la escena 1, una franja viaja con cada fila de la matriz y pasa a ser vertical al volverse columna de la
+  transpuesta (0:21); en «Sin paréntesis», los paréntesis pasan a amarillo con las λ atenuadas (6:29); la franja de la
+  fila seleccionada (escena 3) ya estaba. `nace_l` no anima nada antes de la marca si el paso lo mueve todo. Medidas las
+  55 tomas del vídeo (la nota de `CLAUDE.md` sobre dos finales altos citaba frases que ya no existen): tres tiradas de
+  las cinco que cerraban más alto, elegida la segunda en todas: «De aquí sale una regla de reescritura...» (0:37,
+  `03182c7e`, 72 Hz), «Un vector por la matriz identidad da ese mismo vector.» (1:14, `41a91081`, 89), «Y ya vimos que la
+  matriz identidad por un vector da ese mismo vector.» (1:40, `acb548be`, 98: las tres tiradas acaban altas), «Así pues,
+  un vector por la matriz identidad da ese mismo vector.» (1:47, `789cdcbc`, 85) y «La transpuesta de una suma es la suma
+  de las transpuestas.» (5:14, `a3974ea8`, 77); copias en `tmp/escucha_L02V10_aldia/`. Ninguna toma cortada. Azure 480p
+  español 7:47 (empieza en: E01 6,0; E02 61,3; E03 113,1; E04 182,4; E05 270,9; E06 378,8; E07 413,7; créditos 451,5).
+  Copias: `tmp/L02-V10-PropiedadesVectorPorMatriz.antes_aldia_20261219.org`, `cache.json.antes_L02V10_aldia_20261219`.
+  Encargo de la auditoría externa 1: `tmp/HANDOFF_L02V10_auditoria1_es.md`, sin lanzar. El inglés, sin sintetizar.
+- **L02-V10, auditoría externa 1** (2026-12-19, `tmp/auditoria_L02V10_1.md`: funciona, con retoques pequeños; ningún
+  «arreglar») **aplicada ese día**, con los m:ss del 480p nuevo (7:42). C1: en «Sin paréntesis» (6:24) los paréntesis
+  crecen con su color y las λ no se apagan (apagadas se leía `(a)B = (aB) = a(B)`; `senala(..., color=None)`). C2: «...se
+  distribuye en esa suma.» (3:02, toma nueva `fe414cd9`, v2). C3: «Ya hemos demostrado las dos propiedades.» (4:22,
+  `12087c69`, v2; 6:05, `f2558fed`, primera tirada). C4: en las escenas 2 y 3 el enunciado sube a su sitio con sus órdenes
+  (1:19 y 2:19, no se va y vuelve) y la cadena baja (`y_sup` 0,55 y 0,5). C5: tras la tarjeta (5:01) la primera propiedad
+  se queda, se retira la segunda y los órdenes suben. C6: los enunciados de la escena 4 entran al empezar la frase (3:03 y
+  3:50; `enuncia` sin marca `e`) y `aI = a` entra en «Un vector» (6:50; marcas injertadas). C7: **b** en `#57E05A`. O1(a):
+  `espera` 0,3 en los pasos de la escena 5 (5:04-5:57). O2: panel de la escena 5 presentado sin recitar las piezas, «con dos
+  propiedades de la transposición» (4:41, `0051e809`, v3). O3: el resumen escenifica la regla (7:10-7:16; marcas `u` y `w`
+  injertadas en la toma v4). O5: los extremos de las cadenas crecen desde su borde izquierdo; notas de los órdenes a 32 pt.
+  O6: org al día, fuera `rotulos`. No se aplican O1(b) ni O4. Además, dos tomas repetidas por su pausa: «Al transponer la
+  identidad, el vector cambia de lado.» (1:29, `05b92dc2`, v2, sin pausa) y «Así pues, ... es asociativo respecto al
+  producto de un vector por un escalar.» (4:14, `b5e87d17`, v3, 370 ms antes de «es»; la anterior, 530). Todas elegidas
+  por medida entre tres tiradas; copias en `tmp/escucha_L02V10_aud1/`. Sin cambiar, para el oído de Marcos: 1:40
+  (`acb548be`, acaba en 98 Hz). Inglés: los `tr()` llevan los mismos cambios, sin sintetizar. Empieza en: E01 6,0; E02
+  61,3; E03 113,2; E04 182,6; E05 270,6; E06 373,6; E07 408,5; créditos 447,2. Copias:
+  `tmp/L02-V10-PropiedadesVectorPorMatriz.antes_aud1_20261219.org`, `cache.json.antes_L02V10_aud1_20261219`. Apuntado en
+  `PendientesDesdeLosVideos.org` que el ejercicio del libro enuncia `a(λB) = (λa)B` y su recuadro `a(λB) = λ(aB)`.
+- **L02-V10, escena 1** (Marcos, 2026-12-19, tras la auditoría 1): el resultado de la segunda cuenta (`Bᵀa`, en vertical)
+  se escribe además en horizontal, `= (7, 2, 2,)`, bajo el de la primera, y los dos se señalan a la vez (0:30-0:32): se
+  ve de un vistazo que los dos productos dan el mismo vector. Solo imagen (1,7 s más de escena, sin tomas nuevas). Azure
+  480p español 7:44; empieza en: E01 6,0; E02 63,0; E03 114,9; E04 184,2; E05 272,3; E06 375,3; E07 410,2; créditos 448,9.
+  Los m:ss de la entrada anterior, desde la escena 2, van 1,7 s más tarde.
+- **L02-V10, escena 2** (Marcos, 2026-12-19): el ejemplo de `aI` lleva el paso intermedio de L02-V05 (allí con las
+  columnas): una segunda línea con cada fila ya multiplicada por su coeficiente, `(2, 0, 0,) + (0, 5, 0,) + (0, 0, 7,)`,
+  bajo su sumando, y el resultado al final de esa línea. Mismas palabras que en L02-V05, con «fila»: «Es una combinación
+  lineal de las filas de la identidad.» (1:09, `48a9211f`, v2, acaba en 74 Hz), «Cada fila tiene un solo uno. Al
+  multiplicarla por su coeficiente, el coeficiente queda en la posición de ese uno, y las demás componentes son cero.»
+  (1:13, `2de54ec0`, primera tirada, sin picos) y «Al sumar los tres vectores, obtenemos el vector de partida.» (1:24,
+  `df77feb2`: la toma aprobada de L02-V05, mismo texto y marcas). Unos señalados 1:14-1:18, segunda línea 1:19, ceros
+  1:21-1:22, resultado 1:26. Elegidas por medida entre tres tiradas; copias en `tmp/escucha_L02V10_identidad/`. La escena
+  dura 13 s más; Azure 480p español 7:57; empieza en: E01 6,0; E02 63,0; E03 128,0; E04 197,3; E05 285,4; E06 388,4;
+  E07 423,3; créditos 462,0 (desde la escena 3, 13,1 s más tarde que en la entrada anterior). Copias:
+  `tmp/L02-V10-PropiedadesVectorPorMatriz.antes_identidad_20261219.org`, `cache.json.antes_L02V10_identidad_20261219`.
+  Inglés: los `tr()` llevan el cambio, sin sintetizar.
+- **L02-V10, escena 5** (Marcos, 2026-12-19): en la cadena de `a(λB)`, la segunda línea pasa de `(λBᵀ)a` a `λ(Bᵀ)a`,
+  como el libro (Sección 1.5) y L01-V14 enuncian la transpuesta de un múltiplo: los paréntesis se desplazan en ese paso
+  (6:00) y en el siguiente (6:05, `λ(Bᵀa)`). La pieza del panel pasa a `(λA)ᵀ = λ(Aᵀ)`. Solo imagen, sin tomas nuevas;
+  480p español 7:57, mismos tiempos. Copia: `tmp/L02-V10-PropiedadesVectorPorMatriz.antes_parentesis_escalar_20261219.org`.
+- **L02-V10, escena 6, «Sin paréntesis»** (Marcos, 2026-12-19): el recordatorio pasa delante de «sin paréntesis» y actúa
+  sobre la primera fila: en «Este producto es un vector» se señala `(aB)` dentro de `λ(aB)` (6:39,5) y en «así que» una
+  copia suya se convierte en `(aB)λ`, intercalada tras ella, mientras la fila se reparte en cuatro expresiones
+  equidistantes (6:41,5): `(λa)B = λ(aB) = (aB)λ = a(λB)`. Después, paréntesis señalados (6:47) y las tres expresiones sin
+  paréntesis bajan a la vez, cada una bajo la suya (6:51,5): `λaB = aBλ = aλB` (antes `λaB = aλB = aBλ`, la tercera nacida
+  de la segunda con «a cualquier lado de la matriz»). Dos locuciones nuevas, elegidas por medida entre tres tiradas (las
+  dos, la primera): «Recuerde que el escalar puede escribirse a cualquier lado de un vector. Este producto es un vector,
+  así que el escalar también puede ir a su derecha.» (6:35, `3ece4493`) y «Así pues, estas cuatro expresiones son iguales.
+  Como la posición de los paréntesis no cambia el resultado, desde ahora las escribiremos sin paréntesis.» (6:45,
+  `547f8496`); copias en `tmp/escucha_L02V10_sinparentesis/`. Azure 480p español 7:59; empieza en: E06 388,4; E07 425,0;
+  créditos 463,7. Copias: `tmp/L02-V10-PropiedadesVectorPorMatriz.antes_sinparentesis_20261219.org`,
+  `cache.json.antes_L02V10_sinparentesis_20261219`. L02-V08 conserva su forma (`λAb = Aλb = Abλ`, la tercera nacida de la
+  segunda): por decidir si se le aplica lo mismo. Inglés: los `tr()` llevan el cambio, sin sintetizar.
+- **L02-V08, escena 4, «Sin paréntesis»** (Marcos, 2026-12-19: «aplica lo mismo a la escena gemela»): como en L02-V10,
+  el recordatorio va antes de quitar los paréntesis y actúa sobre la primera fila: `(Ab)` crece dentro de `λ(Ab)` y una
+  copia suya se convierte en `(Ab)λ`, que queda tras ella mientras la fila se reparte en cuatro expresiones,
+  `(λA)b = A(λb) = λ(Ab) = (Ab)λ`; después los paréntesis crecen con su color (ya no en amarillo, junto a las λ) y bajan a
+  la vez las tres expresiones sin paréntesis, `λAb = Aλb = Abλ` (la línea final no cambia). Español (5:03): sin tomas
+  nuevas; el recordatorio es la toma de L02-V10 (mismo texto, `3ece4493`) y «Como la posición de los paréntesis...» y las
+  demás, las que había; producto señalado 3:55, duplicación 3:57, paréntesis 4:01, bajan 4:04; empieza en: E04 213,3;
+  E05 258,7; créditos 288,3. Inglés (5:10): una toma nueva de Ollie, «Remember that the scalar may be written on either
+  side of a vector. This product is a vector, so the scalar may also be written on its right.» (3:54, `88b57cc2`, v2 de
+  tres tiradas: la que mejor cierra, 77 y 84 Hz; la medida da picos en «written on» que no he podido oír), con la misma
+  marca en el org de L02-V10; producto señalado 3:59, duplicación 4:01, paréntesis 4:05, bajan 4:08; empieza en: E04
+  216,1; E05 263,5; créditos 295,1. Copias de las tomas en `tmp/escucha_L02V08_sinparentesis/`; del org,
+  `tmp/L02-V08-LinealidadEnLaMatriz.antes_sinparentesis_20261219.org`; de la caché inglesa,
+  `cache.json.antes_L02V08_sinparentesis_20261219` (la española, `cache.json.antes_L02V10_sinparentesis_20261219`).
+- **Marcos, 2026-12-19 (noche)**: «Los cambios en los tres vídeos me parecen Ok» (L02-V10 en español y L02-V08 en español
+  e inglés: paso intermedio de la escena 2, `λ(Bᵀ)a` en la escena 5 y las dos escenas «Sin paréntesis»). Se quedan como
+  están, también el orden `λaB = aBλ = aλB` de L02-V10 y los paréntesis sin amarillo de L02-V08.

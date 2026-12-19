@@ -808,7 +808,10 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   (`tmp/auditoria_L02V08_en_1.md`: funciona): cuatro frases nuevas («the product of a matrix by a vector is also linear in
   the matrix», «That row belongs to a matrix...», «the vector stays on the right of the matrix», «And when we multiply...»,
   y «and that vector» en la escena 2, pedida por Marcos; elegidas por medida entre tres tiradas) y la marca de «factor the scalar» injertada; 480p vuelto a montar (5:08). Faltan
-  HD, ficha y miniatura (**Marcos, 2026-12-18: «el vídeo está bien»**). En los org de L02-V09 y V10 (sin sintetizar): «on the
+  HD, ficha y miniatura (**Marcos, 2026-12-18: «el vídeo está bien»**). **2026-12-19**: la escena «Sin paréntesis» se rehízo en los dos
+  idiomas como la de L02-V10 (el recordatorio del escalar va antes y da `(Ab)λ` en la primera fila; después bajan las tres
+  expresiones sin paréntesis; paréntesis señalados sin amarillo): español 5:03 sin tomas nuevas, inglés 5:10 con una toma nueva
+  (`tmp/escucha_L02V08_sinparentesis/`); **Marcos, ese día: los cambios le parecen bien** en los dos idiomas. En los org de L02-V09 y V10 (sin sintetizar): «on the
   left», «move the parentheses» y «the vector stays on the left of the matrix». La cabecera del resumen inglés es «Key Takeaways» en toda la serie
   (L02-V09 y V10 decían «Summary»; cambiado en sus org ese día, sin renderizar).
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
@@ -836,10 +839,15 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   repaso de Marcos del 2026-12-12 (regla «transponer la matriz, o quitar la transposición, cambia de lado el vector» en
   todas las cadenas; las dos propiedades en pantalla al resumir cada linealidad; sin «En general»; una sola tarjeta de
   pausa (escena 5, que arranca «La misma operación también es lineal en la matriz»): la linealidad en el vector se demuestra y la de la matriz se propone; panel de herramientas con contadores en las escenas 2 a 5, como L02-V06 y V07, en vez de rótulos a la derecha: las propiedades, en las esquinas superiores, se presentan antes de la cadena y de la tarjeta),
-  Azure 480p español (`L02_V10_PropiedadesVectorPorMatriz_azure480p.mp4`, 7:27; la escena «Sin paréntesis» acaba como la de L02-V08: `λaB = aλB = aBλ`, «lo único que no cambia es que el vector multiplica a la matriz por la izquierda»), nada aprobado; decisiones por validar al principio
+  Azure 480p español (`L02_V10_PropiedadesVectorPorMatriz_azure480p.mp4`, 7:27 entonces; la escena «Sin paréntesis» acaba como la de L02-V08: `λaB = aλB = aBλ`, «lo único que no cambia es que el vector multiplica a la matriz por la izquierda»), nada aprobado; decisiones por validar al principio
   del org (seis propiedades en un vídeo, `a(λB) = λ(aB)` con la regla de L02-V08 en vez de la cadena del libro, **C** en
-  morado). Sin escucha: dos tomas con el final alto («...sacar el escalar.» de la escena 4 y
-  «...que multiplica al vector.»). Falta todo lo demás. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
+  morado). **Puesto al día el 2026-12-19** con las reglas posteriores (indicación sostenida del panel, franjas, nada
+  amarillo junto a lo amarillo; cinco tomas repetidas y elegidas por el tono final, en `tmp/escucha_L02V10_aldia/`):
+  **auditoría externa 1** (`tmp/auditoria_L02V10_1.md`: funciona, retoques pequeños) **aplicada ese día** (detalle en
+  `Historial.md`: retoques de imagen, tres marcas injertadas, seis tomas nuevas elegidas por medida, en
+  `tmp/escucha_L02V10_aud1/`; y en la escena 1 el resultado de `Bᵀa` se escribe también en horizontal, bajo el de `aB`; y en la escena 2 el ejemplo de `aI` lleva el paso intermedio de L02-V05, con dos tomas nuevas en `tmp/escucha_L02V10_identidad/`; en la escena 5, `(λB)ᵀa = λ(Bᵀ)a`; y en la escena 6 el recordatorio del escalar va antes y da `(aB)λ` en la primera fila, de la que bajan `λaB = aBλ = aλB`, con dos tomas nuevas en `tmp/escucha_L02V10_sinparentesis/`).
+  480p español 7:59. **Marcos, 2026-12-19: los cambios de ese día (escenas 1, 2, 5 y 6) le parecen bien**; del resto del vídeo no ha dicho nada todavía (visionado y escucha completos por confirmar). Faltan su
+  visionado y escucha, el inglés con Azure y su auditoría, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
   copiar) están en `Historial.md`, apartado «Avisos del libro para las lecciones siguientes»: leer el de la lección

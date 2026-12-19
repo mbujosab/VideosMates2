@@ -563,6 +563,12 @@ class L02_V08_LinealidadEnLaMatriz(MiEscenaConVoz):
         for l, x in zip(G, XS):
             l.tex.move_to([x, Y_GEN, 0])
         eqG = [tx("=").move_to([x, Y_GEN, 0]) for x in XI]
+        # (Ab)λ: nace de una copia de λ(Ab) y queda tras ella, mientras la fila se reparte en cuatro expresiones (Marcos,
+        # 2026-12-19, como en L02-V10): con paréntesis se ve que el escalar pasa al otro lado de un vector, el producto Ab
+        X4, XI4 = [-4.8, -1.6, 1.6, 4.8], [-3.2, 0.0, 3.2]
+        GD = Linea(["(", MA, VB, ")", LAM], 48)
+        GD.tex.move_to([X4[3], Y_GEN, 0])
+        eqN = tx("=").move_to([XI4[2], Y_GEN, 0])
         # sin paréntesis: λAb = Aλb = Abλ, por glifos
         H = Linea([LAM, MA, VB, "=", MA, LAM, VB, "=", MA, VB, LAM], 56)
         H.tex.move_to([0, Y_SIN, 0])
@@ -582,28 +588,40 @@ class L02_V08_LinealidadEnLaMatriz(MiEscenaConVoz):
             cantinela(self, (("m", [G[0].tex[0][0:4]]), ("v", [G[1].tex[0][1:5]]), ("p", [G[2].tex[0][0:5]])), factor=1.12)
         self.wait(0.8)
         
-        # desde ahora, sin paréntesis: λ, A y b bajan de cada expresión; los paréntesis no bajan
+        # el escalar a la derecha de un vector, antes de quitar los paréntesis (Marcos, 2026-12-19; misma frase que en L02-V10):
+        # el producto Ab es un vector, y una copia de λ(Ab) se convierte en (Ab)λ mientras la fila se reparte para dejarle sitio
+        with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado de un vector. <bookmark mark='p'/> Este producto es un vector, <bookmark mark='d'/> así que el escalar también puede ir a su derecha.""",
+                                    """Remember that the scalar may be written on either side of a vector. <bookmark mark='p'/> This product is a vector, <bookmark mark='d'/> so the scalar may also be written on its right.<bookmark mark='v2'/>""")) as tracker:
+            self.wait_until_bookmark("p")
+            prod = VGroup(*[G[2].g[k] for k in (1, 2, 3, 4)])   # junto a la λ, amarilla, crece con su color y desde su borde izquierdo
+            prod_antes = prod.copy()
+            self.play(prod.animate.scale(1.2, about_edge=LEFT), run_time=0.25)
+            self.wait_until_bookmark("d")
+            self.play(Transform(prod, prod_antes), run_time=0.25)
+            self.play(G[0].tex.animate.set_x(X4[0]), eqG[0].animate.set_x(XI4[0]), G[1].tex.animate.set_x(X4[1]),
+                      eqG[1].animate.set_x(XI4[1]), G[2].tex.animate.set_x(X4[2]),
+                      FadeIn(eqN, rate_func=squish_rate_func(smooth, 0.5, 1)),
+                      *[TransformFromCopy(G[2].g[o], GD.g[d]) for o, d in ((1, 0), (2, 1), (3, 2), (4, 3))],
+                      TransformFromCopy(G[2].g[0], GD.g[4], path_arc=-PI/2), run_time=1.6)
+        self.wait(1.0)
+        
+        # desde ahora, sin paréntesis: λ, A y b bajan de cada expresión, las tres a la vez; los paréntesis no bajan
         with self.voiceover(text=tr("""Como la posición de los paréntesis no cambia el resultado, <bookmark mark='s'/> desde ahora escribiremos estas expresiones sin paréntesis.""",
                                     """Since the position of the parentheses does not change the result, <bookmark mark='s'/> from now on we will write these expressions without parentheses.""")) as tracker:
-            pars_g = [G[0].g[k] for k in (0, 3)] + [G[1].g[k] for k in (1, 4)] + [G[2].g[k] for k in (1, 4)]
-            antes = senala(self, pars_g, factor=1.3)
+            pars_g = [G[0].g[k] for k in (0, 3)] + [G[1].g[k] for k in (1, 4)] + [G[2].g[k] for k in (1, 4)] + [GD.g[k] for k in (0, 3)]
+            # junto a las λ, amarillas, los paréntesis crecen con su color (Marcos, 2026-12-19, como en L02-V10)
+            pars_antes = [x.copy() for x in pars_g]
+            self.play(*[x.animate.scale(1.5) for x in pars_g], run_time=0.25)
             self.wait_until_bookmark("s")
-            suelta(self, pars_g, antes)
+            suelta(self, pars_g, pars_antes)
             viajeros = [G[2].g[k].copy() for k in (0, 2, 3)]
             self.play(*[TransformFromCopy(G[0].g[o], H.g[d]) for o, d in ((1, 0), (2, 1), (4, 2))],
                       *[Transform(v, H.g[d].copy()) for v, d in zip(viajeros, (0, 1, 2))],
                       *[TransformFromCopy(G[1].g[o], H.g[d]) for o, d in ((0, 4), (2, 5), (3, 6))],
-                      FadeIn(H.g[3]), run_time=1.3)
+                      *[TransformFromCopy(GD.g[o], H.g[d]) for o, d in ((1, 8), (2, 9), (4, 10))],
+                      FadeIn(H.g[3]), FadeIn(H.g[7]), run_time=1.3)
             self.remove(*viajeros)
         self.wait(1.0)
-        
-        # el escalar a la derecha del vector (la primera frase es la de L02-V02 y L02-V07)
-        with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector. <bookmark mark='d'/> Si lo escribimos a la derecha, queda al final.""",
-                                    """Remember that the scalar may be written on either side of the vector. <bookmark mark='d'/> If we write it on the right, the scalar comes last.""")) as tracker:
-            self.wait_until_bookmark("d")
-            self.play(FadeIn(H.g[7]), TransformFromCopy(H.g[4], H.g[8]), TransformFromCopy(H.g[6], H.g[9]),
-                      TransformFromCopy(H.g[5], H.g[10], path_arc=-0.9), run_time=1.1)
-        self.wait(0.8)
         
         with self.voiceover(text=tr("""Por tanto, el escalar puede ocupar cualquier posición. <bookmark mark='v'/> Lo único que no cambia es que el vector multiplica a la matriz por la derecha.<bookmark mark='v3'/>""",
                                     """Therefore, the scalar can be in any position. <bookmark mark='v'/> The only thing that does not change is that the vector stays on the right of the matrix.<bookmark mark='v2'/>""")) as tracker:
@@ -943,6 +961,12 @@ class L02_V08_E04_SinParentesis(MiEscenaConVoz):
         for l, x in zip(G, XS):
             l.tex.move_to([x, Y_GEN, 0])
         eqG = [tx("=").move_to([x, Y_GEN, 0]) for x in XI]
+        # (Ab)λ: nace de una copia de λ(Ab) y queda tras ella, mientras la fila se reparte en cuatro expresiones (Marcos,
+        # 2026-12-19, como en L02-V10): con paréntesis se ve que el escalar pasa al otro lado de un vector, el producto Ab
+        X4, XI4 = [-4.8, -1.6, 1.6, 4.8], [-3.2, 0.0, 3.2]
+        GD = Linea(["(", MA, VB, ")", LAM], 48)
+        GD.tex.move_to([X4[3], Y_GEN, 0])
+        eqN = tx("=").move_to([XI4[2], Y_GEN, 0])
         # sin paréntesis: λAb = Aλb = Abλ, por glifos
         H = Linea([LAM, MA, VB, "=", MA, LAM, VB, "=", MA, VB, LAM], 56)
         H.tex.move_to([0, Y_SIN, 0])
@@ -962,28 +986,40 @@ class L02_V08_E04_SinParentesis(MiEscenaConVoz):
             cantinela(self, (("m", [G[0].tex[0][0:4]]), ("v", [G[1].tex[0][1:5]]), ("p", [G[2].tex[0][0:5]])), factor=1.12)
         self.wait(0.8)
         
-        # desde ahora, sin paréntesis: λ, A y b bajan de cada expresión; los paréntesis no bajan
+        # el escalar a la derecha de un vector, antes de quitar los paréntesis (Marcos, 2026-12-19; misma frase que en L02-V10):
+        # el producto Ab es un vector, y una copia de λ(Ab) se convierte en (Ab)λ mientras la fila se reparte para dejarle sitio
+        with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado de un vector. <bookmark mark='p'/> Este producto es un vector, <bookmark mark='d'/> así que el escalar también puede ir a su derecha.""",
+                                    """Remember that the scalar may be written on either side of a vector. <bookmark mark='p'/> This product is a vector, <bookmark mark='d'/> so the scalar may also be written on its right.<bookmark mark='v2'/>""")) as tracker:
+            self.wait_until_bookmark("p")
+            prod = VGroup(*[G[2].g[k] for k in (1, 2, 3, 4)])   # junto a la λ, amarilla, crece con su color y desde su borde izquierdo
+            prod_antes = prod.copy()
+            self.play(prod.animate.scale(1.2, about_edge=LEFT), run_time=0.25)
+            self.wait_until_bookmark("d")
+            self.play(Transform(prod, prod_antes), run_time=0.25)
+            self.play(G[0].tex.animate.set_x(X4[0]), eqG[0].animate.set_x(XI4[0]), G[1].tex.animate.set_x(X4[1]),
+                      eqG[1].animate.set_x(XI4[1]), G[2].tex.animate.set_x(X4[2]),
+                      FadeIn(eqN, rate_func=squish_rate_func(smooth, 0.5, 1)),
+                      *[TransformFromCopy(G[2].g[o], GD.g[d]) for o, d in ((1, 0), (2, 1), (3, 2), (4, 3))],
+                      TransformFromCopy(G[2].g[0], GD.g[4], path_arc=-PI/2), run_time=1.6)
+        self.wait(1.0)
+        
+        # desde ahora, sin paréntesis: λ, A y b bajan de cada expresión, las tres a la vez; los paréntesis no bajan
         with self.voiceover(text=tr("""Como la posición de los paréntesis no cambia el resultado, <bookmark mark='s'/> desde ahora escribiremos estas expresiones sin paréntesis.""",
                                     """Since the position of the parentheses does not change the result, <bookmark mark='s'/> from now on we will write these expressions without parentheses.""")) as tracker:
-            pars_g = [G[0].g[k] for k in (0, 3)] + [G[1].g[k] for k in (1, 4)] + [G[2].g[k] for k in (1, 4)]
-            antes = senala(self, pars_g, factor=1.3)
+            pars_g = [G[0].g[k] for k in (0, 3)] + [G[1].g[k] for k in (1, 4)] + [G[2].g[k] for k in (1, 4)] + [GD.g[k] for k in (0, 3)]
+            # junto a las λ, amarillas, los paréntesis crecen con su color (Marcos, 2026-12-19, como en L02-V10)
+            pars_antes = [x.copy() for x in pars_g]
+            self.play(*[x.animate.scale(1.5) for x in pars_g], run_time=0.25)
             self.wait_until_bookmark("s")
-            suelta(self, pars_g, antes)
+            suelta(self, pars_g, pars_antes)
             viajeros = [G[2].g[k].copy() for k in (0, 2, 3)]
             self.play(*[TransformFromCopy(G[0].g[o], H.g[d]) for o, d in ((1, 0), (2, 1), (4, 2))],
                       *[Transform(v, H.g[d].copy()) for v, d in zip(viajeros, (0, 1, 2))],
                       *[TransformFromCopy(G[1].g[o], H.g[d]) for o, d in ((0, 4), (2, 5), (3, 6))],
-                      FadeIn(H.g[3]), run_time=1.3)
+                      *[TransformFromCopy(GD.g[o], H.g[d]) for o, d in ((1, 8), (2, 9), (4, 10))],
+                      FadeIn(H.g[3]), FadeIn(H.g[7]), run_time=1.3)
             self.remove(*viajeros)
         self.wait(1.0)
-        
-        # el escalar a la derecha del vector (la primera frase es la de L02-V02 y L02-V07)
-        with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualquier lado del vector. <bookmark mark='d'/> Si lo escribimos a la derecha, queda al final.""",
-                                    """Remember that the scalar may be written on either side of the vector. <bookmark mark='d'/> If we write it on the right, the scalar comes last.""")) as tracker:
-            self.wait_until_bookmark("d")
-            self.play(FadeIn(H.g[7]), TransformFromCopy(H.g[4], H.g[8]), TransformFromCopy(H.g[6], H.g[9]),
-                      TransformFromCopy(H.g[5], H.g[10], path_arc=-0.9), run_time=1.1)
-        self.wait(0.8)
         
         with self.voiceover(text=tr("""Por tanto, el escalar puede ocupar cualquier posición. <bookmark mark='v'/> Lo único que no cambia es que el vector multiplica a la matriz por la derecha.<bookmark mark='v3'/>""",
                                     """Therefore, the scalar can be in any position. <bookmark mark='v'/> The only thing that does not change is that the vector stays on the right of the matrix.<bookmark mark='v2'/>""")) as tracker:
