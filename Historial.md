@@ -721,3 +721,153 @@ separación entre filas en la nueva, como se había avisado). La nota que estuvo
   día esta nota. Si se vuelve a renderizar V01 con la versión nueva, la componente `0.11` de `Vector([sp.pi, fracc(3,4), 0, 0.11])`
   saldrá como 11/100 (desde la 0.3.0 los decimales pasan a racionales): escribirla a mano en `MathTex` o aceptar la fracción. Los nombres de la librería pueden revisarse: no enseñar
   en pantalla llamadas con nombres en español (`SEL`, `InvMat`...) ni escribir vídeos con mucho código (X03) hasta que Marcos decida.
+
+## L02-V08: auditoría externa 1 aplicada (2026-12-18)
+
+Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaciones de Marcos del 2026-12-18:
+- Aplicado: H1 (colores a prueba: **A** naranja, **B** `PURPLE_A`, **b** azul, **c** verde), H2 y H3 (`nace_l`, `paso` y
+  `Panel.sostiene`/`suelta` copiados de L02-V07; paso 4 del escalar con `tenue=True`), H4 (enunciado en y = 2,1), H5
+  (marcas `l2` y `l5` delante de «intercambian», injertadas con `tmp/injerta_local.py`), `destaca` en las λ de la
+  escena 4 (lo único de H7), H12 (cabecera del org rehecha; utilidades de la cena a `descartes/ZZ_Basura_L02_V08.org`).
+- No se toca: H6 (los 3 s antes del resumen dejan ver que en las tres expresiones el vector va a la derecha de la
+  matriz) y el cierre de la escena 3.
+- Tomas nuevas, tres tiradas cada una (`tmp/frases_l02v08_aud1.txt`), elegidas por medida y sin escuchar: «Empecemos
+  por la suma de matrices... se distribuye en esa suma.» (v3), «Contamos con tres reglas ya demostradas: ...» (v2),
+  «Veamos ahora el producto de una matriz por un escalar...» (t1), «En el vídeo anterior demostramos la propiedad
+  asociativa...» (t1), «Por tanto, el escalar puede ocupar cualquier posición. Lo único que no cambia es que el vector
+  multiplica a la matriz por la derecha.» (v3). Las quince, en `tmp/escucha_L02V08_aud1/`.
+- Azure 480p: 5:00 (E01 6,0; E02 29,0; E03 126,6; E04 212,5; E05 255,4; créditos 285,0). El anterior, en
+  `tmp/L02_V08_LinealidadEnLaMatriz_azure480p.antes_aud1_20261209.mp4`; caché anterior,
+  `lib/media/voiceovers/cache.json.antes_l02v08_20261218`; org anterior,
+  `tmp/L02-V08-LinealidadEnLaMatriz.antes_auditoria1_20261218.org`.
+- «Key Takeaways» también en los org de L02-V09 y L02-V10 (decían «Summary»); sin renderizar.
+- Primer repaso de Marcos (mismo día): **c** en un verde más vivo que `COLOR_C` (`#57E05A`, solo en este vídeo);
+  `Panel.presenta` (cada pieza, amarilla y 1,18 veces mayor, desde su marca hasta la siguiente); fuera `destaca`: las λ
+  solo crecen. 480p vuelto a montar, 5:01 (E02 29,0; E03 126,9; E04 213,3; E05 256,2; créditos 285,8). Sin tomas nuevas.
+- Marcos vio y escuchó el 480p del 2026-12-18 (colores, panel, «intercambian» y las cinco tomas nuevas): «todo Ok».
+- Inglés (2026-12-18): «factor out the selector», «we can use the rule that...» (dos veces) y «with respect to the
+  product of the matrix by a scalar»; primera síntesis con Ollie (27 tomas; caché anterior en
+  `../videoMath2/lib/media/voiceovers/cache.json.antes_l02v08_en_20261218`); 480p de 5:07 (E02 32,3; E03 126,7; E04
+  214,7; E05 259,9; créditos 291,9). Encargo de auditoría externa: `tmp/HANDOFF_L02V08_auditoria_en.md`.
+- Auditoría externa del inglés (2026-12-18, `tmp/auditoria_L02V08_en_1.md`), aplicada el mismo día: hallazgos 1 a 4 (tres
+  tiradas de cada frase en la caché inglesa; elegidas por medida `5c7148d4` (v3, arranque), `7f1a4bd9` (sin marca, «belongs
+  to»), `970da1b4` (v2, «stays on the right of the matrix») y `9da2eb96` (v3, «And when we multiply»)) y hallazgo 5 (marca
+  `l3` delante de «factor», injertada). Sin aplicar los opcionales 6 y 7. Copia de la caché:
+  `cache.json.antes_l02v08_en_aud1_20261218`. Render por escenas (E01, E03, E04, E05) sin mp3 nuevos (2517); 480p 5:08
+  (E02 34,1; E03 128,5; E04 216,1; E05 261,1; créditos 292,7). En L02-V09 en: «on the left»; en L02-V10 en: «move the
+  parentheses» y «stays on the left of the matrix» (tangle hecho, sin renderizar).
+  Después, a petición de Marcos, el opcional 7: «...of a row of that matrix and that vector.» (1:27; tres tiradas, elegida
+  `c609bdab`, v2; 2520 mp3). El mismo día, la ficha inglesa de L02-V04 pasa a enlazar la página inglesa de las figuras 3D
+  (aviso de los Notebooks) y se actualiza su descripción en YouTube (`T81VVs6soM8`, solo metadatos).
+
+## L02-V09: auditoría externa 1 aplicada (2026-12-18)
+
+- Informe `tmp/auditoria_L02V09_1.md` (funciona, con retoques pequeños), aplicado el mismo día. Copias:
+  `tmp/L02-V09-VectorPorMatriz.antes_auditoria1_20261218.org`, `lib/media/voiceovers/cache.json.antes_aud1_L02V09_20261218`
+  y el 480p anterior en `tmp/L02_V09_VectorPorMatriz_azure480p_antes_aud1.{mp4,srt}`.
+- Solo código: H1 (pasos 1 y 4 de la escena 3 con `tenue=True`: el «=» llega con la línea), H4 (el «=» de la escena 1 en
+  la marca `c`), H5 (`Bᵀa` nace del lado derecho del enunciado, en arco por debajo), H6 (`cierra_cadena` suelta los
+  extremos al acabar la locución), H8 (las dos escrituras de la escena 2 a escala 0,86, antes 0,72; el vector, más pegado a
+  su paréntesis), H9 (el vector de coeficientes crece 1,25 en la escena 4 y los ⅓ en la escena 1), O4 (2,0 s antes del
+  resumen; fuera el `wait(0.3)` final de la escena 1) y O5 (el enunciado sube a su sitio en vez de fundirse).
+- Marcas injertadas sin sintetizar: H7 (`c` en «por la columna del final»; `a` y `c` en el enunciado de la escena 4) y O2
+  (`r` en «Resumamos. El producto...»: `aB` entra en «El producto»).
+- Tomas nuevas (tres tiradas cada una, `tmp/frases_l02v09_aud1.txt`, copias en `tmp/escucha_L02V09_aud1/`): H2, la
+  definición como la del espejo L02-V05 («...es la combinación lineal de las filas de la matriz cuyos coeficientes son las
+  componentes del vector.»; elegida por medida la tirada sin marca, `94f36fe0`), y H3, el tercer paso de la segunda cadena
+  («Ya vimos que cada componente del producto de una matriz por un vector es el producto punto de la fila correspondiente
+  por el vector: aquí, de una fila de la transpuesta.»; elegida `946287c3`, v2: la primera sube a 190 Hz en «transpuesta»
+  y la tercera tiene picos). Pendientes de la escucha de Marcos.
+- Sin aplicar: O1 (el rótulo «nota media de cada examen» se queda), O3 (solo si se rehace la toma) y el color del vector
+  de coeficientes (H9: amarillo en el ejemplo, azul en las fórmulas; decide Marcos).
+- Inglés: «the transpose **by** the vector» en los cuatro `tr()`; marcas nuevas también en los `tr()` ingleses (sin
+  sintetizar). Org limpio (cabecera, decisiones, 15 utilidades sin uso fuera). Errata del ejemplo numérico de la Sección
+  2.3 (falta un «+», línea 1002 del `.tex`) anotada en `PendientesDesdeLosVideos.org`.
+- Azure 480p 4:23 (empieza en: E01 6,0; E02 54,2; E03 92,5; E04 143,9; E05 221,1; créditos 248,4), sin mp3 nuevos al
+  renderizar.
+- **Repaso de Marcos del mismo día** (copia de la caché `cache.json.antes_aud1b_L02V09_20261218`; tiradas en
+  `tmp/frases_l02v09_aud1b.txt`; escucha en `tmp/escucha_L02V09_aud1b/`, con la elegida, alternativas y la toma anterior
+  de cada frase). Tono final de todas las frases medido (pico de la última palabra → final): se salían «resultados» (acaba
+  en 92 Hz), «transpuesta» de 1:34 (143), la de H3 (158 → 89), «correspondiente» (vuelve a subir a 89) y «coeficientes» del
+  resumen (136). Cambios, todos elegidos por medida entre tres tiradas:
+  - Órdenes (escena 2), en dos frases para que «tiene la matriz» caiga: «El vector 'a' tiene tantas componentes como filas
+    tiene la matriz. Y el vector resultante tiene tantas componentes como columnas tiene la matriz.» (`32f04996`, v3).
+  - «Por la igualdad que hemos demostrado en la escena anterior, es una componente...» (`31d691da`, v3; antes «que
+    acabamos de demostrar»); en inglés «By the equality we proved in the previous scene».
+  - H3 termina «aquí, una fila de la transpuesta.» (`95f4176e`, v3; sin «de»).
+  - Tomas nuevas del mismo texto (marca `w` al final): «...y sumamos los resultados.» (`8ba4432a`), «...son las columnas de
+    su transpuesta.» (`e7a4c530`, v3) y «Así pues, ... la columna correspondiente.» (`71091e23`). El resumen conserva su toma
+    (las tiradas nuevas no mejoraban).
+  - Imagen: en el tercer paso de la escena 4, `j|(Bᵀ)` atenuado mientras suena la regla, y en «aquí» los paréntesis grandes
+    de `j|(Bᵀa)` se desplazan para acoger al selector y dejar fuera el vector, mientras aparece el punto. Rótulo «notas
+    medias» (O1). 0,6 s más entre las escenas 1 y 2 (2,1 s de voz a voz).
+  - Azure 480p 4:27 (empieza en: E01 6,0; E02 55,1; E03 94,2; E04 145,8; E05 224,7; créditos 251,9), sin mp3 nuevos al
+    renderizar.
+- **Inglés (2026-12-18)**: auditoría externa del guion antes de sintetizar (`tmp/HANDOFF_L02V09_auditoria_en.md`,
+  `tmp/auditoria_L02V09_en_1.md`: funciona), aplicada entera, opcionales incluidos (Marcos): arranque «...the product of a
+  vector by a matrix, with the vector on the left.» (el anuncio de L02-V08 en), «Omega and two classmates», «add the
+  results» (dos veces), «of each row», «On the other hand, in the product...», «Therefore», «may be written», «this linear
+  combination of the rows `l4` is the vector times the matrix», «the column of the midterm / of the final» (no «the final
+  column», que se oye «la última»), «earlier in this video» (no «in the previous scene»), «The selector can act on either
+  side of a vector, so we write it on the left.», «That row of the transpose», «each component of the result» (resumen). En
+  L02-V10 en, «the transpose **by** the vector» (línea 582 del org, sin renderizar). Primera síntesis con Ollie (37 mp3) y
+  dos tiradas más de cinco frases, elegidas por medida: «To get it...» (`96cc068d`, v3), «And by the definition...»
+  (`42dcb092`, v3: las otras pausan 520 ms antes de «linear»), «For the average of the midterm...» (`89c774bb`, v3; las
+  tres acaban altas), «It is equal to...» (`579f372e`, v2: acaba en 67 Hz, las otras en 150 y 90) y «Each column of the
+  transpose...» (`c933fe57`, v3). Ninguna toma cortada; la 'a' no da problemas. Azure 480p
+  `../videoMath2/L02_V09_VectorTimesMatrix_azure480p.mp4`, 4:23 (empieza en: E01 6,0; E02 53,3; E03 91,6; E04 143,9; E05
+  220,5; créditos 247,6); render final sin mp3 nuevos (2567). Copias: `tmp/L02-V09-VectorPorMatriz.antes_aud_en_20261218.org`,
+  `../videoMath2/lib/media/voiceovers/cache.json.antes_l02v09_en_20261218`; escucha en `tmp/escucha_L02V09_en/`.
+- **«antes», no «en la escena anterior»** (Marcos, 2026-12-19, a raíz de la auditoría del inglés: «escena» es palabra de quien
+  hace el vídeo): «Por la igualdad que hemos demostrado antes, es una componente del producto de la transpuesta por el
+  vector.» (`0b01d8de`, v3 de tres, elegida por medida y aprobada por Marcos sobre la recomendación; tiradas en
+  `tmp/escucha_L02V09_antes/`, caché anterior `cache.json.antes_l02v09_antes_20261218`). 480p español vuelto a montar, 4:26
+  (empieza en: E01 6,0; E02 55,1; E03 94,2; E04 145,8; E05 223,7; créditos 250,9), sin mp3 nuevos; la frase, en 3:01.
+- **Franjas para las filas y las columnas** (Marcos, 2026-12-19, tras escuchar los dos idiomas: «correcta» la española,
+  nada raro en la inglesa): donde las componentes de una fila o una columna crecían en amarillo, ahora una franja
+  translúcida la recorre, como en L01-V10 y V11 (la franja tiene orientación y se ve si se habla de filas o de columnas).
+  `franja_fila`, `franja_columna` y `recorre` en las utilidades. Sitios (español / inglés): columnas de los exámenes en
+  «en cada examen» (0:24 / 0:23), filas de **B** y columnas de **A** en «combinamos las filas / las columnas» (1:21 y
+  1:32 / 1:19 y 1:29), filas de la matriz y columnas de la transpuesta (1:38 y 1:41 / 1:36 y 1:39) y la columna del
+  parcial y la del final, sostenidas (2:37 y 2:45 / 2:36 y 2:43). El recuadro de la fila de Omega (0:17) se queda. Solo
+  imagen: 480p de los dos idiomas vueltos a montar sin mp3 nuevos (es 4:26, mismos «empieza en»; en 4:23: E01 6,0; E02
+  53,4; E03 91,7; E04 144,0; E05 220,5; créditos 247,7). Copia `tmp/L02-V09-VectorPorMatriz.antes_franjas_20261219.org`.
+  En L02-V10, la fila que el producto selecciona (escena de la identidad) lleva también franja (org y py, sin renderizar).
+  L02-V05 y V06 señalan filas y columnas con recuadros, que ya tienen orientación: no se tocan.
+- **Señalar sin amarillo junto a lo amarillo** (Marcos, 2026-12-19): en la escena 1, al decir «una combinación lineal de
+  las filas», los vectores de las filas se ponían amarillos y no se distinguían de los coeficientes. Ahora crecen con sus
+  colores y los coeficientes se atenúan; en «con un tercio como coeficiente», al revés (0:38 y 0:41 en español; 0:37 y
+  0:40 en inglés); en «es esa combinación lineal de las filas» toda la combinación crece con sus colores (0:52 / 0:50); y
+  en la escena 4 la media del parcial crece en azul (2:29 / 2:27). Función `destaca`. Solo imagen: escenas 1 y 4 de los
+  dos idiomas, 480p vueltos a montar sin mp3 nuevos. Copia `tmp/L02-V09-VectorPorMatriz.antes_amarillo_20261219.org`.
+- **L02-V05, la regla del escalar escenificada** (Marcos, 2026-12-19, al volver a ver el inglés): en la escena 2, en «el
+  escalar puede escribirse a cualquier lado del vector», la regla recordada ya no aparece entera: primero `A|j b_j`; en
+  «a cualquier lado», el igual, y una copia de la columna y otra del escalar se cruzan en arco hasta `b_j A|j`, la
+  columna por arriba y el escalar por abajo (1:52 en español, 1:49 en inglés). Solo imagen, sin mp3 nuevos; **solo en
+  los 480p** de los dos idiomas: el HD inglés se volvió a montar ese día con la escena 2 nueva (`../videoMath2/L02_V05_MatrixTimesVector.mp4`; el del día 17, guardado como `..._antes_arcos_20261217.mp4`); el español publicado no lo lleva. Copia
+  `tmp/L02-V05-MatrizPorVector.antes_arcos_20261219.org`.
+- **L02-V09, escena nueva «Cuándo está definido el producto»** (Marcos, 2026-12-19, al comparar con la escena análoga de
+  L02-V05: allí la condición se ve en un ejemplo, con su porqué y un contraejemplo; aquí eran dos frases sobre letras).
+  Las dos frases de los órdenes salen de la escena 2 (sus dos escrituras suben a y = −1,5) y la escena 3 es nueva, con
+  las notas: «Para que el producto esté definido, el vector debe tener tantas componentes como filas tiene la matriz: un
+  coeficiente por cada fila.» (coeficientes, franja por las filas, cada coeficiente recuadrado con su fila; órdenes
+  debajo), contraejemplo «Con tres filas y dos coeficientes, en cambio, una fila se queda sin coeficiente, así que el
+  producto no está definido.» (la matriz con (1/2, 1/2,): tantas componentes como *columnas*) y «El resultado es un vector
+  con tantas componentes como columnas tiene la matriz.» (cada columna con su componente). **Las escenas siguientes se
+  renumeran**: E04 Transpuesta, E05 Componentes, E06 Resumen (clases, `tmp/montaje_l02v09_{es,en}.sh` y los mp4 de las
+  escenas, renombrados sin renderizar). Tres tomas nuevas por idioma; con tres tiradas las que cerraban alto: es, frase 1
+  v3 (`73fb1e60`, «fila» acaba en 74 Hz; t1 110, v2 105); en, frase 2 v2 (`5092cf78`, 70 Hz) y frase 3 v2 (`d0eef8dd`,
+  76 Hz). Ninguna cortada, sin pausas raras. Copias en `tmp/escucha_L02V09_condicion/`; cachés anteriores en
+  `cache.json.antes_l02v09_condicion_20261219`; org anterior en `tmp/L02-V09-VectorPorMatriz.antes_condicion_20261219.org`.
+  480p: es 4:41 (empieza en: E01 6,0; E02 55,1; E03 84,7; E04 109,6; E05 161,2; E06 239,1; créditos 266,3), escena nueva
+  1:25-1:49; en 4:37 (E01 6,0; E02 53,4; E03 81,8; E04 105,7; E05 158,0; E06 234,5; créditos 261,7), escena nueva 1:22-1:45.
+  Las horas de los apuntes anteriores de L02-V09 posteriores a 1:25 se retrasan unos 15 s.
+
+- **L02-V05 en publicado (2026-12-19)**: `An-S6JNwAzc` (https://youtu.be/An-S6JNwAzc), «Matrix times vector | Linear
+  algebra 2.5», subido con `subir` a las 13:35 (adelantado de las 15:00 a petición de Marcos), con el HD del 2026-12-19
+  (`../videoMath2/L02_V05_MatrixTimesVector.mp4`, con el cruce en arco de la escena 2; el anterior queda como
+  `_antes_arcos_20261217.mp4`), subtítulos, miniatura y lista «Linear Algebra Course». Id en `fichas/L02_V05.toml`;
+  «Next video» en la ficha de L02-V04 en y `actualizar --solo-metadatos`; fila 2.5 de `README.org` con su enlace
+  inglés e `index.html` exportado (sin push); aviso a los Notebooks sin commit. En Studio: tarjetas a 0:31 (L02-V03 en),
+  1:47 (V15 en) y 2:55 (V12 en); pantalla final con lista y suscribirse desde 4:42:00; en L02-V04 en, tarjeta a 3:07 y
+  L02-V05 en como vídeo siguiente desde 3:16:00 (`Tarjetas.org`).

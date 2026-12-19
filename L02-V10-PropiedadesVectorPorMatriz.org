@@ -214,6 +214,14 @@ def suelta(escena, mobs, antes, run_time=0.25):
     escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
 
 
+def franja_fila(m, i, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la fila i (desde 0) de la matriz m, como en L01-V10 y L02-V09: al ser horizontal, se
+    ve que se habla de una fila (Marcos, 2026-12-19)."""
+    fila_i = m.get_rows()[i]
+    return Rectangle(width=m.width, height=fila_i.height + 0.22, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([m.get_x(), fila_i.get_y(), 0])
+
+
 def tx(t, color=WHITE, font_size=48):
     return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
 
@@ -580,7 +588,7 @@ with self.voiceover(text=tr("""Tomemos este vector <bookmark mark='m'/> y esta m
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Las filas de la matriz <bookmark mark='f'/> son las columnas de su transpuesta. <bookmark mark='p'/> Por eso, el producto de la transpuesta por el vector <bookmark mark='c'/> es la misma combinación lineal.""",
-                            """The rows of the matrix <bookmark mark='f'/> are the columns of its transpose. <bookmark mark='p'/> So the product of the transpose and the vector <bookmark mark='c'/> is the same linear combination.""")) as tracker:
+                            """The rows of the matrix <bookmark mark='f'/> are the columns of its transpose. <bookmark mark='p'/> So the product of the transpose by the vector <bookmark mark='c'/> is the same linear combination.""")) as tracker:
     # cada fila se destaca y pasa a ser una columna de la transpuesta, de una en una (Marcos, 2026-12-12)
     fN = list(N.get_rows())
     self.wait_until_bookmark("f")
@@ -778,9 +786,10 @@ with self.voiceover(text=tr("""Las filas multiplicadas por cero dan el vector nu
     self.wait_until_bookmark("e")
     suelta(self, [cs[1]], antes)
     self.play(FadeIn(eq1), FadeIn(adorno(res)), *[TransformFromCopy(comps(fs[1])[k], comps(res)[k]) for k in range(2)], run_time=0.9)
-    antes = senala(self, [A.get_rows()[1]], factor=1.2)
+    ff = franja_fila(A, 1)
+    self.play(FadeIn(ff), run_time=0.25)
 self.wait(0.8)
-suelta(self, [A.get_rows()[1]], antes)
+self.play(FadeOut(ff), run_time=0.25)
 
 enuncia(self, Eg, tr("""Una fila de la identidad por una matriz <bookmark mark='r'/> da la fila correspondiente de la matriz.""",
                      """A row of the identity times a matrix <bookmark mark='r'/> gives the corresponding row of the matrix."""), extra=[ng])
@@ -1044,7 +1053,7 @@ paso(self, tr("""Esa transpuesta <bookmark mark='l'/> es el escalar por la trans
               """That transpose <bookmark mark='l'/> is the scalar times the transpose of the matrix."""),
      S1, S2, panel, ["t_esc"], fijos=T(S1, S2, (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)), moviles=[(S1(4, 1), S2(3, 1))])
 paso(self, tr("""Por la propiedad asociativa, <bookmark mark='l'/> podemos desplazar los paréntesis.<bookmark mark='v4'/>""",
-              """By the associative property, <bookmark mark='l'/> we can shift the parentheses."""),
+              """By the associative property, <bookmark mark='l'/> we can move the parentheses."""),
      S2, S3, panel, ["mv_em"], moviles=T(S2, S3, (2, 1), (1, 2), (3, 3), (5, 4), (4, 5)))
 paso(self, tr("""Y al quitar la transposición, <bookmark mark='l'/> el vector vuelve a cambiar de lado.""",
               """And when we remove the transposition, <bookmark mark='l'/> the vector moves to the other side again."""),
@@ -1117,7 +1126,7 @@ with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualqu
 self.wait(0.8)
 
 with self.voiceover(text=tr("""Por tanto, el escalar puede ocupar cualquier posición. <bookmark mark='v'/> Lo único que no cambia es que el vector multiplica a la matriz por la izquierda.<bookmark mark='v4'/>""",
-                            """Therefore, the scalar can be in any position. <bookmark mark='v'/> The only thing that does not change is that the vector multiplies the matrix on the left.""")) as tracker:
+                            """Therefore, the scalar can be in any position. <bookmark mark='v'/> The only thing that does not change is that the vector stays on the left of the matrix.""")) as tracker:
     lams = [H.g[k] for k in (0, 5, 10)]
     self.play(*[z.animate.scale(1.4) for z in lams], run_time=0.3)
     self.wait_until_bookmark("v")
@@ -1136,7 +1145,7 @@ matriz; debajo, la igualdad de la que salen todas. El anuncio cierra la lección
 #+name: Resumen
 #+BEGIN_SRC python :eval no
 self.creditos()
-cabecera = Tex(tr("Resumen", "Summary"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
 r_id, r_fi = e_id(44), e_fila(44)
 r_sv, r_ev, r_sm, r_em = e_sv(42), e_ev(42), e_sm(42), e_em(42)
 t_v = Tex(tr("Lineal en el vector", "Linear in the vector"), font_size=32).set_color(GRAY_A)

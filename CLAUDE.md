@@ -598,6 +598,13 @@ Escribir las frases nuevas ya en la forma buena.
   - Al acabar una cadena, se señalan sus dos extremos (no un lado del enunciado) y la voz concluye sin pausa; el
     enunciado se destaca en la palabra que lo nombra.
   - En toda cadena las letras llevan color desde la primera versión, el mismo en todas las fórmulas del vídeo.
+  - **Una fila o una columna de una matriz se señala con una franja translúcida que la recorre** (Marcos, 2026-12-19,
+    L02-V09; `franja_fila`, `franja_columna`, `recorre`, como en L01-V10 y V11), no haciendo crecer sus componentes: la
+    franja tiene orientación y se ve si se habla de filas o de columnas. Un recuadro alrededor de la fila también vale.
+  - **Lo que se señala junto a algo amarillo no se pone amarillo** (Marcos, 2026-12-19, L02-V09: los vectores de las
+    filas, señalados en amarillo, dejaban de distinguirse de sus coeficientes): crece con su color y lo amarillo de al
+    lado se atenúa mientras tanto (`destaca(escena, mobs, atenua=...)` de `L02-V09-VectorPorMatriz.org`). Nunca todo
+    amarillo a la vez: el destacado deja de funcionar.
   - Un resultado que se enuncia en otra forma (el escalar a la izquierda) se deriva en pantalla paso a paso, una frase
     por paso.
   - Antes de una cadena cuyo resultado no se ha enunciado, un preámbulo dice qué se va a ver, con el resultado en
@@ -695,7 +702,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V02 | Linealidad del producto punto           | `7ny6z_KdxXQ` | `E8wsvGDd7ew` |
 | L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
 | L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
-| L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` |               |
+| L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` | `An-S6JNwAzc` |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -752,7 +759,9 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   (`L02_V05_MatrizPorVector.mp4`, 4:56; `../videoMath2/L02_V05_MatrixTimesVector.mp4`, 4:57), ficha `fichas/L02_V05.toml`
   y miniaturas `miniaturas/L02_V05_{es,en}.png` (vistas y aprobadas por Marcos el 2026-12-17). **Español publicado el
   jueves 2026-12-17** (`oeXxoVnB-Ek`), con tres tarjetas hacia atrás, pantalla final, y tarjeta y vídeo siguiente en
-  L02-V04 es (`Tarjetas.org`). **Inglés: el sábado 19 a las 15:00**; pasos en `tmp/HANDOFF_subida_L02V05_opus.md`.
+  L02-V04 es (`Tarjetas.org`). **Inglés publicado el sábado 2026-12-19** (`An-S6JNwAzc`, a las 13:35, adelantado de las
+  15:00 a petición de Marcos), con el HD del 2026-12-19 (cruce en arco en la escena 2), tres tarjetas hacia atrás,
+  pantalla final, y tarjeta y vídeo siguiente en L02-V04 en. **Publicado en los dos idiomas.**
 - **L02-V04** (`L02-V04-RectasYPlanos.org`): **publicado en los dos idiomas**: español el 2026-12-13 (`zO7zypxwjNc`),
   inglés el martes 2026-12-15 (`T81VVs6soM8`, adelantado del sábado 19 a petición de Marcos), con tarjetas y pantallas
   finales en Studio (`Tarjetas.org`).
@@ -785,6 +794,23 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   (L02-V02, publicado, también).
   **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y
   **c** naranjas); anotado en su encargo, `tmp/HANDOFF_L02V08_auditoria1_es.md`, pregunta 7.
+- **L02-V08**: auditoría externa 1 (2026-12-17, `tmp/auditoria_L02V08_1.md`: funciona, retoques pequeños) aplicada el
+  2026-12-18 con las indicaciones de Marcos (detalle en `Historial.md`): colores del bloque (**A** naranja, **B** morado,
+  **b** azul, **c** verde; a prueba), `paso`/`nace_l` de L02-V07 (indicación sostenida, el «=» con la línea), enunciado
+  en el hueco entre los paneles, `destaca` en las λ de la escena 4, marcas de «intercambian» injertadas, cinco tomas
+  nuevas (H8-H11 y H13, elegidas por medida entre tres tiradas; en `tmp/escucha_L02V08_aud1/`) y org al día. Primer repaso de Marcos
+  ese día: **c** en un verde más vivo (`#57E05A`), cada pieza del panel señalada mientras la voz la presenta
+  (`Panel.presenta`) y fuera `destaca` (con lo demás atenuado no se veía qué posición ocupa el escalar). Los 3 s
+  antes del resumen y el cierre de la escena 3 se quedan (Marcos). Azure 480p español 5:01; **Marcos lo vio y escuchó el
+  2026-12-18: todo bien. Español cerrado**, a falta del HD. **Inglés (2026-12-18)**: cuatro arreglos de calcos en los
+  `tr()`, Azure 480p (`../videoMath2/L02_V08_MatrixLinearity_azure480p.mp4`, 5:07, 27 tomas de Ollie, ninguna cortada;
+  la pausa de 1,0 s del resumen no existe: desajuste de las marcas). Auditoría externa del inglés hecha y aplicada ese día
+  (`tmp/auditoria_L02V08_en_1.md`: funciona): cuatro frases nuevas («the product of a matrix by a vector is also linear in
+  the matrix», «That row belongs to a matrix...», «the vector stays on the right of the matrix», «And when we multiply...»,
+  y «and that vector» en la escena 2, pedida por Marcos; elegidas por medida entre tres tiradas) y la marca de «factor the scalar» injertada; 480p vuelto a montar (5:08). Faltan
+  HD, ficha y miniatura (**Marcos, 2026-12-18: «el vídeo está bien»**). En los org de L02-V09 y V10 (sin sintetizar): «on the
+  left», «move the parentheses» y «the vector stays on the left of the matrix». La cabecera del resumen inglés es «Key Takeaways» en toda la serie
+  (L02-V09 y V10 decían «Summary»; cambiado en sus org ese día, sin renderizar).
 - **L02-V05 a L02-V08**: Azure 480p español con el repaso de Marcos del 2026-12-09 (y en V05, V06 y V09 las notas
   nuevas: parcial (3, 4, 5), final (8, 9, 10)). Faltan, en cada uno, su escucha o visionado, la auditoría externa, el
   inglés con Azure, HD, ficha y miniatura. Los HD del 2026-12-06 de V04-V06 están obsoletos. Encargos de auditoría externa
@@ -792,8 +818,18 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   `tmp/HANDOFF_L02V08_auditoria1_es.md` (los de V07 y V08 sustituyen a los del 2026-12-07, guardados como
   `.antes_20261213.md`).
 - **L02-V09** (`L02-V09-VectorPorMatriz.org`, «Vector por matriz», Sección 2.3 sin la 2.3.1): primera versión del
-  2026-12-09, Azure 480p español (4:17) con el repaso de Marcos del 2026-12-10; falta su escucha de las cinco tomas
-  nuevas y todo lo demás. La escritura `aB = Bᵀa` está
+  2026-12-09 con el repaso de Marcos del 2026-12-10. **Auditoría externa 1** (`tmp/auditoria_L02V09_1.md`: funciona)
+  **aplicada el 2026-12-18** (detalle en `Historial.md`): retoques de imagen, tres marcas injertadas y dos tomas nuevas
+  (H2, la definición como la de L02-V05; H3, «Ya vimos que...» en el tercer paso de la segunda cadena; copias en
+  `tmp/escucha_L02V09_aud1/`). Repaso de Marcos ese día aplicado (órdenes en dos frases, «en la escena anterior»,
+  paréntesis del tercer paso de la escena 4, «notas medias», seis tomas nuevas elegidas por el tono final; escucha en
+  `tmp/escucha_L02V09_aud1b/`). Azure 480p español 4:26 (2026-12-19: «que hemos demostrado antes», no «en la escena anterior»). Faltan la escucha de Marcos de esas tomas y su decisión sobre el color del vector de coeficientes (amarillo en el ejemplo, azul en las fórmulas).
+  **Inglés (2026-12-18)**: guion auditado antes de sintetizar (`tmp/auditoria_L02V09_en_1.md`) y aplicado entero; Azure 480p
+  (`../videoMath2/L02_V09_VectorTimesMatrix_azure480p.mp4`, 4:23), cinco tomas elegidas por medida en `tmp/escucha_L02V09_en/`;
+  **Marcos escuchó los dos idiomas el 2026-12-19: bien**; ese día, franjas para señalar filas y columnas (solo imagen, los
+  dos 480p vueltos a montar; falta que las vea); y escena 3 nueva, «Cuándo está definido el producto», como la de L02-V05
+  (ejemplo de las notas, «un coeficiente por cada fila», contraejemplo; tres tomas nuevas por idioma sin escuchar; las
+  escenas siguientes pasan a E04-E06; 480p es 4:41, en 4:37). Faltan HD, ficha y miniatura. La escritura `aB = Bᵀa` está
   confirmada por el libro (2026-12-10).
 - **L02-V10** (`L02-V10-PropiedadesVectorPorMatriz.org`, «Propiedades del vector por matriz», Sección 2.3.1; inglés
   `L02_V10_VectorTimesMatrixProperties`): **último vídeo de la lección 2**. Primera versión del 2026-12-11 con el primer

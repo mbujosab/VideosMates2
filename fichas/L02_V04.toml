@@ -79,7 +79,7 @@ Fourth video of the second lecture of the linear algebra course.
 
 We start with a single vector of two components: its linear combinations are its scalar multiples, and they form a line through the origin (or a single point, if it is the zero vector). With two vectors, if neither is a scalar multiple of the other, we can reach any point in the plane. Then we move on to vectors of three components: two vectors give a plane through the origin, and a third one that is not a linear combination of them lets us leave the plane and reach the whole space. This video illustrates these ideas with drawings; it does not prove them.
 
-3D figures you can rotate with the mouse (in Spanish): https://mbujosab.github.io/nacal-Jupyter-Notebooks/Esp/Graficos3D-Lecc02.html#combinaciones
+3D figures you can rotate with the mouse: https://mbujosab.github.io/nacal-Jupyter-Notebooks/Eng/Graphics3D-Lecc02-Eng.html#combinaciones
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc02-Secc2.2-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
@@ -87,7 +87,7 @@ All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
 Course book: https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf
 
 Previous video: https://youtu.be/uE6J6nSSqBc
-Next video: (added when published)
+Next video: https://youtu.be/An-S6JNwAzc
 Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
 
 This course uses the notation of the book (lists and the selector operator), introduced in the first video: https://youtu.be/9Je758iM6Dc

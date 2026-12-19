@@ -51,6 +51,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
+youtube = "An-S6JNwAzc"   # subido por la API el 2026-12-19
 video = "../videoMath2/L02_V05_MatrixTimesVector.mp4"
 subtitulos = "../videoMath2/L02_V05_MatrixTimesVector.srt"
 idioma = "en"

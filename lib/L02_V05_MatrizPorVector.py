@@ -426,8 +426,12 @@ class L02_V05_MatrizPorVector(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma habitual.""",
                                     """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the usual form.""")) as tracker:
+            # la regla recordada (auditoría 4, H3), escenificada (Marcos, 2026-12-19): primero A|j b_j; en «a cualquier lado», el
+            # igual, y una copia de la columna y otra del escalar se cruzan en arco, una por arriba y la otra por abajo
+            self.play(FadeIn(REC[0]), FadeIn(REC[1]), run_time=0.5)
             self.wait_until_bookmark("a")
-            self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
+            self.play(FadeIn(REC[2]), run_time=0.3)
+            self.play(TransformFromCopy(REC[0], REC[4], path_arc=2.4), TransformFromCopy(REC[1], REC[3], path_arc=-2.8), run_time=1.4)   # los dos van hacia la derecha: arcos de signo contrario
             self.wait_until_bookmark("l")
             # las columnas y los signos bajan; los coeficientes pasan a la izquierda por arriba de su columna
             self.play(FadeIn(ALT[0]), *[TransformFromCopy(DEF[o], ALT[d]) for o, d in ((2, 2), (5, 5), (10, 10), (4, 3), (7, 6), (8, 7), (9, 8))],
@@ -1053,8 +1057,12 @@ class L02_V05_E02_Definicion(MiEscenaConVoz):
         
         with self.voiceover(text=tr("""Pero como el escalar puede escribirse <bookmark mark='a'/> a cualquier lado del vector, también podemos escribir los coeficientes <bookmark mark='l'/> a la izquierda, que es la forma habitual.""",
                                     """But since the scalar may be written <bookmark mark='a'/> on either side of the vector, we can also write the coefficients <bookmark mark='l'/> on the left, which is the usual form.""")) as tracker:
+            # la regla recordada (auditoría 4, H3), escenificada (Marcos, 2026-12-19): primero A|j b_j; en «a cualquier lado», el
+            # igual, y una copia de la columna y otra del escalar se cruzan en arco, una por arriba y la otra por abajo
+            self.play(FadeIn(REC[0]), FadeIn(REC[1]), run_time=0.5)
             self.wait_until_bookmark("a")
-            self.play(FadeIn(REC), run_time=0.5)   # la regla recordada, a la vista (auditoría 4, H3)
+            self.play(FadeIn(REC[2]), run_time=0.3)
+            self.play(TransformFromCopy(REC[0], REC[4], path_arc=2.4), TransformFromCopy(REC[1], REC[3], path_arc=-2.8), run_time=1.4)   # los dos van hacia la derecha: arcos de signo contrario
             self.wait_until_bookmark("l")
             # las columnas y los signos bajan; los coeficientes pasan a la izquierda por arriba de su columna
             self.play(FadeIn(ALT[0]), *[TransformFromCopy(DEF[o], ALT[d]) for o, d in ((2, 2), (5, 5), (10, 10), (4, 3), (7, 6), (8, 7), (9, 8))],
