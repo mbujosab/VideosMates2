@@ -963,3 +963,5 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
 - **Marcos, 2026-12-19 (noche)**: «Los cambios en los tres vídeos me parecen Ok» (L02-V10 en español y L02-V08 en español
   e inglés: paso intermedio de la escena 2, `λ(Bᵀ)a` en la escena 5 y las dos escenas «Sin paréntesis»). Se quedan como
   están, también el orden `λaB = aBλ = aλB` de L02-V10 y los paréntesis sin amarillo de L02-V08.
+- **L02-V10, 2026-12-19 (noche)**: Marcos vio entero el 480p español (7:59): «me parece OK». Español cerrado, a falta
+  del HD. Siguen pendientes el inglés con Azure y su auditoría, HD, ficha y miniatura.

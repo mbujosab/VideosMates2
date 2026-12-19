@@ -846,8 +846,8 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   **auditoría externa 1** (`tmp/auditoria_L02V10_1.md`: funciona, retoques pequeños) **aplicada ese día** (detalle en
   `Historial.md`: retoques de imagen, tres marcas injertadas, seis tomas nuevas elegidas por medida, en
   `tmp/escucha_L02V10_aud1/`; y en la escena 1 el resultado de `Bᵀa` se escribe también en horizontal, bajo el de `aB`; y en la escena 2 el ejemplo de `aI` lleva el paso intermedio de L02-V05, con dos tomas nuevas en `tmp/escucha_L02V10_identidad/`; en la escena 5, `(λB)ᵀa = λ(Bᵀ)a`; y en la escena 6 el recordatorio del escalar va antes y da `(aB)λ` en la primera fila, de la que bajan `λaB = aBλ = aλB`, con dos tomas nuevas en `tmp/escucha_L02V10_sinparentesis/`).
-  480p español 7:59. **Marcos, 2026-12-19: los cambios de ese día (escenas 1, 2, 5 y 6) le parecen bien**; del resto del vídeo no ha dicho nada todavía (visionado y escucha completos por confirmar). Faltan su
-  visionado y escucha, el inglés con Azure y su auditoría, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
+  480p español 7:59. **Marcos lo vio entero el 2026-12-19: bien. Español cerrado**, a falta del HD. Faltan
+  el inglés con Azure y su auditoría, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
   copiar) están en `Historial.md`, apartado «Avisos del libro para las lecciones siguientes»: leer el de la lección
