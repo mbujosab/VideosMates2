@@ -147,6 +147,12 @@ selector, "componente a componente", etc.).
 - `~/.venvs/manim`: manim 0.21.0, manim-voiceover 0.4.0 (azure, gtts,
   translate), nacal, sympy, ipython, opencv. El manim 0.19 del usuario
   sigue en `~/.local` por si hay que regenerar vídeos antiguos.
+- **Encargos sin preguntas, con el crédito promocional de la API** (2026-12-20): el crédito mensual que viene con el
+  plan de Marcos vale para el Agent SDK y **no para Claude Code**; nunca decirle que lance `claude` con
+  `ANTHROPIC_API_KEY` exportada (gastó su saldo de pago). Los encargos de leer e informar (auditorías, comparaciones) los
+  lanza Marcos desde un terminal con `~/.venvs/agentes/bin/python lib/lanza_encargo.py tmp/HANDOFF_x.md --leer ...`
+  (cabecera del programa; solo escribe en `tmp/`, no lanza subagentes, tope de gasto). Lo que pregunta, cambia fuentes o
+  renderiza sigue en una sesión normal. Aviso a las demás sesiones en `../coordinacion/para-*/`.
 - `lib/.env` (ignorado por git) contiene las claves de Azure y DeepL.
   Nunca copiar claves a ficheros versionados ni a la salida.
 - Voces: Azure `es-ES-Tristan:DragonHDLatestNeural` (ES) y
@@ -846,8 +852,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   **auditoría externa 1** (`tmp/auditoria_L02V10_1.md`: funciona, retoques pequeños) **aplicada ese día** (detalle en
   `Historial.md`: retoques de imagen, tres marcas injertadas, seis tomas nuevas elegidas por medida, en
   `tmp/escucha_L02V10_aud1/`; y en la escena 1 el resultado de `Bᵀa` se escribe también en horizontal, bajo el de `aB`; y en la escena 2 el ejemplo de `aI` lleva el paso intermedio de L02-V05, con dos tomas nuevas en `tmp/escucha_L02V10_identidad/`; en la escena 5, `(λB)ᵀa = λ(Bᵀ)a`; y en la escena 6 el recordatorio del escalar va antes y da `(aB)λ` en la primera fila, de la que bajan `λaB = aBλ = aλB`, con dos tomas nuevas en `tmp/escucha_L02V10_sinparentesis/`).
-  480p español 7:59. **Marcos lo vio entero el 2026-12-19: bien. Español cerrado**, a falta del HD. Faltan
-  el inglés con Azure y su auditoría, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
+  480p español 7:59. **Marcos lo vio entero el 2026-12-19: bien. Español cerrado**, a falta del HD. **Inglés
+  (2026-12-20)**: guion auditado antes de sintetizar (`tmp/auditoria_L02V10_en_1.md`: funciona) y aplicado entero, opcional
+  incluido; Azure 480p (`../videoMath2/L02_V10_VectorTimesMatrixProperties_azure480p.mp4`, 8:02), doce tomas elegidas por
+  medida en `tmp/escucha_L02V10_en/` y dos frases con otra redacción porque Ollie pausaba tras «it is» en todas las
+  tiradas («it distributes over ... addition, and it is associative...», escenas 4 y 5). Faltan que Marcos lo vea y lo
+  escuche, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
   copiar) están en `Historial.md`, apartado «Avisos del libro para las lecciones siguientes»: leer el de la lección

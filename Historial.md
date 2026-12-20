@@ -965,3 +965,41 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
   están, también el orden `λaB = aBλ = aλB` de L02-V10 y los paréntesis sin amarillo de L02-V08.
 - **L02-V10, 2026-12-19 (noche)**: Marcos vio entero el 480p español (7:59): «me parece OK». Español cerrado, a falta
   del HD. Siguen pendientes el inglés con Azure y su auditoría, HD, ficha y miniatura.
+- **L02-V10, inglés (2026-12-20)**: auditoría externa del guion antes de sintetizar (`tmp/HANDOFF_L02V10_auditoria_en.md`,
+  `tmp/auditoria_L02V10_en_1.md`: funciona; hecha con el lanzador `lib/lanza_encargo.py` y el crédito promocional de la
+  API, 5 minutos y 2,06 US$), aplicada entera, opcional incluido (Marcos): «We have already proved that `e` the product
+  of a vector by a matrix `r` is the product of the transpose by the vector.» (antes «...is equal to the transpose of the
+  matrix times the vector», que se oía como la transpuesta del producto; 0:32), «We multiply this vector...» (1:02), «The
+  product is a linear combination of the rows of the identity.» (1:08) y «...and the fact that the product of a matrix by
+  a vector is linear in the matrix.» (4:57). Primera síntesis con Ollie (60 mp3) y dos o cuatro tiradas más de trece
+  frases, medidas con `tmp/mide_silencios.py` (silencios reales sobre la envolvente y tono final; las duraciones de
+  palabra de Azure daban huecos falsos de 1 s). Elegidas: arranque (0:06, `87ef65d6`, v2), el camino (0:48, `8d7a17c8`,
+  v3: las otras pausan 540-560 ms tras «we» y tras «and»), «Let us prove it... identity matrix.» (1:34, `445f96bf`, v4 de
+  cinco: las demás acaban altas), «We start from the vector times the identity.» (1:40, `45bfbfb3`, v3), «And we have
+  already seen that the identity matrix times a vector...» (1:55, `6e2ab00a`, v2), el enunciado de la fila de la
+  identidad (2:26, `57b7ac6b`, v2), «Let us prove it... three properties...» (2:33, `2aab7155`, v2), «And that column of
+  the transpose...» (3:05, `43e9cc59`, v3), «We have proved the associative property when...» (6:29, `2441502b`, v2) y
+  «These properties are analogous...» (7:24, `1355270e`, v2: la primera pausaba 560 ms tras «and»). **Dos frases con otra
+  redacción**: «The same operation is also linear in the matrix: it is distributive over...» pausaba 540-580 ms tras «it
+  is» en las tres tiradas (y también con punto en vez de dos puntos); queda «...: `e` it distributes over matrix
+  addition, `r` and it is associative with respect to the product of a matrix by a scalar.» (4:46, `50301f29`, sin
+  marca), y por simetría la del panel de la escena 4, «...: `s` it distributes over vector addition, `x` and it is
+  associative with respect to the product of a vector by a scalar.» (3:25, `f986cb52`). Se quedan con la primera toma «To
+  prove them...» y «We have now proved both properties...». Ninguna toma cortada; ningún aviso de marca al principio.
+  Azure 480p `../videoMath2/L02_V10_VectorTimesMatrixProperties_azure480p.mp4`, 8:02 (empieza en: E01 6,0; E02 61,8; E03
+  127,3; E04 197,3; E05 286,3; E06 389,1; E07 427,5; créditos 467,1); render final sin mp3 nuevos (2674). Repaso por
+  fotogramas (uno cada 4 s, `tmp/revision_l02v10_en/`): los textos ingleses caben. Copias:
+  `tmp/L02-V10-PropiedadesVectorPorMatriz.antes_aud_en_20261220.org`,
+  `../videoMath2/lib/media/voiceovers/cache.json.antes_l02v10_en_20261220`; escucha en `tmp/escucha_L02V10_en/` (elegidas
+  y descartadas). Pendiente: que Marcos lo vea y escuche; HD, ficha y miniatura. La auditoría anota que el español «es
+  igual a la transpuesta de la matriz por el vector» (0:35) tiene la misma ambigüedad; el español está cerrado.
+- **Crédito promocional de la API y lanzador de encargos (2026-12-20)**: dos sesiones de Claude Code lanzadas con la clave
+  de la API gastaron el saldo de pago de Marcos (−3,83 US$) sin acabar; el crédito del plan no cubre Claude Code y sí el
+  Agent SDK. `lib/lanza_encargo.py` (entorno `~/.venvs/agentes`) ejecuta un encargo de lectura sin nadie delante: además
+  de la auditoría de arriba, `tmp/HANDOFF_L02_recomendaciones_libro_y_clases.md` (12,6 minutos, 7,04 US$; informe
+  `tmp/recomendaciones_L02_libro_y_clases.md`; Marcos: se gestionan en cada repositorio, así que los dos encargos se
+  enviaron ese día a `../coordinacion/para-el-libro/` y `para-las-clases/`, sin decidir, y las tres erratas menudas se
+  añadieron a `PendientesDesdeLosVideos.org`). Marcos confirmó en la web de facturación que el gasto del lanzador salió
+  del crédito promocional. Aviso a las
+  demás sesiones en `../coordinacion/para-*/aviso-credito-promocional-de-la-api-y-lanzador-de-encargos-desde-los-videos.md`.
+  Marcos quiere reclamar a Anthropic lo gastado del saldo de pago.
