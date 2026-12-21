@@ -400,7 +400,7 @@ Escribir las frases nuevas ya en la forma buena.
     también a V12). **Desde V14 la conclusión ya no enumera los usos** (Marcos,
     2026-11-20: los contadores ya están en pantalla y volver a contarlos en la voz se hace
     pesado): la cadena sigue subiendo cada contador con su insignia y campanita, y tras
-    «...son iguales» se pasa a lo siguiente. V06-V13 conservan la enumeración.
+    «...son iguales» se pasa a lo siguiente. La enumeración la conservan V06, V07, V11 y V12 (V13 ya no la tiene).
   - Al usar una definición del selector, la voz dice **en qué sentido**
     se reescribe (semilla de V01-V04; Marcos, 2026-10-14): "Por la
     definición de suma podemos distribuir el selector" (de izquierda a
@@ -493,7 +493,7 @@ Escribir las frases nuevas ya en la forma buena.
   a la letra sobre la que están escritos, como el exponente de un número (aviso del libro del 2026-12-06, Secciones 1.4.5 y 5.1; la 3.2 ya no dice que `ABᵀ` sea ambigua: la transposición afecta solo a **B**, y para transponer el producto, `(AB)ᵀ`):
   `AᵀA`, `S⁻¹AS`, `AA⁻¹` sin paréntesis; para transponer una expresión, entre paréntesis, `(Aᵀ)ᵀ`; y desde el aviso del
   2026-12-07 (`aviso-transpuesta-e-inversa-de-un-producto-sin-parentesis-desde-el-libro.md`) también los enunciados van sin paréntesis en el segundo miembro: `(AB)ᵀ = BᵀAᵀ`, `(AB)⁻¹ = B⁻¹A⁻¹` (Introducción, Proposiciones 3.2.3, 5.1.2 y 5.1.3, Apéndice B.3). La Sección 1.6 pone ahora `λ(i|A)` como ejemplo de paréntesis que se mantienen y añade que estos criterios «son una guía y no una norma». En español, **«asociativo
-  respecto al producto por un escalar»** en los vídeos nuevos (el libro dice «respecto a»; L01-V14 y la escena 4 de V15, publicados, dicen «con»).
+  respecto al producto por un escalar»** en los vídeos nuevos (el libro dice «respecto a»; L01-V14, publicado, dice «con», y en inglés «with» también en la escena 5; la V15 que se publicó el 2026-12-06 ya dice «respecto a»).
 - **La condición de órdenes se dice una vez** (Marcos, 2026-12-03, L02-V04): la voz dice la condición para que una
   operación exista («tantas columnas como componentes tiene el vector») cuando *define* la operación; en los usos
   posteriores, en ese vídeo y en los siguientes, no se repite en la voz: se escribe en pantalla junto a la fórmula
@@ -862,11 +862,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   medida en `tmp/escucha_L02V10_en/` y dos frases con otra redacción porque Ollie pausaba tras «it is» en todas las
   tiradas («it distributes over ... addition, and it is associative...», escenas 4 y 5). Faltan que Marcos lo vea y lo
   escuche, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
-- **Repaso de la lección 1 frente al libro y las clases** (2026-12-21, como el de la lección 2 del día 20): encargos
-  `tmp/HANDOFF_L01_vectores_recomendaciones.md` (vídeos 1.1 a 1.8) y `tmp/HANDOFF_L01_matrices_recomendaciones.md` (1.9 a
-  1.15), con la parte común en `tmp/HANDOFF_L01_recomendaciones_comun.md`; los lanza Marcos. Cada informe trae además las
-  mejoras de los vídeos publicados (solo contenido, desajustes con el libro de hoy y estructura; cada una con su remedio:
-  sin sustituir el vídeo o solo rehaciéndolo), que se reunirán en `MejorasVideosPublicados.org`. Las clases no quieren en
+- **Repaso de la lección 1 frente al libro y las clases** (2026-12-21, como el de la lección 2 del día 20): los dos
+  encargos se lanzaron ese día (informes `tmp/recomendaciones_L01_vectores.md` y `tmp/recomendaciones_L01_matrices.md`;
+  citas comprobadas después en las fuentes). Las mejoras de los vídeos publicados están en `MejorasVideosPublicados.org`
+  (qué se apunta, arreglos que no necesitan sustituir el vídeo y orden en que se rehacerían: el 1.4 primero, por una
+  errata de la voz en 7:50); lo que se detecte en un vídeo publicado se añade allí. Borradores para el libro y las
+  clases reunidos en `tmp/recomendaciones_L01/`, a falta de que Marcos diga cuáles se envían. Las clases no quieren en
   las transparencias enlaces a los vídeos ni sus ejemplos (respuesta del 2026-12-21 al encargo de la lección 2).
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
