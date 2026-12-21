@@ -5,7 +5,7 @@
 # Capítulos: los de la descripción anterior (metadatos guardados en tmp/metadatos_V01-V04_antes.txt).
 
 [comun]
-erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+erratas = "2026-12-21 (es): en 7:50 la voz dice «una sola componente no nula. Por ejemplo la segunda» y es la primera (en pantalla, (x, 0)); el inglés lo dice bien. Nota al principio de la descripción española; comentario fijado, a mano en Studio."   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
 categoria = "27"        # Educación
 privacidad = "public"   # public | unlisted | private
 # miniatura: en cada idioma (lib/miniatura.py)
@@ -21,6 +21,8 @@ miniatura = "miniaturas/L01_V04_es.png"
 lista = "Curso de Álgebra Lineal"
 etiquetas = ["álgebra lineal", "vectores", "producto por un escalar", "reescalado", "operador selector", "interpretación geométrica", "matemáticas", "GECO", "UCM"]
 descripcion = """
+Corrección: en 7:50 la voz dice «una sola componente no nula. Por ejemplo la segunda». Es la primera, como se ve en pantalla: el vector es (x, 0).
+
 Multiplicar un vector por un escalar multiplica cada componente; los múltiplos de un vector no nulo forman una recta que pasa por el origen.
 
 Cuarto vídeo de la lección primera del curso de álgebra lineal.

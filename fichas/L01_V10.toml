@@ -35,7 +35,7 @@ Décimo vídeo de la lección primera del curso de álgebra lineal.
 
 Una matriz es una lista de vectores, así que el selector a la derecha, como en los vectores, selecciona el elemento de la lista que ocupa esa posición: una columna. A la izquierda selecciona una fila. Filas y columnas son vectores, y se escriben en horizontal o en vertical, siempre entre paréntesis. Cada componente está a la vez en una fila y en una columna: el siete del ejemplo se obtiene seleccionando primero la fila o primero la columna, con el mismo resultado. Es una propiedad asociativa, y por eso el selector se escribe a ambos lados de la matriz, sin paréntesis. Al final, la notación habitual de los libros, a sub ij, frente al selector.
 
-Correspondiente sección del libro (Sección 1.4.3): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.1.4.3
+Correspondientes secciones del libro (Secciones 1.4.1 a 1.4.3): https://mbujosab.github.io/CursoDeAlgebraLineal/libro.pdf#subsection.1.4.1
 
 Notebook de esta sección (Binder; tarda un poco en abrirse): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Esp/Lecc01-Secc1.4.ipynb
 Todos los Notebooks de jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
@@ -73,7 +73,7 @@ Tenth video of the first lecture of the linear algebra course.
 
 A matrix is a list of vectors, so the selector on the right, as with vectors, selects the element of the list in that position: a column. On the left it selects a row. Rows and columns are vectors, and they are written horizontally or vertically, always in parentheses. Each component lies both in a row and in a column: the seven in the example is obtained by selecting the row first or the column first, with the same result. It is an associative property, and that is why the selector is written on both sides of the matrix, without parentheses. Finally, the usual textbook notation, a sub ij, next to the selector.
 
-Corresponding book section (Section 1.4.3): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#subsection.1.4.3
+Corresponding book sections (Sections 1.4.1 to 1.4.3): https://mbujosab.github.io/CursoDeAlgebraLineal/libro-en.pdf#subsection.1.4.1
 
 Notebook for this section (Binder; it takes a moment to start): https://mybinder.org/v2/gh/mbujosab/nacal-jupyter-notebooks/master?urlpath=lab/tree/Eng/Lecc01-Secc1.4-Eng.ipynb
 All the Jupyter Notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
