@@ -150,9 +150,13 @@ selector, "componente a componente", etc.).
 - **Encargos sin preguntas, con el crédito promocional de la API** (2026-12-20): el crédito mensual que viene con el
   plan de Marcos vale para el Agent SDK y **no para Claude Code**; nunca decirle que lance `claude` con
   `ANTHROPIC_API_KEY` exportada (gastó su saldo de pago). Los encargos de leer e informar (auditorías, comparaciones) los
-  lanza Marcos desde un terminal con `~/.venvs/agentes/bin/python lib/lanza_encargo.py tmp/HANDOFF_x.md --leer ...`
-  (cabecera del programa; solo escribe en `tmp/`, no lanza subagentes, tope de gasto). Lo que pregunta, cambia fuentes o
-  renderiza sigue en una sesión normal. Aviso a las demás sesiones en `../coordinacion/para-*/`.
+  lanza Marcos desde un terminal con `~/.venvs/agentes/bin/python ../coordinacion/herramientas/lanza_encargo.py tmp/HANDOFF_x.md --leer ...`
+  (allí desde el 2026-12-21, con sus reglas en `../coordinacion/coordinacion-entre-repositorios.md`; `lib/lanza_encargo.py`
+  solo lo llama). Uso en la cabecera del programa: solo escribe en `tmp/`, no lanza subagentes, tope de gasto. Lo que pregunta, cambia fuentes o
+  renderiza sigue en una sesión normal. Aviso a las demás sesiones en `../coordinacion/para-*/`. Desde el 2026-12-21 el
+  lanzador pide al agente crear el informe al empezar, con la primera línea «INFORME SIN TERMINAR», y ampliarlo según
+  comprueba; si un lanzamiento se corta, repetir la misma orden continúa ese informe (y admite mensajes de 50 MiB: una
+  imagen leída ya no lo para). El encargo debe dar siempre el nombre del fichero del informe.
 - `lib/.env` (ignorado por git) contiene las claves de Azure y DeepL.
   Nunca copiar claves a ficheros versionados ni a la salida.
 - Voces: Azure `es-ES-Tristan:DragonHDLatestNeural` (ES) y
@@ -858,6 +862,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   medida en `tmp/escucha_L02V10_en/` y dos frases con otra redacción porque Ollie pausaba tras «it is» en todas las
   tiradas («it distributes over ... addition, and it is associative...», escenas 4 y 5). Faltan que Marcos lo vea y lo
   escuche, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
+- **Repaso de la lección 1 frente al libro y las clases** (2026-12-21, como el de la lección 2 del día 20): encargos
+  `tmp/HANDOFF_L01_vectores_recomendaciones.md` (vídeos 1.1 a 1.8) y `tmp/HANDOFF_L01_matrices_recomendaciones.md` (1.9 a
+  1.15), con la parte común en `tmp/HANDOFF_L01_recomendaciones_comun.md`; los lanza Marcos. Cada informe trae además las
+  mejoras de los vídeos publicados (solo contenido, desajustes con el libro de hoy y estructura; cada una con su remedio:
+  sin sustituir el vídeo o solo rehaciéndolo), que se reunirán en `MejorasVideosPublicados.org`. Las clases no quieren en
+  las transparencias enlaces a los vídeos ni sus ejemplos (respuesta del 2026-12-21 al encargo de la lección 2).
 - **Para vídeos futuros**: el caso de una sola fila de L02-V06 (escena 5) se recordará en la proyección sobre una
   recta con la misma frase. Los avisos del libro sobre las lecciones 3 a 19 (numeración, letras, erratas, cadenas que
   copiar) están en `Historial.md`, apartado «Avisos del libro para las lecciones siguientes»: leer el de la lección
