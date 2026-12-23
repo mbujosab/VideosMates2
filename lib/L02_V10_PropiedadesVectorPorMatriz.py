@@ -364,7 +364,7 @@ def e_ev(fs=48):   return Linea(["(", LAM, VA, ")", MB, "=", LAM, "(", VA, MB, "
 def e_sm(fs=48):   return Linea([VA, "(", MB, "+", MC, ")", "=", VA, MB, "+", VA, MC], fs)         # a (B + C) = a B + a C
 def e_em(fs=48):   return Linea([VA, "(", LAM, MB, ")", "=", LAM, "(", VA, MB, ")"], fs)           # a (λ B) = λ (a B)
 
-T_REGLA = tr("Regla de reescritura", "Rewriting rule")
+T_REGLA = tr(r"\begin{tabular}{@{}l@{}}Transponer cambia de lado\\el vector\end{tabular}", r"\begin{tabular}{@{}l@{}}Transposing moves the vector\\to the other side\end{tabular}")   # Marcos, 2026-12-22: no «Regla de reescritura»
 T_VISTAS = tr("Propiedades ya vistas", "Properties already seen")
 T_MV = tr("Matriz por vector", "Matrix times vector")
 
@@ -581,8 +581,8 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         panel = Panel(self, ["regla"], ["sim", "iv"], T_REGLA, T_VISTAS)
         
         # el panel: las propiedades que usa la demostración, siempre a la vista (Marcos, 2026-12-12)
-        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Contamos con la regla de reescritura <bookmark mark='d'/> y con dos propiedades de la matriz identidad.""",
-                                    """Let us prove it. <bookmark mark='c'/> We can use the rewriting rule <bookmark mark='d'/> and two properties of the identity matrix.<bookmark mark='v4'/>""")) as tracker:
+        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='d'/> y dos propiedades de la matriz identidad.""",
+                                    """Let us prove it. <bookmark mark='c'/> We will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='d'/> and two properties of the identity matrix.<bookmark mark='v3'/>""")) as tracker:
             self.play(Transform(Eg.tex, E2_fin), Transform(ng, ng_fin), run_time=0.8)
             # cada grupo de piezas, señalado mientras la voz habla de él (las propiedades las nombran después los pasos)
             panel.presenta([("c", ["regla"], [FadeIn(panel.izq)]), ("d", ["sim", "iv"], [FadeIn(panel.der)])])
@@ -675,8 +675,8 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         panel = Panel(self, ["regla"], ["simfc", "col", "tcol"], T_REGLA, T_VISTAS)
         
         # el panel: las propiedades que usa la demostración, siempre a la vista (Marcos, 2026-12-12)
-        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Contamos con la regla de reescritura <bookmark mark='d'/> y con tres propiedades ya vistas.""",
-                                    """Let us prove it. <bookmark mark='c'/> We can use the rewriting rule <bookmark mark='d'/> and three properties we have already seen.<bookmark mark='v2'/>""")) as tracker:
+        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='d'/> y tres propiedades ya vistas.""",
+                                    """Let us prove it. <bookmark mark='c'/> We will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='d'/> and three properties we have already seen.<bookmark mark='v2'/>""")) as tracker:
             self.play(Transform(Eg.tex, E2_fin), Transform(ng, ng_fin), run_time=0.8)
             panel.presenta([("c", ["regla"], [FadeIn(panel.izq)]), ("d", ["simfc", "col", "tcol"], [FadeIn(panel.der)])])
         self.wait(0.6)
@@ -728,8 +728,8 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
         self.wait(0.8)
         
         # el panel: las propiedades que usan las dos demostraciones, siempre a la vista (Marcos, 2026-12-12)
-        with self.voiceover(text=tr("""Contamos con la regla de reescritura <bookmark mark='d'/> y con dos propiedades ya demostradas del producto de una matriz por un vector: <bookmark mark='s'/> es distributivo respecto a la suma de vectores, <bookmark mark='x'/> y asociativo respecto al producto de un vector por un escalar.""",
-                                    """We can use the rewriting rule <bookmark mark='d'/> and two properties we have already proved for the product of a matrix by a vector: <bookmark mark='s'/> it distributes over vector addition, <bookmark mark='x'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
+        with self.voiceover(text=tr("""Usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='d'/> y dos propiedades ya demostradas del producto de una matriz por un vector: <bookmark mark='s'/> es distributivo respecto a la suma de vectores, <bookmark mark='x'/> y asociativo respecto al producto de un vector por un escalar.<bookmark mark='v2'/>""",
+                                    """We will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='d'/> and two properties we have already proved for the product of a matrix by a vector: <bookmark mark='s'/> it distributes over vector addition, <bookmark mark='x'/> and it is associative with respect to the product of a vector by a scalar.<bookmark mark='v2'/>""")) as tracker:
             panel.presenta([(None, ["regla"], [FadeIn(panel.izq)]), ("d", [], [FadeIn(panel.der)]),
                             ("s", ["mv_sv"], []), ("x", ["mv_ev"], [])])
         self.wait(0.8)
@@ -828,8 +828,8 @@ class L02_V10_PropiedadesVectorPorMatriz(MiEscenaConVoz):
             self.play(FadeIn(D2.tex), run_time=0.7)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Para demostrarlas contamos con la regla de reescritura, <bookmark mark='s'/> con dos propiedades de la transposición, <bookmark mark='p'/> y con la linealidad en la matriz del producto de una matriz por un vector.<bookmark mark='v3'/>""",
-                                    """To prove them we can use the rewriting rule, <bookmark mark='s'/> two properties of transposition, <bookmark mark='p'/> and the fact that the product of a matrix by a vector is linear in the matrix.""")) as tracker:
+        with self.voiceover(text=tr("""Para demostrarlas usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='s'/> dos propiedades de la transposición, <bookmark mark='p'/> y la linealidad en la matriz del producto de una matriz por un vector.""",
+                                    """To prove them, we will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='s'/> two properties of transposition, <bookmark mark='p'/> and the fact that the product of a matrix by a vector is linear in the matrix.""")) as tracker:
             # con cinco piezas, la voz no las recita una a una (Marcos, 2026-12-12; auditoría 1, O2): cada paso nombra después la suya
             panel.presenta([(None, ["regla"], [FadeIn(panel.izq)]), ("s", ["t_suma", "t_esc"], []),
                             ("p", ["mv_sm", "mv_em"], [FadeIn(panel.der)])])
@@ -1257,8 +1257,8 @@ class L02_V10_E02_Identidad(MiEscenaConVoz):
         panel = Panel(self, ["regla"], ["sim", "iv"], T_REGLA, T_VISTAS)
         
         # el panel: las propiedades que usa la demostración, siempre a la vista (Marcos, 2026-12-12)
-        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Contamos con la regla de reescritura <bookmark mark='d'/> y con dos propiedades de la matriz identidad.""",
-                                    """Let us prove it. <bookmark mark='c'/> We can use the rewriting rule <bookmark mark='d'/> and two properties of the identity matrix.<bookmark mark='v4'/>""")) as tracker:
+        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='d'/> y dos propiedades de la matriz identidad.""",
+                                    """Let us prove it. <bookmark mark='c'/> We will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='d'/> and two properties of the identity matrix.<bookmark mark='v3'/>""")) as tracker:
             self.play(Transform(Eg.tex, E2_fin), Transform(ng, ng_fin), run_time=0.8)
             # cada grupo de piezas, señalado mientras la voz habla de él (las propiedades las nombran después los pasos)
             panel.presenta([("c", ["regla"], [FadeIn(panel.izq)]), ("d", ["sim", "iv"], [FadeIn(panel.der)])])
@@ -1351,8 +1351,8 @@ class L02_V10_E03_FilaIdentidad(MiEscenaConVoz):
         panel = Panel(self, ["regla"], ["simfc", "col", "tcol"], T_REGLA, T_VISTAS)
         
         # el panel: las propiedades que usa la demostración, siempre a la vista (Marcos, 2026-12-12)
-        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Contamos con la regla de reescritura <bookmark mark='d'/> y con tres propiedades ya vistas.""",
-                                    """Let us prove it. <bookmark mark='c'/> We can use the rewriting rule <bookmark mark='d'/> and three properties we have already seen.<bookmark mark='v2'/>""")) as tracker:
+        with self.voiceover(text=tr("""Vamos a demostrarlo. <bookmark mark='c'/> Usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='d'/> y tres propiedades ya vistas.""",
+                                    """Let us prove it. <bookmark mark='c'/> We will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='d'/> and three properties we have already seen.<bookmark mark='v2'/>""")) as tracker:
             self.play(Transform(Eg.tex, E2_fin), Transform(ng, ng_fin), run_time=0.8)
             panel.presenta([("c", ["regla"], [FadeIn(panel.izq)]), ("d", ["simfc", "col", "tcol"], [FadeIn(panel.der)])])
         self.wait(0.6)
@@ -1404,8 +1404,8 @@ class L02_V10_E04_LinealVector(MiEscenaConVoz):
         self.wait(0.8)
         
         # el panel: las propiedades que usan las dos demostraciones, siempre a la vista (Marcos, 2026-12-12)
-        with self.voiceover(text=tr("""Contamos con la regla de reescritura <bookmark mark='d'/> y con dos propiedades ya demostradas del producto de una matriz por un vector: <bookmark mark='s'/> es distributivo respecto a la suma de vectores, <bookmark mark='x'/> y asociativo respecto al producto de un vector por un escalar.""",
-                                    """We can use the rewriting rule <bookmark mark='d'/> and two properties we have already proved for the product of a matrix by a vector: <bookmark mark='s'/> it distributes over vector addition, <bookmark mark='x'/> and it is associative with respect to the product of a vector by a scalar.""")) as tracker:
+        with self.voiceover(text=tr("""Usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='d'/> y dos propiedades ya demostradas del producto de una matriz por un vector: <bookmark mark='s'/> es distributivo respecto a la suma de vectores, <bookmark mark='x'/> y asociativo respecto al producto de un vector por un escalar.<bookmark mark='v2'/>""",
+                                    """We will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='d'/> and two properties we have already proved for the product of a matrix by a vector: <bookmark mark='s'/> it distributes over vector addition, <bookmark mark='x'/> and it is associative with respect to the product of a vector by a scalar.<bookmark mark='v2'/>""")) as tracker:
             panel.presenta([(None, ["regla"], [FadeIn(panel.izq)]), ("d", [], [FadeIn(panel.der)]),
                             ("s", ["mv_sv"], []), ("x", ["mv_ev"], [])])
         self.wait(0.8)
@@ -1504,8 +1504,8 @@ class L02_V10_E05_LinealMatriz(MiEscenaConVoz):
             self.play(FadeIn(D2.tex), run_time=0.7)
         self.wait(0.8)
         
-        with self.voiceover(text=tr("""Para demostrarlas contamos con la regla de reescritura, <bookmark mark='s'/> con dos propiedades de la transposición, <bookmark mark='p'/> y con la linealidad en la matriz del producto de una matriz por un vector.<bookmark mark='v3'/>""",
-                                    """To prove them we can use the rewriting rule, <bookmark mark='s'/> two properties of transposition, <bookmark mark='p'/> and the fact that the product of a matrix by a vector is linear in the matrix.""")) as tracker:
+        with self.voiceover(text=tr("""Para demostrarlas usaremos que transponer la matriz cambia de lado el vector, <bookmark mark='s'/> dos propiedades de la transposición, <bookmark mark='p'/> y la linealidad en la matriz del producto de una matriz por un vector.""",
+                                    """To prove them, we will use the fact that transposing the matrix moves the vector to the other side, <bookmark mark='s'/> two properties of transposition, <bookmark mark='p'/> and the fact that the product of a matrix by a vector is linear in the matrix.""")) as tracker:
             # con cinco piezas, la voz no las recita una a una (Marcos, 2026-12-12; auditoría 1, O2): cada paso nombra después la suya
             panel.presenta([(None, ["regla"], [FadeIn(panel.izq)]), ("s", ["t_suma", "t_esc"], []),
                             ("p", ["mv_sm", "mv_em"], [FadeIn(panel.der)])])

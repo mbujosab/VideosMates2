@@ -28,6 +28,12 @@ Estado (2026-12-17): cuarta versión (las tres primeras, del 2026-12-07, y el re
 escrito en los =tr()=, sin sintetizar. Lo retirado (la cena de Omega, la cadena con el escalar a la izquierda y las
 utilidades sin uso) está en =descartes/ZZ_Basura_L02_V07.org=.
 
+*Pendiente* (sugerencia de Marcos del 2026-12-21, en la respuesta del libro a las recomendaciones de la lección 2): el
+libro dice ahora, tras el Corolario 2.2.3, «A la matriz del lado derecho, [A(B|1); … A(B|n);], la llamaremos producto AB
+en la lección 3, que está dedicada a esa operación». Hecho el 2026-12-22: tras «Cada una de sus columnas...», una
+locución nueva («A esta nueva matriz la llamaremos producto de la matriz 'A' por la matriz B. A él dedicaremos la lección tres.») con una
+llave bajo la matriz y el rótulo AB.
+
 ** Decisiones
 
 1. *Sin ejemplo numérico y sin la coletilla final de las demostraciones* (Marcos, 2026-12-07: la cena de Omega salía en
@@ -977,12 +983,23 @@ self.wait(0.6)
 suelta(self, prods, antes)
 self.wait(0.4)
 
+# Marcos, 2026-12-21 (como el libro tras el Corolario 2.2.3): se anticipa el nombre de la nueva matriz
+mat_ab = VGroup(*[K4.g[K4(1, k)] for k in range(19)])
+llave_ab = Brace(mat_ab, DOWN, buff=0.12)
+rot_ab = tx(r"\Mat{A}\Mat{B}", font_size=40).next_to(llave_ab, DOWN, buff=0.12)
+rot_ab[0][0].set_color(COLOR_M)
+with self.voiceover(text=tr("""A esta nueva matriz la llamaremos <bookmark mark='ab'/> producto de la matriz 'A' por la matriz B. A él dedicaremos la lección tres.<bookmark mark='v2'/>""",
+                            """We will call this new matrix <bookmark mark='ab'/> the product A B. Lecture three is devoted to it.""")) as tracker:
+    self.wait_until_bookmark("ab")
+    self.play(GrowFromCenter(llave_ab), FadeIn(rot_ab), run_time=0.6)
+self.wait(0.6)
+
 with self.voiceover(text=tr("""Así pues, una matriz por una combinación lineal de vectores es otra combinación lineal, con el mismo vector de coeficientes.""",
                             """So a matrix times a linear combination of vectors is another linear combination, with the same vector of coefficients.""")) as tracker:
     # Marcos, 2026-12-17: los pasos intermedios se retiran, el principio y el final de la cadena se juntan en el centro
     # y se recuadra la igualdad demostrada
     FIN = Linea([MA, "(", MB, VK, ")", "=", C4], 46).tex.move_to([0, 0, 0])
-    self.play(*[FadeOut(m_) for m_ in (K1.tex, K2.tex, K3.tex, *rk)], run_time=0.6)
+    self.play(*[FadeOut(m_) for m_ in (K1.tex, K2.tex, K3.tex, *rk, llave_ab, rot_ab)], run_time=0.6)
     self.play(ReplacementTransform(K0.tex[0], FIN[0][:5]), ReplacementTransform(K4.tex[0], FIN[0][5:]), run_time=1.2)
     self.remove(K0.tex, K4.tex, *FIN[0]); self.add(FIN)
     self.play(Create(marco(FIN)), run_time=0.6)

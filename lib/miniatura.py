@@ -302,6 +302,18 @@ def motivo_l02_v05(idioma):      # la definición (matriz naranja, vector azul) 
     n[1][1:-1].set_color(COLOR_ESCALAR)
     return VGroup(g, n).arrange(DOWN, buff=0.6)
 
+def motivo_l02_v06(idioma):      # la regla i|(Ab) = (i|A)·b (matriz naranja, vector azul) y el ejemplo del vídeo, con la
+    # primera fila, el vector y la primera componente recuadrados como al final de su escena 4
+    r = MathTex(r"\elemLp{\MV{A}{b}}{i}", "=", r"\VectFpE{A}{i}", r"\cdot", r"\Vect{b}", tex_template=myTemplate, font_size=84)
+    r[0][3].set_color(COLOR_B); r[0][4].set_color(COLOR_A); r[2][3].set_color(COLOR_B); r[4].set_color(COLOR_A)
+    a = _matriz([[1, 1, -2], [1, 0, 2], [1, 1, 1]], (COLOR_A, COLOR_B, COLOR_C))
+    b = _vector_col([1, 2, -3], COLOR_ESCALAR, fs=64)
+    c = _vector_col([9, -5, 0], COLOR_RESULTADO, fs=64)
+    n = VGroup(a, b, MathTex("=", font_size=80), c).arrange(RIGHT, buff=0.3)
+    caja = lambda m: SurroundingRectangle(m, color=COLOR_ESCALAR, buff=0.12, corner_radius=0.08, stroke_width=5)
+    cajas = VGroup(caja(a.get_rows()[0]), caja(VGroup(*b.get_entries())), caja(c.get_entries()[0]))
+    return VGroup(r, VGroup(n, cajas)).arrange(DOWN, buff=0.6)
+
 MOTIVOS = {f"L01_V{n:02d}": f for n, f in enumerate(
     [motivo_v01, motivo_v02, motivo_v03, motivo_v04, motivo_v05, motivo_v06, motivo_v07, motivo_v08,
      motivo_v09, motivo_v10, motivo_v11, motivo_v12, motivo_v13, motivo_v14, motivo_v15], start=1)}
@@ -310,6 +322,7 @@ MOTIVOS["L02_V02"] = motivo_l02_v02
 MOTIVOS["L02_V03"] = motivo_l02_v03
 MOTIVOS["L02_V04"] = motivo_l02_v04
 MOTIVOS["L02_V05"] = motivo_l02_v05
+MOTIVOS["L02_V06"] = motivo_l02_v06
 ESCALA_EXTRA = {"L01_V11": 0.9, "L02_V04": 1.12}     # V11: la ecuación es lo más ancho; un diez por ciento menor
 
 

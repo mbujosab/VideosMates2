@@ -713,6 +713,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
 | L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
 | L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` | `An-S6JNwAzc` |
+| L02-V06 | Matriz por vector, por componentes      | `og6u2dYrXIU` |               |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -780,8 +781,30 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   «han hecho un examen parcial y otro final», panel presentado sin recitar las piezas, la matriz de una fila como sistema de
   vectores `[(1,); (2,); (3,);]` en la escena 5, «seleccionamos la fila primero»; tercer repaso: ejemplo `[1 2 3](2,1,1) = (7,)` en el resumen e indicación sostenida
   de las piezas del panel. Azure 480p español 4:28. **Marcos vio los 480p de los dos idiomas el 2026-12-14: bien**
-  (las tres redacciones opcionales del inglés no se aplican); faltan HD, ficha y miniatura. **Inglés (2026-12-14)**:
-  guion revisado (siete arreglos de calcos y «calculate» por «compute», también en los `tr()` de L02-V05), Azure 480p
+  (las tres redacciones opcionales del inglés no se aplican); faltan HD, ficha y miniatura. **2026-12-22** (Marcos): el
+  arranque decía «otra manera de calcular el producto...: fila a fila», que no tiene sentido (el producto es un vector y
+  se calcula componente a componente); ahora «...: componente a componente.» (se probó añadir «cada una con el producto
+  punto de una fila por el vector» y no se entendía por larga; toma nueva por idioma, es t1, en v2, en 0:09 de los
+  480p, es 4:28, en 4:26). Ese día, también por Marcos, las columnas de la matriz de las escenas 2 y 4 llevan cada una
+  su color (azul, naranja, verde) y lo conservan en la combinación lineal y en los productos punto, con los sumandos en columnas y los «+» unos encima
+  de otros (`alinea_sumas`; solo imagen; escena 2
+  en 0:49 / 0:51, escena 4 en 2:36 / 2:35); el vector sigue en amarillo (Marcos prefirió eso a colorear sus componentes como su columna, variante
+  descartada en `tmp/L02V06_E04_varianteB_vector_coloreado.mp4`). Título y cabecera de la escena 2 cambiados ese día a «Matriz por vector, componente a componente» / «Matrix
+  times vector, component by component» y «Componente a componente» (Marcos); con «| Álgebra lineal 2.6» el título de
+  YouTube pasa de 60 caracteres: decidir al hacer la ficha. La portada, con el título en dos líneas; y el enunciado de la
+  demostración (escena 3), arriba y centrado entre los paneles, como en L02-V07 (estaba bajo y a la derecha). El 2026-12-23, al final de la escena 4, en «cada componente» (marca injertada),
+  se recuadran como ejemplo la primera fila, el vector y la primera suma de productos (es 2:58, en 2:57), y la escena acaba con 1,9 s de silencio para verlo.
+  **Auditoría externa 5** (2026-12-23, Fable, `tmp/auditoria_L02V06_5.md`: español listo para el HD, inglés con un
+  retoque) aplicada ese día: arranque inglés con «calculating» (toma nueva, t1 `f908cc2a`, sin escuchar), recuadro del
+  vector en blanco en las escenas 1 y 5, ejemplo de la escena 2 atenuado al nacer la fórmula general (es 1:13, en 1:14),
+  y títulos de YouTube en el org («Matriz por vector, por componentes» / «Matrix times vector, by components»). Org puesto al día ese día. **HD de los dos idiomas del 2026-12-23**
+  (`L02_V06_ComponentesDeAb.mp4`, 4:29; `../videoMath2/L02_V06_ComponentsOfAb.mp4`, 4:27, con sus `.srt`; sin tomas
+  nuevas; escenas desde es 0:06, 0:49, 1:22, 2:36, 3:02, 3:40 / en 0:06, 0:50, 1:22, 2:35, 3:01, 3:40). Ficha
+  `fichas/L02_V06.toml` y miniaturas `miniaturas/L02_V06_{es,en}.png` del 2026-12-23, sin ver por Marcos. **Español publicado el
+  miércoles 2026-12-23** (`og6u2dYrXIU`, por la API a petición de Marcos), con «Siguiente vídeo» en la ficha de L02-V05 es
+  (`actualizar --solo-metadatos` hecho), fila en `README.org` e `index.html`, html del org exportado y aviso a los Notebooks.
+  Tarjetas y pantallas finales de L02-V06 es y L02-V05 es puestas en Studio el 2026-12-23 (`Tarjetas.org`). Inglés: falta la escucha de Marcos (arranque, 2:49 y 3:12) y subirlo. **Inglés (2026-12-14)**:
+  guion revisado (siete arreglos de calcos; el verbo de la lección 2 en inglés es «calculate», también en los `tr()` de L02-V05), Azure 480p
   (`../videoMath2/L02_V06_ComponentsOfAb_azure480p.mp4`, 4:26), informe `tmp/auditoria_L02V06_en_1.md`.
   **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10, salvo las letras
   de la escena 1, que van con los colores del ejemplo (matriz blanca, pesos amarillos) (solo imagen;
@@ -799,9 +822,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   dos idiomas sin tomas nuevas: 2,0 s antes del resumen, las dos **c** señaladas en «el mismo vector de coeficientes» del
   resumen (marca injertada; como ya son amarillas, crecen y el resto de la fórmula se atenúa: `destaca`, usada también en el
   preámbulo de la escena 4) y las dos reglas recuadradas del final de la escena 3 más juntas (480p: es 5:45, en 5:48).
-  Faltan su visionado de estos retoques, HD, ficha y miniatura. **Por valorar**: el enunciado pegado a la
-  cadena viene del molde; L02-V06 (enunciado en y = 0,75, cadena desde −0,15) y L02-V08 (1,15 y 0,25) lo tienen igual
-  (L02-V02, publicado, también).
+  Faltan su visionado de estos retoques, HD, ficha y miniatura. **Sugerencia de Marcos (2026-12-21, vía el libro)**:
+  al final de la escena 4, anticipar que la matriz [A(B|1); … A(B|n);] se llamará producto AB (lección 3), como dice ahora
+  el libro tras el Corolario 2.2.3. **Hecha el 2026-12-22** (una locución nueva por idioma, elegida por medida; llave bajo
+  la matriz con el rótulo AB; 480p es 5:52, frase en 4:53; en 5:55, en 4:54); falta que Marcos la escuche. **Por valorar**: el enunciado pegado a la
+  cadena viene del molde; L02-V02 (publicado) lo tiene así; L02-V06 corregido el 2026-12-22 y L02-V08 ya lo tenía
+  arriba desde su auditoría 1.
   **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y
   **c** naranjas); anotado en su encargo, `tmp/HANDOFF_L02V08_auditoria1_es.md`, pregunta 7.
 - **L02-V08**: auditoría externa 1 (2026-12-17, `tmp/auditoria_L02V08_1.md`: funciona, retoques pequeños) aplicada el
@@ -860,8 +886,11 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   (2026-12-20)**: guion auditado antes de sintetizar (`tmp/auditoria_L02V10_en_1.md`: funciona) y aplicado entero, opcional
   incluido; Azure 480p (`../videoMath2/L02_V10_VectorTimesMatrixProperties_azure480p.mp4`, 8:02), doce tomas elegidas por
   medida en `tmp/escucha_L02V10_en/` y dos frases con otra redacción porque Ollie pausaba tras «it is» en todas las
-  tiradas («it distributes over ... addition, and it is associative...», escenas 4 y 5). Faltan que Marcos lo vea y lo
-  escuche, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
+  tiradas («it distributes over ... addition, and it is associative...», escenas 4 y 5). **2026-12-22** (Marcos): la regla ya no
+  se llama «la regla de reescritura»: las cuatro presentaciones del panel dicen «Usaremos que transponer la matriz cambia
+  de lado el vector» y el título del panel es «Transponer cambia de lado / el vector» (cuatro tomas nuevas por idioma,
+  elegidas por medida; 480p es 8:01, en 8:14; frases en 1:34, 2:33, 3:26, 4:57 / 1:34, 2:36, 3:31, 5:06). Faltan que
+  Marcos lo vea y lo escuche, HD, ficha y miniatura. El siguiente vídeo es el primero de la lección 3 (producto de matrices).
 - **Repaso de la lección 1 frente al libro y las clases** (2026-12-21, como el de la lección 2 del día 20): los dos
   encargos se lanzaron ese día (informes `tmp/recomendaciones_L01_vectores.md` y `tmp/recomendaciones_L01_matrices.md`;
   citas comprobadas después en las fuentes). Las mejoras de los vídeos publicados están en `MejorasVideosPublicados.org`
