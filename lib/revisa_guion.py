@@ -27,9 +27,15 @@ def texto(n):
 def narracion(fichero, idx):
     """Lista de (escena, texto) de la narración del vídeo completo."""
     arbol = ast.parse(open(fichero, encoding="utf-8").read())
-    construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
-                     for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
-    escena, salida = 0, []
+    todas = [f for c in arbol.body if isinstance(c, ast.ClassDef)
+             for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct"]
+    salida = de_construct(todas[0], idx, 0)
+    if not salida:      # P00 no tiene clase del vídeo completo: se recorren las clases de las escenas (0, la portada)
+        salida = [x for k, f in enumerate(todas) for x in de_construct(f, idx, k)]
+    return salida
+
+def de_construct(construct, idx, escena):
+    salida = []
     for stmt in construct.body:
         if ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])"):
             escena += 1

@@ -1103,3 +1103,14 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
   fila 2.6 de `README.org` con su enlace inglés e `index.html` exportado (0 `mjx-merror`; sin push); aviso a los Notebooks sin
   commit. En Studio: tarjetas a 0:13 (L02-V05 en), 0:40 (L02-V01 en) y 2:01 (V10 en); pantalla final desde 4:13:00; en L02-V05
   en, tarjeta a 4:34 y L02-V06 en como vídeo siguiente desde 4:42:00 (`Tarjetas.org`).
+  **P00, segunda auditoría externa (2026-12-26, Fable; `tmp/auditoria_P00_2.md`)**, aplicada con las decisiones de Marcos. La
+  demostración del libro se explicaba dos veces: el principio enseña ahora la definición y las cinco igualdades ya hechas («Ninguna necesita
+  sumatorios. Más adelante las recorreremos paso a paso.», v4 `b8225f95`, con los sumatorios de arriba encendidos), y los movimientos
+  (recuadro que se enciende, paréntesis en amarillo, corchete que pasa a **AB**) están en «Las demostraciones», sin cambiar la voz.
+  «En conjunto, los costes son cuatro...» (v2 `c8e4fba9`); frase nueva en «El coste»: «El autor del libro lleva unos diez años enseñando con
+  esta notación, y su valoración es positiva.» (v2 `b7eeae93`; dato de Marcos: entre diez y doce años con la notación). La distributiva no
+  empata, tiene un paso más que con la notación habitual (Marcos; el libro también lo dice): corregidas la voz (v2 `e08a6f93`) y el rótulo. Imagen: los ejemplos de
+  seleccionar y transformar al final de la primera decisión, las matrices elementales mientras se habla de ellas, **B** en vez de **X** en
+  la definición junto al código, **A** en azul, y el enlace a los vídeos al final. Sin decidir (Marcos lo hablará con Andrés): la frase
+  «En general, escribir los escalares...» y «...el libro la justifica con una construcción formal de las listas». Copias:
+  `cache.json.antes_P00_repaso11_20261226` y `..._repaso12_20261226`.

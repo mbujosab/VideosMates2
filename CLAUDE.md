@@ -907,8 +907,8 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.
 - **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): auditoría externa 1 aplicada el 2026-12-24 con
   las decisiones de Marcos (detalle en `Historial.md`); repaso de Marcos de la primera mitad
-  (hasta la matriz elemental que crece) aplicado ese día, con nueve repasos más (el último, el 2026-12-26); Azure 480p es 20:19, sin aprobar: falta que vea esa mitad y dé las
-  indicaciones de la segunda. Después, inglés (solo en los `tr()`, sin sintetizar), HD, ficha y miniatura. Criterio para
+  (hasta la matriz elemental que crece) aplicado ese día, con nueve repasos más, y segunda auditoría externa aplicada (los dos, el 2026-12-26); Azure 480p es, sin aprobar: falta que Marcos lo vea y hable con
+  Andrés de dos frases (los escalares a la izquierda o a la derecha; la justificación de la coma final). Después, inglés (solo en los `tr()`, sin sintetizar), HD, ficha y miniatura. Criterio para
   este vídeo: tras cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo. A
   Marcos, las escenas se le nombran por su título y el minuto del vídeo montado, no por su número.
 - **Serie X** (ampliación): X01 = el apéndice de ℝ⁰; X02, ℝ^(m×n) como ℝ^(mn); X03, la notación como programa (no
