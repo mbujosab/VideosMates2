@@ -713,7 +713,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V03 | Combinaciones lineales                  | `XNrTCQzW8II` | `uE6J6nSSqBc` |
 | L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
 | L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` | `An-S6JNwAzc` |
-| L02-V06 | Matriz por vector, por componentes      | `og6u2dYrXIU` |               |
+| L02-V06 | Matriz por vector, por componentes      | `og6u2dYrXIU` | `mPPrWHpCwcQ` |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -803,7 +803,7 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   `fichas/L02_V06.toml` y miniaturas `miniaturas/L02_V06_{es,en}.png` del 2026-12-23, sin ver por Marcos. **Español publicado el
   miércoles 2026-12-23** (`og6u2dYrXIU`, por la API a petición de Marcos), con «Siguiente vídeo» en la ficha de L02-V05 es
   (`actualizar --solo-metadatos` hecho), fila en `README.org` e `index.html`, html del org exportado y aviso a los Notebooks.
-  Tarjetas y pantallas finales de L02-V06 es y L02-V05 es puestas en Studio el 2026-12-23 (`Tarjetas.org`). Inglés: falta la escucha de Marcos (arranque, 2:49 y 3:12) y subirlo. **Inglés (2026-12-14)**:
+  Tarjetas y pantallas finales de L02-V06 es y L02-V05 es puestas en Studio el 2026-12-23 (`Tarjetas.org`). **Inglés publicado el sábado 2026-12-26** (`mPPrWHpCwcQ`), aprobado ese día por Marcos (arranque, 2:49, 3:12 y miniatura), con tarjetas y pantallas finales. **Publicado en los dos idiomas.** **Inglés (2026-12-14)**:
   guion revisado (siete arreglos de calcos; el verbo de la lección 2 en inglés es «calculate», también en los `tr()` de L02-V05), Azure 480p
   (`../videoMath2/L02_V06_ComponentsOfAb_azure480p.mp4`, 4:26), informe `tmp/auditoria_L02V06_en_1.md`.
   **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10, salvo las letras
@@ -905,9 +905,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Personajes**: Omega y sus dos amigos Delta (Δ, `DELTA_COLOR`) y Theta (Θ, `THETA_COLOR`), en `Comunes.org`; la
   voz no los nombra.
 - **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.
-- **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): segunda versión con Azure es 480p (18:01),
-  sin aprobar; las escenas 4, 6 y 8-11 necesitan las ayudas visuales de las demás. Criterio para este vídeo: tras
-  cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo.
+- **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): auditoría externa 1 aplicada el 2026-12-24 con
+  las decisiones de Marcos (detalle en `Historial.md`); repaso de Marcos de la primera mitad
+  (hasta la matriz elemental que crece) aplicado ese día, con nueve repasos más (el último, el 2026-12-26); Azure 480p es 20:19, sin aprobar: falta que vea esa mitad y dé las
+  indicaciones de la segunda. Después, inglés (solo en los `tr()`, sin sintetizar), HD, ficha y miniatura. Criterio para
+  este vídeo: tras cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo. A
+  Marcos, las escenas se le nombran por su título y el minuto del vídeo montado, no por su número.
 - **Serie X** (ampliación): X01 = el apéndice de ℝ⁰; X02, ℝ^(m×n) como ℝ^(mn); X03, la notación como programa (no
   hasta que Marcos decida sobre los nombres de NAcAL). Plan en `NotacionNacal.org`.
 - **Libro, más adelante**: mantener al día el glosario inglés de `NotacionNacal.org`; centralizar el pie común de las

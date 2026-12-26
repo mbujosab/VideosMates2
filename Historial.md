@@ -1003,3 +1003,103 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
   del crédito promocional. Aviso a las
   demás sesiones en `../coordinacion/para-*/aviso-credito-promocional-de-la-api-y-lanzador-de-encargos-desde-los-videos.md`.
   Marcos quiere reclamar a Anthropic lo gastado del saldo de pago.
+- **P00, cadena de la asociatividad en cinco pasos (2026-12-23)**: Marcos vio que el tercer paso de la escena 1 se
+  rotulaba «propiedad del producto matriz por vector», nombre que no dice nada y que el libro no daba. Consulta al libro
+  (`../coordinacion/para-el-libro/encargo-nombre-del-corolario-2.2.3-desde-los-videos.md`): el Corolario 2.2.3 se llama
+  ya «Matriz por una combinación lineal» (inglés provisional «A matrix times a linear combination», lo fija la
+  traducción) y la introducción del libro tiene la cadena en cinco pasos, con `[A(B|1); … A(B|q);](C|j)` entre
+  `A(B(C|j))` y `(AB)(C|j)`. Aplicado en P00 (`CADENA`, `REGLAS`, glifos de la escena 8): «cinco igualdades» en las
+  escenas 1 y 8; escena 8, paso 3 narrado («Ahora la matriz A multiplica a una combinación lineal de las columnas de
+  B. Una matriz por una combinación lineal es otra combinación lineal, con los mismos coeficientes...») y frase nueva
+  con la idea del párrafo nuevo del libro («Las sumas están dentro de los productos de una matriz por un vector, y el
+  tercer paso es el intercambio de los sumatorios»), con el tercer paso en amarillo. Tres tomas nuevas en español
+  (t1, sin escuchar); escenas 1 y 8 renderizadas en 480p, P00 completo sin volver a montar; inglés solo en los `tr()`.
+  **Mismo día (Marcos, al verlo)**: «cada una aplica una regla que tiene nombre» no casaba con los rótulos; ahora los
+  rótulos dicen «definición del producto de matrices» y la voz de la escena 1, «Cuatro de ellas aplican la definición
+  del producto de matrices. La tercera aplica una propiedad: una matriz por una combinación lineal es otra combinación
+  lineal. Ninguna necesita un índice de suma.» (v2 de tres, redacción B; la A, «Cuatro aplican...», pausaba antes del
+  verbo), con los cuatro rótulos y después el tercero en su marca; escena 8, «Por la definición del producto de
+  matrices» (toma nueva, t1). Azure 480p es montado (18:27; E01 en 6,0, E08 en 767,1); el anterior, en
+  `tmp/P00_LaNotacion_azure480p.antes_20261223.mp4`.
+  **P00, auditoría externa 1 aplicada (2026-12-24)** (`tmp/auditoria_P00_1.md`, con las decisiones de Marcos: orden *n*,
+  no siete; la cuarta manera de Strang no se nombra; sin límite de duración). «El resultado»: «Esta es otra demostración
+  de la misma propiedad...», «Ninguna necesita sumatorios.» (toma A1 de Marcos). «Cuarta decisión»: las lecturas por
+  columnas y por filas se dicen **sin el selector del otro lado** (`i|A(B|j)` es una componente, no una columna: Marcos),
+  con ese selector atenuado y el esquema **A**, **B**, **AB** con franjas. «Tercera decisión» rehecha: operador a los dos
+  lados, tres abreviaturas antes de la secuencia, un color por transformación (la última abreviatura, `[(1)3+2]` en vez
+  de la del libro, `[(1)3+7]`). 26 locuciones con toma nueva, elegidas por medida (salvo A1, sin escuchar), y 14 con
+  marcas injertadas; guion en prosa del org regenerado desde los `tr()`; inglés, solo en los `tr()`. Azure 480p es: 19:10;
+  el anterior, en `tmp/P00_LaNotacion_azure480p.antes_20261224.mp4`; copia de la caché, `cache.json.antes_P00_20261224`.
+  Herramientas: `tmp/render_paralelo_p00.py` (escenas a la vez en carpetas aisladas, sin tocar la caché; necesita `S`) y
+  `tmp/tiradas_paralelo.py` (tiradas con cuatro peticiones y un solo escritor de la caché).
+  **P00, primera mitad, repaso de Marcos (2026-12-24)**, de la presentación a «Tercera decisión» (hasta la matriz que crece):
+  un color por matriz en todo el vídeo (**A** azul, **B** naranja, **C** verde; por tipo: número amarillo, vector verde, matriz
+  azul; matriz elemental y su transformación, naranja), con `tinta` (reconoce cada letra por su forma); cada cosa nombrada se
+  señala con `senala(..., color=None)`. Presentación nueva; los resultados [3; 4] y [3] pasan de «La comodidad...» a «El
+  precio...» en el mismo sitio (`dos_resultados`); $C^T(A^T)=(AC)^T$ como paralelo de la transposición; la matriz y la elemental
+  crecen con ceros (`crece`). Ocho locuciones con toma nueva (cuatro tiradas cada una, elegidas por medida, sin escuchar), una
+  de ellas añadida («Si la matriz tiene más filas...»), y 18 con marcas injertadas. 480p es 19:33. Copia de la caché:
+  `cache.json.antes_P00_mitad1_20261224`.
+  **P00, segundo repaso de Marcos (2026-12-24)**, «La comodidad...», «El precio...» y «Primera decisión»: los paréntesis de
+  $A(Be_j)$ van a $(AB)e_j$ y vuelven en «basta la asociatividad»; «basta una operación, el producto de matrices, y...» (toma
+  nueva, v4); las identificaciones ya no se señalan en «La objeción no va contra ellos»; «...y la matriz cuya única componente
+  es un tres; es decir, cuya única columna tiene un solo número» (toma nueva, v4), con [3] escrita un momento como sistema,
+  [(3,);]; un ejemplo de matriz fila y otro de matriz columna; el punto del producto crece en su palabra; el coste ya no es la
+  coma, sino «acostumbrarse a mirar si hay paréntesis o corchetes» (toma nueva, v4), con los vectores en vertical. El resto de
+  las dos locuciones cambiadas se cortó de las tomas anteriores (`p00_r2_coma.mp3`, `p00_r2_falta.mp3`). Tomas elegidas por
+  medida, sin escuchar. Copia de la caché: `cache.json.antes_P00_repaso2_20261224`.
+  **P00, tercer repaso de Marcos (2026-12-24)**, «Primera decisión»: «...no es un vector: es una lista que contiene un solo
+  vector» (toma nueva, v3) y «...el vector cuya única componente es ese número, y la matriz cuya única columna es ese vector»
+  (toma nueva, v2; sustituye a la del segundo repaso): el 3 viaja al vector y el vector, a la matriz, [(3,);], que pasa a [3].
+  «Una matriz es una lista ordenada...» se cortó de la toma anterior (`p00_r3_matriz.mp3`). Tomas elegidas por medida, sin
+  escuchar. Copia de la caché: `cache.json.antes_P00_repaso3_20261224`.
+  **P00, cuarto repaso de Marcos (2026-12-25)**: presentación con una secuencia de transformaciones por cada lado de **A**; en la
+  primera demostración, la definición $(AB)_{|j}=A(B_{|j})$ en un recuadro gris (los paréntesis se desplazan) y la tercera
+  igualdad señalada con cada parte de la propiedad en su palabra (lo demás, atenuado); la matriz columna vuelve de su escritura
+  como sistema a la habitual; la coma final, «cuando el vector se escribe en una sola línea» (toma nueva, v2) y «la coma final
+  de los vectores escritos en una sola línea y el selector a la izquierda...» (toma nueva, v3). Sincronía de lo nombrado en
+  todas las escenas (marcas injertadas) y colores de **A** y **B** también en la segunda mitad. Trozos de tomas anteriores:
+  `p00_r4_python.mp3`, `p00_r4_costes.mp3`, `p00_r4_estudiante.mp3`. **Injertos**: con varias tiradas del mismo texto, el
+  injerto cogía la primera de la caché y no la elegida; el 2026-12-24 cambió así dos tomas («Empecemos por una propiedad...»,
+  «Después, para que se vea la matriz de proyección...»), repuestas. `tmp/injertos_p00.py` respeta ya la marca final (v2, v3) y
+  `tmp/tomas_p00.py` compara las tomas con las de versiones anteriores del org. Copia: `cache.json.antes_P00_repaso4_20261225`.
+  **P00, quinto repaso de Marcos (2026-12-25)**, presentación: la demostración por componentes se atenúa al aparecer la del
+  libro; el recuadro de la definición, en blanco y sin atenuarse en ningún momento, con los paréntesis que se desplazan en
+  amarillo hasta que llegan a su sitio; y la frase final con un solo referente, «...las decisiones que hay detrás de esa
+  notación: lo que resuelve cada una y lo que cuesta.» (toma nueva, v2 `67cead34`). Copia: `cache.json.antes_P00_repaso5_20261225`.
+  **P00, sexto repaso (2026-12-25)**, presentación: en los cuatro pasos que aplican la definición, la expresión anterior baja
+  tal cual y sus paréntesis se desplazan en amarillo (`baja_y_desplaza`; en el cuarto, columna a columna, A(B|k) → (AB)|k, y
+  las columnas se juntan en (AB)). La locución se partió tras «Son cinco igualdades.» (`p00_r6_demostracion.mp3`,
+  `p00_r6_cuatro.mp3`; misma toma) para dar tiempo al movimiento. Copia: `cache.json.antes_P00_repaso6_20261225`.
+  **P00, séptimo repaso (2026-12-25)**, presentación: el recuadro de la definición sale antes que la demostración del libro (y crece al
+  nombrarla en «Cuatro de ellas...»); la cuarta igualdad ya no pasa por las columnas (AB)|k: el corchete entero, en amarillo, se
+  convierte en (AB), que es la definición. Solo imagen.
+  Después, el mismo día: el rótulo del recuadro dice «definición del producto:», y al decir la voz que cuatro igualdades la aplican, el
+  recuadro se pone amarillo y crece (1,3) mientras se nombra.
+  **P00, octavo repaso (2026-12-25)**, presentación: «Esta es otra demostración...» sonaba al aparecer el recuadro de la definición y
+  parecía que la definición era la demostración. Ahora la voz la nombra («Esta es la definición del producto de matrices con la
+  notación del libro: permite desplazar los paréntesis.», toma `a150002c`) y después anuncia la demostración con su primera línea («Con
+  esa definición, la propiedad asociativa se demuestra en cinco igualdades.», toma `5350b40e`); las dos, primera tirada, elegidas por medida
+  y sin escuchar. La definición sale entera y sus paréntesis van y vuelven, en amarillo, al decir «permite desplazar». Copia:
+  `cache.json.antes_P00_repaso8_20261225`.
+  **P00, noveno repaso (2026-12-26)**, «El precio: todo acaba siendo una matriz»: «Las encontramos en los mejores manuales. La objeción no va contra ellos...»
+  no decía qué se encuentra ni qué objeción; ahora «Estas dos identificaciones aparecen en los mejores manuales. No son un defecto de esos
+  libros, sino un convenio que comparten casi todos los textos.» (toma v3 `1bdbdb72`, elegida por medida, sin escuchar), y las dos
+  identificaciones crecen mientras se nombran. Copia: `cache.json.antes_P00_repaso9_20261226`.
+  **P00, décimo repaso (2026-12-26)**: en la presentación, los paréntesis de $A(BC)$ van y vuelven al decir que el producto es asociativo; la
+  definición se lee («La columna j-ésima de A por B es la matriz A por la columna j-ésima de B. Esta definición permite desplazar los
+  paréntesis.», toma v3 `82f8f3d3`), con cada parte señalada en su palabra; y del tercer paso al cuarto, [ pasa a ( y ] a ), bajan la
+  primera **A** y la última **B**, $(C_{|j})$ va a su sitio y lo demás desaparece. «Escribirlo todo como un producto de matrices es el
+  planteamiento de Matlab.» (v4 `ed333401`). Las tres abreviaturas hablan de vectores, no de filas (t1 `d3439e36`). «Hay otra prueba de que la
+  notación es precisa, y es externa.» (v4 `01d6f3a2`). «El coste»: «...este cuadro de equivalencias» estaba cortada porque Azure dio duración 0 a
+  la última palabra y `parte_toma.py` cortaba allí (corregido; `p00_r10_costes.mp3`; comprobado que ningún otro trozo tiene ese fallo); y los
+  notebooks de Jupyter, en la voz y en pantalla (v4 `5639fae6`). Tomas elegidas por medida, sin escuchar. Copia:
+  `cache.json.antes_P00_repaso10_20261226`.
+
+- **L02-V06 en publicado (2026-12-26, sábado)**: `mPPrWHpCwcQ` (https://youtu.be/mPPrWHpCwcQ), «Matrix times vector, by components |
+  Linear algebra 2.6», subido con `subir` de madrugada, tras el visto bueno de Marcos a las tres frases pendientes (0:06, 2:49 y
+  3:12) y a la miniatura, con el HD del 2026-12-23 (`../videoMath2/L02_V06_ComponentsOfAb.mp4`), subtítulos, miniatura y lista
+  «Linear Algebra Course». Id en `fichas/L02_V06.toml`; «Next video» en la ficha de L02-V05 en y `actualizar --solo-metadatos`;
+  fila 2.6 de `README.org` con su enlace inglés e `index.html` exportado (0 `mjx-merror`; sin push); aviso a los Notebooks sin
+  commit. En Studio: tarjetas a 0:13 (L02-V05 en), 0:40 (L02-V01 en) y 2:01 (V10 en); pantalla final desde 4:13:00; en L02-V05
+  en, tarjeta a 4:34 y L02-V06 en como vídeo siguiente desde 4:42:00 (`Tarjetas.org`).

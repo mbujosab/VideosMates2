@@ -53,6 +53,7 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
+youtube = "mPPrWHpCwcQ"   # subido por la API el 2026-12-26
 video = "../videoMath2/L02_V06_ComponentsOfAb.mp4"
 subtitulos = "../videoMath2/L02_V06_ComponentsOfAb.srt"
 idioma = "en"
