@@ -1192,3 +1192,98 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
   **P00, repaso 23 de Marcos (2026-12-27)**: el inciso de econometría arranca con «No obstante, en econometría...», habla de la «matriz de regresores» (como la
   Lección 19) y se extiende a la ecuación del modelo, i|**y** = i|**Xβ̂** + i|**ê** (v3 `034419cc`; con β̂, como el libro); la vuelta a los costes, «El cuarto coste es
   que el profesor no puede apoyar sus clases en los manuales de siempre» (v3 `9b5a3b4a`), en vez de «Y el profesor...». Tomas por medida, sin escuchar.
+
+## L02-V07 y L02-V08: llaves «vector» a cada lado del igual (Marcos, 2026-12-27)
+
+En «A cada lado del igual hay un vector...», una llave amarilla con el rótulo «vector» bajo cada lado, hasta el final de la
+locución, en vez de los dos lados creciendo en amarillo a la vez (no se distinguían). Solo imagen, sin tomas nuevas ni cambio de
+duración; los cuatro 480p vueltos a montar (L02-V07 es 0:36, en 0:37; L02-V08 es 0:38, en 0:42). En las líneas de montaje de
+L02-V08 se quitó `L02_V08_E01_Raciones`, escena que ya no existe. Falta que Marcos lo vea.
+
+**L02-V07, el mismo día (Marcos)**: en el arranque, «...se distribuye en las sumas, y es asociativo respecto al producto por un
+escalar» / «...and it is associative with respect to scalar multiplication» (antes «podemos sacar el escalar»; fórmula de
+L02-V02), toma v2 de tres en los dos idiomas (es `33933658`, en `ef127756`), por medida, sin escuchar (es 0:06, en 0:06). La
+distributiva del enunciado, en dos pasos (`reparte`): viaja **b** + **c** y después **A** se desdobla, en arco por encima, hacia
+cada vector (es 0:34, en 0:36). 480p: es 5:54, en 5:57; las llaves, ahora en es 0:38, en 0:39. Copias de las cachés:
+`cache.json.antes_L02V07_20261227`.
+
+**L02-V07 y L02-V08, el mismo día, tercera tanda (Marcos)**. L02-V07: la frase de **AB** empieza por el cuándo, «En la lección
+tres, a esta nueva matriz la llamaremos producto de la matriz A por la matriz B» / «In lecture three, we will call this new matrix
+the product A B» (antes parecía que el nombre era de esta lección; se quita «A él dedicaremos la lección tres»; es v2 `69745989`,
+4:56; en t1 `f9110ae2`, 4:58); y la presentación del panel del escalar, «Esta vez contamos con que el producto punto es asociativo
+respecto al producto por un escalar...» (es v2 `3878dad1`, 2:09; en v3 `c9a7ea03`, 2:08). Tomas por medida, sin escuchar.
+L02-V08: la distributiva del enunciado, en dos pasos (`reparte`: **A** + **B** y después **c**, que se desdobla), solo imagen (es
+0:35, en 0:40). 480p: L02-V07 es 5:54, en 5:58; L02-V08 es 5:04, en 5:11. Copia: `cache.json.antes_L02V07b_20261227` (es).
+Por decidir: la frase gemela del panel de L02-V08, «Contamos también con que podemos sacar el escalar del producto punto».
+
+**L02-V07 y L02-V08, el mismo día, cuarta tanda (Marcos)**. L02-V07: en «con el mismo vector de coeficientes» (es 5:08, en 5:08)
+se señalan las dos **c** de la igualdad recuadrada, como en el resumen (`destaca`; marca `c` injertada, sin toma nueva; 480p es
+5:55, en 5:58). L02-V08: «Contamos también con que el producto punto es asociativo respecto al producto por un escalar...» / «We can
+also use the fact that the dot product is associative with respect to scalar multiplication...» (es v3 `f1b0b7c3`, 2:24; en t1
+`ef2742d6`, 2:25; por medida, sin escuchar; 480p es 5:05, en 5:13). Copias: `cache.json.antes_L02V07c_20261227`.
+
+**L02-V07: encargos de la auditoría externa 2, doble (2026-12-27)**, para decidir si el español se publica:
+`tmp/HANDOFF_L02V07_auditoria2_{opus,fable}.md`, con copia congelada y parte 2 en `tmp/auditoria_L02V07_2_{opus,fable}/`. Los lanza
+Marcos; no abrir ningún informe hasta que diga que han terminado los dos.
+
+**L02-V07: auditoría externa 2, doble, aplicada (2026-12-27)**. Los dos informes (`tmp/auditoria_L02V07_2_{opus,fable}.md`): «se
+puede publicar», nada que lo impida. Aplicados con el visto bueno de Marcos, en los dos idiomas: (1) en `reparte` el igual se atenúa
+con el lado derecho y vuelve cuando está completo (se leía A(b+c) = b+c); también en L02-V08 (V07 es 0:35, en 0:36; V08 es 0:35, en
+0:40); (2) (Ab) crece con sus colores y la λ se atenúa (es 3:20, en 3:23); (3) la «nueva matriz» crece 1,04 y no 1,08 (es 4:07, en
+4:09); (4) 1,2 s de silencio tras la frase de **AB** (es 5:05, en 5:06); (5) frase de enlace nueva, «Veamos una consecuencia de estas
+dos reglas.» / «Let us look at a consequence of these two rules.» (es 3:41, v3 `45c6bf8a`; en 3:43, v4 `7110ff66`; por medida, sin
+escuchar). No aplicado: ejemplo numérico, «la matriz» a secas, conclusión y resumen parecidos. 480p: L02-V07 es 5:59, en 6:02; L02-V08
+es 5:05, en 5:13. Para el oído de Marcos (es): 0:06, 2:09, 3:41 y 4:59 (tomas nuevas); 4:35 (3 dB más baja), 2:20 (3 dB más alta),
+2:36 (campanita sobre la voz), 2:47 (final que no baja). Copias: `cache.json.antes_L02V07_aud2_20261227`.
+
+**L02-V07: los factores de cada producto, señalados con su color (Marcos, 2026-12-27)**. En «los productos de la matriz A por cada
+columna de la matriz B» crecen primero las dos **A** (es 4:11, en 4:12) y después las columnas de **B** (es 4:12, en 4:13), cada una
+con su color y el resto de la fórmula atenuado (antes, los dos productos enteros en amarillo). Marcas `ma` y `mb` injertadas, sin toma
+nueva; misma duración. Copias: `cache.json.antes_L02V07_ab_20261227`.
+
+**L02-V07: lo mismo al final de la cadena, y atenuado menos intenso (Marcos, 2026-12-27)**. En «Cada una de sus columnas es el producto
+de la matriz A por la columna correspondiente de la matriz B» crecen las dos **A** (es 4:55, en 4:57) y después las columnas de **B** (es
+4:56, en 4:58), con la función nueva `factores` (también en el preámbulo). Lo atenuado pasa de 0,3-0,35 a 0,45 de opacidad (constante
+`TENUE`) en todos los sitios del vídeo: la λ de 3:20, las dos **c** (es 4:03, 5:13, 5:33) y los factores. Marcas injertadas, sin toma
+nueva; misma duración. Copias: `cache.json.antes_L02V07_ab2_20261227`.
+
+**L02-V07: encargo de la auditoría externa del inglés (Fable, 2026-12-27)**, antes de publicar el español:
+`tmp/HANDOFF_L02V07_auditoria_en_2_fable.md`, con copia congelada y parte 2 en `tmp/auditoria_L02V07_en_2_fable/`; informe,
+`tmp/auditoria_L02V07_en_2_fable.md`. Marcos ha visto el español con los últimos cambios: bien.
+
+**L02-V07: ficha y miniaturas (2026-12-27)**: `fichas/L02_V07.toml` (capítulos provisionales, del 480p; se repasan con el HD) y
+`miniaturas/L02_V07_{es,en}.png` (motivo `motivo_l02_v07`: las dos reglas), sin ver por Marcos. El título inglés con «| Linear algebra
+2.7» tiene 62 caracteres (la serie, 60 como mucho): por decidir. Falta el HD de los dos idiomas.
+
+**L02-V07: auditoría externa del inglés, enunciado del escalar y HD español (2026-12-27)**. Informe `tmp/auditoria_L02V07_en_2_fable.md`: nada
+afecta al español y el inglés se puede publicar. Marcos dio por buenas las tomas, la ficha y la miniatura, salvo el enunciado del escalar («va
+a una velocidad distinta»: 360 ms de pausa tras «que», y «escalar» y «basta» alargados). Ahora «Queremos demostrar que podemos sacar el
+escalar con solo desplazar los paréntesis.» (v2, `7d2d3451`, 2:04, sin pausas) y, como proponía Fable, «We want to prove that we can factor out
+the scalar just by moving the parentheses.» (t1, `52c01831`, 2:04). 480p de los dos idiomas vueltos a montar (es 5:58, en 6:02). **HD español**:
+`L02_V07_LinealidadMatrizPorVector.mp4` (5:59) y `.srt`, con las escenas renderizadas en paralelo (cada una con su `--media_dir` y su copia de
+`cache.json`), sin tomas nuevas. Copias: `cache.json.antes_L02V07_quer_20261227`. Falta que Marcos escuche 2:04 y dé el sí a la subida.
+
+**L02-V07: español publicado el domingo 2026-12-27** por la API (`8QCGzqQpk7Y`), con subtítulos, lista y miniatura; «Siguiente vídeo» en la ficha de
+L02-V06 es, fila en `README.org` e `index.html`, html del org y aviso a los Notebooks. Estado que tenía este vídeo en `CLAUDE.md` hasta ese día:
+
+- **L02-V07**: auditoría externa 1 (2026-12-14, `tmp/auditoria_L02V07_1.md`: funciona, retoques pequeños) aplicada el
+  2026-12-17 con las indicaciones de Marcos (detalle en `Historial.md`): mismas ayudas (colores y recuadros) en los dos
+  grupos de reglas de la escena 1, indicación sostenida del panel, el «=» llega con la línea, órdenes en la escena 4,
+  panel de la escena 2 presentado en una locución (única toma nueva), org limpio. La unión E1→E2 (1,8 s)
+  se queda. Segundo repaso de Marcos ese día: el enunciado sube al hueco entre los paneles (escenas 2 y 3; junto a la
+  cadena parecía parte de ella) y la escena 4 acaba juntando el principio y el final de la cadena en el centro,
+  recuadrados, sin los pasos intermedios; **tomas escuchadas por Marcos: bien**. Azure 480p español 5:44. **Inglés
+  (2026-12-17)**: guion revisado (seis arreglos de calcos; «get», no «obtain»), Azure 480p
+  (`../videoMath2/L02_V07_MatrixVectorLinearity_azure480p.mp4`, 5:47), informe `tmp/auditoria_L02V07_en_1.md`, tomas
+  retocadas en `tmp/escucha_L02V07_en/`. **Marcos vio el inglés ese día** y pidió tres retoques de imagen, aplicados a los
+  dos idiomas sin tomas nuevas: 2,0 s antes del resumen, las dos **c** señaladas en «el mismo vector de coeficientes» del
+  resumen (marca injertada; como ya son amarillas, crecen y el resto de la fórmula se atenúa: `destaca`, usada también en el
+  preámbulo de la escena 4) y las dos reglas recuadradas del final de la escena 3 más juntas (480p: es 5:45, en 5:48).
+  Faltan su visionado de estos retoques, HD, ficha y miniatura. **Sugerencia de Marcos (2026-12-21, vía el libro)**:
+  al final de la escena 4, anticipar que la matriz [A(B|1); … A(B|n);] se llamará producto AB (lección 3), como dice ahora
+  el libro tras el Corolario 2.2.3. **Hecha el 2026-12-22** (una locución nueva por idioma, elegida por medida; llave bajo
+  la matriz con el rótulo AB; 480p es 5:52, frase en 4:53; en 5:55, en 4:54); falta que Marcos la escuche. **Por valorar**: el enunciado pegado a la
+  cadena viene del molde; L02-V02 (publicado) lo tiene así; L02-V06 corregido el 2026-12-22 y L02-V08 ya lo tenía
+  arriba desde su auditoría 1.
+  **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y
+  **c** naranjas); anotado en su encargo, `tmp/HANDOFF_L02V08_auditoria1_es.md`, pregunta 7.

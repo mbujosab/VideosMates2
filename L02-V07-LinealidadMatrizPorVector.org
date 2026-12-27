@@ -31,7 +31,7 @@ utilidades sin uso) está en =descartes/ZZ_Basura_L02_V07.org=.
 *Pendiente* (sugerencia de Marcos del 2026-12-21, en la respuesta del libro a las recomendaciones de la lección 2): el
 libro dice ahora, tras el Corolario 2.2.3, «A la matriz del lado derecho, [A(B|1); … A(B|n);], la llamaremos producto AB
 en la lección 3, que está dedicada a esa operación». Hecho el 2026-12-22: tras «Cada una de sus columnas...», una
-locución nueva («A esta nueva matriz la llamaremos producto de la matriz 'A' por la matriz B. A él dedicaremos la lección tres.») con una
+locución nueva (desde el 2026-12-27, «En la lección tres, a esta nueva matriz la llamaremos producto de la matriz 'A' por la matriz B.») con una
 llave bajo la matriz y el rótulo AB.
 
 ** Decisiones
@@ -222,7 +222,21 @@ def suelta(escena, mobs, antes, run_time=0.25):
     escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
 
 
-def destaca(escena, formula, indices, factor=1.4, tenue=0.3, run_time=0.3):
+TENUE = 0.45      # opacidad del resto cuando algo se destaca: menos señalado, pero siempre visible (Marcos, 2026-12-27; antes 0,3)
+
+
+def factores(escena, glifos, pasos):
+    """Cada factor crece con su color cuando la voz lo nombra y el resto de la fórmula se atenúa (Marcos, 2026-12-27).
+    pasos = [(marca, índices, factor)]. Devuelve las copias del estado anterior, para soltar con suelta()."""
+    antes = [x.copy() for x in glifos]
+    for marca, idx, f_ in pasos:
+        escena.wait_until_bookmark(marca)
+        escena.play(*[Transform(x, o.copy().scale(f_) if k in idx else o.copy().set_opacity(TENUE))
+                      for k, (x, o) in enumerate(zip(glifos, antes))], run_time=0.3)
+    return antes
+
+
+def destaca(escena, formula, indices, factor=1.4, tenue=TENUE, run_time=0.3):
     """Para señalar glifos que ya son amarillos (Marcos, 2026-12-17: crecer en amarillo apenas se nota): crecen y el
     resto de la fórmula se atenúa. Devuelve (glifos, copias del estado anterior) para soltar con suelta()."""
     g = list(formula[0])
@@ -457,6 +471,22 @@ def rehace(escena, L, pares, run_time=1.3):
         L.g[L.ini[d]].set_opacity(1)
 
 
+def reparte(escena, L, primero, despues, t1=0.9, t2=1.2):
+    """Como rehace, en dos pasos: viajan los trozos de `primero` y, cuando han llegado, los de `despues`, por encima de la
+    fórmula (en arco, para no cruzarla). El igual se atenúa con el lado derecho y vuelve cuando el lado está completo:
+    entre un paso y otro se leería una igualdad falsa, A(b+c) = b+c (auditoría 2, 2026-12-27)."""
+    igual = L.g[L.ini[6]]
+    escena.play(*[L.g[L.ini[d]].animate.set_opacity(0.15) for _, d in primero + despues], igual.animate.set_opacity(0.15),
+                run_time=0.3)
+    for pares, arco, t in ((primero, 0, t1), (despues, -PI/2, t2)):
+        viajeros = [L.g[L.ini[o]].copy() for o, _ in pares]
+        escena.play(*[v.animate(path_arc=arco).move_to(L.g[L.ini[d]]) for v, (_, d) in zip(viajeros, pares)], run_time=t)
+        escena.remove(*viajeros)
+        for _, d in pares:
+            L.g[L.ini[d]].set_opacity(1)
+    escena.play(igual.animate.set_opacity(1), run_time=0.2)
+
+
 # los dos enunciados, por trozos de un glifo
 def ley_suma(m=MA, font_size=44):       # A ( b + c ) = A b + A c
     return Linea([m, "(", VB, "+", VC, ")", "=", m, VB, "+", m, VC], font_size)
@@ -466,7 +496,10 @@ def ley_escalar(m=MA, k=LAM, font_size=44):   # A ( λ b ) = λ ( A b )
     return Linea([m, "(", k, VB, ")", "=", k, "(", m, VB, ")"], font_size)
 
 
-REPARTE = [(0, 7), (2, 8), (3, 9), (0, 10), (4, 11)]   # A(b+c) = Ab + Ac: la matriz viaja a los dos sumandos
+# A(b+c) = Ab + Ac, en dos pasos (Marcos, 2026-12-27): primero viaja la suma, b + c; después la matriz se desdobla y cada
+# copia va a situarse junto a uno de los dos vectores
+REPARTE_SUMA = [(2, 8), (3, 9), (4, 11)]
+REPARTE_MATRIZ = [(0, 7), (0, 10)]
 SACA = [(2, 6), (1, 7), (0, 8), (3, 9), (4, 10)]       # A(λb) = λ(Ab): el escalar sale delante
 #+END_SRC
 
@@ -512,8 +545,8 @@ ORD = tx(r"\Mat{A}\in\R[m\times n],\quad\Vect{b},\,\Vect{c}\in\R[n]", font_size=
 cm = [marco(GS.tex[0][1:6], color=WHITE), marco(GE.tex[0][1:5], color=WHITE)]
 cp = [marco(PS[0][2:7], color=WHITE), marco(PE[0][2:6], color=WHITE)]
 
-with self.voiceover(text=tr("""Ya vimos que el producto punto <bookmark mark='l'/> es lineal en cada uno de sus dos vectores: <bookmark mark='s'/> se distribuye en las sumas, <bookmark mark='p'/> y podemos sacar el escalar.""",
-                            """We have already seen that the dot product <bookmark mark='l'/> is linear in each of its two vectors: <bookmark mark='s'/> it distributes over sums, <bookmark mark='p'/> and we can factor out the scalar.""")) as tracker:
+with self.voiceover(text=tr("""Ya vimos que el producto punto <bookmark mark='l'/> es lineal en cada uno de sus dos vectores: <bookmark mark='s'/> se distribuye en las sumas, <bookmark mark='p'/> y es asociativo respecto al producto por un escalar.<bookmark mark='v2'/>""",
+                            """We have already seen that the dot product <bookmark mark='l'/> is linear in each of its two vectors: <bookmark mark='s'/> it distributes over sums, <bookmark mark='p'/> and it is associative with respect to scalar multiplication.<bookmark mark='v2'/>""")) as tracker:
     self.play(Write(titulo), run_time=1.2)
     self.wait_until_bookmark("l")
     self.play(FadeIn(rot_p), run_time=0.4)
@@ -583,17 +616,24 @@ with self.voiceover(text=tr("""Empecemos por la suma de vectores. <bookmark mark
     self.wait_until_bookmark("e")
     self.play(FadeIn(E.tex), run_time=0.8)
     self.wait_until_bookmark("r")
-    rehace(self, E, REPARTE)
+    reparte(self, E, REPARTE_SUMA, REPARTE_MATRIZ)
 self.wait(0.8)
 
 # la estrategia: los dos lados son vectores, y se comparan componente a componente
 with self.voiceover(text=tr("""A cada lado del igual hay un vector. <bookmark mark='c'/> Para demostrar que los dos vectores son iguales, veremos que lo son componente a componente.<bookmark mark='v4'/>""",
                             """There is a vector on each side of the equals sign. <bookmark mark='c'/> To prove that the two vectors are equal, we will show that they are equal component by component.""")) as tracker:
+    # una llave con el rótulo «vector» bajo cada lado, hasta el final de la locución (Marcos, 2026-12-27; antes los dos
+    # lados crecían en amarillo a la vez y no se distinguían)
     lados = [E.tex[0][0:6], E.tex[0][7:12]]
-    antes = senala(self, lados, factor=1.1)
-    self.wait_until_bookmark("c")
-    suelta(self, lados, antes)
-self.wait(0.8)
+    bajo_ = min(l.get_bottom()[1] for l in lados) - 0.12      # las dos llaves, a la misma altura
+    llaves = VGroup()
+    for lado in lados:
+        ll = Brace(lado, DOWN, color=COLOR_ESCALAR)
+        ll.shift(UP*(bajo_ - ll.get_top()[1]))
+        llaves.add(VGroup(ll, Tex("vector", font_size=36, color=COLOR_ESCALAR).next_to(ll, DOWN, buff=0.12)))
+    self.play(FadeIn(llaves), run_time=0.5)
+self.play(FadeOut(llaves), run_time=0.4)
+self.wait(0.4)
 
 # Auditoría 1 y Marcos, 2026-12-17: el panel se presenta en una sola locución, sin recitar cada regla entera (la de las
 # filas la dice completa el primer paso)
@@ -720,8 +760,8 @@ with self.voiceover(text=tr("""Recuerde que el escalar puede escribirse a cualqu
                 for o, d in ((0, 0), (1, 1), (2, 3), (3, 2), (4, 4))], run_time=0.9)
 self.wait(0.6)
 
-with self.voiceover(text=tr("""Queremos demostrar que, para sacar el escalar, <bookmark mark='p'/> basta desplazar los paréntesis.""",
-                            """We want to prove that, to factor out the scalar, <bookmark mark='p'/> we only need to move the parentheses.""")) as tracker:
+with self.voiceover(text=tr("""Queremos demostrar que podemos sacar el escalar <bookmark mark='p'/> con solo desplazar los paréntesis.<bookmark mark='v2'/>""",
+                            """We want to prove that we can factor out the scalar <bookmark mark='p'/> just by moving the parentheses.""")) as tracker:
     self.wait_until_bookmark("p")
     # (Ab)λ: los paréntesis viajan desde su sitio a rodear Ab y lo demás se copia
     self.play(FadeIn(E.g[E.ini[5]]),
@@ -731,8 +771,8 @@ with self.voiceover(text=tr("""Queremos demostrar que, para sacar el escalar, <b
     entera(self, E)
 self.wait(0.8)
 
-with self.voiceover(text=tr("""Los pasos son parecidos. <bookmark mark='p'/> Esta vez contamos con que <bookmark mark='r2'/> podemos sacar el escalar del producto punto, <bookmark mark='d1'/> y con la definición del producto de un vector por un escalar.""",
-                            """The steps are similar. <bookmark mark='p'/> This time we can use <bookmark mark='r2'/> the rule that lets us factor the scalar out of the dot product, <bookmark mark='d1'/> and the definition of the product of a vector by a scalar.""")) as tracker:
+with self.voiceover(text=tr("""Los pasos son parecidos. <bookmark mark='p'/> Esta vez contamos con que <bookmark mark='r2'/> el producto punto es asociativo respecto al producto por un escalar, <bookmark mark='d1'/> y con la definición del producto de un vector por un escalar.<bookmark mark='v2'/>""",
+                            """The steps are similar. <bookmark mark='p'/> This time we can use the fact that <bookmark mark='r2'/> the dot product is associative with respect to scalar multiplication, <bookmark mark='d1'/> and the definition of the product of a vector by a scalar.<bookmark mark='v3'/>""")) as tracker:
     self.wait_until_bookmark("p")
     self.play(FadeIn(panel.todo), run_time=0.8)
     self.wait_until_bookmark("r2")
@@ -803,8 +843,10 @@ self.wait(0.6)
 
 with self.voiceover(text=tr("""Y como el producto de la matriz por el vector es otro vector, <bookmark mark='i'/> podemos escribir el escalar a su izquierda.""",
                             """And since the product of the matrix by the vector is another vector, <bookmark mark='i'/> we can write the scalar on its left.""")) as tracker:
-    ab = [ch(k) for k in (12, 13, 14, 15)]
-    antes = senala(self, ab, factor=1.15)
+    # (Ab) crece con sus colores y la λ, que ya es amarilla, se atenúa mientras tanto (auditoría 2, 2026-12-27)
+    ab = [ch(k) for k in (12, 13, 14, 15, 16)]
+    antes = [x.copy() for x in ab]
+    self.play(*[x.animate.scale(1.25) for x in ab[:4]], ab[4].animate.set_opacity(TENUE), run_time=0.25)
     self.wait_until_bookmark("i")
     suelta(self, ab, antes)
     self.play(FadeIn(ch(17)), *[TransformFromCopy(ch(o), ch(d)) for o, d in ((12, 19), (13, 20), (14, 21), (15, 22))],
@@ -896,9 +938,14 @@ ORD = tx(r"\Mat{A}\in\R[p\times m],\quad\Mat{B}\in\R[m\times n],\quad\Vect{c}\in
 for k, c_ in ((0, COLOR_M), (3, COLOR_ESCALAR), (7, COLOR_M), (17, COLOR_M), (25, COLOR_ESCALAR)):
     ST[0][k].set_color(c_)
 
+# el enlace con lo anterior (auditoría 2, 2026-12-27)
+with self.voiceover(text=tr("""Veamos una consecuencia de estas dos reglas.<bookmark mark='v3'/>""",
+                            """Let us look at a consequence of these two rules.<bookmark mark='v4'/>""")) as tracker:
+    self.play(Write(cabecera), run_time=1)
+self.wait(0.5)
+
 with self.voiceover(text=tr("""Una combinación lineal de vectores <bookmark mark='c'/> se escribe como <bookmark mark='m'/> el producto de una matriz por un vector: <bookmark mark='v'/> los vectores son las columnas de la matriz, <bookmark mark='k'/> y los coeficientes son las componentes del vector.""",
                             """A linear combination of vectors <bookmark mark='c'/> can be written as <bookmark mark='m'/> the product of a matrix by a vector: <bookmark mark='v'/> the vectors are the columns of the matrix, <bookmark mark='k'/> and the coefficients are the components of the vector.""")) as tracker:
-    self.play(Write(cabecera), run_time=1)
     self.wait_until_bookmark("c")
     self.play(FadeIn(PA[0][:15]), run_time=0.5)
     self.wait_until_bookmark("m")
@@ -925,17 +972,19 @@ with self.voiceover(text=tr("""Vamos a ver que, <bookmark mark='a'/> al multipli
 self.wait(0.5)
 suelta(self, cc, antes)
 
-with self.voiceover(text=tr("""Los vectores que se combinan son ahora <bookmark mark='v'/> las columnas de una nueva matriz: <bookmark mark='p'/> los productos de la matriz 'A' por cada columna de la matriz B.<bookmark mark='v2'/>""",
-                            """The vectors being combined are now <bookmark mark='v'/> the columns of a new matrix: <bookmark mark='p'/> the products of the matrix A by each column of the matrix B.""")) as tracker:
+with self.voiceover(text=tr("""Los vectores que se combinan son ahora <bookmark mark='v'/> las columnas de una nueva matriz: <bookmark mark='p'/> los productos de <bookmark mark='ma'/> la matriz 'A' por <bookmark mark='mb'/> cada columna de la matriz B.<bookmark mark='v2'/>""",
+                            """The vectors being combined are now <bookmark mark='v'/> the columns of a new matrix: <bookmark mark='p'/> the products of <bookmark mark='ma'/> the matrix A by <bookmark mark='mb'/> each column of the matrix B.""")) as tracker:
     self.wait_until_bookmark("v")
     nueva = [ST[0][6:25]]
-    antes = senala(self, nueva, factor=1.08)
+    antes = senala(self, nueva, factor=1.04)   # más, y los corchetes tocan el igual y la c (auditoría 2)
     self.wait_until_bookmark("p")
     suelta(self, nueva, antes)
-    prods = [ST[0][7:13], ST[0][17:23]]
-    antes = senala(self, prods, factor=1.07)
+    # cada factor crece con su color cuando la voz lo nombra, y el resto se atenúa: las dos A y después las columnas de B
+    # (Marcos, 2026-12-27)
+    st = list(ST[0])
+    antes = factores(self, st, (("ma", (7, 17), 1.3), ("mb", (9, 10, 11, 19, 20, 21), 1.18)))
 self.wait(0.8)
-suelta(self, prods, antes)
+suelta(self, st, antes)
 self.wait(0.6)
 self.play(FadeOut(PA), FadeOut(ST), FadeOut(ORD), run_time=0.6)
 
@@ -974,28 +1023,29 @@ with self.voiceover(text=tr("""Hemos obtenido otra combinación lineal, con los 
 self.wait(0.5)
 
 # Marcos, 2026-12-09: la narración pide decir cómo es esa nueva matriz
-with self.voiceover(text=tr("""Cada una de sus columnas es <bookmark mark='p'/> el producto de la matriz 'A' por la columna correspondiente de la matriz B.""",
-                            """Each of its columns is <bookmark mark='p'/> the product of the matrix A by the corresponding column of the matrix B.""")) as tracker:
-    self.wait_until_bookmark("p")
-    prods = [VGroup(*[K4.g[K4(1, k)] for k in range(a_, a_ + 6)]) for a_ in (1, 11)]
-    antes = senala(self, prods, factor=1.07)
+with self.voiceover(text=tr("""Cada una de sus columnas es el producto de <bookmark mark='ma'/> la matriz 'A' por <bookmark mark='mb'/> la columna correspondiente de la matriz B.""",
+                            """Each of its columns is the product of <bookmark mark='ma'/> the matrix A by <bookmark mark='mb'/> the corresponding column of the matrix B.""")) as tracker:
+    # como en el preámbulo: las dos A y después las columnas de B
+    k4 = [K4.g[K4(0, 0)]] + [K4.g[K4(1, k)] for k in range(20)]
+    antes = factores(self, k4, (("ma", (2, 12), 1.3), ("mb", (4, 5, 6, 14, 15, 16), 1.18)))
 self.wait(0.6)
-suelta(self, prods, antes)
+suelta(self, k4, antes)
 self.wait(0.4)
 
-# Marcos, 2026-12-21 (como el libro tras el Corolario 2.2.3): se anticipa el nombre de la nueva matriz
+# Marcos, 2026-12-21 (como el libro tras el Corolario 2.2.3): se anticipa el nombre de la nueva matriz.
+# 2026-12-27: la frase empieza por «En la lección tres», para que no parezca que el nombre es de esta lección
 mat_ab = VGroup(*[K4.g[K4(1, k)] for k in range(19)])
 llave_ab = Brace(mat_ab, DOWN, buff=0.12)
 rot_ab = tx(r"\Mat{A}\Mat{B}", font_size=40).next_to(llave_ab, DOWN, buff=0.12)
 rot_ab[0][0].set_color(COLOR_M)
-with self.voiceover(text=tr("""A esta nueva matriz la llamaremos <bookmark mark='ab'/> producto de la matriz 'A' por la matriz B. A él dedicaremos la lección tres.<bookmark mark='v2'/>""",
-                            """We will call this new matrix <bookmark mark='ab'/> the product A B. Lecture three is devoted to it.""")) as tracker:
+with self.voiceover(text=tr("""En la lección tres, a esta nueva matriz la llamaremos <bookmark mark='ab'/> producto de la matriz 'A' por la matriz B.<bookmark mark='v2'/>""",
+                            """In lecture three, we will call this new matrix <bookmark mark='ab'/> the product A B.""")) as tracker:
     self.wait_until_bookmark("ab")
     self.play(GrowFromCenter(llave_ab), FadeIn(rot_ab), run_time=0.6)
-self.wait(0.6)
+self.wait(1.2)   # lo que sigue concluye la cadena, no este aparte (auditoría 2)
 
-with self.voiceover(text=tr("""Así pues, una matriz por una combinación lineal de vectores es otra combinación lineal, con el mismo vector de coeficientes.""",
-                            """So a matrix times a linear combination of vectors is another linear combination, with the same vector of coefficients.""")) as tracker:
+with self.voiceover(text=tr("""Así pues, una matriz por una combinación lineal de vectores es otra combinación lineal, <bookmark mark='c'/> con el mismo vector de coeficientes.""",
+                            """So a matrix times a linear combination of vectors is another linear combination, <bookmark mark='c'/> with the same vector of coefficients.""")) as tracker:
     # Marcos, 2026-12-17: los pasos intermedios se retiran, el principio y el final de la cadena se juntan en el centro
     # y se recuadra la igualdad demostrada
     FIN = Linea([MA, "(", MB, VK, ")", "=", C4], 46).tex.move_to([0, 0, 0])
@@ -1003,7 +1053,12 @@ with self.voiceover(text=tr("""Así pues, una matriz por una combinación lineal
     self.play(ReplacementTransform(K0.tex[0], FIN[0][:5]), ReplacementTransform(K4.tex[0], FIN[0][5:]), run_time=1.2)
     self.remove(K0.tex, K4.tex, *FIN[0]); self.add(FIN)
     self.play(Create(marco(FIN)), run_time=0.6)
-self.wait(2.0)   # antes del resumen, algo más que entre las demás escenas (Marcos, 2026-12-17)
+    # «el mismo vector de coeficientes» = se señalan las dos c, como en el resumen (Marcos, 2026-12-27)
+    self.wait_until_bookmark("c")
+    cc, antes = destaca(self, FIN, (3, len(FIN[0]) - 1))
+self.wait(0.6)
+suelta(self, cc, antes)
+self.wait(1.4)   # antes del resumen, algo más que entre las demás escenas (Marcos, 2026-12-17)
 #+END_SRC
 
 *** Escena 5 - Resumen y anuncio

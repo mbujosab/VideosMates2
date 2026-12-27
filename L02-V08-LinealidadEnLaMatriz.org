@@ -468,6 +468,22 @@ def rehace(escena, L, pares, run_time=1.3):
         L.g[L.ini[d]].set_opacity(1)
 
 
+def reparte(escena, L, primero, despues, t1=0.9, t2=1.2):
+    """Como rehace, en dos pasos: viajan los trozos de `primero` y, cuando han llegado, los de `despues`, por encima de la
+    fórmula (en arco, para no cruzarla). El igual se atenúa con el lado derecho y vuelve cuando el lado está completo:
+    entre un paso y otro se leería una igualdad falsa, A(b+c) = b+c (auditoría 2, 2026-12-27)."""
+    igual = L.g[L.ini[6]]
+    escena.play(*[L.g[L.ini[d]].animate.set_opacity(0.15) for _, d in primero + despues], igual.animate.set_opacity(0.15),
+                run_time=0.3)
+    for pares, arco, t in ((primero, 0, t1), (despues, -PI/2, t2)):
+        viajeros = [L.g[L.ini[o]].copy() for o, _ in pares]
+        escena.play(*[v.animate(path_arc=arco).move_to(L.g[L.ini[d]]) for v, (_, d) in zip(viajeros, pares)], run_time=t)
+        escena.remove(*viajeros)
+        for _, d in pares:
+            L.g[L.ini[d]].set_opacity(1)
+    escena.play(igual.animate.set_opacity(1), run_time=0.2)
+
+
 # los dos enunciados, por trozos de un glifo
 def ley_suma(a=MA, b=MB, font_size=44):       # ( A + B ) c = A c + B c
     return Linea(["(", a, "+", b, ")", VC, "=", a, VC, "+", b, VC], font_size)
@@ -477,7 +493,10 @@ def ley_escalar(m=MA, k=LAM, font_size=44):   # ( λ A ) b = λ ( A b )
     return Linea(["(", k, m, ")", VB, "=", k, "(", m, VB, ")"], font_size)
 
 
-REPARTE = [(1, 7), (5, 8), (2, 9), (3, 10), (5, 11)]    # (A+B)c = Ac + Bc: el vector viaja a los dos sumandos
+# (A+B)c = Ac + Bc, en dos pasos, como en L02-V07 (Marcos, 2026-12-27): primero viaja la suma, A + B; después el vector se
+# desdobla y cada copia va a situarse junto a una de las dos matrices
+REPARTE_SUMA = [(1, 7), (2, 9), (3, 10)]
+REPARTE_VECTOR = [(5, 8), (5, 11)]
 DESPLAZA = [(1, 6), (0, 7), (2, 8), (4, 9), (3, 10)]    # (λA)b = λ(Ab): solo se desplazan los paréntesis
 #+END_SRC
 
@@ -595,17 +614,24 @@ with self.voiceover(text=tr("""Empecemos por la suma de matrices. <bookmark mark
     self.wait_until_bookmark("e")
     self.play(FadeIn(E.tex), run_time=0.8)
     self.wait_until_bookmark("r")
-    rehace(self, E, REPARTE)
+    reparte(self, E, REPARTE_SUMA, REPARTE_VECTOR)
 self.wait(0.8)
 
 # la estrategia: los dos lados son vectores, y se comparan componente a componente (la misma locución que en L02-V07)
 with self.voiceover(text=tr("""A cada lado del igual hay un vector. <bookmark mark='c'/> Para demostrar que los dos vectores son iguales, veremos que lo son componente a componente.<bookmark mark='v4'/>""",
                             """There is a vector on each side of the equals sign. <bookmark mark='c'/> To prove that the two vectors are equal, we will show that they are equal component by component.""")) as tracker:
+    # una llave con el rótulo «vector» bajo cada lado, hasta el final de la locución (Marcos, 2026-12-27; antes los dos
+    # lados crecían en amarillo a la vez y no se distinguían)
     lados = [E.tex[0][0:6], E.tex[0][7:12]]
-    antes = senala(self, lados, factor=1.1)
-    self.wait_until_bookmark("c")
-    suelta(self, lados, antes)
-self.wait(0.8)
+    bajo_ = min(l.get_bottom()[1] for l in lados) - 0.12      # las dos llaves, a la misma altura
+    llaves = VGroup()
+    for lado in lados:
+        ll = Brace(lado, DOWN, color=COLOR_ESCALAR)
+        ll.shift(UP*(bajo_ - ll.get_top()[1]))
+        llaves.add(VGroup(ll, Tex("vector", font_size=36, color=COLOR_ESCALAR).next_to(ll, DOWN, buff=0.12)))
+    self.play(FadeIn(llaves), run_time=0.5)
+self.play(FadeOut(llaves), run_time=0.4)
+self.wait(0.4)
 
 # Auditoría 1 (2026-12-18): el panel se presenta en una sola locución, sin recitar cada regla entera (como L02-V07)
 with self.voiceover(text=tr("""Contamos con tres reglas ya demostradas: <bookmark mark='r1'/> cada componente del producto de una matriz por un vector es un producto punto, <bookmark mark='r2'/> cada fila de una suma de matrices es la suma de las filas, <bookmark mark='r3'/> y el producto punto se distribuye en las sumas. <bookmark mark='d1'/> Y contamos también con la definición de la suma de vectores.<bookmark mark='v2'/>""",
@@ -728,8 +754,8 @@ with self.voiceover(text=tr("""Los pasos son parecidos. <bookmark mark='p'/> Est
     panel.presenta((("r2", "filas_esc", ()),))
 self.wait(0.6)
 
-with self.voiceover(text=tr("""Contamos también con que <bookmark mark='r3'/> podemos sacar el escalar del producto punto, <bookmark mark='d1'/> y con la definición del producto de un vector por un escalar.""",
-                            """We can also use <bookmark mark='r3'/> the rule that lets us factor the scalar out of the dot product, <bookmark mark='d1'/> and the definition of the product of a vector by a scalar.""")) as tracker:
+with self.voiceover(text=tr("""Contamos también con que <bookmark mark='r3'/> el producto punto es asociativo respecto al producto por un escalar, <bookmark mark='d1'/> y con la definición del producto de un vector por un escalar.<bookmark mark='v3'/>""",
+                            """We can also use the fact that <bookmark mark='r3'/> the dot product is associative with respect to scalar multiplication, <bookmark mark='d1'/> and the definition of the product of a vector by a scalar.""")) as tracker:
     panel.presenta((("r3", "punto_esc", ()), ("d1", "producto", ())))
 self.wait(0.8)
 
@@ -935,8 +961,8 @@ existe o está anticuado, tangle primero =Comunes.org=.
 # +call: rodando(fichero="L02_V08_LinealidadEnLaMatriz", escena="1", idioma="es", voz="gtts")
 # +call: rodando(fichero="L02_V08_MatrixLinearity", escena="1", idioma="en", voz="gtts")
 
-# +call: montaje(fichero="L02_V08_LinealidadEnLaMatriz", escenas="L02_V08_E00_Portada L02_V08_E01_Raciones L02_V08_E01_Lineal L02_V08_E02_Suma L02_V08_E03_Escalar L02_V08_E04_SinParentesis L02_V08_E05_Resumen ZCreditosFinales", cierre="L02_V08_E05_Resumen", video="L02_V08_LinealidadEnLaMatriz", idioma="es")
-# +call: montaje(fichero="L02_V08_MatrixLinearity", escenas="L02_V08_E00_Portada L02_V08_E01_Raciones L02_V08_E01_Lineal L02_V08_E02_Suma L02_V08_E03_Escalar L02_V08_E04_SinParentesis L02_V08_E05_Resumen ZCreditosFinales", cierre="L02_V08_E05_Resumen", video="L02_V08_MatrixLinearity", idioma="en")
+# +call: montaje(fichero="L02_V08_LinealidadEnLaMatriz", escenas="L02_V08_E00_Portada L02_V08_E01_Lineal L02_V08_E02_Suma L02_V08_E03_Escalar L02_V08_E04_SinParentesis L02_V08_E05_Resumen ZCreditosFinales", cierre="L02_V08_E05_Resumen", video="L02_V08_LinealidadEnLaMatriz", idioma="es")
+# +call: montaje(fichero="L02_V08_MatrixLinearity", escenas="L02_V08_E00_Portada L02_V08_E01_Lineal L02_V08_E02_Suma L02_V08_E03_Escalar L02_V08_E04_SinParentesis L02_V08_E05_Resumen ZCreditosFinales", cierre="L02_V08_E05_Resumen", video="L02_V08_MatrixLinearity", idioma="en")
 
 # +call: guion(fichero="L02_V08_LinealidadEnLaMatriz", idioma="es")
 # +call: guion(fichero="L02_V08_LinealidadEnLaMatriz", idioma="en")

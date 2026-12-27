@@ -714,6 +714,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
 | L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` | `An-S6JNwAzc` |
 | L02-V06 | Matriz por vector, por componentes      | `og6u2dYrXIU` | `mPPrWHpCwcQ` |
+| L02-V07 | Matriz por vector: lineal en el vector  | `8QCGzqQpk7Y` |               |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -809,27 +810,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   **L02-V05** (mismo día): fórmulas generales con la matriz en naranja y el vector en azul, como V06 a V10, salvo las letras
   de la escena 1, que van con los colores del ejemplo (matriz blanca, pesos amarillos) (solo imagen;
   480p vuelto a montar, 4:55). Cachés deduplicadas el 2026-12-14 (copias `cache.json.antes_dedup_20261214`).
-- **L02-V07**: auditoría externa 1 (2026-12-14, `tmp/auditoria_L02V07_1.md`: funciona, retoques pequeños) aplicada el
-  2026-12-17 con las indicaciones de Marcos (detalle en `Historial.md`): mismas ayudas (colores y recuadros) en los dos
-  grupos de reglas de la escena 1, indicación sostenida del panel, el «=» llega con la línea, órdenes en la escena 4,
-  panel de la escena 2 presentado en una locución (única toma nueva), org limpio. La unión E1→E2 (1,8 s)
-  se queda. Segundo repaso de Marcos ese día: el enunciado sube al hueco entre los paneles (escenas 2 y 3; junto a la
-  cadena parecía parte de ella) y la escena 4 acaba juntando el principio y el final de la cadena en el centro,
-  recuadrados, sin los pasos intermedios; **tomas escuchadas por Marcos: bien**. Azure 480p español 5:44. **Inglés
-  (2026-12-17)**: guion revisado (seis arreglos de calcos; «get», no «obtain»), Azure 480p
-  (`../videoMath2/L02_V07_MatrixVectorLinearity_azure480p.mp4`, 5:47), informe `tmp/auditoria_L02V07_en_1.md`, tomas
-  retocadas en `tmp/escucha_L02V07_en/`. **Marcos vio el inglés ese día** y pidió tres retoques de imagen, aplicados a los
-  dos idiomas sin tomas nuevas: 2,0 s antes del resumen, las dos **c** señaladas en «el mismo vector de coeficientes» del
-  resumen (marca injertada; como ya son amarillas, crecen y el resto de la fórmula se atenúa: `destaca`, usada también en el
-  preámbulo de la escena 4) y las dos reglas recuadradas del final de la escena 3 más juntas (480p: es 5:45, en 5:48).
-  Faltan su visionado de estos retoques, HD, ficha y miniatura. **Sugerencia de Marcos (2026-12-21, vía el libro)**:
-  al final de la escena 4, anticipar que la matriz [A(B|1); … A(B|n);] se llamará producto AB (lección 3), como dice ahora
-  el libro tras el Corolario 2.2.3. **Hecha el 2026-12-22** (una locución nueva por idioma, elegida por medida; llave bajo
-  la matriz con el rótulo AB; 480p es 5:52, frase en 4:53; en 5:55, en 4:54); falta que Marcos la escuche. **Por valorar**: el enunciado pegado a la
-  cadena viene del molde; L02-V02 (publicado) lo tiene así; L02-V06 corregido el 2026-12-22 y L02-V08 ya lo tenía
-  arriba desde su auditoría 1.
-  **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y
-  **c** naranjas); anotado en su encargo, `tmp/HANDOFF_L02V08_auditoria1_es.md`, pregunta 7.
+- **L02-V07**: **español publicado el domingo 2026-12-27** (`8QCGzqQpk7Y`, adelantado del jueves a petición de Marcos), tras dos auditorías
+  externas más y varios retoques de ese día (detalle en `Historial.md`), con HD, ficha `fichas/L02_V07.toml` y miniaturas aprobadas. Tarjetas y pantallas
+  finales puestas ese día (`Tarjetas.org`).
+  **Inglés**: auditoría externa 2 (Fable, `tmp/auditoria_L02V07_en_2_fable.md`: se puede publicar) aplicada; 480p del 2026-12-27
+  (`../videoMath2/L02_V07_MatrixVectorLinearity_azure480p.mp4`, 6:02). Faltan que Marcos lo vea y escuche (tomas nuevas en 0:06, 2:04,
+  2:09, 3:43 y 5:01), el HD (repasar con él los capítulos de la ficha) y publicarlo.
 - **L02-V08**: auditoría externa 1 (2026-12-17, `tmp/auditoria_L02V08_1.md`: funciona, retoques pequeños) aplicada el
   2026-12-18 con las indicaciones de Marcos (detalle en `Historial.md`): colores del bloque (**A** naranja, **B** morado,
   **b** azul, **c** verde; a prueba), `paso`/`nace_l` de L02-V07 (indicación sostenida, el «=» con la línea), enunciado
