@@ -1114,3 +1114,81 @@ Informe `tmp/auditoria_L02V08_1.md` (2026-12-17; ningún «arreglar»). Indicaci
   la definición junto al código, **A** en azul, y el enlace a los vídeos al final. Sin decidir (Marcos lo hablará con Andrés): la frase
   «En general, escribir los escalares...» y «...el libro la justifica con una construcción formal de las listas». Copias:
   `cache.json.antes_P00_repaso11_20261226` y `..._repaso12_20261226`.
+  **P00, repaso de Marcos tras la segunda auditoría (2026-12-26)**: «jota-ésima» en la voz (Tristan decía «guaésima»; el subtítulo
+  conserva «j-ésima» con `subcaption=`; v2 `aa05cd19`); «aparecen incluso en los mejores manuales» (v3 `fe457e4c`); la segunda pregunta
+  habla de un vector genérico, «Y cuando se habla de un vector v, no sabe si es una fila o una columna» (v4 `132646b7`), sin la fila ni la
+  columna de Strang a la vista; fuera la pregunta de **y**ᵀA, que para quien usa la notación habitual no es un problema; «La inconsistencia
+  de la notación habitual se puede ver analizando una conocida fórmula» (v2 `e4399ff0`); «Para que la fórmula tenga sentido,» con el final
+  en suspenso (toma `feae039d`, la única de ocho que acaba subiendo). Copia: `cache.json.antes_P00_repaso13_20261226`.
+  **P00, repaso 14 de Marcos (2026-12-26)**: «un vector, uve, no sabe...» (sonaba «gube»; v2 `a3eda50d`, subtítulo «v»; elegida por medida) y
+  pausa tras la pregunta siguiente de 2,5 a 1,0 s; **a**, **b** y **c** señaladas una a una en «una lista ordenada de vectores»; «Cuando el
+  selector actúa sobre un vector, da igual que lo haga por la derecha o por la izquierda» (v4 `82382d38`); **AE**₁**E**₂**E**₃**E**₄ junto, para que se
+  lea como un producto; las tres lecturas del producto parten de i|**AB**|j sin paréntesis, y la segunda copia a la primera («...y por tanto, una
+  combinación lineal de las filas de la segunda. El selector de la derecha elige después una de sus componentes.», v4 `f7a9af1c`). En «Las
+  demostraciones», el tercer paso se compara con el intercambio de sumatorios (idea de Marcos, versión propuesta y sin aprobar): quedan la
+  tercera y la cuarta expresión sobre la demostración por componentes, cada una recuadrada con su suma, y los sumatorios se cruzan (cuatro
+  locuciones: t1 `e4776b17`, v3 `96bca0d0`, t1 `2b6423c9`, t1 `08d4b962`). Copia: `cache.json.antes_P00_repaso14_20261226`.
+  **P00, repaso 15 de Marcos (2026-12-26)**: «Cuando se habla de un vector...» sin la «Y» (cortada de la toma `a3eda50d`: `p00_r15_sinY.mp3`); el
+  selector junto a un vector en una frase, «A la izquierda o a la derecha de un vector selecciona la misma componente, y el resultado es un
+  número.» (v4 `459652ad`), con cada selector y a_i en su palabra; **A** de orden m por n en la secuencia de transformaciones (v4 `123e7dc6`) y su
+  orden solo en el producto **AE**₁**E**₂**E**₃**E**₄. «Las demostraciones» empieza ahora con la regla «matriz por una combinación lineal» (idea de Marcos;
+  corolario 2.2.3: definición, distributiva, asociativa, definición; v4 `6bfd6a7d`, t1 `56e97d74`, v2 `959738e1`), y el tercer paso la cita («Por
+  la regla que acabamos de demostrar...», t1 `5dc7b256`; el resto, trozos de la toma que había, `p00_r15_dem0/2.mp3`). La transpuesta, paso a paso
+  con lo que cambia de lado y los paréntesis en amarillo (`baja_y_desplaza` con `idos` y `nuevos`; v2 `5c64263d`). «Hay otra prueba de que la
+  notación es precisa: un ordenador puede trabajar con ella.» (v2 `f2484dc1`); en el código, **B** en vez de x, con los colores de la fórmula; la escritura
+  con el escalar a la izquierda, con su igual y sus colores; «Queda valorar el coste.» (v2 `302f02fc`). La experiencia del autor pasa de los
+  costes al final del balance, sin la valoración («Y no es solo una propuesta: el autor del libro lleva unos diez años enseñando con ella.»,
+  v3 `06e48c8d`), y «operativa» añade «Una prueba de ello es que la notación se puede programar.» (v2 `f59a083a`). Tomas elegidas por medida,
+  sin escuchar. Copia: `cache.json.antes_P00_repaso15_20261226`.
+  **P00, repaso 16 de Marcos (2026-12-27)**: «...un operador que reúne las dos ventajas: indica la transformación, como la anotación, y se puede
+  operar con él, como con la matriz elemental» (v3 `14200fd3`); las abreviaturas «indican» (t1 `f2095def`), se quitan al llegar las matrices
+  elementales y vuelven con el coste; la matriz elemental se obtiene por filas, τ**A** = τ(**IA**) = (τ**I**)**A**, como en Larson y Poole (v3 `a866b8d3`). «Las
+  demostraciones»: transición «Antes de volver a la demostración de la asociatividad...» (v2 `9ca5d825`), la regla en una línea desde el principio,
+  la definición de matriz por vector en un recuadro que se enciende al nombrarla (v2 `784d3f58`), paréntesis de (**AB**) más pequeños en el cuarto
+  paso (el libro los lleva grandes), la comparación con los sumatorios con la igualdad en una línea (v4 `df1404eb`), «...sin emplear ningún
+  sumatorio» (v2 `dd4a818d`) y «...nunca las componentes de las matrices...» (v2 `57599aa1`). «...precisa y operativa...» (t1 `f306bed3`).
+  Trozos de tomas anteriores: `p00_r16_ope1.mp3`, `p00_r16_cor0.mp3`. Tomas elegidas por medida, sin escuchar. Copia:
+  `cache.json.antes_P00_repaso16_20261227`.
+  **P00, repaso 17 de Marcos (2026-12-27)**: «...indica la transformación, como la notación junto a la flecha...» (v4 `7fb7dd59`), y en la regla de
+  una matriz por una combinación lineal se señalan **A** y **Bc** en su palabra (marcas injertadas). Copia: `cache.json.antes_P00_repaso17_20261227`.
+  **P00, tercera auditoría externa (`tmp/auditoria_P00_3.md`: casi listo, nada roto) aplicada el 2026-12-27** con las decisiones de Marcos. Solo
+  imagen: la cita de Strang de la p. 70 bajo la de la p. 4; la regla τ(**AB**) = (τ**A**)**B** que justifica el segundo igual de τ**A** = τ(**IA**) = (τ**I**)**A**;
+  las cinco igualdades atenuadas, con la tercera encendida, al decir «su tercer paso»; **A** y sus paréntesis en «Este producto»; el corchete en «una
+  matriz nueva»; el vector encendido en el cuarto paso de la transpuesta (marca injertada) y 2 s más con la cadena completa. Fuera las preguntas del
+  estudiante (Marcos: el argumento de peso es la proyección) y, en su lugar, «Pero esa distinción importa...» (v2 `53ec5165`). Frases nuevas: la
+  proyección con la notación del libro (v3 `a65a19d2`), el vector por una matriz antes de definir **AB** (v5 `e8337fc2`), «La primera lectura es la
+  definición. Las otras dos se demuestran...» (v3 `9d1996ce`), «Polya llama más expresiva...» (v4 `e7fa8fe0`), «Y algunas tienen algún paso más...» (v2
+  `cbd718e5`) y «Y es operativa: las relaciones entre los objetos se escriben con símbolos...» (v4 `faf94dd9`). Tomas elegidas por medida, sin
+  escuchar. No aplicado: [(3,);] = [3]; la eliminación por columnas en el cierre (irá en la descripción de YouTube); la escritura a mano (depende de Marcos). Siguen
+  pendientes de Marcos con Andrés «...una construcción formal de las listas» y «En general, escribir los escalares...» (con el «mucho» de antes).
+  Copia: `cache.json.antes_P00_repaso18_20261227`.
+  **P00, repaso 19 de Marcos (2026-12-27)**: la cita literal de Polya, sola y sin la de Strang encima («A notation expressing more than another may be
+  termed more pregnant», comprobada en el original); al empezar «Las demostraciones», la cadena atenuada se ve algo más y la tercera igualdad sube y se
+  convierte en la regla; «Estas demostraciones nunca descienden hasta las componentes de las matrices, porque no se basan en el modo de calcular los
+  productos. Y cada igualdad...» (v3 `5e56d7f5`), con dos renglones. En los `tr()` en inglés, «pregnant» en vez de «expressive» (vocabulario común).
+  Copia: `cache.json.antes_P00_repaso19_20261228`.
+  **P00, cuarta auditoría externa, doble e independiente (`tmp/auditoria_P00_4_opus.md` y `tmp/auditoria_P00_4_fable.md`: nada impide entender; cuatro
+  frases inexactas en cada una, dos comunes), aplicada el 2026-12-27** (repaso 20) con las decisiones de Marcos. Trece locuciones nuevas, elegidas por
+  medida entre cuatro tiradas, sin escuchar: «Esta demostración usa una notación distinta...» (`a832e4e9`); la segunda cita de Strang, dicha por la voz («Y
+  más adelante dice que un vector columna se puede considerar una matriz con una sola columna», v3 `24060baf`); los vectores de una matriz son sus columnas y
+  el punto y coma (v3 `8e51b72e`); un coste más, la columna por la fila (v3 `47697939`); el puente a los operadores con la frase de Fable (v4 `1b59c9c4`), sobre
+  la cadena transformar-**A**-seleccionar; las componentes también con subíndice (v3 `65f6c461`); **A**τ = (**AI**)τ = **A**(**I**τ) por columnas y sin hablar de
+  los manuales (Marcos; v3 `1c1f96dc`); «Lo que cambia es la escritura» (v4 `8286b3cc`); «La notación es lo bastante precisa para que un ordenador trabaje con
+  ella» (v4 `2bcb1706`); «Esa identificación rompe la asociatividad» (v3 `a1d45cf9`); «Además de lo que cuesta cada decisión, hay cuatro costes de conjunto» (v4
+  `a8f97700`), con el operador entre las escrituras nuevas (v2 `56070fb3`); y en el balance «Pero sobre todo es asociativa... De ahí viene su potencia: una sola
+  expresión admite varias lecturas, y cada lectura es un resultado» (v3 `07383447`; la idea de la potencia es de Marcos). Imagen: el operador desde que se
+  nombra; los sumandos y las **A** llegan a la vez en la distributiva (se leía una igualdad falsa); «×» entre matrices; cuadro de equivalencias mayor; más
+  tiempo en la proyección y en la regla; `123e7dc6` bajada 2,4 dB. No aplicado: la fila como función lineal (Opus), Van Loan, la escritura a mano. Siguen
+  pendientes de Marcos con Andrés «...una construcción formal de las listas» y «En general, escribir los escalares...». Copia:
+  `cache.json.antes_P00_repaso20_20261228`.
+  **P00, repaso 21 de Marcos (2026-12-27)**: la cadena de «productos como estos», a todo color desde el principio; «Aunque, por comodidad, las componentes
+  también se escriben con subíndice cuando no hay riesgo de confusión» (t1 `ada85c75`); «...la demostración completa de la propiedad asociativa del producto
+  de matrices» (v4 `96d52087`). Copia: `cache.json.antes_P00_repaso21_20261228`.
+  **P00, repaso 22 (2026-12-27)**: Marcos vio el repaso 21 («Está muy bien») y propuso mencionar la econometría, sin decir que él la usa allí: en «El coste»,
+  tras el tercer coste, «En econometría, por ejemplo, esta notación tiene una interpretación natural. En la matriz de datos, seleccionar por la derecha da un
+  regresor, y seleccionar por la izquierda da los datos de un individuo» (v4 `a19fbb95`, por medida, sin escuchar), con **X**, su columna y su fila en pantalla. La
+  toma de «El estudiante que siga...» se partió en dos (`p00_r22_estudiante.mp3`, `p00_r22_profesor.mp3`), misma voz. Copia:
+  `cache.json.antes_P00_repaso22_20261228`.
+  **P00, repaso 23 de Marcos (2026-12-27)**: el inciso de econometría arranca con «No obstante, en econometría...», habla de la «matriz de regresores» (como la
+  Lección 19) y se extiende a la ecuación del modelo, i|**y** = i|**Xβ̂** + i|**ê** (v3 `034419cc`; con β̂, como el libro); la vuelta a los costes, «El cuarto coste es
+  que el profesor no puede apoyar sus clases en los manuales de siempre» (v3 `9b5a3b4a`), en vez de «Y el profesor...». Tomas por medida, sin escuchar.
