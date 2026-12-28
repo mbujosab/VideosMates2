@@ -1,0 +1,2368 @@
+#+TITLE: Lección 7 del curso - Vídeo 6: número de soluciones especiales
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Número de soluciones especiales - L07 V06
+
+Sexto y último vídeo de la lección 7 («Resolviendo $\SEL{A}{x}{0}$»). Cubre el final de la Sección 7.4 del libro,
+«Resolución de un sistema homogéneo por eliminación» (=Cap07-SistemasDeEcuacionesLinealesHomogeneos.tex=, líneas
+813-920): la Proposición 7.4.4 (el número de soluciones especiales es $n-\rango{\Mat{A}}$, cualquiera que sea la
+secuencia de transformaciones), el Corolario 7.4.5 (si $\Mat{A}$ tiene más columnas que filas, $\SEL{A}{x}{0}$ tiene
+soluciones no nulas), «El espacio nulo del ejemplo» (con el vector de parámetros $\Vect{p}$), las *ecuaciones
+paramétricas* frente a las cartesianas, el recuadro «Algoritmo para resolver $\SEL{A}{x}{0}$» y los dos ejemplos de la
+Sección 7.2 terminados con él. *No entran*: el párrafo «Columnas y variables "pivote" y "libres"» (el libro dice que
+no usa esa clasificación; términos acordados el 2026-12-01: no se usan) y «Resolución con NAcAL» (no se enseña código
+en pantalla).
+
+Ficheros: =./lib/L07_V06_NumeroDeSolucionesEspeciales.py= (español) y
+=../videoMath2/lib/L07_V06_NumberOfSpecialSolutions.py= (inglés). Títulos de YouTube: «Número de soluciones especiales
+| Álgebra lineal 7.6» (52 caracteres) y «Number of special solutions | Linear algebra 7.6» (48 caracteres).
+
+Idea en una frase: /hay una solución especial por cada columna nula de la forma pre-escalonada, es decir, tantas como
+columnas menos el rango, sea cual sea la secuencia; por eso, con más incógnitas que ecuaciones siempre hay soluciones
+no nulas, y las soluciones especiales dan unas ecuaciones paramétricas del espacio nulo/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda,
+=tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=, apartado «Lección 7»). Nada está aprobado. Informe:
+=tmp/informe_L07-V06.md=. Índices de glifos: =tmp/glifos_L07-V06/glifos.py=; ensayo del código sin imagen ni voz:
+=tmp/glifos_L07-V06/ensayo.py=. El org se monta con =tmp/glifos_L07-V06/monta.py= (cuerpo propio, =cuerpo.org=; lo
+copiado sale de los mismos sitios que en L07-V05: apartados de notación de L04-V05, funciones de las utilidades de
+L05-V04 y de las matrices apiladas de L05-V07, chunk =Utilidades de la lección 7= de L07-V01, datos del ejemplo de
+L07-V04 tal como están en L07-V05 y cola de montaje de L04-V06 con los nombres de este vídeo). *Si se retoca el org a
+mano, no volver a lanzar =monta.py=* (lo reescribe desde =cuerpo.org=).
+
+Vídeos de los que depende, todos escritos: L07-V05 (soluciones especiales; ninguna es nula; el espacio nulo es el
+conjunto de sus combinaciones lineales), L07-V04 (la eliminación en la matriz apilada), L07-V03 (espacio nulo;
+ecuaciones cartesianas), L07-V02 (el sistema cuyas columnas suman el vector nulo y el de la identidad), L05-V08
+(rango: número de columnas no nulas de cualquier forma pre-escalonada; no puede ser mayor que el número de filas,
+porque cada pivote está en una fila distinta), L04-V06 (pivote, forma pre-escalonada) y L02-V05 (matriz por vector:
+combinación lineal de las columnas). El siguiente es L08-V01, primero de la lección 8 (la matriz ampliada), que
+arranca: «Con este vídeo empieza la lección ocho. Veremos que el método de eliminación también sirve para resolver un
+sistema cuyo vector del lado derecho no es nulo.»
+
+** Colores de la lección 7 en este vídeo
+
+Los de L07-V05 (plan =tmp/PLAN_L03-L05.md=, «Lección 7»):
+
+| Qué                                                                        | Constante                | Color                 |
+|----------------------------------------------------------------------------+--------------------------+-----------------------|
+| Matriz de coeficientes ($\Mat{A}$; sus números, en blanco)                 | =COLOR_MA= (= =COLOR_B=) | naranja               |
+| Vectores solución ($\Vect{x}$, $\Vect{v}$), soluciones especiales          | =COLOR_X= (= =COLOR_A=)  | azul                  |
+| Parámetros ($\Vect{p}$, $p_1$, $p_2$ y sus valores)                        | =COLOR_P=                | amarillo              |
+| Transformaciones elementales y la identidad transformada ($\Mat{E}$)       | =COLOR_TAU=              | celeste, =#4FC3F7=    |
+| Pivotes                                                                    | =COLOR_PIVOTE=           | verde vivo, =#57E05A= |
+| El espacio nulo (la letra $\EV{N}$)                                        | =COLOR_CONJ=             | rosa, =#F48FB1=       |
+| Forma pre-escalonada ($\Mat{K}$), vector nulo, números de los ejemplos     | blanco                   |                       |
+
+- Los parámetros van en amarillo (plan: escalares y parámetros). Son las componentes libres del vector $\Vect{y}$ de
+  L07-V05, que allí ya iban en amarillo.
+- Las soluciones especiales, en azul y recuadradas en azul, como en L07-V05.
+- Franjas: gris para columnas nulas y partes de la matriz; amarilla para la columna que se suma y celeste para la que
+  cambia (como en la lección 4); azul para las soluciones especiales cuando se cuentan.
+- Los nombres «ecuaciones paramétricas» y «ecuaciones cartesianas», en amarillo, como el segundo en L07-V03.
+
+** Decisiones por validar
+
+1. *Vídeo aparte* (lo decidió L07-V05, que ya dura unos siete minutos y medio). Este tiene unas 800 palabras en
+   español: algo menos de siete minutos con las dos pausas de la tarjeta.
+2. *Se añade al libro un ejemplo de que las soluciones especiales dependen de la secuencia* (escena 2; el libro lo
+   dice sin ejemplo en las líneas 595-597, y L07-V05 lo dejó para este vídeo): a la matriz apilada final del ejemplo se le
+   aplica una transformación más, $\TrEl$ que suma la tercera columna a la cuarta. La parte superior no cambia (las dos
+   columnas son nulas) y sigue siendo pre-escalonada, pero bajo la cuarta columna queda $(1,-1,1,1,)$ en vez de
+   $(-1,0,0,1,)$. Es el ejemplo más corto que encontré: una sola transformación y la forma pre-escalonada no cambia,
+   así que lo único que se mueve es lo que se quiere enseñar. Alternativa descartada: empezar intercambiando columnas
+   (solo cambia un signo y hay que rehacer toda la eliminación).
+3. *La proposición se demuestra con palabras y tres rótulos* (escena 2), como el libro, que la demuestra en dos
+   frases: la forma pre-escalonada tiene $n$ columnas, $\rango{\Mat{A}}$ no nulas y, por tanto, $n-\rango{\Mat{A}}$
+   nulas. Antes se cuenta en el ejemplo (escena 1: $4-2=2$). Sin panel ni cadena: no hay igualdades que encadenar.
+4. *El corolario lleva la única tarjeta de pausa, con pista* (escena 3): «intente explicar por qué un sistema
+   homogéneo con más incógnitas que ecuaciones tiene soluciones no nulas», pista «el rango no puede ser mayor que el
+   número de filas» (L05-V08). Después se demuestra con la cadena del libro, $\rango{\Mat{A}}\leq m<n$ y
+   $n-\rango{\Mat{A}}\geq n-m>0$, que aparece por trozos, cada uno en su frase. Si la tarjeta con pista (dos pausas)
+   alarga demasiado, quitar la pista.
+5. *La voz no dice las letras* $n$, $m$, $\Vect{p}$, $\Vect{v}$ (salvo «de orden 'm' por 'n'», entrecomillado, una
+   vez): dice «el número de columnas», «el número de filas», «el rango», «los parámetros», «un vector de
+   parámetros». Ollie funde «'n' columns» y Tristan «n por m» (reglas de =CLAUDE.md=).
+6. *El corolario se ilustra con el propio ejemplo de la lección* (tres ecuaciones y cuatro incógnitas), que ya tenía
+   soluciones no nulas; no se añade otro ejemplo.
+7. *El espacio nulo del ejemplo se escribe como el libro* (escena 4):
+   $\nulls{A}=\{\Vect{v}\in\R[4]\mid\text{existe }\Vect{p}\in\R[2]\text{ tal que }\Vect{v}=[\dots]\Vect{p}\}$, con la
+   matriz de las dos soluciones especiales. Se construye en este orden: primero el producto de esa matriz por el vector
+   de parámetros, después su desarrollo como combinación lineal (columna a la izquierda y parámetro a la derecha,
+   como el libro y L07-V01) y al final el conjunto. La voz lee el conjunto como «los vectores de cuatro componentes
+   que se pueden escribir así con algún vector de parámetros». Las letras son las del libro: $\Vect{v}$ y $\Vect{p}$
+   (las transparencias usan $\Vect{x}$ y $(a,b)$).
+8. *Se añade un ejemplo de uso de las ecuaciones paramétricas*: con $\Vect{p}=(1,2,)$ se obtiene la solución
+   $(0,-1,1,2,)$ (comprobado en el código: la matriz por ese vector es el vector nulo). El libro solo dice «basta
+   elegir dos valores cualesquiera».
+9. *«Cada tipo de ecuaciones tiene su utilidad»*: las cartesianas se recuerdan en una frase (L07-V03 ya las nombró
+   con la misma frase: «sirven para comprobar si un vector pertenece al conjunto»), porque el contraste es el
+   contenido del párrafo del libro.
+10. *El algoritmo del libro se cuenta resolviendo el segundo ejemplo de la Sección 7.2* (escena 5, «El método
+    completo»): la matriz de filas $(1,1,-2)$, $(1,-2,1)$, $(-2,1,1)$ de L07-V02 y L07-V03. Con la eliminación de
+    izquierda a derecha queda una columna nula y, debajo, $(1,1,1,)$, como dice el libro; la eliminación no se enseña
+    paso a paso (una flecha con la secuencia), porque el método ya se vio en L07-V04. El primer ejemplo (la identidad)
+    se dice en una frase al final de la escena. El recuadro del algoritmo no se copia en pantalla como lista: sus tres
+    puntos son las tres cosas que la escena hace.
+11. *La escena 1 repite en quince segundos lo de L07-V05* (apilar, pre-escalonar, soluciones especiales, todas las
+    soluciones son sus combinaciones lineales) con el mismo ejemplo, para que el vídeo se sostenga solo.
+12. *Rango*: $\operatorname{rg}(\Mat{A})$ en español y $\operatorname{rank}(\Mat{A})$ en inglés, como L05-V08 y
+    L07-V05. El recuerdo de qué es el rango (escena 2) usa la misma frase que L07-V05.
+13. *Resumen sin repetir el método*: las tres cosas nuevas (el número, el corolario, las ecuaciones paramétricas). El
+    método ya se ha dicho en las escenas 1 y 5.
+14. *Anuncio*: es el último vídeo de la lección; «Con este vídeo termina la lección siete. En el próximo empezaremos
+    la lección ocho. Veremos que el método de eliminación también sirve para resolver sistemas que no son
+    homogéneos.» Encaja con el arranque de L08-V01. «Sistema que no es homogéneo» ya se dijo en L07-V03.
+15. *Arranque*: «contaremos las soluciones especiales de un sistema homogéneo, y veremos que un sistema con más
+    incógnitas que ecuaciones siempre tiene soluciones no nulas», que es el anuncio de L07-V05 tal como está.
+16. *Código*: mismas copias que L07-V05. De lo propio de L07-V05 se copian =na_comb=, =T_NA0=, =K_NA0=, =RG= y =NRG=.
+    Nuevas: =COLOR_P=, =con_rango=, =llave=, =numero_especiales=, =mas_incognitas=, =nombre_ecuaciones= y los datos de
+    los ejemplos. Ninguna macro nueva.
+
+En inglés: «special solutions», «zero column», «nonzero columns», «pre-echelon form», «the transformed identity»,
+«null space», «rank», «parameters», «parametric equations», «Cartesian equations», «more unknowns than equations»,
+«nonzero solutions», «elementary operation» (nunca «transformation»), cabecera del resumen «Key Takeaways».
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                                        | Pausas |
+|--------+--------------------------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                                          |        |
+|      1 | Arranque; las soluciones especiales del ejemplo y su recuento                                    |        |
+|      2 | Con otra secuencia cambian las soluciones especiales, pero no su número (proposición)            |        |
+|      3 | Más incógnitas que ecuaciones: hay soluciones no nulas (corolario)                               | 1 (con pista) |
+|      4 | El espacio nulo del ejemplo con parámetros; ecuaciones paramétricas y cartesianas                |        |
+|      5 | El método completo, con otro ejemplo; el caso sin columnas nulas                                 |        |
+|      6 | Resumen y anuncio                                                                                |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - Cuántas soluciones especiales hay
+1. «En este vídeo contaremos las soluciones especiales de un sistema homogéneo. Y veremos que un sistema homogéneo con
+   más incógnitas que ecuaciones siempre tiene soluciones no nulas.» [título]
+2. «Recordemos el método con este ejemplo. [se apila; $\Mat{A}$ e $\Mat{I}$] Apilamos la matriz de coeficientes sobre
+   la identidad, [flecha con la secuencia; la matriz apilada final] y pre-escalonamos la parte superior con
+   transformaciones elementales de las columnas.»
+3. «Las soluciones especiales [en azul, recuadradas] son los vectores que quedan bajo [franjas] las columnas nulas de
+   la forma pre-escalonada. [$\nulls{A}=\{\dots\}$] Y todas las soluciones del sistema son combinaciones lineales de
+   ellas.»
+4. «Contemos las soluciones especiales. [franja; primer rótulo] La forma pre-escalonada tiene cuatro columnas. [los
+   pivotes crecen; segundo rótulo] Dos de ellas tienen pivote, [franjas; tercer rótulo] y las otras dos son nulas.
+   [franjas azules; «2 soluciones especiales»] Bajo cada columna nula hay una solución especial: en total, dos.»
+
+*** Escena 2 - Con otra secuencia
+1. «Las soluciones especiales dependen de la secuencia de transformaciones. Apliquemos a esta matriz apilada una
+   transformación más: [flecha; franja amarilla] sumemos la tercera columna [franja celeste] a la cuarta.» [la nueva
+   matriz apilada]
+2. «La parte superior [franja; $\Mat{K}$] no cambia, porque esas dos columnas son nulas: sigue siendo pre-escalonada.
+   [franja; $\Mat{E}$] Pero bajo la cuarta columna ha quedado otro vector. [en azul, recuadrados] Con esta secuencia,
+   la segunda solución especial es distinta.»
+3. «Lo que no cambia es su número. Recuerde que el rango de una matriz [rótulo] es el número de columnas no nulas de
+   cualquiera de sus formas pre-escalonadas.»
+4. «La forma pre-escalonada [primer rótulo] tiene tantas columnas como la matriz. [segundo] El rango dice cuántas de
+   ellas no son nulas. [tercero] Las demás son nulas, y bajo cada una hay una solución especial.»
+5. «Así pues, el número de soluciones especiales [la fórmula, recuadrada] es el número de columnas menos el rango,
+   [rótulo] sea cual sea la secuencia de transformaciones.»
+6. «En este ejemplo la matriz tiene cuatro columnas y su rango es dos. [$4-2=2$; crecen los cuatro recuadros] Por eso
+   hay dos soluciones especiales con las dos secuencias.»
+
+*** Escena 3 - Más incógnitas que ecuaciones
+1. «Volvamos al sistema del ejemplo. [franjas en las filas; rótulo] Su matriz tiene tres filas, así que hay tres
+   ecuaciones. [franjas en las columnas; rótulo] Y tiene cuatro columnas, así que hay cuatro incógnitas. [rótulo azul]
+   Hay más incógnitas que ecuaciones, y el sistema tiene soluciones no nulas.»
+2. Tarjeta: «Pause el vídeo e intente explicar por qué un sistema homogéneo con más incógnitas que ecuaciones tiene
+   soluciones no nulas.» Pista: «recuerde que el rango no puede ser mayor que el número de filas de la matriz.»
+3. «Tomemos una matriz [$\Mat{A}\in\R[m\times n]$] de orden 'm' por 'n', [$m<n$] con más columnas que filas.
+   [$\rango{\Mat{A}}\leq m$] Ya vimos que el rango no puede ser mayor que el número de filas: en una matriz
+   pre-escalonada, cada pivote está en una fila distinta. [$<n$] Por tanto, el rango es menor que el número de
+   columnas.»
+4. «El número de soluciones especiales [$n-\rango{\Mat{A}}$] es el número de columnas menos el rango. [$\geq n-m$] Es,
+   como poco, el número de columnas menos el de filas, [$>0$] que es mayor que cero.»
+5. «Hay, por tanto, al menos una solución especial. Y ya vimos que ninguna solución especial es el vector nulo.
+   [enunciado recuadrado] Así pues, un sistema homogéneo con más incógnitas que ecuaciones siempre tiene soluciones no
+   nulas.»
+
+*** Escena 4 - Ecuaciones paramétricas
+1. «Volvamos al ejemplo, y escribamos su espacio nulo. [la matriz] Formamos una matriz con las dos soluciones
+   especiales como columnas, [$\Vect{p}$] y la multiplicamos por un vector de dos componentes. [$\Vect{v}=$] El
+   resultado es un vector de cuatro componentes.»
+2. «Ese producto es una combinación lineal de las dos soluciones especiales: [la combinación] cada una, multiplicada
+   por un número. [crecen] A esos dos números los llamamos parámetros.»
+3. «El espacio nulo de la matriz [$\nulls{A}=\{\Vect{v}\in\R[4]\mid$] es el conjunto de los vectores de cuatro
+   componentes que se pueden escribir así [«existe $\Vect{p}\in\R[2]$ tal que»] con algún vector de parámetros.»
+4. «Esta manera de describir un conjunto [rótulo] se llama ecuaciones paramétricas. Con ellas es muy fácil obtener
+   vectores del conjunto: basta elegir los parámetros. [$\Vect{p}=(1,2,)$] Por ejemplo, con un uno y un dos
+   [$\Rightarrow\Vect{v}=(0,-1,1,2,)$] obtenemos esta solución.»
+5. «En cambio, las ecuaciones cartesianas [rótulo y $\SEL{A}{x}{0}$] sirven para comprobar si un vector pertenece al
+   conjunto: basta multiplicarlo por la matriz. Cada tipo de ecuaciones tiene su utilidad.»
+
+*** Escena 5 - El método completo
+1. «Ya tenemos el método completo para resolver un sistema homogéneo. [la matriz] Apliquémoslo a esta otra matriz de
+   coeficientes. [se apila] La apilamos sobre la identidad, [flecha; la matriz apilada final] y pre-escalonamos la
+   parte superior.»
+2. «La forma pre-escalonada [los pivotes crecen; rótulo] tiene dos pivotes, así que el rango es dos. [rótulo] Hay
+   tres columnas, y tres menos dos es uno. [franja, recuadro; rótulo] Así que hay una solución especial: el vector que
+   queda bajo la columna nula.»
+3. «Por tanto, el espacio nulo de esta matriz [$\nulls{A}=\{\text{múltiplos de }(1,1,1,)\}$] es el conjunto de los
+   múltiplos de este vector.»
+4. «Y si la forma pre-escalonada no tiene columnas nulas, no hay soluciones especiales: [$\nulls{A}=\{\Vect{0}\}$] la
+   única solución es el vector nulo. [$\nulls{I}=\{\Vect{0}\}$] Es lo que ocurre con una matriz identidad, que ya es
+   pre-escalonada y tiene un pivote en cada columna.»
+
+*** Escena 6 - Resumen y anuncio
+1. «Resumamos. El número de soluciones especiales de un sistema homogéneo [la fórmula, recuadrada] es el número de
+   columnas de su matriz menos el rango. [rótulo] Y no depende de la secuencia de transformaciones.»
+2. «Por eso, un sistema homogéneo con más incógnitas que ecuaciones [enunciado] siempre tiene soluciones no nulas.»
+3. «Y las combinaciones lineales de las soluciones especiales [$\nulls{A}=\{\dots\}$; rótulo] describen el espacio
+   nulo con unas ecuaciones paramétricas: cada elección de los parámetros da una solución.»
+4. «Con este vídeo termina la lección siete. En el próximo empezaremos la lección ocho. Veremos que el método de
+   eliminación también sirve para resolver sistemas que no son homogéneos.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L07_V06_NumeroDeSolucionesEspeciales.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Matrices elementales con su letra>>
+
+<<Notación de las secuencias>>
+
+<<Notación del intercambio y la permutación>>
+
+<<Utilidades de las lecciones 4 y 5>>
+
+<<Matrices apiladas>>
+
+<<Utilidades de la lección 7>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L07_V06_NumberOfSpecialSolutions.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Matrices elementales con su letra>>
+
+<<Notación de las secuencias>>
+
+<<Notación del intercambio y la permutación>>
+
+<<Utilidades de las lecciones 4 y 5>>
+
+<<Matrices apiladas>>
+
+<<Utilidades de la lección 7>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L07_V06_NumeroDeSolucionesEspeciales(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Cuántas hay>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Otra secuencia>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Más incógnitas que ecuaciones>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Ecuaciones paramétricas>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Método completo>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L07_V06_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L07_V06_E01_CuantasHay(MiEscenaConVoz):
+    def construct(self):
+        <<Cuántas hay>>
+
+class L07_V06_E02_OtraSecuencia(MiEscenaConVoz):
+    def construct(self):
+        <<Otra secuencia>>
+
+class L07_V06_E03_MasIncognitas(MiEscenaConVoz):
+    def construct(self):
+        <<Más incógnitas que ecuaciones>>
+
+class L07_V06_E04_Parametricas(MiEscenaConVoz):
+    def construct(self):
+        <<Ecuaciones paramétricas>>
+
+class L07_V06_E05_MetodoCompleto(MiEscenaConVoz):
+    def construct(self):
+        <<Método completo>>
+
+class L07_V06_E06_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Número de soluciones especiales", "Number of special solutions")
+#+END_SRC
+
+** Notación de las transformaciones elementales (para toda la lección 4)
+
+Este apartado es el que deben copiar los vídeos siguientes de la lección 4 (y los de la 5 que usen $\TrEl$). La
+notación es la del libro (Sección 4.1) y las macros, las de =nacal.sty= (bloque «Operaciones elementales y
+permutaciones»); no se define ninguna macro nueva.
+
+*Macros de =nacal.sty=* (las de este vídeo, y las que vendrán):
+
+| Macro                                   | Resultado                                      | Qué es                                                     |
+|-----------------------------------------+------------------------------------------------+------------------------------------------------------------|
+| =\TrEl=                                 | $\TrEl$                                        | la letra de la transformación (tau en negrita)             |
+| =\OpE{detalles}=                        | $\OpE{\text{detalles}}$                        | $\TrEl$ con los detalles debajo, entre corchetes           |
+| =\su{\lambda}{i}{j}=                    | $\su{\lambda}{i}{j}$                           | detalles de Tipo I (índices en negrita, número entre paréntesis) |
+| =\OEsu{\lambda}{i}{j}=                  | $\OEsu{\lambda}{i}{j}$                         | transformación de Tipo I: suma $\lambda$ veces el vector $i$ al $j$ |
+| =\TESC{\lambda}{i}{j}{\Mat{A}}=         | $\TESC{\lambda}{i}{j}{\Mat{A}}$                | Tipo I sobre las columnas de $\Mat{A}$ (subíndice a la derecha) |
+| =\TESCpE{...}=, =\TESCPE{...}=          | $\TESCPE{\lambda}{i}{j}{\Mat{I}}$              | lo mismo entre paréntesis (=pE= pequeños, =PE= grandes); con =p= o =P=, los paréntesis rodean solo a la matriz |
+| =\elemR{\TESCPE{...}{\Mat{A}}}{k}=      | $\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}$   | columna $k$ de la matriz transformada                      |
+| =\pr{\alpha}{i}=, =\OEpr=, =\TEPC=      | $\TEPC{\alpha}{i}{\Mat{A}}$                    | Tipo II (L04-V02): multiplica por $\alpha$ el vector $i$   |
+| =\OEg=, =\TEC{\Mat{A}}=, =\TECpE=       | $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$         | transformación genérica, sin detalles (L04-V02 y V03)      |
+| =\pe{i}{j}=, =\OEin=, =\TEIC=           | $\TEIC{i}{j}{\Mat{A}}$                         | intercambio (L04-V05)                                      |
+| =\TESF=, =\TEPF=, =\TEIF=               | $\TESF{\lambda}{i}{j}{\Mat{A}}$                | sobre las filas: subíndice a la izquierda (Apéndice 4.A)   |
+
+*Cuenta de glifos* de =MathTex= (comprobada con =tmp/glifos_L04-V01/glifos.py=, 2026-12-24), con $\lambda$, $i$ y $j$ de
+un glifo cada uno. Ojo: $\TrEl$ va *antes* que sus detalles, aunque se dibuje centrada sobre ellos.
+
+- =\OEsu{\lambda}{i}{j}=, 9: $\TrEl$ 0, [ 1, ( 2, $\lambda$ 3, ) 4, $i$ 5, + 6, $j$ 7, ] 8.
+- =\TESC{\lambda}{i}{j}{\Mat{A}}=, 10: $\Mat{A}$ 0 y la transformación del 1 al 9.
+- =\TESCPE{\lambda}{i}{j}{\Mat{I}}= (y =\TESCpE=), 12: ( 0, $\Mat{I}$ 1, la transformación del 2 al 10, ) 11.
+- =\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}=, 14: lo anterior, | 12, $k$ 13.
+- Si el número tiene más glifos ($-2$ son dos), los siguientes se desplazan: =k_tau= y =partes_tau= tienen el
+  parámetro =nl= (número de glifos del número).
+
+*Colores* (plan de la tanda): $\TrEl$ y sus detalles, celeste (=COLOR_TAU=, =#4FC3F7=); el número, amarillo
+(=COLOR_ESCALAR=), también dentro de los detalles; en una matriz elemental, la $\Mat{I}$ también celeste; en una matriz
+transformada, la letra conserva su color ($\Mat{A}$ naranja). Franjas de los ejemplos: amarilla en la columna que se
+multiplica y celeste en la que cambia.
+
+*Funciones*:
+- =t_su(l, i, j)= y =t_Msu(l, i, j, M, par)=: las cadenas de LaTeX (=\OEsu{...}= y =\TESC{...}{\Mat{M}}=, con =par= igual
+  a =""=, ="p"=, ="P"=, ="pE"= o ="PE"=).
+- =k_tau(k0, nl=1)=: los colores de los glifos de una transformación de Tipo I cuyo glifo $\TrEl$ es el =k0= (para
+  =colorea=).
+- =partes_tau(m, k0=0, nl=1)=: las piezas de la transformación dentro de una fórmula (=tau=, =corchetes=, =escalar= con
+  sus paréntesis, =i=, =mas=, =j=), para señalarlas o hacerlas aparecer una a una.
+- =tau_su(l, i, j, font_size)=: la transformación sola, ya coloreada.
+- =subindice(m, op)=: coloca una transformación como subíndice a la derecha de una matriz *numérica* (=IntegerMatrix=):
+  la letra $\TrEl$ a la altura del pie del corchete y los detalles colgando debajo, como en el libro. Colocar la
+  matriz antes de llamarla.
+- =suma_columna(cols, l, i, j)=: la cuenta (matriz dada por columnas; índices desde 1, como en el libro);
+  =identidad(n)=.
+
+#+name: Notación de las transformaciones elementales
+#+BEGIN_SRC python :eval no
+COLOR_TAU = ManimColor("#4FC3F7")   # transformaciones elementales y matrices elementales (lecciones 4 y 5): celeste
+
+
+def t_su(l, i, j):
+    r"""LaTeX de una transformación elemental de Tipo I, \OEsu{l}{i}{j}: suma l veces el vector i al vector j."""
+    return rf"\OEsu{{{l}}}{{{i}}}{{{j}}}"
+
+
+def t_Msu(l, i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo I como subíndice a la derecha (sobre las columnas):
+    \TESC{l}{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o
+    grandes (el libro usa los grandes al seleccionar una columna y al multiplicar)."""
+    return rf"\TESC{par}{{{l}}}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo I cuyo glifo tau es el k0 (tau [ ( l ) i + j ]: 8 + nl
+    glifos, con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(8 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo I dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 7 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl], "mas": g[k0 + 5 + nl], "j": g[k0 + 6 + nl]}
+
+
+def tau_su(l, i, j, font_size=44, nl=1):
+    """La transformación de Tipo I sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_su(l, i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def subindice(m, op, k0=0, dx=0.06):
+    """Coloca la transformación op (una MathTex cuyo glifo tau es el k0) como subíndice a la derecha de la matriz
+    numérica m, que ya debe estar en su sitio: tau a la altura del pie del corchete, los detalles debajo."""
+    op.shift([m.get_right()[0] + dx - op.get_left()[0], m.get_bottom()[1] + 0.02 - op[0][k0].get_y(), 0])
+    return op
+
+
+def identidad(n):
+    """Las columnas de la matriz identidad de orden n."""
+    return [[1 if f == c else 0 for f in range(n)] for c in range(n)]
+
+
+def suma_columna(cols, l, i, j):
+    """Transformación elemental de Tipo I sobre una matriz dada por sus columnas: suma l veces la columna i a la
+    columna j (índices desde 1, como en el libro; j distinto de i). Devuelve las columnas nuevas."""
+    assert i != j, "en una transformación de Tipo I los dos índices son distintos"
+    nuevas = [list(c) for c in cols]
+    nuevas[j-1] = [l*a + b for a, b in zip(cols[i-1], cols[j-1])]
+    return nuevas
+#+END_SRC
+
+*** Añadido en L04-V02: Tipo II y transformación genérica
+
+Lo que sigue amplía el apartado anterior (que es copia literal del de L04-V01) con las transformaciones de Tipo II y
+con la transformación genérica, sin detalles. Mismas macros de =nacal.sty=; ninguna nueva.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V02/glifos.py=, 2026-12-24), con $\alpha$ e $i$ de un glifo:
+
+- =\OEpr{\alpha}{i}=, 7: $\TrEl$ 0, [ 1, ( 2, $\alpha$ 3, ) 4, $i$ 5, ] 6.
+- =\TEPC{\alpha}{i}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la transformación del 1 al 7.
+- =\TEPCPE{\alpha}{i}{\Mat{I}}= (y =\TEPCpE=), 10: ( 0, $\Mat{I}$ 1, la transformación del 2 al 8, ) 9.
+- =\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}=, 12: lo anterior, | 10, $k$ 11.
+- =\TEPCp{3}{1}{\Mat{A}\Mat{B}}= (los paréntesis rodean solo a las matrices), 11: ( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3 y la
+  transformación del 4 al 10.
+- Genérica, sin detalles: =\OEg=, 1 ($\TrEl$); =\TEC{\Mat{A}}=, 2 ($\Mat{A}$ 0, $\TrEl$ 1, como subíndice corriente);
+  =\TECpE{\Mat{I}}=, 4 (( 0, $\Mat{I}$ 1, $\TrEl$ 2, ) 3); =\TECp{\Mat{A}\Mat{B}}=, 5 (( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3,
+  $\TrEl$ 4); =\TrC[\OEg]{\Mat{A}\Mat{B}}=, 3 ($\Mat{A}$ 0, $\Mat{B}$ 1, $\TrEl$ 2).
+
+*Funciones* (las de Tipo II llevan un 2 o =pr= en el nombre):
+- =t_pr(a, i)= y =t_Mpr(a, i, M, par)=: las cadenas de LaTeX (=\OEpr{...}= y =\TEPC{...}{\Mat{M}}=).
+- =k_tau2(k0, nl=1)=: colores de los glifos de una transformación de Tipo II cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau2(m, k0=0, nl=1)=: sus piezas (=tau=, =corchetes=, =escalar= con sus paréntesis, =i=).
+- =tau_pr(a, i, font_size)=: la transformación sola, ya coloreada (=subindice= sirve igual para ella).
+- =multiplica_columna(cols, a, i)=: la cuenta (matriz dada por columnas; índice desde 1).
+- =T_G= y =K_G=: la regla general $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$ (8 glifos: $\Mat{A}$ 0, $\TrEl$ 1, = 2,
+  $\Mat{A}$ 3, ( 4, $\Mat{I}$ 5, $\TrEl$ 6, ) 7) y sus colores; =regla_general(font_size)= la devuelve coloreada.
+
+#+name: Notación de Tipo II y genérica
+#+BEGIN_SRC python :eval no
+def t_pr(a, i):
+    r"""LaTeX de una transformación elemental de Tipo II, \OEpr{a}{i}: multiplica por a el vector i (a distinto de 0)."""
+    return rf"\OEpr{{{a}}}{{{i}}}"
+
+
+def t_Mpr(a, i, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo II como subíndice a la derecha (sobre las columnas):
+    \TEPC{a}{i}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEPC{par}{{{a}}}{{{i}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau2(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo II cuyo glifo tau es el k0 (tau [ ( a ) i ]: 6 + nl glifos,
+    con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(6 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau2(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo II dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl]}
+
+
+def tau_pr(a, i, font_size=44, nl=1):
+    """La transformación de Tipo II sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_pr(a, i), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau2(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def multiplica_columna(cols, a, i):
+    """Transformación elemental de Tipo II sobre una matriz dada por sus columnas: multiplica por a la columna i
+    (índice desde 1, como en el libro; a distinto de cero). Devuelve las columnas nuevas."""
+    assert a != 0, "en una transformación de Tipo II el número es distinto de cero"
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1] = [a*x for x in cols[i-1]]
+    return nuevas
+
+
+# la regla para cualquier transformación elemental (tau sin detalles): A_tau = A (I_tau)
+T_G = r"\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}"
+K_G = {0: COLOR_B, 1: COLOR_TAU, 3: COLOR_B, 5: COLOR_TAU, 6: COLOR_TAU}
+
+
+def regla_general(font_size=52):
+    """A_tau = A (I_tau), con tau sin detalles: 8 glifos; el lado izquierdo, 0-1; el igual, 2."""
+    m = MathTex(T_G, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8, (m.tex_string, len(m[0]))
+    for k, c in K_G.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V03: las matrices elementales con su letra
+
+Los dos apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I) y
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica). Este vídeo solo añade dos funciones, que devuelven
+ya coloreada una matriz elemental escrita con su letra: =elem_su(l, i, j, font_size, nl)=, $\TESC{\lambda}{i}{j}{\Mat{I}}$,
+y =elem_pr(a, i, font_size, nl)=, $\TEPC{\alpha}{i}{\Mat{I}}$. En las dos la $\Mat{I}$ es el glifo 0 y $\TrEl$ el 1, así
+que sus piezas se sacan con =partes_tau(m, 1, nl)= y =partes_tau2(m, 1, nl)=.
+
+Cuenta de glifos (=tmp/glifos_L04-V03/glifos.py=, 2026-12-24): $\TESC{-7}{1}{2}{\Mat{I}}$, 11 (el número $-7$ son dos
+glifos, =nl=2=); $\TEPC{-10}{3}{\Mat{I}}$, 10 (=nl=3=). Ojo: cuando la transformación es subíndice de una letra (=\TESC=,
+=\TEPC=), los detalles salen en tamaño de subíndice, más pequeños que bajo la letra $\TrEl$ suelta de =\OEsu= y =\OEpr=.
+
+#+name: Matrices elementales con su letra
+#+BEGIN_SRC python :eval no
+def elem_su(l, i, j, font_size=56, nl=1):
+    """La matriz elemental de Tipo I con su letra, I con la transformación como subíndice: I 0, tau 1 y los detalles
+    hasta el 8 + nl. Todo celeste y el número amarillo."""
+    m = MathTex(t_Msu(l, i, j, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 9 + nl, (m.tex_string, len(m[0]))
+    m[0][0].set_color(COLOR_TAU)
+    for k, c in k_tau(1, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def elem_pr(a, i, font_size=56, nl=1):
+    """La matriz elemental de Tipo II con su letra: I 0, tau 1 y los detalles hasta el 6 + nl."""
+    m = MathTex(t_Mpr(a, i, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 7 + nl, (m.tex_string, len(m[0]))
+    m[0][0].set_color(COLOR_TAU)
+    for k, c in k_tau2(1, nl).items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V04: secuencias de transformaciones
+
+Los tres apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I),
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica) y =L04-V03-NotacionDeLasTransformaciones.org= (las
+matrices elementales con su letra). Este vídeo añade la notación de las secuencias, con las macros de =nacal.sty= que
+usa el libro; ninguna nueva.
+
+| Macro                                         | Resultado                                  | Qué es                                                    |
+|-----------------------------------------------+--------------------------------------------+-----------------------------------------------------------|
+| =\OEg[1]=                                     | $\OEg[1]$                                  | transformación genérica numerada                           |
+| =\TEC[1]{\Mat{A}}=, =\TECpE[1]{\Mat{I}}=      | $\TEC[1]{\Mat{A}}$, $\TECpE[1]{\Mat{I}}$   | la matriz transformada y la matriz elemental, numeradas    |
+| =\TECp[2]{...}=, =\TECP[2]{...}=              | $\TECp[2]{\TEC[1]{\Mat{A}}}$               | transformación de lo que va entre paréntesis (pequeños o grandes) |
+| =\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}=             | $\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}$          | la secuencia que se le dé, como subíndice                  |
+| =\SITEC{1}{k}{\Mat{A}}=                       | $\SITEC{1}{k}{\Mat{A}}$                    | secuencia de la primera a la $k$-ésima sobre las columnas   |
+| =\SITECpE{1}{k}{\Mat{I}}=, =\SITECPE=         | $\SITECpE{1}{k}{\Mat{I}}$                  | lo mismo entre paréntesis (pequeños o grandes)             |
+| =\xrightarrow{\OEpr{3}{2}}=                   | $\xrightarrow{\OEpr{3}{2}}$                | un paso del esquema: la transformación, sobre la flecha    |
+
+*Cuenta de glifos* (=tmp/glifos_L04-V04/glifos.py=, 2026-12-24):
+
+- =\SITEC{1}{k}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la secuencia del 1 al 7 ($\TrEl$ 1, 1 2, tres puntos 3 a 5, $\TrEl$ 6,
+  $k$ 7). =\SITECpE{1}{k}{\Mat{I}}=, 10: ( 0, $\Mat{I}$ 1, la secuencia del 2 al 8, ) 9.
+- =\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}=, 5: $\Mat{A}$ 0, $\TrEl$ 1, 1 2, $\TrEl$ 3, 2 4.
+- =\TECpE[1]{\Mat{I}}=, 5: ( 0, $\Mat{I}$ 1, $\TrEl$ 2, 1 3, ) 4.
+- =\xrightarrow{\OEpr{3}{2}}=: la transformación va *primero* (7 glifos: $\TrEl$ 0 y los detalles del 1 al 6) y
+  después la flecha, partida en varios trozos de asta (tantos como pida su anchura) y la punta, que es el *último*
+  glifo. Con =\OEsu{2}{1}{2}=, la transformación son los glifos 0 a 8.
+- La flecha con los detalles apilados (la del libro, =\underset= de un =subarray= bajo =\OEg=): $\TrEl$ 0, los
+  detalles de la primera transformación, los de la segunda, y la flecha; el número de cada transformación es el tercer
+  glifo de sus detalles.
+- En $\TrC[\OEpr{3}{2}\OEsu{2}{1}{2}]{\Mat{I}}$ (17 glifos) cada $\TrEl$ va delante de sus detalles: $\Mat{I}$ 0,
+  primera transformación del 1 al 7, segunda del 8 al 16.
+
+*Funciones*:
+- =k_sec(k0)=: colores de la secuencia $\OEg[1]\cdots\OEg[k]$ cuyo primer glifo es el =k0= (siete glifos, celestes).
+- =flecha_tau(op_tex, colores, n_op, font_size)=: un paso del esquema, la flecha con la transformación encima; lleva
+  el atributo =op= (los glifos de la transformación) y =punta= (el último glifo, que se pone a la altura del centro de
+  las matrices). =flecha_pr(a, i)= y =flecha_su(l, i, j)= la dan ya coloreada para cada tipo.
+- =flecha_apilada(detalles, font_size)=: la flecha que agrupa varios pasos; =detalles= es una lista de pares (LaTeX de
+  los detalles, número de glifos), que dan =det_pr(a, i)= y =det_su(l, i, j)=. Lleva los atributos =tau=, =bloques=
+  (los detalles de cada transformación), =asta= (la flecha entera) y =punta=.
+- =esquema(piezas, y, buff, x)=: coloca en fila matrices y flechas (las flechas, con la punta a la altura =y=).
+- =subindices(m, ops, buff)=: coloca varias transformaciones seguidas como subíndice a la derecha de una matriz
+  numérica (la primera con =subindice=; las demás, a su derecha, con las $\TrEl$ a la misma altura).
+- =regla_secuencia(font_size)=: $\SITEC{1}{k}{\Mat{A}}=\Mat{A}\SITECpE{1}{k}{\Mat{I}}$, coloreada (20 glifos: el lado
+  izquierdo, 0 a 7; el igual, 8; $\Mat{A}$ 9; la identidad transformada, entre paréntesis, 10 a 19).
+
+#+name: Notación de las secuencias
+#+BEGIN_SRC python :eval no
+def k_sec(k0):
+    r"""Colores de los siete glifos de la secuencia \OEg[1]\cdots\OEg[k] cuyo primer glifo es el k0: celestes."""
+    return {k0 + d: COLOR_TAU for d in range(7)}
+
+
+def flecha_tau(op_tex, colores, n_op, font_size=60):
+    """Un paso del esquema: una flecha con la transformación encima. Los n_op primeros glifos son la transformación
+    (atributo `op`); el último, la punta de la flecha (atributo `punta`)."""
+    m = MathTex(r"\xrightarrow{" + op_tex + "}", tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) >= n_op + 2, (m.tex_string, len(m[0]))
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    m.op, m.punta = VGroup(*m[0][:n_op]), m[0][-1]
+    return m
+
+
+def flecha_pr(a, i, font_size=60, nl=1):
+    """El paso de una transformación de Tipo II."""
+    return flecha_tau(t_pr(a, i), k_tau2(0, nl), 6 + nl, font_size)
+
+
+def flecha_su(l, i, j, font_size=60, nl=1):
+    """El paso de una transformación de Tipo I."""
+    return flecha_tau(t_su(l, i, j), k_tau(0, nl), 8 + nl, font_size)
+
+
+def det_pr(a, i, nl=1):
+    """Detalles de una transformación de Tipo II, como los escribe el libro en una flecha que agrupa varios pasos, y
+    su número de glifos."""
+    return rf"\left[\left({a}\right)\mathbf{{{i}}}\right]", 5 + nl
+
+
+def det_su(l, i, j, nl=1):
+    """Detalles de una transformación de Tipo I, y su número de glifos."""
+    return rf"\left[\left({l}\right)\mathbf{{{i}}}+\mathbf{{{j}}}\right]", 7 + nl
+
+
+def flecha_apilada(detalles, font_size=52):
+    """La flecha que agrupa varios pasos (libro, Sección 4.1): bajo la letra tau, los detalles de cada transformación,
+    apilados en el orden en que se aplican. `detalles`: lista de pares (LaTeX, número de glifos), de det_pr y det_su.
+    Atributos: `tau`, `bloques` (los glifos de cada transformación), `asta` (la flecha entera) y `punta`."""
+    cuerpo = r"\\".join(t for t, _ in detalles)
+    m = MathTex(r"\xrightarrow{\underset{\begin{subarray}{c}" + cuerpo + r"\end{subarray}}{\OEg}}",
+                tex_template=myTemplate, font_size=font_size)
+    n_op = 1 + sum(n for _, n in detalles)
+    assert len(m[0]) >= n_op + 2, (m.tex_string, len(m[0]))
+    m[0][:n_op].set_color(COLOR_TAU)
+    m.tau, m.bloques, k = m[0][0], [], 1
+    for _, n in detalles:
+        m.bloques.append(VGroup(*m[0][k:k + n]))
+        m[0][k + 2].set_color(COLOR_ESCALAR)   # el número: tras el corchete y el paréntesis (un glifo)
+        k += n
+    m.asta, m.punta = VGroup(*m[0][n_op:]), m[0][-1]
+    return m
+
+
+def esquema(piezas, y, buff=0.3, x=0):
+    """Coloca en fila, centradas en x, las piezas de un esquema: matrices (su centro, a la altura y) y flechas de
+    flecha_tau o flecha_apilada (su punta, a la altura y)."""
+    for k, pz in enumerate(piezas):
+        if k:
+            pz.next_to(piezas[k-1], RIGHT, buff=buff)
+        ref = getattr(pz, "punta", pz)
+        pz.shift([0, y - ref.get_y(), 0])
+    VGroup(*piezas).set_x(x)
+    return piezas
+
+
+def subindices(m, ops, buff=0.1):
+    """Coloca las transformaciones ops (MathTex con la tau en el glifo 0) una tras otra como subíndice a la derecha de
+    la matriz numérica m, que ya debe estar en su sitio: a la izquierda, la que se aplica primero."""
+    subindice(m, ops[0])
+    for a, b in zip(ops, ops[1:]):
+        b.next_to(a, RIGHT, buff=buff)
+        b.shift([0, a[0][0].get_y() - b[0][0].get_y(), 0])
+    return ops
+
+
+# la regla de las secuencias: A con la secuencia = A por la identidad transformada con la secuencia
+T_R = r"\SITEC{1}{k}{\Mat{A}}=\Mat{A}\SITECpE{1}{k}{\Mat{I}}"
+
+
+def regla_secuencia(font_size=52):
+    """20 glifos: A 0, la secuencia 1-7, = 8, A 9, ( 10, I 11, la secuencia 12-18, ) 19."""
+    m = MathTex(T_R, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 20, (m.tex_string, len(m[0]))
+    for k, c in {0: COLOR_B, **k_sec(1), 9: COLOR_B, 11: COLOR_TAU, **k_sec(12)}.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V05: intercambio y permutación
+
+Los cuatro apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I),
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica), =L04-V03-NotacionDeLasTransformaciones.org= (las
+matrices elementales con su letra) y =L04-V04-SecuenciasDeTransformaciones.org= (secuencias). Este amplía la notación con el intercambio y la
+permutación (Sección 4.1 del libro, apartados «Intercambios» y «Permutaciones»). Mismas macros de =nacal.sty=; ninguna
+nueva: =\pe{i}{j}= ($\pe{i}{j}$, los detalles), =\OEin{i}{j}= ($\OEin{i}{j}$), =\TEIC{i}{j}{\Mat{A}}=
+($\TEIC{i}{j}{\Mat{A}}$; con =p=, =P=, =pE= o =PE=, entre paréntesis), =\Mint{i}{j}= ($\Mint{i}{j}$, la matriz de
+intercambio), =\OEper= ($\OEper$, la permutación), =\PC{\Mat{A}}= ($\PC{\Mat{A}}$) y =\MP= ($\MP$, la matriz de
+permutación). Una secuencia se escribe con las transformaciones seguidas en el subíndice, como en el libro y en
+L04-V04: =\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=, $\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}$.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V05/glifos.py=, 2026-12-24), con $i$ y $j$ de un glifo:
+
+- =\OEin{i}{j}=, 6: $\TrEl$ 0, [ 1, $i$ 2, $\rightleftharpoons$ 3 (un solo glifo), $j$ 4, ] 5.
+- =\TEIC{i}{j}{\Mat{A}}= (y =\Mint{i}{j}=, con $\Mat{I}$), 7: la letra 0 y la transformación del 1 al 6.
+- =\TEICpE{i}{j}{\Mat{I}}= (y =\TEICPE=), 9: ( 0, $\Mat{I}$ 1, la transformación del 2 al 7, ) 8.
+- =\elemR{\TEICPE{i}{j}{\Mat{A}}}{k}=, 11: lo anterior, | 9, $k$ 10.
+- =\OEper=, 4: $\TrEl$ 0, [ 1, $\perm$ 2, ] 3. =\MP= (y =\PC{\Mat{A}}=), 5: la letra 0 y la permutación del 1 al 4.
+- En una secuencia (=\TrC[...]{\Mat{A}}=): la letra 0 y, después, cada transformación con su $\TrEl$ delante de sus
+  detalles, una tras otra (=\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=, 13: $\Mat{I}$ 0, $\TrEl$ 1 y 7).
+
+*Colores*: como las demás transformaciones, todo celeste (=COLOR_TAU=), también la $\Mat{I}$ de una matriz de
+intercambio o de permutación; los índices del intercambio no llevan otro color.
+
+*Funciones* (las del intercambio llevan un 3 o =in= en el nombre):
+- =t_in(i, j)= y =t_Min(i, j, M, par)=: las cadenas de LaTeX (=\OEin{...}= y =\TEIC{...}{\Mat{M}}=).
+- =k_tau3(k0)=: colores de los glifos de un intercambio cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau3(m, k0=0)=: sus piezas (=tau=, =corchetes=, =i=, =flechas=, =j=).
+- =tau_in(i, j, font_size)=: el intercambio solo, ya coloreado (=subindice= sirve igual para él).
+- =elem_in(i, j, font_size)=: la matriz de intercambio con su letra, $\Mint{i}{j}$ ($\Mat{I}$ 0, $\TrEl$ 1).
+- =elem_per(font_size)=: la matriz de permutación con su letra, $\MP$.
+- =intercambia(cols, i, j)=: la cuenta (matriz dada por columnas; índices desde 1).
+- =pasos_intercambio(i, j)=: las cuatro transformaciones elementales que hacen el intercambio (ejercicio del libro),
+  cada una como una tupla (tres elementos, Tipo I; dos, Tipo II); =aplica(cols, paso)= aplica una de ellas y
+  =tau_paso(paso, font_size)= la escribe.
+
+#+name: Notación del intercambio y la permutación
+#+BEGIN_SRC python :eval no
+def t_in(i, j):
+    r"""LaTeX de un intercambio, \OEin{i}{j}: intercambia los vectores i y j."""
+    return rf"\OEin{{{i}}}{{{j}}}"
+
+
+def t_Min(i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con el intercambio como subíndice a la derecha (sobre las columnas):
+    \TEIC{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEIC{par}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau3(k0):
+    """Colores de los glifos de un intercambio cuyo glifo tau es el k0 (tau [ i <=> j ]: 6 glifos): todo celeste."""
+    return {k0 + d: COLOR_TAU for d in range(6)}
+
+
+def partes_tau3(m, k0=0):
+    """Las piezas de un intercambio dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5]), "i": g[k0 + 2], "flechas": g[k0 + 3], "j": g[k0 + 4]}
+
+
+def tau_in(i, j, font_size=44):
+    """El intercambio solo (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_in(i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def elem_in(i, j, font_size=56):
+    """La matriz de intercambio con su letra, I con el intercambio como subíndice: I 0, tau 1 y los detalles hasta el 6."""
+    m = MathTex(t_Min(i, j, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 7, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def elem_per(font_size=56):
+    r"""La matriz de permutación con su letra, \MP: I 0, tau 1, [ 2, la letra de la permutación 3, ] 4."""
+    m = MathTex(r"\MP", tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 5, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def intercambia(cols, i, j):
+    """Intercambio de las columnas i y j de una matriz dada por sus columnas (índices desde 1, como en el libro).
+    Devuelve las columnas nuevas."""
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1], nuevas[j-1] = list(cols[j-1]), list(cols[i-1])
+    return nuevas
+
+
+def pasos_intercambio(i, j):
+    """Las cuatro transformaciones elementales que intercambian los vectores i y j (ejercicio del libro): tres de
+    Tipo I (número, índice que se multiplica, índice que cambia) y una de Tipo II (número, índice)."""
+    return [(1, i, j), (-1, j, i), (1, i, j), (-1, i)]
+
+
+def aplica(cols, paso):
+    """Aplica una transformación elemental (una tupla de pasos_intercambio) a una matriz dada por sus columnas."""
+    return suma_columna(cols, *paso) if len(paso) == 3 else multiplica_columna(cols, *paso)
+
+
+def tau_paso(paso, font_size=40):
+    """La transformación elemental de una tupla de pasos_intercambio, escrita y coloreada."""
+    nl = len(str(paso[0]))
+    return tau_su(*paso, font_size=font_size, nl=nl) if len(paso) == 3 else tau_pr(*paso, font_size=font_size, nl=nl)
+#+END_SRC
+
+** Utilidades de las lecciones 4 y 5
+
+Copia literal de las funciones del bloque «Utilidades del vídeo» de =L05-V04-PreEscalonadasConInversa.org= (que reúne
+las de L04-V06 y L05-V03 y añade =transforma=, =q_tex=, =matriz_q=, =franja_izquierda=, =flecha_sec= y =nace_eq=); sus
+datos del ejemplo no se copian. Como en L05-V04, no se copia el =aplica= de L04-V06 (choca con el de L04-V05, que está
+en el apartado de notación); las cuentas se hacen con =transforma=. De aquí salen =COLOR_PIVOTE=, =pivotes=,
+=es_preescalonada=, =comp=, =nombra_pivote=, =franja_derecha=, =producto=, =marco=, =rotulo=, =rotulo2=, =entero= y
+=flecha_sec=.
+
+#+name: Utilidades de las lecciones 4 y 5
+#+BEGIN_SRC python :eval no
+from fractions import Fraction
+
+COLOR_MA = COLOR_B                      # la matriz K (y su inversa), naranja (colores de la tanda de las lecciones 3 a 5)
+COLOR_PIVOTE = ManimColor("#57E05A")    # los pivotes: verde vivo (L04-V06)
+COLOR_NO = RED_C                        # lo que impide la inversa: una columna nula
+
+
+def por(A_cols, v):
+    """La matriz de columnas A_cols por el vector v: la combinación lineal de las columnas."""
+    return [sum(col[i]*k for col, k in zip(A_cols, v)) for i in range(len(A_cols[0]))]
+
+
+def producto(A_cols, B_cols):
+    """Las columnas del producto: la primera matriz por cada columna de la segunda."""
+    return [por(A_cols, b) for b in B_cols]
+
+
+def matriz(columnas, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    return m.scale(escala)
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def texto(t, font_size=36, color=GRAY_A):
+    return Tex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def colorea(m, colores, n):
+    """Colores de los glifos de una fórmula; n es el número de glifos que debe tener (contados con una lista numerada)."""
+    assert len(m[0]) == n, (m.tex_string, len(m[0]), n)
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    return m
+
+
+def marco(mob, color=COLOR_ESCALAR, buff=0.12):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def senala(escena, mobs, color=COLOR_ESCALAR, factor=1.35, run_time=0.25):
+    """Indicación habitual de algo blanco que la voz nombra: crece y pasa a amarillo. Se deshace con
+    suelta(escena, mobs, antes)."""
+    antes = [x.copy() for x in mobs]
+    escena.play(*[x.animate.scale(factor).set_color(color) for x in mobs], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def franja_columna(m, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la columna j (desde 0) de la matriz m (L02-V09; Marcos, 2026-12-19)."""
+    col = m.get_columns()[j]
+    return Rectangle(width=col.width + 0.3, height=m.get_brackets()[0].height, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([col.get_x(), m.get_y(), 0])
+
+
+def franja_fila(m, i, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la fila i (desde 0) de la matriz m (L02-V09)."""
+    fila_i = m.get_rows()[i]
+    return Rectangle(width=m.width, height=fila_i.height + 0.22, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([m.get_x(), fila_i.get_y(), 0])
+
+
+def franja_derecha(m, i, j, color=COLOR_PIVOTE):
+    """Franja translúcida sobre las componentes que hay a la derecha de la componente (i, j) (desde 0) de la matriz m,
+    en su misma fila, hasta el corchete: las que la eliminación anula cuando (i, j) es un pivote."""
+    cols, filas = m.get_columns(), m.get_rows()
+    assert j < len(cols) - 1, "a la derecha de la última columna no hay componentes"
+    paso = cols[1].get_x() - cols[0].get_x()
+    x0, x1 = cols[j].get_x() + paso/2, cols[-1].get_x() + paso/2
+    alto = 0.8*abs(filas[0].get_y() - filas[1].get_y())
+    return Rectangle(width=x1 - x0, height=alto, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([(x0 + x1)/2, filas[i].get_y(), 0])
+
+
+def franja_izquierda(m, i, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre las componentes que hay a la izquierda de la componente (i, j) (desde 0) de la matriz
+    m, en su misma fila, desde el corchete: las que se anulan con el pivote (i, j) para llegar a la identidad."""
+    cols, filas = m.get_columns(), m.get_rows()
+    assert j > 0, "a la izquierda de la primera columna no hay componentes"
+    paso = cols[1].get_x() - cols[0].get_x()
+    x0, x1 = cols[0].get_x() - paso/2, cols[j].get_x() - paso/2
+    alto = 0.8*abs(filas[0].get_y() - filas[1].get_y())
+    return Rectangle(width=x1 - x0, height=alto, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([(x0 + x1)/2, filas[i].get_y(), 0])
+
+
+def rotulo(es, en, font_size=34, color=GRAY_A):
+    return Tex(tr(es, en), tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def rotulo2(es, en, font_size=34, color=GRAY_A, buff=0.14):
+    """Un rótulo en dos líneas centradas (cada idioma, un par de líneas): Tex parte por su cuenta una línea larga y
+    deja la segunda a la izquierda."""
+    return VGroup(*[rotulo(a, b, font_size, color) for a, b in zip(es, en)]).arrange(DOWN, buff=buff)
+
+
+def pivotes(cols):
+    """Los pivotes de una matriz dada por sus columnas: pares (fila, columna), desde 0, de la primera componente no
+    nula de cada columna no nula."""
+    return [(next(i for i, x in enumerate(c) if x != 0), j) for j, c in enumerate(cols) if any(c)]
+
+
+def es_preescalonada(cols):
+    """Las componentes a la derecha de cada pivote son nulas."""
+    return all(cols[k][i] == 0 for i, j in pivotes(cols) for k in range(j + 1, len(cols)))
+
+
+def comp(m, i, j):
+    """La componente de la fila i y la columna j (desde 0) de una matriz numérica."""
+    return m.get_rows()[i][j]
+
+
+def pinta_pivotes(m, cols):
+    for i, j in pivotes(cols):
+        comp(m, i, j).set_color(COLOR_PIVOTE)
+    return m
+
+
+def nombra_pivote(escena, e, factor=1.4, run_time=0.3):
+    """El pivote pasa a verde (y se queda así) y crece un instante, cuando la voz lo nombra."""
+    escena.play(e.animate.set_color(COLOR_PIVOTE).scale(factor), run_time=run_time)
+    escena.play(e.animate.scale(1/factor), run_time=run_time)
+
+
+def esq_matriz(filas, escala=0.85, h_buff=0.9, v_buff=0.7):
+    """El esquema de una matriz cualquiera: sus componentes son fórmulas (asteriscos, ceros, un cuadrado)."""
+    m = Matrix(filas, left_bracket="[", right_bracket="]", h_buff=h_buff, v_buff=v_buff,
+               element_to_mobject_config={"tex_template": myTemplate})
+    return m.scale(escala)
+
+
+def transforma(cols, pasos):
+    """Aplica a una matriz dada por sus columnas una lista de transformaciones (índices desde 1, como en el libro):
+    ("in", i, j), intercambio de las columnas i y j; (l, i, j), Tipo I: suma l veces la columna i a la j; (a, i),
+    Tipo II: multiplica por a la columna i."""
+    for p in pasos:
+        if p[0] == "in":
+            cols = intercambia(cols, p[1], p[2])
+        elif len(p) == 3:
+            cols = suma_columna(cols, *p)
+        else:
+            cols = multiplica_columna(cols, *p)
+    return cols
+
+
+def q_tex(q):
+    """LaTeX de un número racional: el entero, o la fracción con el signo delante."""
+    q = Fraction(q)
+    if q.denominator == 1:
+        return str(q.numerator)
+    return ("-" if q < 0 else "") + rf"\frac{{{abs(q.numerator)}}}{{{q.denominator}}}"
+
+
+def matriz_q(columnas, escala=0.7, h_buff=1.25, v_buff=1.2):
+    """Una matriz numérica con fracciones, dada por sus columnas (sus componentes son fórmulas)."""
+    return esq_matriz([[q_tex(x) for x in fila] for fila in zip(*columnas)], escala, h_buff, v_buff)
+
+
+def flecha_sec(font_size=52):
+    """La flecha de un esquema con la secuencia tau_1 ... tau_k encima (12 glifos: la secuencia, 0 a 6)."""
+    return flecha_tau(r"\OEg[1]\cdots\OEg[k]", k_sec(0), 7, font_size)
+
+
+def entero(escena, m):
+    """Tras nacer glifo a glifo, la fórmula m (una MathTex) vuelve a estar en la escena como un solo objeto."""
+    escena.remove(*m[0]); escena.add(m)
+
+
+def nace_eq(escena, mo, md, fijos=(), moviles=(), aparecen=(), marca=None, extra=(), t_fijos=0.8, t_moviles=1.0, arco=0):
+    """Una igualdad entera (MathTex md) nace de otra (mo), glifo a glifo; índices de glifos de mo y md. Lo que no
+    cambia (fijos) baja atenuado y sin el igual, que iría en `aparecen` (solo, se leería como una igualdad falsa); en
+    la marca viaja lo que el paso mueve (moviles), surge lo nuevo y lo atenuado se enciende. Si dos glifos de origen
+    van al mismo destino, el segundo viaja como copia y se retira. Comprueba que cada glifo del destino tiene origen o
+    aparece."""
+    go, gd = mo[0], md[0]
+    cubiertos = sorted({j for _, j in fijos} | {j for _, j in moviles} | set(aparecen))
+    assert cubiertos == list(range(len(gd))), (cubiertos, len(gd))
+    for _, j in fijos:
+        gd[j].set_opacity(0.3)
+    if fijos or extra:
+        escena.play(*extra, *[TransformFromCopy(go[i], gd[j]) for i, j in fijos], run_time=t_fijos)
+    if marca is not None:
+        escena.wait_until_bookmark(marca)
+    vistos, sobran, anims = {j for _, j in fijos}, [], []
+    for i, j in moviles:
+        if j in vistos:
+            viajero = go[i].copy(); sobran.append(viajero)
+            anims.append(Transform(viajero, gd[j].copy(), path_arc=arco))
+        else:
+            vistos.add(j); anims.append(TransformFromCopy(go[i], gd[j], path_arc=arco))
+    escena.play(*anims, *[gd[j].animate.set_opacity(1) for _, j in fijos], *[FadeIn(gd[j]) for j in aparecen], run_time=t_moviles)
+    escena.remove(*sobran)
+    entero(escena, md)
+#+END_SRC
+
+** Matrices apiladas (de L05-V07)
+
+Copia literal de las funciones propias de =L05-V07-CalculoDeLaInversa.org= (desde la línea «propio de L05-V07» hasta
+sus datos de los ejemplos, que no se copian): =q_tfrac=, =matriz_t=, =apilada= (la matriz apilada numérica, con la raya;
+atributos =raya= y =na=), =parte=, =entradas_parte=, =y_parte=, =franja_parte=, =apila_tex=, =se_apila= y
+=paso_columnas=. *Único cambio*: su función =etiqueta= (coloca una fórmula a un lado de la matriz apilada, a la altura
+de una de sus partes) se llama aquí =etiqueta_parte=, porque el chunk de la lección 7 define otra =etiqueta=.
+
+#+name: Matrices apiladas
+#+BEGIN_SRC python :eval no
+# ---- propio de L05-V07 ----
+COLOR_MB = PURPLE_A      # la matriz B: morado (colores de la tanda de las lecciones 3 a 5)
+COLOR_X = COLOR_A        # el vector que queda debajo de la columna nula: azul
+
+
+def vector_col(valores, color=WHITE, escala=0.8):
+    """Un vector numérico en vertical, entre paréntesis, con sus componentes accesibles (L02-V05; copia de L05-V08)."""
+    v = IntegerMatrix([[x] for x in valores], v_buff=0.62, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(color)
+    return v.scale(escala)
+
+
+def q_tfrac(q):
+    r"""Como q_tex, con la fracción pequeña (\tfrac), para que quepa en una fila de una matriz apilada."""
+    return q_tex(q).replace(r"\frac", r"\tfrac")
+
+
+def matriz_t(columnas, escala=0.7, h_buff=1.15, v_buff=0.9):
+    r"""Una matriz numérica dada por sus columnas, con las fracciones pequeñas (\tfrac) y las medidas de las matrices
+    apiladas de este vídeo: la matriz suelta que después se apila (se_apila)."""
+    return esq_matriz([[q_tfrac(x) for x in fila] for fila in zip(*columnas)], escala, h_buff, v_buff)
+
+
+def apilada(arriba, abajo, escala=0.7, h_buff=1.15, v_buff=0.9, alto=None):
+    """La matriz apilada numérica: la matriz `arriba` sobre la matriz `abajo` (las dos dadas por sus columnas, con el
+    mismo número de columnas; admiten fracciones, que se escriben pequeñas), con una raya entre las dos partes, como en
+    el libro. Atributos: `raya` (es parte de la matriz) y `na` (filas de la parte superior). Las columnas son las
+    largas. Las componentes se apoyan por abajo en su fila (como en IntegerMatrix), así que la raya va a media altura
+    entre el pie de la última fila de arriba y la cabeza de la primera de abajo; `alto` es la altura de esa cabeza
+    (por defecto, la de una cifra; con fracciones en alguna matriz de la misma fila, la de la fracción en todas)."""
+    assert len(arriba) == len(abajo), "las dos matrices deben tener el mismo número de columnas"
+    cols = [list(a) + list(b) for a, b in zip(arriba, abajo)]
+    m = matriz_t(cols, escala, h_buff, v_buff)
+    m.na = len(arriba[0])
+    filas, (ci, cd) = m.get_rows(), m.get_brackets()
+    alto = alto if alto is not None else min(e.height for e in m.get_entries())
+    y = (filas[m.na - 1][0].get_bottom()[1] + filas[m.na][0].get_bottom()[1] + alto)/2
+    m.raya = Line([ci.get_left()[0] + 0.04, y, 0], [cd.get_right()[0] - 0.04, y, 0], stroke_width=2.5, color=GRAY_B)
+    m.add(m.raya)
+    return m
+
+
+def parte(m, j, arriba=True):
+    """Las componentes de la columna j (desde 0) de la matriz apilada m que están en su parte superior (o inferior)."""
+    col = m.get_columns()[j]
+    return VGroup(*(col[:m.na] if arriba else col[m.na:]))
+
+
+def entradas_parte(m, arriba=True):
+    """Todas las componentes de la parte superior (o inferior) de la matriz apilada m, por filas."""
+    filas = m.get_rows()
+    return VGroup(*[e for f in (filas[:m.na] if arriba else filas[m.na:]) for e in f])
+
+
+def y_parte(m, arriba=True):
+    """La altura del centro de la parte superior (o inferior) de la matriz apilada m."""
+    ci = m.get_brackets()[0]
+    return ((ci.get_top()[1] if arriba else ci.get_bottom()[1]) + m.raya.get_y())/2
+
+
+def franja_parte(m, j=None, arriba=True, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la parte superior (o inferior) de la columna j (desde 0) de la matriz apilada m; con
+    j=None, sobre toda esa parte."""
+    ci, cd = m.get_brackets()
+    y0, y1 = sorted([m.raya.get_y(), ci.get_top()[1] if arriba else ci.get_bottom()[1]])
+    if j is None:
+        x, ancho = (ci.get_x() + cd.get_x())/2, cd.get_x() - ci.get_x()
+    else:
+        col = m.get_columns()[j]
+        x, ancho = col.get_x(), col.width + 0.3
+    return Rectangle(width=ancho, height=y1 - y0 - 0.08, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([x, (y0 + y1)/2, 0])
+
+
+def etiqueta_parte(m, mob, arriba=True, lado=LEFT, buff=0.25):
+    """Coloca la fórmula mob a un lado de la matriz apilada m, a la altura del centro de una de sus partes."""
+    mob.next_to(m, lado, buff=buff)
+    return mob.set_y(y_parte(m, arriba))
+
+
+def apila_tex(a, b):
+    r"""LaTeX de una matriz apilada con letras, como en el libro: a sobre b, con una raya (\hline) entre las dos."""
+    return r"\begin{bmatrix}" + a + r"\\\hline " + b + r"\end{bmatrix}"
+
+
+def se_apila(escena, suelta_, m, run_time=1.1):
+    """La matriz suelta_ (hecha con matriz_t y las medidas de m) pasa a ser la parte superior de la matriz apilada m,
+    y aparecen la raya y la parte inferior. Al acabar, m está en la escena como un solo objeto."""
+    escena.play(ReplacementTransform(suelta_.get_entries(), entradas_parte(m, True)),
+                ReplacementTransform(suelta_.get_brackets(), m.get_brackets()),
+                FadeIn(m.raya), FadeIn(entradas_parte(m, False)), run_time=run_time)
+    escena.remove(suelta_); escena.add(m)
+
+
+def paso_columnas(escena, origen, flecha, pasos, marcas, antes=()):
+    """Las transformaciones de Tipo I de una flecha de detalles apilados aparecen una a una, cada una en su marca, con
+    una franja amarilla en la columna que se suma y otra celeste en la que cambia (sobre la matriz `origen`). Devuelve
+    las franjas que quedan en pantalla."""
+    fr = list(antes)
+    for k, (marca, (l, i, j)) in enumerate(zip(marcas, pasos)):
+        escena.wait_until_bookmark(marca)
+        nuevas = [franja_columna(origen, i - 1, COLOR_ESCALAR), franja_columna(origen, j - 1, COLOR_TAU)]
+        escena.play(*[FadeOut(f) for f in fr], *[FadeIn(f) for f in nuevas],
+                    *([FadeIn(flecha.asta), FadeIn(flecha.tau)] if k == 0 else []), FadeIn(flecha.bloques[k]), run_time=0.5)
+        fr = nuevas
+    return fr
+#+END_SRC
+
+** Utilidades de la lección 7
+
+Copia literal del chunk del mismo nombre de =L07-V01-SistemasDeEcuaciones.org= (colores de la lección, su ejemplo y sus
+funciones; allí está la descripción de cada una). Va después de los dos bloques anteriores, de modo que de las
+funciones que se llaman igual (=por=, =matriz=, =tx=, =colorea=, =vector_col=, =destaca=, =suelta=, =franja_columna=,
+=franja_fila=) valen estas versiones, que son las mismas o admiten algo más (=colorea= acepta parejas =(desde, hasta)=;
+=vector_col=, el argumento =v_buff=). Este vídeo usa =matriz=, =vector_col=, =vector_inc=, =fila=, =franja=, =tx=, =destaca=, =suelta=,
+=colorea=, =COLOR_MA=, =COLOR_X= y =COLOR_CONJ=; el ejemplo de L07-V01 (=A_FILAS=, =ECS=...) y =sistema= quedan sin usar.
+
+#+name: Utilidades de la lección 7
+#+BEGIN_SRC python :eval no
+# --- Colores de la lección 7 (los del plan) ---
+VERDE_VIVO = ManimColor("#57E05A")
+COLOR_CONJ = ManimColor("#F48FB1")      # conjuntos: rosa claro (lección 6)
+COLOR_MA   = COLOR_B                    # matriz de coeficientes: naranja
+COLOR_X    = COLOR_A                    # incógnitas, vector de incógnitas y soluciones: azul
+COLOR_LD   = VERDE_VIVO                 # vector del lado derecho: verde vivo
+
+# --- El ejemplo: la matriz de coeficientes del libro (Sección 7.1) con otro lado derecho (decisión 3) ---
+VARS    = ["x", "y", "z"]
+A_FILAS = [[1, 1, -2], [1, -2, 1], [-2, 1, 1]]
+B_LD    = [1, -2, 1]
+A_COLS  = [list(c) for c in zip(*A_FILAS)]
+SOL1, SOL2 = [1, 2, 1], [0, 1, 0]       # dos soluciones
+ECS = [([(a, v) for a, v in zip(f, VARS)], b) for f, b in zip(A_FILAS, B_LD)]
+REORDEN = [(1, [0, 2, 1]), (0, [1, 0, 2]), (2, [2, 1, 0])]     # (ecuación de origen, orden de sus sumandos)
+ECS2 = [([ECS[i][0][j] for j in js], ECS[i][1]) for i, js in REORDEN]
+
+
+def por(A_cols, v):
+    """La matriz de columnas A_cols por el vector v: la combinación lineal de las columnas."""
+    return [sum(col[i]*k for col, k in zip(A_cols, v)) for i in range(len(A_cols[0]))]
+
+
+assert por(A_COLS, SOL1) == B_LD and por(A_COLS, SOL2) == B_LD and A_COLS[1] == B_LD
+
+
+def matriz(columnas, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    return m.scale(escala)
+
+
+def vector_col(valores, color=WHITE, escala=0.8, v_buff=0.62):
+    """Un vector numérico en columna, entre paréntesis (L02-V06)."""
+    v = IntegerMatrix([[x] for x in valores], v_buff=v_buff, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(color)
+    return v.scale(escala)
+
+
+def vector_inc(letras=VARS, escala=0.8, v_buff=0.62):
+    """El vector de incógnitas, en columna y en azul."""
+    v = Matrix([[x] for x in letras], v_buff=v_buff, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(COLOR_X)
+    return v.scale(escala)
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def colorea(m, colores, n):
+    """Colores de los glifos de una fórmula; n es el número de glifos que debe tener (contados con una lista numerada).
+    Una clave puede ser un índice o una pareja (desde, hasta) para varios glifos seguidos."""
+    assert len(m[0]) == n, (m.tex_string, len(m[0]), n)
+    for k, c in colores.items():
+        if isinstance(k, tuple):
+            m[0][k[0]:k[1]].set_color(c)
+        else:
+            m[0][k].set_color(c)
+    return m
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:   # alineadas en altura por el centro
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def resalta(escena, mobs, factor=1.3, run_time=0.25):
+    """La indicación habitual para lo que es blanco o gris: crece y se pone en amarillo. Se deshace con suelta."""
+    antes = [x.copy() for x in mobs]
+    escena.play(*[x.animate.scale(factor).set_color(COLOR_ESCALAR) for x in mobs], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    if mobs:
+        escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def nombra(escena, pasos, factor=1.25):
+    """Indicación sostenida de varias cosas dentro de una locución: pasos = [(marca, [objetos]), ...]. En cada marca
+    crecen (con su color) los objetos de ese paso y vuelven a su tamaño los del anterior. Devuelve (objetos, copias)
+    del último paso, para soltarlo al acabar la frase: suelta(escena, *ultimo)."""
+    mobs, antes = [], []
+    for marca, nuevos in pasos:
+        escena.wait_until_bookmark(marca)
+        vuelven = [Transform(x, a) for x, a in zip(mobs, antes)]
+        mobs = list(nuevos); antes = [x.copy() for x in mobs]
+        escena.play(*vuelven, *[x.animate.scale(factor) for x in mobs], run_time=0.25)
+    return mobs, antes
+
+
+def franja(mob, color=COLOR_ESCALAR, buff=0.12):
+    """Franja translúcida sobre un objeto cualquiera (una ecuación, un vector, una columna de incógnitas)."""
+    return Rectangle(width=mob.width + 2*buff, height=mob.height + 2*buff, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to(mob)
+
+
+def franja_columna(m, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la columna j (desde 0) de la matriz m (L02-V09; Marcos, 2026-12-19)."""
+    col = m.get_columns()[j]
+    return Rectangle(width=col.width + 0.3, height=m.get_brackets()[0].height, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([col.get_x(), m.get_y(), 0])
+
+
+def franja_fila(m, i, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la fila i (desde 0) de la matriz m (L02-V09)."""
+    f = m.get_rows()[i]
+    b = m.get_brackets()
+    return Rectangle(width=b[1].get_x() - b[0].get_x(), height=f.height + 0.2, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([m.get_x(), f.get_y(), 0])
+
+
+# --- Sistemas de ecuaciones escritos a partir de sus coeficientes ---
+def _termino(j, a):
+    """El signo (u operador) y las cifras del término j, de coeficiente a."""
+    assert a != 0
+    signo = ("-" if a < 0 else "") if j == 0 else ("-" if a < 0 else "+")
+    return signo, ("" if abs(a) == 1 else str(abs(a)))
+
+
+def _lado(terminos):
+    """Las celdas del lado izquierdo de una ecuación y, por término, (glifos del signo, glifos de las cifras)."""
+    celdas, info = [], []
+    for j, (a, v) in enumerate(terminos):
+        s, d = _termino(j, a)
+        celdas += [s + d + v] if j == 0 else [s, d + v]
+        info.append((len(s), len(d)))
+    return celdas, info
+
+
+def _izq(m, g, k, info):
+    """Reparte los glifos de un lado izquierdo, que empieza en el glifo k; devuelve el índice siguiente."""
+    k0, sig, dig, var = k, [], [], []
+    for s, d in info:
+        sig.append(g[k:k+s]); k += s
+        dig.append(g[k:k+d]); k += d
+        var.append(g[k]); k += 1
+    m.sig.append(sig); m.dig.append(dig); m.var.append(var); m.izq.append(g[k0:k])
+    return k
+
+
+def sistema(ecs, llave=True, vector=False, font_size=48):
+    """Un sistema de ecuaciones (o una ecuación suelta, con llave=False) en una sola MathTex, con las incógnitas en
+    columnas. ecs = [(términos, lado derecho), ...] y términos = [(coeficiente, variable), ...]. Con vector=True, el
+    vector de los lados izquierdos igualado al vector de los lados derechos. Reparte los glifos en .llave, .sig,
+    .dig, .var, .izq, .ig, .ld (y .par, los cuatro paréntesis, si vector)."""
+    lados = [_lado(t) for t, _ in ecs]
+    n, bs = len(ecs[0][0]), [str(b) for _, b in ecs]
+    cols = "rc"*(n - 1) + "r"
+    if vector:
+        cuerpo = (r"\left(\begin{array}{" + cols + "}" + r"\\ ".join("&".join(c) for c, _ in lados)
+                  + r"\end{array}\right)=\left(\begin{array}{r}" + r"\\ ".join(bs) + r"\end{array}\right)")
+    else:
+        filas = r"\\ ".join("&".join(c + ["=", b]) for (c, _), b in zip(lados, bs))
+        cuerpo = (r"\left\{" if llave else "") + r"\begin{array}{" + cols + "cr}" + filas + r"\end{array}" + (r"\right." if llave else "")
+    m = MathTex(r"{\arraycolsep=2pt " + cuerpo + "}", tex_template=myTemplate, font_size=font_size)
+    g = m[0]
+    contenido = sum(s + d + 1 for _, info in lados for s, d in info) + sum(len(b) for b in bs) + (1 if vector else len(ecs))
+    resto = len(g) - contenido              # glifos de la llave o de los cuatro paréntesis
+    m.coefs = [[a for a, _ in t] for t, _ in ecs]
+    m.sig, m.dig, m.var, m.izq, m.ld = [], [], [], [], []
+    if vector:
+        d = resto // 4
+        assert d >= 1 and resto == 4*d, (len(g), contenido)
+        m.par, k = [g[0:d]], d
+        for _, info in lados:
+            k = _izq(m, g, k, info)
+        m.par.append(g[k:k+d]); k += d
+        m.ig = g[k]; k += 1
+        m.par.append(g[k:k+d]); k += d
+        for b in bs:
+            m.ld.append(g[k:k+len(b)]); k += len(b)
+        m.par.append(g[k:k+d]); k += d
+    else:
+        assert (resto >= 1) if llave else (resto == 0), (len(g), contenido)
+        m.llave, m.ig, k = g[0:resto], [], resto
+        for (_, info), b in zip(lados, bs):
+            k = _izq(m, g, k, info)
+            m.ig.append(g[k]); k += 1
+            m.ld.append(g[k:k+len(b)]); k += len(b)
+    assert k == len(g)
+    for vs in m.var:
+        for v in vs:
+            v.set_color(COLOR_X)
+    return m
+
+
+def coef(S, i, j):
+    """Los glifos del coeficiente del término j de la ecuación i: su signo menos, si lo tiene, y sus cifras
+    (ninguno si el coeficiente es 1)."""
+    return VGroup(*(S.sig[i][j] if S.coefs[i][j] < 0 else []), *S.dig[i][j])
+
+
+def ecuacion(S, i):
+    """Todos los glifos de la ecuación i de un sistema."""
+    return VGroup(*S.izq[i], S.ig[i], *S.ld[i])
+
+
+def variables(S):
+    """Todas las incógnitas de un sistema, glifo a glifo."""
+    return [v for vs in S.var for v in vs]
+
+
+def sustituida(terminos, b, valores, font_size=44):
+    """La igualdad numérica que queda al reemplazar cada variable por su valor (valores: diccionario; los valores,
+    en azul): 1+2-2·1=1. Glifos en .sig, .dig, .pto, .val (por término), .ig y .ld."""
+    tex, plan = "", []
+    for j, (a, v) in enumerate(terminos):
+        s, d = _termino(j, a)
+        val = str(valores[v]); assert valores[v] >= 0
+        tex += s + d + (r"\cdot " if d else "") + val
+        plan.append((len(s), len(d), 1 if d else 0, len(val)))
+    m = tx(tex + "=" + str(b), font_size=font_size)
+    g, k = m[0], 0
+    m.sig, m.dig, m.pto, m.val = [], [], [], []
+    for s, d, p, w in plan:
+        m.sig.append(g[k:k+s]); k += s
+        m.dig.append(g[k:k+d]); k += d
+        m.pto.append(g[k:k+p]); k += p
+        m.val.append(g[k:k+w].set_color(COLOR_X)); k += w
+    m.ig, m.ld = g[k], g[k+1:]
+    assert len(m.ld) == len(str(b)), (tex, len(g))
+    return m
+
+
+def anims_sustitucion(S, i, L):
+    """La igualdad L (de sustituida) nace de la ecuación i de S: signos, cifras, igual y lado derecho se copian, y
+    cada variable se convierte en su valor."""
+    an = []
+    for j in range(len(L.val)):
+        for o, d in ((S.sig[i][j], L.sig[j]), (S.dig[i][j], L.dig[j])):
+            if len(d):
+                an.append(TransformFromCopy(o, d))
+        if len(L.pto[j]):
+            an.append(FadeIn(L.pto[j]))
+        an.append(TransformFromCopy(S.var[i][j], L.val[j]))
+    return an + [TransformFromCopy(S.ig[i], L.ig), TransformFromCopy(S.ld[i], L.ld)]
+
+
+def anims_reorden(S, S2, reorden):
+    """El sistema S2 nace de S: reorden[i2] = (ecuación de S de la que sale la ecuación i2, orden de sus sumandos)."""
+    an = [TransformFromCopy(S.llave, S2.llave)]
+    for i2, (i, js) in enumerate(reorden):
+        for j2, j in enumerate(js):
+            an.append(TransformFromCopy(S.var[i][j], S2.var[i2][j2]))
+            if len(S2.dig[i2][j2]):
+                an.append(TransformFromCopy(S.dig[i][j], S2.dig[i2][j2]))
+            if len(S2.sig[i2][j2]):   # un «+» que antes no se escribía, aparece
+                an.append(TransformFromCopy(S.sig[i][j], S2.sig[i2][j2]) if len(S.sig[i][j]) else FadeIn(S2.sig[i2][j2]))
+        an += [TransformFromCopy(S.ig[i], S2.ig[i2]), TransformFromCopy(S.ld[i], S2.ld[i2])]
+    return an
+
+
+def ec_matricial(centro, escala=0.8):
+    """La igualdad del ejemplo con números: la matriz de coeficientes, el vector de incógnitas, el igual y el vector
+    del lado derecho, en fila y centrados en `centro`."""
+    MA, VX, IG, VB = matriz(A_COLS, escala=escala), vector_inc(escala=escala), tx("=", font_size=60*escala), vector_col(B_LD, escala=escala)
+    fila([MA, VX, IG, VB], pegados=(0,)).move_to(centro)
+    return MA, VX, IG, VB
+
+
+def combinacion(y, escala=0.8):
+    """La combinación lineal de las columnas de la matriz del ejemplo, cada una con su incógnita a la derecha,
+    igualada al vector del lado derecho: (columnas, incógnitas, signos más, igual, vector)."""
+    cols = [vector_col(c, escala=escala) for c in A_COLS]
+    ks = [tx(v, COLOR_X) for v in VARS]
+    mas, ig, vb = [tx("+"), tx("+")], tx("="), vector_col(B_LD, escala=escala)
+    fila([cols[0], ks[0], mas[0], cols[1], ks[1], mas[1], cols[2], ks[2], ig, vb], pegados=(0, 3, 6)).move_to([0, y, 0])
+    return cols, ks, mas, ig, vb
+
+
+def etiqueta(letra, color, nombres, arriba=False, font_size=28):
+    """La letra de una pieza y, en dos líneas, su nombre, con su color. Se coloca bajo la pieza (o sobre ella, y
+    entonces la letra queda abajo, junto a la pieza). [0] es la letra y [1] el nombre."""
+    l = tx(letra, color, 44)
+    n = VGroup(*[Tex(t, font_size=font_size).set_color(color) for t in nombres]).arrange(DOWN, buff=0.08)
+    g = VGroup(l, n)
+    n.next_to(l, UP if arriba else DOWN, buff=0.14)
+    return g
+
+
+def sel_ab(font_size=72):
+    """La ecuación matricial A x = b, con los colores de la lección: [0][0] A, [0][1] x, [0][2] =, [0][3] b."""
+    return colorea(tx(r"\Mat{A}\Vect{x}=\Vect{b}", font_size=font_size), {0: COLOR_MA, 1: COLOR_X, 3: COLOR_LD}, 4)
+
+
+def comb_general(font_size=48):
+    """A|1 x_1 + ... + A|n x_n = b (17 glifos: A | 1 x 1 + · · · + A | n x n = b)."""
+    return colorea(tx(r"\VectC{A}{1}x_1+\cdots+\VectC{A}{n}x_n=\Vect{b}", font_size=font_size),
+                   {0: COLOR_MA, (3, 5): COLOR_X, 10: COLOR_MA, (13, 15): COLOR_X, 16: COLOR_LD}, 17)
+
+
+def rotulo_resolver(font_size=34):
+    """«Resolver el sistema: encontrar el conjunto de todas sus soluciones», con «conjunto» en el color de los conjuntos."""
+    r = Tex(tr(r"\textbf{Resolver} el sistema: encontrar el ", r"\textbf{Solving} the system: finding the "),
+            tr("conjunto", "set"), tr(" de todas sus soluciones", " of all its solutions"), font_size=font_size)
+    r[1].set_color(COLOR_CONJ)
+    return r
+#+END_SRC
+
+** Utilidades del vídeo
+
+Lo propio de este vídeo. Los datos del ejemplo (con sus comprobaciones), =letra= y =nace_vector= son copia de
+L07-V04 (tal como están en L07-V05); =T_NA0=, =K_NA0=, =RG=, =NRG= y =na_comb= son copia de L07-V05; lo demás es nuevo:
+
+- =COLOR_P=: el color de los parámetros (amarillo).
+- =PASO_D=, =K3_COLS=, =E3_COLS=: la transformación de más de la escena 2 (sumar la tercera columna a la cuarta) y la
+  matriz apilada que da, con sus comprobaciones (la parte superior no cambia; la cuarta columna de la inferior pasa a
+  ser $(1,-1,1,1,)$).
+- =P_EJ=, =V_EJ=: los parámetros del ejemplo de la escena 4 y la solución que dan.
+- =PASO_E=, =KC_COLS=, =EC_COLS=: la eliminación de izquierda a derecha del ejemplo de la escena 5 (la matriz
+  =A_COLS= de las utilidades de la lección 7, que es la de L07-V02 y L07-V03) y su resultado.
+- =con_rango(antes, n_antes, despues, n_despues)=: una fórmula con el rango de la matriz en medio
+  ($\operatorname{rg}$ o $\operatorname{rank}$ según el idioma), con la matriz en naranja; =n_antes= y =n_despues=
+  son los glifos de lo que va delante y detrás.
+- =llave(izquierda, alto)=: una llave alta, para el conjunto escrito con una matriz dentro.
+- =numero_especiales(font_size)=: «número de soluciones especiales $=n-\operatorname{rg}(\Mat{A})$» (atributos
+  =texto= y =formula=).
+- =mas_incognitas(font_size)=: «más incógnitas que ecuaciones $\Longrightarrow$ hay soluciones no nulas».
+- =nombre_ecuaciones(es, en, resto_es, resto_en)=: el nombre de un tipo de ecuaciones, en amarillo, seguido de para
+  qué sirven.
+
+Glifos (=tmp/glifos_L07-V06/glifos.py=, 2026-12-24), además de los de los apartados de notación y los de L07-V04 y
+L07-V05 ($\Mat{A}$ sobre $\Mat{I}$, 5: $\Mat{A}$ 1; $\Mat{K}$ sobre $\Mat{E}$, 5: $\Mat{E}$ 3;
+$\nulls{A}=\{\Vect{0}\}$, 8: $\EV{N}$ 0, $\Mat{A}$ 2):
+- $\nulls{A}=$, 5: $\EV{N}$ 0, ( 1, $\Mat{A}$ 2, ) 3, = 4. $\nulls{I}=\{\Vect{0}\}$, 8.
+- $\Vect{v}\in\R[4]$, 4: $\Vect{v}$ 0. $\Vect{p}\in\R[2]$, 4: $\Vect{p}$ 0. $\Vect{v}=$, 2. $p_1$, 2.
+- =T_AMN=, $\Mat{A}\in\R[m\times n],\quad m<n$, 10: $\Mat{A}$ 0, $\in$ 1, $\R[m\times n]$ 2 a 5, la coma 6, $m<n$ 7
+  a 9.
+- $\operatorname{rg}(\Mat{A})\leq m<n$, =NRG + 7=: el rango 0 a =NRG + 2= ($\Mat{A}$ en =NRG + 1=), $\leq$ =NRG + 3=,
+  $m$ =NRG + 4=, $<$ =NRG + 5=, $n$ =NRG + 6=.
+- $n-\operatorname{rg}(\Mat{A})\geq n-m>0$, =NRG + 11=: $n-$ 0 y 1, el rango 2 a =NRG + 4=, $\geq n-m$ =NRG + 5= a
+  =NRG + 8=, $>0$ =NRG + 9= y =NRG + 10=.
+- =T_PV=, $\Vect{p}=(1,\,2,)\;\Longrightarrow\;\Vect{v}=(0,\,-1,\,1,\,2,)$, 23: $\Vect{p}$ 0, = 1, el vector 2 a 7
+  (sus números, 3 y 5), la flecha 8 y 9, $\Vect{v}$ 10, = 11, el vector 12 a 22 (sus números, 13, 15 y 16, 18, 20).
+- $\nulls{A}=\{\text{múltiplos de }(1,\,1,\,1,)\}$: el número de glifos cambia con el idioma (27 y 26); $\EV{N}$ 0,
+  $\Mat{A}$ 2, y el vector, los ocho glifos anteriores a la última llave.
+- $4-2=2$ y $3-2=1$, 5. =\xrightarrow{\OEsu{1}{3}{4}}=, 14: la transformación 0 a 8 (el número, 3).
+- La llave alta (=\left\{= con un =\vphantom= de cuatro filas), 7 glifos; se usa entera.
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+# ---- copia de L07-V04: el ejemplo del libro (Sección 7.4) ----
+# filas (1,2,0,1), (0,1,1,0) y (1,2,0,1), dado por sus columnas
+INC = ["x_1", "x_2", "x_3", "x_4"]                         # las incógnitas
+A7_COLS = [[1, 0, 1], [2, 1, 2], [0, 1, 0], [1, 0, 1]]
+PASO_A = [(-2, 1, 2), (-1, 1, 4)]                          # con el pivote de la primera columna
+PASO_B = [(-1, 2, 3)]                                      # con el pivote de la segunda
+K1_COLS, E1_COLS = transforma(A7_COLS, PASO_A), transforma(identidad(4), PASO_A)
+K2_COLS, E2_COLS = transforma(K1_COLS, PASO_B), transforma(E1_COLS, PASO_B)
+assert K1_COLS == [[1, 0, 1], [0, 1, 0], [0, 1, 0], [0, 0, 0]] and pivotes(K1_COLS) == [(0, 0), (1, 1), (1, 2)]
+assert K2_COLS == [[1, 0, 1], [0, 1, 0], [0, 0, 0], [0, 0, 0]] and es_preescalonada(K2_COLS) and pivotes(K2_COLS) == [(0, 0), (1, 1)]
+assert E2_COLS == [[1, 0, 0, 0], [-2, 1, 0, 0], [2, -1, 1, 0], [-1, 0, 0, 1]]           # la matriz E del libro
+# en cada paso, cada columna de arriba es la matriz por la columna de debajo
+assert producto(A7_COLS, identidad(4)) == A7_COLS and producto(A7_COLS, E1_COLS) == K1_COLS and producto(A7_COLS, E2_COLS) == K2_COLS
+SOL_A, SOL_B = E2_COLS[2], E2_COLS[3]                      # los vectores de debajo de las dos columnas nulas
+assert SOL_A == [2, -1, 1, 0] and SOL_B == [-1, 0, 0, 1] and por(A7_COLS, SOL_A) == [0, 0, 0] and por(A7_COLS, SOL_B) == [0, 0, 0]
+assert por(A7_COLS, [a + b for a, b in zip(SOL_A, SOL_B)]) == [0, 0, 0]
+
+T_AI = apila_tex(r"\Mat{A}", r"\Mat{I}")                                            # 5 glifos
+T_KE = apila_tex(r"\Mat{K}", r"\Mat{E}")                                            # 5
+T_KJ = r"\VectC{K}{j}=\Mat{A}\VectCpE*{E}{j}"                                       # 10
+K_AI = {1: COLOR_MA}
+K_KE = {3: COLOR_TAU}
+K_SOL = {4: COLOR_MA, 6: COLOR_TAU}
+
+
+def letra(t, color=WHITE, font_size=40):
+    """Una letra con su color, para las etiquetas de las partes de una matriz apilada."""
+    return tx(t, color, font_size)
+
+
+def nace_vector(escena, origen, v, extra=(), run_time=0.9):
+    """El vector v (de vector_col) aparece con sus componentes viajando desde las de `origen` (una parte de una
+    columna de la matriz apilada). Al acabar, v está en la escena como un solo objeto."""
+    escena.play(*extra, FadeIn(v.get_brackets()), TransformFromCopy(origen, v.get_entries()), run_time=run_time)
+    escena.add(v)
+
+# ---- copia de L07-V05 ----
+T_NA0 = r"\nulls{A}=\{\Vect{0}\}"                                                   # 8
+K_NA0 = {0: COLOR_CONJ, 2: COLOR_MA}
+RG = tr(r"\operatorname{rg}", r"\operatorname{rank}")    # el nombre del rango, como cada edición del libro (L05-V08)
+NRG = len(tr("rg", "rank"))                              # y su número de glifos
+
+
+def na_comb(font_size=36):
+    r"""N(A) = {combinaciones lineales de las soluciones especiales}, como el Corolario del libro."""
+    m = tx(r"\nulls{A}=\{\text{" + tr("combinaciones lineales de las soluciones especiales",
+                                      "linear combinations of the special solutions") + r"}\}", font_size=font_size)
+    m[0][0].set_color(COLOR_CONJ); m[0][2].set_color(COLOR_MA)
+    return m
+
+
+# ---- propio de L07-V06 ----
+COLOR_P = COLOR_ESCALAR      # los parámetros: amarillo
+# escena 2: una transformación más sobre la matriz apilada final (sumar la tercera columna a la cuarta)
+PASO_D = [(1, 3, 4)]
+K3_COLS, E3_COLS = transforma(K2_COLS, PASO_D), transforma(E2_COLS, PASO_D)
+assert K3_COLS == K2_COLS and es_preescalonada(K3_COLS)                     # la parte superior no cambia
+assert E3_COLS[:3] == E2_COLS[:3] and E3_COLS[3] == [1, -1, 1, 1] and E3_COLS[3] != E2_COLS[3]
+assert producto(A7_COLS, E3_COLS) == K3_COLS and por(A7_COLS, E3_COLS[3]) == [0, 0, 0]
+# el recuento del ejemplo: cuatro columnas, rango dos, dos columnas nulas
+N_A, RANGO_A = len(A7_COLS), len(pivotes(K2_COLS))
+assert (N_A, RANGO_A) == (4, 2) and sum(1 for c in K2_COLS if not any(c)) == N_A - RANGO_A == 2
+assert len(A7_COLS[0]) == 3 < N_A                                           # más columnas que filas
+# escena 4: unos parámetros y la solución que dan
+P_EJ = [1, 2]
+V_EJ = por([SOL_A, SOL_B], P_EJ)
+assert V_EJ == [0, -1, 1, 2] and por(A7_COLS, V_EJ) == [0, 0, 0]
+# escena 5: el segundo ejemplo de la Sección 7.2 del libro (la matriz de L07-V02 y L07-V03), de izquierda a derecha
+PASO_E = [(-1, 1, 2), (2, 1, 3), (1, 2, 3)]
+KC_COLS, EC_COLS = transforma(A_COLS, PASO_E), transforma(identidad(3), PASO_E)
+assert A_COLS == [[1, 1, -2], [1, -2, 1], [-2, 1, 1]]
+assert KC_COLS == [[1, 1, -2], [0, -3, 3], [0, 0, 0]] and es_preescalonada(KC_COLS) and pivotes(KC_COLS) == [(0, 0), (1, 1)]
+assert EC_COLS == [[1, 0, 0], [-1, 1, 0], [1, 1, 1]] and producto(A_COLS, EC_COLS) == KC_COLS
+assert por(A_COLS, EC_COLS[2]) == [0, 0, 0]
+
+# las fórmulas del vídeo (glifos contados con tmp/glifos_L07-V06/glifos.py)
+T_AMN = r"\Mat{A}\in\R[m\times n],\quad m<n"                                        # 10
+T_PV = r"\Vect{p}=(1,\,2,)\;\Longrightarrow\;\Vect{v}=(0,\,-1,\,1,\,2,)"            # 23
+K_AMN = {0: COLOR_MA}
+K_PV = {0: COLOR_P, 3: COLOR_P, 5: COLOR_P, 10: COLOR_X, 13: COLOR_X, (15, 17): COLOR_X, 18: COLOR_X, 20: COLOR_X}
+
+
+def con_rango(antes="", n_antes=0, despues="", n_despues=0, font_size=44):
+    """Una fórmula con el rango de la matriz en medio; n_antes y n_despues, los glifos de lo que va delante y detrás.
+    La matriz, en naranja."""
+    return colorea(tx(antes + RG + r"(\Mat{A})" + despues, font_size=font_size), {n_antes + NRG + 1: COLOR_MA},
+                   n_antes + NRG + 3 + n_despues)
+
+
+def llave(izquierda=True, alto=1.6):
+    """Una llave alta (la de un conjunto escrito con una matriz dentro), de la altura `alto`."""
+    hueco = r"\vphantom{\begin{bmatrix}1\\1\\1\\1\end{bmatrix}}"
+    m = tx((r"\left\{" + hueco + r"\right.") if izquierda else (r"\left." + hueco + r"\right\}"))
+    return m.scale_to_fit_height(alto)
+
+
+def numero_especiales(font_size=44):
+    """«número de soluciones especiales = n - rg(A)»: el texto (atributo `texto`) y la fórmula (`formula`)."""
+    r = rotulo("número de soluciones especiales $=$", "number of special solutions $=$", font_size - 8, WHITE)
+    f = con_rango("n-", 2, font_size=font_size)
+    g = fila([r, f], buff=0.25)
+    g.texto, g.formula = r, f
+    return g
+
+
+def mas_incognitas(font_size=34):
+    """El corolario, como lo dice la voz: más incógnitas que ecuaciones implica que hay soluciones no nulas."""
+    return Tex(tr("más incógnitas que ecuaciones", "more unknowns than equations"), r"$\;\Longrightarrow\;$",
+               tr("hay soluciones no nulas", "there are nonzero solutions"), tex_template=myTemplate, font_size=font_size)
+
+
+def nombre_ecuaciones(es, en, resto_es, resto_en, font_size=32):
+    """El nombre de un tipo de ecuaciones (en amarillo) y para qué sirven: [0] es el nombre y [1] el resto."""
+    r = Tex(tr(es, en), tr(resto_es, resto_en), tex_template=myTemplate, font_size=font_size)
+    r[0].set_color(COLOR_ESCALAR)
+    return r
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - Cuántas soluciones especiales hay
+
+Recuerdo de L07-V05 en dos locuciones (con el ejemplo del libro, Sección 7.4) y recuento sobre el ejemplo, que es la
+demostración de la Proposición 7.4.4 (líneas 813-820) con números. Bajo el título, a la izquierda, la matriz del
+ejemplo apilada sobre la identidad, la flecha con la secuencia y la matriz apilada final (pivotes en verde; las
+soluciones especiales, en azul y recuadradas). A la derecha, los tres rótulos del recuento y, a la altura de la parte
+inferior, «2 soluciones especiales». Abajo, el espacio nulo como conjunto de combinaciones lineales.
+
+#+name: Cuántas hay
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+S0, S2 = apilada(A7_COLS, identidad(4), 0.6, 1.0, 0.72), apilada(K2_COLS, E2_COLS, 0.6, 1.0, 0.72)
+pinta_pivotes(S2, K2_COLS)
+fs = flecha_sec(48)
+esquema([S0, fs, S2], 0.55, buff=0.3, x=-2.35)
+M0 = matriz_t(A7_COLS, 0.6, 1.0, 0.72).move_to(S0)
+lA, lI = etiqueta_parte(S0, letra(r"\Mat{A}", COLOR_MA), True, LEFT, 0.15), etiqueta_parte(S0, letra(r"\Mat{I}"), False, LEFT, 0.15)
+lK, lE = etiqueta_parte(S2, letra(r"\Mat{K}"), True, RIGHT, 0.15), etiqueta_parte(S2, letra(r"\Mat{E}", COLOR_TAU), False, RIGHT, 0.15)
+m3, m4 = marco(parte(S2, 2, False), COLOR_X, 0.1), marco(parte(S2, 3, False), COLOR_X, 0.1)
+r1 = rotulo(r"columnas de $\Mat{K}$: 4", r"columns of $\Mat{K}$: 4", 34, WHITE)
+r2 = rotulo("columnas con pivote: 2", "columns with a pivot: 2", 34, WHITE)
+r3 = rotulo("columnas nulas: $4-2=2$", "zero columns: $4-2=2$", 34, WHITE)
+VGroup(r1, r2, r3).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([4.3, 1.4, 0])
+r4 = rotulo("2 soluciones especiales", "2 special solutions", 36, COLOR_X).move_to([4.3, y_parte(S2, False), 0])
+na = na_comb(34).move_to([0, -2.95, 0])
+
+with self.voiceover(text=tr("""En este vídeo contaremos las soluciones especiales de un sistema homogéneo. Y veremos que un sistema homogéneo con más incógnitas que ecuaciones siempre tiene soluciones no nulas.""",
+                            """In this video we will count the special solutions of a homogeneous system. And we will see that a homogeneous system with more unknowns than equations always has nonzero solutions.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Recordemos el método con este ejemplo. <bookmark mark='a'/> Apilamos la matriz de coeficientes sobre la identidad, <bookmark mark='s'/> y pre-escalonamos la parte superior con transformaciones elementales de las columnas.""",
+                            """Let us recall the method with this example. <bookmark mark='a'/> We stack the coefficient matrix on top of the identity, <bookmark mark='s'/> and we reduce the upper part to pre-echelon form with elementary operations on the columns.""")) as tracker:
+    self.play(FadeIn(M0), run_time=0.8)
+    self.wait_until_bookmark("a")
+    se_apila(self, M0, S0)
+    self.play(FadeIn(lA), FadeIn(lI), run_time=0.4)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(fs, shift=0.3*RIGHT), run_time=0.6)
+    self.play(FadeIn(S2), FadeIn(lK), FadeIn(lE), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Las soluciones especiales <bookmark mark='e'/> son los vectores que quedan bajo <bookmark mark='n'/> las columnas nulas de la forma pre-escalonada. <bookmark mark='t'/> Y todas las soluciones del sistema son combinaciones lineales de ellas.""",
+                            """The special solutions <bookmark mark='e'/> are the vectors left below <bookmark mark='n'/> the zero columns of the pre-echelon form. <bookmark mark='t'/> And all the solutions of the system are linear combinations of them.""")) as tracker:
+    self.wait_until_bookmark("e")
+    self.play(parte(S2, 2, False).animate.set_color(COLOR_X), parte(S2, 3, False).animate.set_color(COLOR_X), Create(m3), Create(m4), run_time=0.6)
+    self.wait_until_bookmark("n")
+    fns = [franja_parte(S2, j, True, GRAY_B) for j in (2, 3)]
+    self.play(*[FadeIn(f) for f in fns], run_time=0.4)
+    self.wait_until_bookmark("t")
+    self.play(*[FadeOut(f) for f in fns], FadeIn(na), run_time=0.7)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Contemos las soluciones especiales. <bookmark mark='c'/> La forma pre-escalonada tiene cuatro columnas. <bookmark mark='p'/> Dos de ellas tienen pivote, <bookmark mark='z'/> y las otras dos son nulas. <bookmark mark='r'/> Bajo cada columna nula hay una solución especial: en total, dos.""",
+                            """Let us count the special solutions. <bookmark mark='c'/> The pre-echelon form has four columns. <bookmark mark='p'/> Two of them have a pivot, <bookmark mark='z'/> and the other two are zero columns. <bookmark mark='r'/> Below each zero column there is one special solution: two in all.""")) as tracker:
+    self.wait_until_bookmark("c")
+    gk = franja_parte(S2, None, True, GRAY_B)
+    self.play(FadeIn(gk), FadeIn(r1), run_time=0.4)
+    self.wait_until_bookmark("p")
+    self.play(FadeOut(gk), FadeIn(r2), run_time=0.3)
+    pivs = [comp(S2, i, j) for i, j in pivotes(K2_COLS)]
+    antes = destaca(self, pivs, factor=1.4)
+    self.wait_until_bookmark("z")
+    suelta(self, pivs, antes)
+    fns = [franja_parte(S2, j, True, GRAY_B) for j in (2, 3)]
+    self.play(*[FadeIn(f) for f in fns], FadeIn(r3), run_time=0.4)
+    self.wait_until_bookmark("r")
+    fes = [franja_parte(S2, j, False, COLOR_X) for j in (2, 3)]
+    self.play(*[FadeOut(f) for f in fns], *[FadeIn(f) for f in fes], FadeIn(r4), run_time=0.4)
+self.play(*[FadeOut(f) for f in fes], run_time=0.3)
+self.wait(1.4)   # entre escenas
+#+END_SRC
+
+*** Escena 2 - Con otra secuencia
+
+Libro, líneas 595-597 (las soluciones especiales dependen de la secuencia) y líneas 813-820 (Proposición 7.4.4 y su
+demostración). A la izquierda, la matriz apilada final del ejemplo, la flecha con una transformación más (sumar la
+tercera columna a la cuarta) y la nueva matriz apilada: la parte superior es la misma y bajo la cuarta columna hay
+otro vector. A la derecha, el recuerdo del rango y los tres rótulos del recuento con letras. Abajo, la proposición,
+recuadrada, y «con cualquier secuencia».
+
+#+name: Otra secuencia
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Con otra secuencia", "With another sequence"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+S2, S3 = apilada(K2_COLS, E2_COLS, 0.6, 1.0, 0.72), apilada(K3_COLS, E3_COLS, 0.6, 1.0, 0.72)
+pinta_pivotes(S2, K2_COLS); pinta_pivotes(S3, K3_COLS)
+ft = flecha_su(*PASO_D[0], font_size=44, nl=1)
+esquema([S2, ft, S3], 0.55, buff=0.3, x=-2.9)
+for j in (2, 3):
+    parte(S2, j, False).set_color(COLOR_X)
+m3, m4 = marco(parte(S2, 2, False), COLOR_X, 0.1), marco(parte(S2, 3, False), COLOR_X, 0.1)
+n3, n4 = marco(parte(S3, 2, False), COLOR_X, 0.1), marco(parte(S3, 3, False), COLOR_X, 0.1)
+lK, lE = etiqueta_parte(S3, letra(r"\Mat{K}"), True, RIGHT, 0.15), etiqueta_parte(S3, letra(r"\Mat{E}", COLOR_TAU), False, RIGHT, 0.15)
+r_rg = rotulo2([r"rango de $\Mat{A}$: número de", r"columnas no nulas de $\Mat{K}$"],
+               [r"rank of $\Mat{A}$: number of", r"nonzero columns of $\Mat{K}$"], 30).move_to([4.3, 2.15, 0])
+q1 = rotulo(r"columnas de $\Mat{K}$: $n$", r"columns of $\Mat{K}$: $n$", 34, WHITE)
+q2 = rotulo(r"columnas no nulas: $" + RG + r"(\Mat{A})$", r"nonzero columns: $" + RG + r"(\Mat{A})$", 34, WHITE)
+q3 = rotulo(r"columnas nulas: $n-" + RG + r"(\Mat{A})$", r"zero columns: $n-" + RG + r"(\Mat{A})$", 34, WHITE)
+VGroup(q1, q2, q3).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([4.3, 0.55, 0])
+ej = tx("4-2=2", font_size=40).move_to([4.3, -1.0, 0])
+prop = numero_especiales(44).move_to([0, -2.3, 0])
+m_prop = marco(prop, buff=0.2)
+r_sec = rotulo("con cualquier secuencia de transformaciones que pre-escalone la matriz",
+               "for any sequence of operations that reduces the matrix to pre-echelon form", 28).move_to([0, -3.3, 0])
+
+with self.voiceover(text=tr("""Las soluciones especiales dependen de la secuencia de transformaciones. Apliquemos a esta matriz apilada una transformación más: <bookmark mark='t'/> sumemos la tercera columna <bookmark mark='c'/> a la cuarta.""",
+                            """The special solutions depend on the sequence of operations. Let us apply one more operation to this stacked matrix: <bookmark mark='t'/> let us add the third column <bookmark mark='c'/> to the fourth.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(S2), FadeIn(m3), FadeIn(m4), run_time=1.0)
+    self.wait_until_bookmark("t")
+    f3 = franja_columna(S2, 2, COLOR_ESCALAR)
+    self.play(FadeIn(ft, shift=0.3*RIGHT), FadeIn(f3), run_time=0.6)
+    self.wait_until_bookmark("c")
+    f4 = franja_columna(S2, 3, COLOR_TAU)
+    self.play(FadeIn(f4), run_time=0.3)
+self.play(FadeIn(S3), run_time=0.8)
+self.play(FadeOut(f3), FadeOut(f4), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""La parte superior <bookmark mark='k'/> no cambia, porque esas dos columnas son nulas: sigue siendo pre-escalonada. <bookmark mark='e'/> Pero bajo la cuarta columna ha quedado otro vector. <bookmark mark='s'/> Con esta secuencia, la segunda solución especial es distinta.""",
+                            """The upper part <bookmark mark='k'/> does not change, because those two columns are zero columns: it is still a pre-echelon matrix. <bookmark mark='e'/> But below the fourth column we now have another vector. <bookmark mark='s'/> With this sequence, the second special solution is different.""")) as tracker:
+    self.wait_until_bookmark("k")
+    gk = franja_parte(S3, None, True, GRAY_B)
+    self.play(FadeIn(gk), FadeIn(lK), run_time=0.4)
+    self.wait_until_bookmark("e")
+    ge = franja_parte(S3, 3, False, COLOR_TAU)
+    self.play(FadeOut(gk), FadeIn(ge), FadeIn(lE), run_time=0.4)
+    self.wait_until_bookmark("s")
+    self.play(FadeOut(ge), parte(S3, 2, False).animate.set_color(COLOR_X), parte(S3, 3, False).animate.set_color(COLOR_X),
+              Create(n3), Create(n4), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Lo que no cambia es su número. Recuerde que el rango de una matriz <bookmark mark='r'/> es el número de columnas no nulas de cualquiera de sus formas pre-escalonadas.""",
+                            """What does not change is how many there are. Remember that the rank of a matrix <bookmark mark='r'/> is the number of nonzero columns of any of its pre-echelon forms.""")) as tracker:
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(r_rg), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""La forma pre-escalonada <bookmark mark='n'/> tiene tantas columnas como la matriz. <bookmark mark='z'/> El rango dice cuántas de ellas no son nulas. <bookmark mark='q'/> Las demás son nulas, y bajo cada una hay una solución especial.""",
+                            """The pre-echelon form <bookmark mark='n'/> has as many columns as the matrix. <bookmark mark='z'/> The rank tells us how many of them are nonzero. <bookmark mark='q'/> The rest are zero columns, and below each of them there is one special solution.""")) as tracker:
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(q1), run_time=0.5)
+    self.wait_until_bookmark("z")
+    self.play(FadeIn(q2), run_time=0.5)
+    self.wait_until_bookmark("q")
+    self.play(FadeIn(q3), run_time=0.5)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así pues, el número de soluciones especiales <bookmark mark='p'/> es el número de columnas menos el rango, <bookmark mark='c'/> sea cual sea la secuencia de transformaciones.""",
+                            """So the number of special solutions <bookmark mark='p'/> is the number of columns minus the rank, <bookmark mark='c'/> whatever the sequence of operations.""")) as tracker:
+    self.play(FadeIn(prop.texto), run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(prop.formula), run_time=0.6)
+    self.play(Create(m_prop), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(r_sec), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En este ejemplo la matriz tiene cuatro columnas y su rango es dos. <bookmark mark='e'/> Por eso hay dos soluciones especiales con las dos secuencias.""",
+                            """In this example the matrix has four columns and its rank is two. <bookmark mark='e'/> That is why there are two special solutions with both sequences.""")) as tracker:
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(ej), run_time=0.5)
+    cuatro = [m3, m4, n3, n4]
+    antes = destaca(self, cuatro, factor=1.12)
+suelta(self, cuatro, antes)
+self.wait(1.4)   # entre escenas
+#+END_SRC
+
+*** Escena 3 - Más incógnitas que ecuaciones
+
+Libro, líneas 821-827 (Corolario 7.4.5 y su demostración). Arriba, a la izquierda, el sistema del ejemplo con su
+matriz (tres filas y cuatro columnas); a su derecha, los rótulos «3 filas: 3 ecuaciones», «4 columnas: 4 incógnitas»
+y, en azul, «tiene soluciones no nulas». Tras la tarjeta de pausa (con pista), en el centro, la demostración: la
+matriz con más columnas que filas, $\rango{\Mat{A}}\leq m<n$ y $n-\rango{\Mat{A}}\geq n-m>0$, cada trozo en su
+frase. Abajo, el enunciado, recuadrado.
+
+#+name: Más incógnitas que ecuaciones
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Más incógnitas que ecuaciones", "More unknowns than equations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+MA, VX, IG, V0 = matriz(A7_COLS, escala=0.6), vector_inc(INC, 0.6), tx("=", font_size=40), vector_col([0, 0, 0], escala=0.6)
+fila([MA, VX, IG, V0], pegados=(0,)).move_to([-3.3, 1.95, 0])
+r_ec = rotulo("3 filas: 3 ecuaciones", "3 rows: 3 equations", 34, WHITE)
+r_in = rotulo("4 columnas: 4 incógnitas", "4 columns: 4 unknowns", 34, WHITE)
+r_so = rotulo("tiene soluciones no nulas", "it has nonzero solutions", 34, COLOR_X)
+VGroup(r_ec, r_in, r_so).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([3.2, 1.95, 0])
+amn = colorea(tx(T_AMN, font_size=44), K_AMN, 10).move_to([0, 0.3, 0])
+rg1 = con_rango("", 0, r"\leq m<n", 4, 44).move_to([0, -0.65, 0])
+r_ne = rotulo("soluciones especiales:", "special solutions:", 32, COLOR_X)
+rg2 = con_rango("n-", 2, r"\geq n-m>0", 6, 44)
+fila([r_ne, rg2], buff=0.35).move_to([0, -1.65, 0])
+enun = mas_incognitas(34).move_to([0, -2.95, 0])
+m_enun = marco(enun, buff=0.2)
+g1, g2 = rg1[0], rg2[0]
+
+with self.voiceover(text=tr("""Volvamos al sistema del ejemplo. <bookmark mark='f'/> Su matriz tiene tres filas, así que hay tres ecuaciones. <bookmark mark='c'/> Y tiene cuatro columnas, así que hay cuatro incógnitas. <bookmark mark='s'/> Hay más incógnitas que ecuaciones, y el sistema tiene soluciones no nulas.""",
+                            """Let us go back to the system of the example. <bookmark mark='f'/> Its matrix has three rows, so there are three equations. <bookmark mark='c'/> And it has four columns, so there are four unknowns. <bookmark mark='s'/> There are more unknowns than equations, and the system has nonzero solutions.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(MA), FadeIn(VX), FadeIn(IG), FadeIn(V0), run_time=1.0)
+    self.wait_until_bookmark("f")
+    ffs = [franja_fila(MA, i, GRAY_B) for i in range(3)]
+    self.play(LaggedStart(*[FadeIn(f) for f in ffs], lag_ratio=0.3), FadeIn(r_ec), run_time=0.7)
+    self.wait_until_bookmark("c")
+    fcs = [franja_columna(MA, j, GRAY_B) for j in range(4)]
+    self.play(*[FadeOut(f) for f in ffs], LaggedStart(*[FadeIn(f) for f in fcs], lag_ratio=0.3), FadeIn(r_in), run_time=0.7)
+    self.wait_until_bookmark("s")
+    self.play(*[FadeOut(f) for f in fcs], FadeIn(r_so), run_time=0.6)
+self.wait(0.8)
+
+self.pausa_para_pensar(invitacion=tr("¿Por qué hay soluciones no nulas si hay más incógnitas que ecuaciones?",
+                                     "Why are there nonzero solutions when there are more unknowns than equations?"),
+                       invitacion_voz=tr("Pause el vídeo e intente explicar por qué un sistema homogéneo con más incógnitas que ecuaciones tiene soluciones no nulas.",
+                                         "Pause the video and try to explain why a homogeneous system with more unknowns than equations has nonzero solutions."),
+                       pista=tr("el rango no puede ser mayor que el número de filas", "the rank cannot be greater than the number of rows"),
+                       pista_voz=tr("recuerde que el rango no puede ser mayor que el número de filas de la matriz.",
+                                    "remember that the rank cannot be greater than the number of rows of the matrix."))
+
+with self.voiceover(text=tr("""Tomemos una matriz <bookmark mark='a'/> de orden 'm' por 'n', <bookmark mark='m'/> con más columnas que filas. <bookmark mark='r'/> Ya vimos que el rango no puede ser mayor que el número de filas: en una matriz pre-escalonada, cada pivote está en una fila distinta. <bookmark mark='n'/> Por tanto, el rango es menor que el número de columnas.""",
+                            """Take a matrix <bookmark mark='a'/> of order 'm' by 'n', <bookmark mark='m'/> with more columns than rows. <bookmark mark='r'/> We already saw that the rank cannot be greater than the number of rows: in a pre-echelon matrix, each pivot is in a different row. <bookmark mark='n'/> Therefore, the rank is less than the number of columns.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(VGroup(*amn[0][:7])), run_time=0.6)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(VGroup(*amn[0][7:])), run_time=0.5)
+    entero(self, amn)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(VGroup(*g1[:NRG + 5])), run_time=0.6)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(VGroup(*g1[NRG + 5:])), run_time=0.5)
+    entero(self, rg1)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""El número de soluciones especiales <bookmark mark='s'/> es el número de columnas menos el rango. <bookmark mark='f'/> Es, como poco, el número de columnas menos el de filas, <bookmark mark='p'/> que es mayor que cero.""",
+                            """The number of special solutions <bookmark mark='s'/> is the number of columns minus the rank. <bookmark mark='f'/> It is at least the number of columns minus the number of rows, <bookmark mark='p'/> which is greater than zero.""")) as tracker:
+    self.play(FadeIn(r_ne), run_time=0.5)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(VGroup(*g2[:NRG + 5])), run_time=0.6)
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(VGroup(*g2[NRG + 5:NRG + 9])), run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(VGroup(*g2[NRG + 9:])), run_time=0.5)
+    entero(self, rg2)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Hay, por tanto, al menos una solución especial. Y ya vimos que ninguna solución especial es el vector nulo. <bookmark mark='e'/> Así pues, un sistema homogéneo con más incógnitas que ecuaciones siempre tiene soluciones no nulas.""",
+                            """So there is at least one special solution. And we already saw that no special solution is the zero vector. <bookmark mark='e'/> Therefore, a homogeneous system with more unknowns than equations always has nonzero solutions.""")) as tracker:
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(enun), run_time=0.7)
+    self.play(Create(m_enun), run_time=0.6)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 4 - Ecuaciones paramétricas
+
+Libro, líneas 829-846 («El espacio nulo del ejemplo» y las ecuaciones paramétricas frente a las cartesianas). Arriba,
+el conjunto como lo escribe el libro, que se construye en tres tiempos: primero la matriz de las dos soluciones
+especiales por el vector de parámetros, igual a $\Vect{v}$; al final, lo que lo rodea. En medio, el producto
+desarrollado como combinación lineal de las dos soluciones especiales, con los parámetros $p_1$ y $p_2$ a la derecha
+de cada una. Abajo, el nombre «ecuaciones paramétricas» con su utilidad, un ejemplo con números y, en la última
+línea, las ecuaciones cartesianas con la suya.
+
+#+name: Ecuaciones paramétricas
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Ecuaciones paramétricas", "Parametric equations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+MS = matriz([SOL_A, SOL_B], escala=0.6)
+MS.get_entries().set_color(COLOR_X)
+na_i = colorea(tx(r"\nulls{A}=", font_size=44), {0: COLOR_CONJ, 2: COLOR_MA}, 5)
+ll, lr = llave(True, MS.height + 0.15), llave(False, MS.height + 0.15)
+vr4 = colorea(tx(r"\Vect{v}\in\R[4]", font_size=44), {0: COLOR_X}, 4)
+barra = Line(0.5*MS.height*UP, 0.5*MS.height*DOWN, stroke_width=2.5)
+r_ex, r_tq = rotulo("existe", "there exists", 36, WHITE), rotulo("tal que", "such that", 36, WHITE)
+pr2 = colorea(tx(r"\Vect{p}\in\R[2]", font_size=44), {0: COLOR_P}, 4)
+veq = colorea(tx(r"\Vect{v}=", font_size=44), {0: COLOR_X}, 2)
+pp = tx(r"\Vect{p}", COLOR_P, 44)
+fila([na_i, ll, vr4, barra, r_ex, pr2, r_tq, veq, MS, pp, lr], pegados=(0, 8), buff=0.2).move_to([0, 1.95, 0])
+veq2 = colorea(tx(r"\Vect{v}=", font_size=44), {0: COLOR_X}, 2)
+s1, s2 = vector_col(SOL_A, COLOR_X, 0.6), vector_col(SOL_B, COLOR_X, 0.6)
+p1, p2, mas = tx("p_1", COLOR_P, 44), tx("p_2", COLOR_P, 44), tx("+", font_size=44)
+fila([veq2, s1, p1, mas, s2, p2], pegados=(1, 4)).move_to([0, 0.1, 0])
+r_par = nombre_ecuaciones("ecuaciones paramétricas", "parametric equations",
+                          ": para obtener vectores del conjunto", ": to get vectors of the set").move_to([0, -1.3, 0])
+pv = colorea(tx(T_PV, font_size=38), K_PV, 23).move_to([0, -2.05, 0])
+r_car = nombre_ecuaciones("ecuaciones cartesianas", "Cartesian equations",
+                          ": para comprobar si un vector es del conjunto", ": to check whether a vector is in the set")
+ax0 = colorea(tx(r"\Mat{A}\Vect{x}=\Vect{0}", font_size=38), {0: COLOR_MA, 1: COLOR_X}, 4)
+fila([r_car, ax0], buff=0.4).move_to([0, -3.1, 0])
+
+with self.voiceover(text=tr("""Volvamos al ejemplo, y escribamos su espacio nulo. <bookmark mark='m'/> Formamos una matriz con las dos soluciones especiales como columnas, <bookmark mark='p'/> y la multiplicamos por un vector de dos componentes. <bookmark mark='v'/> El resultado es un vector de cuatro componentes.""",
+                            """Let us go back to the example and write its null space. <bookmark mark='m'/> We form a matrix with the two special solutions as its columns, <bookmark mark='p'/> and we multiply it by a vector with two components. <bookmark mark='v'/> The result is a vector with four components.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.9)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(MS), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(pp), run_time=0.5)
+    self.wait_until_bookmark("v")
+    self.play(FadeIn(veq), run_time=0.5)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Ese producto es una combinación lineal de las dos soluciones especiales: <bookmark mark='c'/> cada una, multiplicada por un número. <bookmark mark='n'/> A esos dos números los llamamos parámetros.""",
+                            """That product is a linear combination of the two special solutions: <bookmark mark='c'/> each one multiplied by a number. <bookmark mark='n'/> We call those two numbers parameters.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(veq2), FadeIn(mas), FadeIn(s1.get_brackets()), FadeIn(s2.get_brackets()),
+              TransformFromCopy(VGroup(*MS.get_columns()[0]), s1.get_entries()), TransformFromCopy(VGroup(*MS.get_columns()[1]), s2.get_entries()),
+              TransformFromCopy(pp, p1), TransformFromCopy(pp, p2), run_time=1.1)
+    self.add(s1, s2)
+    self.wait_until_bookmark("n")
+    pars = [p1, p2, pp]
+    antes = destaca(self, pars, factor=1.35)
+suelta(self, pars, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El espacio nulo de la matriz <bookmark mark='e'/> es el conjunto de los vectores de cuatro componentes que se pueden escribir así <bookmark mark='q'/> con algún vector de parámetros.""",
+                            """The null space of the matrix <bookmark mark='e'/> is the set of the vectors with four components that can be written like this <bookmark mark='q'/> with some vector of parameters.""")) as tracker:
+    self.play(FadeIn(na_i), run_time=0.5)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(ll), FadeIn(vr4), FadeIn(barra), FadeIn(lr), run_time=0.7)
+    self.wait_until_bookmark("q")
+    self.play(FadeIn(r_ex), FadeIn(pr2), FadeIn(r_tq), run_time=0.7)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Esta manera de describir un conjunto <bookmark mark='n'/> se llama ecuaciones paramétricas. Con ellas es muy fácil obtener vectores del conjunto: basta elegir los parámetros. <bookmark mark='j'/> Por ejemplo, con un uno y un dos <bookmark mark='o'/> obtenemos esta solución.""",
+                            """This way of describing a set <bookmark mark='n'/> is called parametric equations. With them it is very easy to get vectors of the set: we just choose the parameters. <bookmark mark='j'/> For example, with a one and a two <bookmark mark='o'/> we get this solution.""")) as tracker:
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(r_par), run_time=0.7)
+    self.wait_until_bookmark("j")
+    self.play(FadeIn(VGroup(*pv[0][:8])), run_time=0.6)
+    self.wait_until_bookmark("o")
+    self.play(FadeIn(VGroup(*pv[0][8:])), run_time=0.6)
+    entero(self, pv)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En cambio, las ecuaciones cartesianas <bookmark mark='c'/> sirven para comprobar si un vector pertenece al conjunto: basta multiplicarlo por la matriz. Cada tipo de ecuaciones tiene su utilidad.""",
+                            """The Cartesian equations, in contrast, <bookmark mark='c'/> are used to check whether a vector belongs to the set: we just multiply it by the matrix. Each kind of equations has its own use.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(r_car), FadeIn(ax0), run_time=0.7)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 5 - El método completo
+
+Libro, líneas 859-896 (el recuadro «Algoritmo para resolver $\SEL{A}{x}{0}$» y los dos ejemplos de la Sección 7.2
+terminados). A la izquierda, la matriz del segundo ejemplo apilada sobre la identidad de orden tres, la flecha con la
+secuencia y la matriz apilada final (eliminación de izquierda a derecha: dos pivotes, una columna nula y, debajo,
+$(1,1,1,)$). A la derecha, el recuento y el espacio nulo, recuadrado. Abajo, el caso sin columnas nulas y el ejemplo
+de la matriz identidad.
+
+#+name: Método completo
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("El método completo", "The complete method"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+T0, T2 = apilada(A_COLS, identidad(3), 0.6, 1.0, 0.72), apilada(KC_COLS, EC_COLS, 0.6, 1.0, 0.72)
+pinta_pivotes(T2, KC_COLS)
+fs = flecha_sec(48)
+esquema([T0, fs, T2], 1.0, buff=0.3, x=-3.5)
+M0 = matriz_t(A_COLS, 0.6, 1.0, 0.72).move_to(T0)
+mE = marco(parte(T2, 2, False), COLOR_X, 0.1)
+r_rg = rotulo("pivotes: 2 (el rango)", "pivots: 2 (the rank)", 34, WHITE)
+r_cn = rotulo("columnas nulas: $3-2=1$", "zero columns: $3-2=1$", 34, WHITE)
+r_es = rotulo("1 solución especial", "1 special solution", 36, COLOR_X)
+VGroup(r_rg, r_cn, r_es).arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([3.3, 1.75, 0])
+mul = tx(r"\nulls{A}=\{\text{" + tr("múltiplos de ", "multiples of ") + r"}(1,\,1,\,1,)\}", font_size=36)
+mul[0][0].set_color(COLOR_CONJ); mul[0][2].set_color(COLOR_MA)
+VGroup(*mul[0][-9:-1]).set_color(COLOR_X)
+mul.move_to([3.3, -0.2, 0])
+m_mul = marco(mul, buff=0.18)
+r_sin = rotulo("sin columnas nulas no hay soluciones especiales:", "with no zero columns there are no special solutions:", 32)
+na0 = colorea(tx(T_NA0, font_size=40), K_NA0, 8)
+fila([r_sin, na0], buff=0.35).move_to([0, -2.1, 0])
+r_id = rotulo("por ejemplo, con una matriz identidad:", "for example, with an identity matrix:", 32)
+ni0 = colorea(tx(r"\nulls{I}=\{\Vect{0}\}", font_size=40), {0: COLOR_CONJ}, 8)
+fila([r_id, ni0], buff=0.35).move_to([0, -3.0, 0])
+
+with self.voiceover(text=tr("""Ya tenemos el método completo para resolver un sistema homogéneo. <bookmark mark='m'/> Apliquémoslo a esta otra matriz de coeficientes. <bookmark mark='a'/> La apilamos sobre la identidad, <bookmark mark='s'/> y pre-escalonamos la parte superior.""",
+                            """We now have the complete method for solving a homogeneous system. <bookmark mark='m'/> Let us apply it to this other coefficient matrix. <bookmark mark='a'/> We stack it on top of the identity, <bookmark mark='s'/> and we reduce the upper part to pre-echelon form.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.9)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(M0), run_time=0.7)
+    self.wait_until_bookmark("a")
+    se_apila(self, M0, T0)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(fs, shift=0.3*RIGHT), run_time=0.6)
+    self.play(FadeIn(T2), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""La forma pre-escalonada <bookmark mark='p'/> tiene dos pivotes, así que el rango es dos. <bookmark mark='c'/> Hay tres columnas, y tres menos dos es uno. <bookmark mark='e'/> Así que hay una solución especial: el vector que queda bajo la columna nula.""",
+                            """The pre-echelon form <bookmark mark='p'/> has two pivots, so the rank is two. <bookmark mark='c'/> There are three columns, and three minus two is one. <bookmark mark='e'/> So there is one special solution: the vector left below the zero column.""")) as tracker:
+    self.wait_until_bookmark("p")
+    pivs = [comp(T2, i, j) for i, j in pivotes(KC_COLS)]
+    self.play(FadeIn(r_rg), run_time=0.3)
+    antes = destaca(self, pivs, factor=1.4)
+    self.wait_until_bookmark("c")
+    suelta(self, pivs, antes)
+    self.play(FadeIn(r_cn), run_time=0.5)
+    self.wait_until_bookmark("e")
+    fn = franja_parte(T2, 2, True, GRAY_B)
+    self.play(FadeIn(fn), FadeIn(r_es), parte(T2, 2, False).animate.set_color(COLOR_X), Create(mE), run_time=0.6)
+self.play(FadeOut(fn), run_time=0.3)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por tanto, el espacio nulo de esta matriz <bookmark mark='n'/> es el conjunto de los múltiplos de este vector.""",
+                            """Therefore, the null space of this matrix <bookmark mark='n'/> is the set of the multiples of this vector.""")) as tracker:
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(mul), run_time=0.7)
+    self.play(Create(m_mul), run_time=0.5)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Y si la forma pre-escalonada no tiene columnas nulas, no hay soluciones especiales: <bookmark mark='z'/> la única solución es el vector nulo. <bookmark mark='i'/> Es lo que ocurre con una matriz identidad, que ya es pre-escalonada y tiene un pivote en cada columna.""",
+                            """And if the pre-echelon form has no zero columns, there are no special solutions: <bookmark mark='z'/> the only solution is the zero vector. <bookmark mark='i'/> That is what happens with an identity matrix, which is already a pre-echelon matrix and has a pivot in each column.""")) as tracker:
+    self.play(FadeIn(r_sin), run_time=0.6)
+    self.wait_until_bookmark("z")
+    self.play(FadeIn(na0), run_time=0.6)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(r_id), FadeIn(ni0), run_time=0.7)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 6 - Resumen y anuncio
+
+Los tres resultados del vídeo, de arriba abajo: el número de soluciones especiales, recuadrado, con «con cualquier
+secuencia»; el corolario; y el espacio nulo como conjunto de combinaciones lineales, con el nombre «ecuaciones
+paramétricas». El anuncio enlaza con el arranque de L08-V01.
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+prop = numero_especiales(44).move_to([0, 2.0, 0])
+m_prop = marco(prop, buff=0.2)
+r_sec = rotulo("con cualquier secuencia de transformaciones que pre-escalone la matriz",
+               "for any sequence of operations that reduces the matrix to pre-echelon form", 28).move_to([0, 1.15, 0])
+enun = mas_incognitas(36).move_to([0, -0.2, 0])
+na = na_comb(36).move_to([0, -1.75, 0])
+r_par = rotulo("ecuaciones paramétricas del espacio nulo", "parametric equations of the null space", 32, COLOR_ESCALAR).move_to([0, -2.55, 0])
+
+with self.voiceover(text=tr("""Resumamos. El número de soluciones especiales de un sistema homogéneo <bookmark mark='n'/> es el número de columnas de su matriz menos el rango. <bookmark mark='c'/> Y no depende de la secuencia de transformaciones.""",
+                            """Let us sum up. The number of special solutions of a homogeneous system <bookmark mark='n'/> is the number of columns of its matrix minus the rank. <bookmark mark='c'/> And it does not depend on the sequence of operations.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.9)
+    self.play(FadeIn(prop.texto), run_time=0.5)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(prop.formula), run_time=0.6)
+    self.play(Create(m_prop), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(r_sec), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por eso, un sistema homogéneo con más incógnitas que ecuaciones <bookmark mark='m'/> siempre tiene soluciones no nulas.""",
+                            """That is why a homogeneous system with more unknowns than equations <bookmark mark='m'/> always has nonzero solutions.""")) as tracker:
+    self.play(FadeIn(enun[0]), run_time=0.6)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(enun[1]), FadeIn(enun[2]), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Y las combinaciones lineales de las soluciones especiales <bookmark mark='p'/> describen el espacio nulo con unas ecuaciones paramétricas: cada elección de los parámetros da una solución.""",
+                            """And the linear combinations of the special solutions <bookmark mark='p'/> describe the null space with parametric equations: each choice of the parameters gives a solution.""")) as tracker:
+    self.play(FadeIn(na), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(r_par), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Con este vídeo termina la lección siete. En el próximo empezaremos la lección ocho. Veremos que el método de eliminación también sirve para resolver sistemas que no son homogéneos.""",
+                            """This video ends Lecture seven. In the next one we will start Lecture eight. We will see that the elimination method also works for solving systems that are not homogeneous.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L07_V06_NumeroDeSolucionesEspeciales", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L07_V06_NumberOfSpecialSolutions", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L07_V06_NumeroDeSolucionesEspeciales", escenas="L07_V06_E00_Portada L07_V06_E01_CuantasHay L07_V06_E02_OtraSecuencia L07_V06_E03_MasIncognitas L07_V06_E04_Parametricas L07_V06_E05_MetodoCompleto L07_V06_E06_Resumen ZCreditosFinales", cierre="L07_V06_E06_Resumen", video="L07_V06_NumeroDeSolucionesEspeciales", idioma="es")
+# +call: montaje(fichero="L07_V06_NumberOfSpecialSolutions", escenas="L07_V06_E00_Portada L07_V06_E01_CuantasHay L07_V06_E02_OtraSecuencia L07_V06_E03_MasIncognitas L07_V06_E04_Parametricas L07_V06_E05_MetodoCompleto L07_V06_E06_Resumen ZCreditosFinales", cierre="L07_V06_E06_Resumen", video="L07_V06_NumberOfSpecialSolutions", idioma="en")
+
+# +call: guion(fichero="L07_V06_NumeroDeSolucionesEspeciales", idioma="es")
+# +call: guion(fichero="L07_V06_NumeroDeSolucionesEspeciales", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L07_V06_NumeroDeSolucionesEspeciales" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L07_V06_NumeroDeSolucionesEspeciales" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L07-V06-NumeroDeSolucionesEspeciales.org")'
+#+END_SRC
+
+
+

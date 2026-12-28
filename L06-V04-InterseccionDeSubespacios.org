@@ -1,0 +1,1109 @@
+#+TITLE: Lección 6 del curso - Vídeo 4: intersección de subespacios
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Intersección de subespacios - L06 V04
+
+Cuarto vídeo de la lección 6. Cubre el final de la Sección 6.2 del libro, la subsección «Intersección de subespacios»
+(=Cap06-EspaciosVectorialesYFuncionesLineales.tex=, líneas 676-705): el Teorema 6.2.3 (la intersección de dos
+subespacios es un subespacio), con la demostración del libro, y el párrafo que lo sigue (la unión de subespacios no
+suele ser cerrada para la suma). Es un vídeo *corto* (unos cuatro minutos), como preveía el plan.
+
+Ficheros: =./lib/L06_V04_InterseccionDeSubespacios.py= (español) y =../videoMath2/lib/L06_V04_SubspaceIntersection.py=
+(inglés). Títulos de YouTube: «Intersección de subespacios | Álgebra lineal 6.4» (48 caracteres) e «Intersection of
+subspaces | Linear algebra 6.4» (46 caracteres).
+
+Idea en una frase: /los vectores que están a la vez en dos subespacios forman otro subespacio; los que están en alguno
+de los dos, puede que no/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda,
+=tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=, apartado «Lección 6»). Nada está aprobado. Informe:
+=tmp/informe_L06-V04.md=. Índices de glifos: =tmp/glifos_L06-V04/glifos.py=; ensayo del código sin imagen ni voz:
+=tmp/glifos_L06-V04/ensayo.py=. El org se monta con =tmp/glifos_L06-V04/monta.py= (=cabeza.org= y =codigo.org=,
+propios; el apartado de los colores y los chunks =Colores y piezas de la lección 6=, =Piezas añadidas en L06-V03= y
+=Utilidades del vídeo=, copiados de =L06-V03-Subespacios.org= por el programa, sin tocar; y la cola de montaje de ese
+mismo org con los nombres de este vídeo).
+
+Se apoya en L06-V03 (subespacios), del que usa dos resultados, recordados en una frase cada uno y con la fórmula en
+pantalla: todo subespacio contiene al vector nulo, y un subconjunto no vacío es un subespacio si es cerrado para las
+combinaciones lineales de dos vectores. L06-V03 anuncia este vídeo con «veremos que la intersección de dos subespacios
+también es un subespacio». El siguiente, L06-V05, arranca con «En este vídeo definiremos las funciones lineales, y
+veremos que casi todas las operaciones de este curso lo son».
+
+** Colores de la lección 6 (para copiar en L06-V02 a L06-V06)
+
+Decididos en este vídeo; el código está en el chunk =Colores y piezas de la lección 6=, que los vídeos siguientes de la
+lección deben copiar literalmente (colores, piezas y la función =formula=).
+
+| Qué                                                        | Constante                    | Color                               |
+|------------------------------------------------------------+------------------------------+-------------------------------------|
+| Conjuntos, espacios y subespacios ($\EV{V}$, $\R[n]$, $\R[+]$, $\EV{W}$...) | =COLOR_CONJ=    | rosa claro, =#F48FB1=               |
+| Un segundo conjunto o subespacio en la misma pantalla      | =COLOR_CONJ2=                | magenta, =#DA5BE8=                  |
+| Primer vector ($\vect{x}$)                                 | =COLOR_V1= (= =COLOR_A=)     | azul                                |
+| Segundo vector ($\vect{y}$)                                | =COLOR_V2=                   | verde vivo, =#57E05A=               |
+| Tercer vector ($\vect{z}$)                                 | =COLOR_V3= (= =COLOR_B=)     | naranja                             |
+| Escalares ($a$, $b$, $\lambda$)                            | =COLOR_ESCALAR=              | amarillo                            |
+| Vector nulo ($\vect{0}$), resultados                       | blanco                       |                                     |
+
+- *El rosa es el color de los conjuntos*: el símbolo del conjunto ($\EV{V}$, $\R[n]$, $\R[m\times n]$, $\R$, $\R[+]$) y,
+  en los vídeos siguientes, la región o la figura que lo represente (con relleno translúcido del mismo color). Se
+  eligió porque es el único tono libre: azul, naranja, verde, amarillo, teal, morado y celeste ya significan otra cosa
+  en la serie, y el rojo se usa para las aspas de «no está definido». El subespacio lleva el color de los conjuntos; si
+  hay que distinguir en una misma pantalla el espacio y un subespacio, o dos subespacios, el segundo va en magenta
+  (=COLOR_CONJ2=) y su intersección, en blanco. El magenta no se usa en este vídeo: está sin probar.
+- *Los vectores llevan el color de su papel*, no el de su letra: el primero azul, el segundo verde vivo, el tercero
+  naranja, sean vectores con flecha, listas de números en negrita, matrices o números (en $\R[+]$, el número $x$ es
+  del mismo azul que el vector $\vect{x}$: son el mismo objeto). En este vídeo también las matrices $\Mat{A}$,
+  $\Mat{B}$, $\Mat{C}$ de la lista de propiedades van en azul, verde y naranja, y no en los colores del plan de las
+  lecciones 3 a 5 (naranja, morado, verde): aquí no son factores de un producto, son vectores de un espacio.
+- *Cuenta de glifos* (=glifos.py=): $\vect{x}$ son *tres* glifos (asta de la flecha, punta y letra, en ese orden),
+  $\EV{V}$ uno, $\R[n]$ dos, $\R[m\times n]$ cuatro, $\R[+]$ dos, $\notin$ dos, $\frac{1}{x}$ tres (1, raya, $x$).
+  La función =formula= construye cada fórmula a partir de piezas con su número de glifos y su color, comprueba la
+  cuenta total con un =assert= y deja las piezas en =.p= (y las letras de los vectores en =.vec=), de modo que ningún
+  índice se escribe a mano.
+
+** Decisiones por validar
+
+1. *Vídeo corto, de cuatro escenas*: un ejemplo en $\R[3]$; el teorema y su demostración; la unión (ejemplo de los dos
+   ejes del plano); resumen. 495 palabras de narración en español (514 en inglés, con las voces de la tarjeta); el ensayo sin voz (15 caracteres por segundo) da 3:44 más los créditos, con las dos
+   pausas de la tarjeta. No se ha rellenado. Si se prefiere un vídeo más largo, aquí cabría la escena 7 de L06-V03
+   (Proposición 6.2.2), como proponía su informe; no se ha cambiado el reparto.
+2. *Letras y colores de los subespacios*: $\EV{V}_1$ (rosa) y $\EV{V}_2$ (magenta), como el libro; su intersección, en
+   blanco (así lo fijó L06-V01: «el segundo va en magenta y su intersección, en blanco»). *La intersección no recibe la
+   letra $\EV{W}$ del libro*: se escribe siempre $\EV{V}_1\cap\EV{V}_2$, porque en L06-V03 $\EV{W}$ es «el subespacio»
+   y va en magenta. Las transparencias de clase usan $\EV{S}$ y $\EV{T}$. El espacio $\EV{V}$ que contiene a los dos no
+   se dibuja ni se escribe (la voz dice «dos subespacios de un mismo espacio vectorial»): en rosa se confundiría con
+   $\EV{V}_1$.
+3. *Ejemplo inicial: el del libro para la unión*, usado para la intersección: los vectores de $\R[3]$ con la primera
+   componente nula y los que tienen nula la última; su intersección son los que tienen nulas las dos. Se escriben como
+   listas genéricas, $(0,\,x_2,\,x_3,)$, $(x_1,\,x_2,\,0,)$ y $(0,\,x_2,\,0,)$, y se acompañan de un dibujo plano de
+   dos planos que se cortan en una recta (dos paralelogramos y un segmento; no es una escena en tres dimensiones).
+   *Ilustra*: una suma y un múltiplo con números; la voz dice «en este ejemplo».
+4. *La demostración es la del libro*, con sus mismos pasos: no es vacía porque $\vect{0}$ está en los dos; y es cerrada
+   para las combinaciones lineales de dos vectores. Se propone antes con la *tarjeta de pausa* (pista: «un vector de la
+   intersección está en los dos subespacios»). No es una cadena de igualdades: son cuatro filas que nacen cada una de
+   la anterior (=nace_p=), sin panel ni contadores. Junto a las fórmulas, un esquema de dos elipses que se solapan, con
+   los puntos que la voz nombra.
+5. *La unión, con el ejemplo de los dos ejes de $\R[2]$* (el de las anotaciones de la transparencia de clase:
+   $(1,\,0,)+(0,\,1,)=(1,\,1,)$), y no con el del libro ($\R[3]$, primera y última componente nulas), que no se dibuja
+   en el plano. El libro solo le dedica un párrafo; aquí es una escena porque sostiene lo que L06-V03 dejó sin ejemplo:
+   que un conjunto contenga al vector nulo y a los opuestos no basta para que sea un subespacio. La escena lo dice al
+   final («Y este ejemplo enseña algo más...»).
+6. *«Puede no ser un subespacio»* para la unión (el libro dice «no suele ser cerrada para la suma»; la clase, «en
+   general, no lo es»). No se dice cuándo sí lo es (cuando uno de los dos contiene al otro): el libro tampoco.
+7. *La voz no nombra letras*: «el primer subespacio», «el segundo», «la intersección», «la unión», «el vector nulo».
+8. *Vectores de $\R[3]$ y de $\R[2]$ en horizontal*, como listas con la coma final, igual que en L06-V03.
+9. *Recuerdo de L06-V03 en la demostración*: «Ya vimos que para ello basta que no sea vacía, y que sea cerrada para las
+   combinaciones lineales de dos vectores» y «Todo subespacio contiene al vector nulo». Sin tarjeta hacia atrás en el
+   org (se pone en Studio al publicar).
+10. *Anuncio*: «En el próximo vídeo definiremos las funciones lineales.» (el arranque de L06-V05 empieza igual).
+11. *Sin la frase del libro* «en la sección de la suma de subespacios se calculan bases de intersecciones»: es de la
+    lección 10.
+
+En inglés: «intersection», «union», «subspace», «closed under addition / under scalar multiplication / under linear
+combinations», «zero vector», «opposite», «nonempty» en pantalla y «is not empty» en la voz, «a line / a plane through
+the origin», cabecera del resumen «Key Takeaways».
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                                   | Pausas |
+|--------+---------------------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                                     |        |
+|      1 | Arranque y ejemplo en $\R[3]$: dos planos y su intersección, cerrada (ilustra)              |        |
+|      2 | La intersección de dos subespacios es un subespacio (demuestra)                             | 2      |
+|      3 | La unión de dos subespacios puede no serlo: los dos ejes del plano (contraejemplo)          |        |
+|      4 | Resumen y anuncio                                                                           |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - Un ejemplo en $\R[3]$
+1. «En este vídeo veremos que la intersección de dos subespacios es un subespacio, y que con la unión no ocurre lo
+   mismo.» [título]
+2. «Empecemos con un ejemplo en R tres. Los vectores [$\EV{V}_1:(0,\,x_2,\,x_3,)$] con la primera componente nula
+   forman un subespacio. [$\EV{V}_2:(x_1,\,x_2,\,0,)$] Y los vectores con la última componente nula forman otro. [el
+   dibujo] Son dos planos que pasan por el origen.»
+3. «Su intersección [$\EV{V}_1\cap\EV{V}_2$] la forman los vectores que están en los dos a la vez: [$(0,\,x_2,\,0,)$]
+   los que tienen nulas la primera y la última componente. [el segmento blanco] Es la recta en la que se cortan los dos
+   planos.»
+4. «Sumemos [los dos sumandos] dos vectores de la intersección. [el resultado] La suma también tiene nulas esas dos
+   componentes.»
+5. «Y si multiplicamos [el producto] uno de ellos por un número, [el resultado] el resultado sigue en la intersección.»
+6. «En este ejemplo, [rótulo] la intersección es cerrada para la suma y para el producto por escalares.»
+
+*** Escena 2 - La intersección es un subespacio
+1. «Tomemos ahora [dos elipses] dos subespacios de un mismo espacio vectorial. [la zona común y
+   $\EV{V}_1\cap\EV{V}_2$] Su intersección es el conjunto de los vectores que están en los dos.»
+2. «Vamos a demostrar que [«es un subespacio»] es un subespacio. Ya vimos que para ello basta [primera tarea] que no
+   sea vacía, [segunda tarea] y que sea cerrada para las combinaciones lineales de dos vectores.» Tarjeta: «Pause el
+   vídeo e intente demostrar que la intersección de dos subespacios es un subespacio.» Pista: «un vector de la
+   intersección está en los dos subespacios.»
+3. «Todo subespacio contiene al vector nulo. Así que el vector nulo [$\vect{0}\in\EV{V}_1$, $\vect{0}\in\EV{V}_2$] está
+   en los dos subespacios, [$\vect{0}\in\EV{V}_1\cap\EV{V}_2$] y la intersección no es vacía.» [se marca la primera
+   tarea]
+4. «Tomemos ahora [$\vect{x},\vect{y}\in\EV{V}_1\cap\EV{V}_2$ y sus puntos] dos vectores de la intersección. Los dos
+   están [$\vect{x},\vect{y}\in\EV{V}_1$] en el primer subespacio, [$\vect{x},\vect{y}\in\EV{V}_2$] y también en el
+   segundo.»
+5. «Como el primero es un subespacio, [$a\vect{x}+b\vect{y}\in\EV{V}_1$] contiene a cualquier combinación lineal de los
+   dos vectores. [$a\vect{x}+b\vect{y}\in\EV{V}_2$] Y el segundo, por la misma razón, también.»
+6. «La combinación lineal está en los dos subespacios: [$a\vect{x}+b\vect{y}\in\EV{V}_1\cap\EV{V}_2$ y su punto] es
+   decir, en su intersección.» [se marca la segunda tarea]
+7. «Así pues, [recuadro en el enunciado] la intersección de dos subespacios es un subespacio.»
+
+*** Escena 3 - La unión
+1. «La unión de dos subespacios [$\EV{V}_1\cup\EV{V}_2$] es el conjunto de los vectores que están en alguno de los
+   dos.»
+2. «Veamos un ejemplo en el plano. Los múltiplos [flecha azul] de este vector [recta rosa] forman un subespacio: una
+   recta que pasa por el origen. [flecha verde] Y los múltiplos de este otro vector [recta magenta] forman otro.»
+3. «Su unión es el conjunto de los vectores de las dos rectas. [primera línea de la lista] Contiene al vector nulo,
+   [segunda] y al opuesto de cada uno de sus vectores. [tercera] Y un múltiplo de un vector de la unión sigue en la
+   misma recta.»
+4. «Pero sumemos [los dos sumandos; el verde viaja al extremo del azul] estos dos vectores, uno de cada recta. [flecha
+   blanca y resultado] La suma no está en ninguna de las dos.»
+5. «La unión de estas dos rectas [aspa y rótulo] no es cerrada para la suma, [rótulo] así que no es un subespacio.»
+6. «Así pues, la unión de dos subespacios puede no ser un subespacio. Y este ejemplo enseña algo más: [recuadro en las
+   dos primeras líneas de la lista] que un conjunto contenga al vector nulo y a los opuestos de sus vectores no basta
+   para que sea un subespacio.»
+
+*** Escena 4 - Resumen y anuncio
+1. «Resumamos. [las dos elipses y $\EV{V}_1\cap\EV{V}_2$] La intersección de dos subespacios es un subespacio. [las dos
+   rectas y $\EV{V}_1\cup\EV{V}_2$] Su unión, en cambio, puede no serlo: [los dos vectores y su suma] la suma de dos de
+   sus vectores puede quedar fuera.»
+2. «En el próximo vídeo definiremos las funciones lineales.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L06_V04_InterseccionDeSubespacios.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Colores y piezas de la lección 6>>
+
+<<Piezas añadidas en L06-V03>>
+
+<<Piezas añadidas en L06-V04>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L06_V04_SubspaceIntersection.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Colores y piezas de la lección 6>>
+
+<<Piezas añadidas en L06-V03>>
+
+<<Piezas añadidas en L06-V04>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L06_V04_InterseccionDeSubespacios(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Un ejemplo en R3>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<La intersección es un subespacio>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<La unión>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L06_V04_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L06_V04_E01_Ejemplo(MiEscenaConVoz):
+    def construct(self):
+        <<Un ejemplo en R3>>
+
+class L06_V04_E02_Interseccion(MiEscenaConVoz):
+    def construct(self):
+        <<La intersección es un subespacio>>
+
+class L06_V04_E03_Union(MiEscenaConVoz):
+    def construct(self):
+        <<La unión>>
+
+class L06_V04_E04_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Intersección de subespacios", "Intersection of subspaces")
+#+END_SRC
+
+** Colores y piezas de la lección 6
+
+Para copiar literalmente en L06-V02 a L06-V06 (véase el apartado «Colores de la lección 6» del principio). Una
+fórmula se construye con =formula(pieza, pieza, ...)=: cada pieza es una cadena de símbolos sueltos (=+-=()= , cifras
+y comas: un glifo por carácter, en blanco) o una tupla =(tex, glifos, color, papel)=. Las piezas de uso corriente
+tienen nombre: =vg("x", color)= es un vector con flecha (tres glifos), =vn= uno de $\R[n]$, =mt= una matriz, =es= un
+escalar, =nu= un número que hace de vector, =EN= el símbolo $\in$ y =EVV=, =RN=, =RMN=, =RR=, =RP= los conjuntos. La
+fórmula devuelta guarda sus piezas en =.p= (grupos de glifos, en el orden en que se dieron), las letras de los vectores
+en =.vec=, los escalares en =.esc= y los índices de los signos «=» en =.ig=. =ocho= da las ocho propiedades para las
+letras que se le pasen y =lista= las numera y las coloca en columna.
+
+#+name: Colores y piezas de la lección 6
+#+BEGIN_SRC python :eval no
+# --- Colores de la lección 6 (decididos en L06-V01) ---
+VERDE_VIVO  = ManimColor("#57E05A")
+COLOR_CONJ  = ManimColor("#F48FB1")   # conjuntos, espacios y subespacios: rosa claro
+COLOR_CONJ2 = ManimColor("#DA5BE8")   # un segundo conjunto o subespacio en la misma pantalla: magenta
+COLOR_V1, COLOR_V2, COLOR_V3 = COLOR_A, VERDE_VIVO, COLOR_B   # primer, segundo y tercer vector: azul, verde vivo, naranja
+
+SUELTOS = set("+-=()0123456789,")     # símbolos que pueden ir en una pieza sin contar: un glifo cada uno
+
+
+def formula(*piezas, font_size=40):
+    """Una MathTex hecha de piezas. Cada pieza: una cadena de símbolos sueltos o una tupla (tex, glifos[, color[, papel]]);
+    el color puede ser una lista, con un color (o None) por glifo. Comprueba la cuenta de glifos."""
+    tex, trozos, n, igs = "", [], 0, []
+    for p in piezas:
+        if isinstance(p, str):
+            assert set(p) <= SUELTOS, p
+            igs += [n + i for i, ch in enumerate(p) if ch == "="]
+            p = (p, len(p))
+        t, k, c, papel = (*p, None, None)[:4]
+        trozos.append((n, n + k, c, papel)); n += k
+        tex += t + " "
+    m = MathTex(tex, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == n, (tex, len(m[0]), n)
+    m.p, m.vec, m.esc, m.ig = [], [], [], igs
+    for a, b, c, papel in trozos:
+        g = m[0][a:b]
+        if isinstance(c, (list, tuple)):
+            for x, cc in zip(g, c):
+                if cc is not None:
+                    x.set_color(cc)
+        elif c is not None:
+            g.set_color(c)
+        m.p.append(g)
+        if papel == "v":
+            m.vec.append(g)
+        elif papel == "e":
+            m.esc.append(g)
+    return m
+
+
+def vg(letra, color=WHITE):
+    """Vector de un espacio cualquiera, con flecha: tres glifos (asta, punta y letra)."""
+    return (rf"\vect{{{letra}}}", 3, color, "v")
+
+def vn(letra, color=WHITE):
+    """Vector de R^n, en negrita."""
+    return (rf"\Vect{{{letra}}}", 1, color, "v")
+
+def mt(letra, color=WHITE):
+    """Matriz."""
+    return (rf"\Mat{{{letra}}}", 1, color, "v")
+
+def nu(letra, color=WHITE):
+    """Número que hace de vector (en R o en R^+)."""
+    return (letra, 1, color, "v")
+
+def es(letra):
+    """Escalar."""
+    return (letra, 1, COLOR_ESCALAR, "e")
+
+def elevado(a):
+    """Exponente escalar: x^a se escribe nu("x", c), elevado("a")."""
+    return (rf"^{{{a}}}", 1, COLOR_ESCALAR, "e")
+
+EN, NOEN, CDOT = (r"\in", 1), (r"\notin", 2), (r"\cdot", 1)
+EVV = (r"\EV{V}", 1, COLOR_CONJ)
+RN, RMN = (r"\R[n]", 2, COLOR_CONJ), (r"\R[m\times n]", 4, COLOR_CONJ)
+RR, RP = (r"\R", 1, COLOR_CONJ), (r"\R[+]", 2, COLOR_CONJ)
+VX, VY, VZ, V0 = vg("x", COLOR_V1), vg("y", COLOR_V2), vg("z", COLOR_V3), vg("0")   # los vectores genéricos
+EA, EB = es("a"), es("b")                                                           # y los escalares
+
+
+def ocho(u, v, w, o, s, t, font_size=40):
+    """Las ocho propiedades para los vectores u, v, w, el nulo o y los escalares s, t (piezas de formula)."""
+    f = lambda *p: formula(*p, font_size=font_size)
+    return [f(u, "+", v, "=", v, "+", u),
+            f(u, "+(", v, "+", w, ")=(", u, "+", v, ")+", w),
+            f(u, "+", o, "=", u),
+            f(u, "+(-", u, ")=", o),
+            f(s, "(", u, "+", v, ")=", s, u, "+", s, v),
+            f("(", s, "+", t, ")", u, "=", s, u, "+", t, u),
+            f(s, "(", t, u, ")=(", s, t, ")", u),
+            f("1", u, "=", u)]
+
+
+def numerada(f, k, x, y):
+    """La fórmula f con su número k delante: el número empieza en x y el primer «=» queda a la altura y."""
+    num = Tex(f"{k}.", font_size=f.font_size).set_color(GRAY_B)
+    num.move_to([x, y, 0], aligned_edge=LEFT)
+    f.next_to(num, RIGHT, buff=0.25)
+    f.shift((y - f[0][f.ig[0]].get_y())*UP)
+    num.set_y(y + 0.04)
+    return VGroup(num, f)
+
+
+def lista(props, x, y0, dy, desde=1):
+    """Las fórmulas numeradas (desde `desde`), en columna: empiezan en x, la primera a la altura y0 y cada una dy más abajo."""
+    return VGroup(*[numerada(f, desde + k, x, y0 - k*dy) for k, f in enumerate(props)])
+#+END_SRC
+
+** Piezas añadidas en L06-V03
+
+Ampliación del chunk anterior (que está copiado sin tocar): el subespacio $\EV{W}$, en magenta porque en este vídeo
+aparece siempre junto al espacio $\EV{V}$; los vectores y los escalares con subíndice (=\vect[1]{v}= son *cuatro*
+glifos: asta, punta, letra y subíndice; =a_1=, dos); los paréntesis =\big=, los puntos suspensivos y las flechas de
+implicación. =nace_p= hace nacer una fórmula de otra pieza a pieza. Si L06-V04 o los siguientes las necesitan, que
+copien este chunk.
+
+#+name: Piezas añadidas en L06-V03
+#+BEGIN_SRC python :eval no
+EVW = (r"\EV{W}", 1, COLOR_CONJ2)     # el subespacio: segundo conjunto de la pantalla, en magenta
+R2  = (r"\R[2]", 2, COLOR_CONJ)
+SUB, SII, IMPL = (r"\subset", 1), (r"\Leftrightarrow", 1), (r"\Rightarrow", 1)
+PUNTOS, BA, BC = (r"\cdots", 3), (r"\big(", 1), (r"\big)", 1)
+
+def vgs(letra, sub, color=WHITE):
+    """Vector con flecha y subíndice: cuatro glifos (asta, punta, letra y subíndice)."""
+    return (rf"\vect[{sub}]{{{letra}}}", 4, color, "v")
+
+def ess(letra, sub):
+    """Escalar con subíndice: dos glifos."""
+    return (rf"{letra}_{{{sub}}}", 2, COLOR_ESCALAR, "e")
+
+def en(t):
+    """Un número que hace de escalar (0, 1, 10, (-1)...): un glifo por carácter, en amarillo."""
+    return (t, len(t), COLOR_ESCALAR, "e")
+
+def lista_r2(t, color=WHITE):
+    """Un vector numérico de R^2 en horizontal, como el libro: lista_r2("2,1") es (2, 1,). Un glifo por carácter, más los paréntesis y la coma final."""
+    a, b = t.split(",")
+    return (rf"({a},\,{b},)", len(a) + len(b) + 4, color, "v")
+
+
+def nace_p(escena, origen, destino, pares, run_time=1.2):
+    """La fórmula destino nace de la fórmula origen, pieza a pieza: cada par (i, j) copia la pieza i de origen en la
+    pieza j de destino (dos piezas de origen pueden ir a la misma de destino); las demás piezas de destino aparecen."""
+    hechos, anims, sobran = set(), [], []
+    for i, j in pares:
+        if j in hechos:
+            tmp = destino.p[j].copy(); sobran.append(tmp)
+            anims.append(TransformFromCopy(origen.p[i], tmp))
+        else:
+            hechos.add(j)
+            anims.append(TransformFromCopy(origen.p[i], destino.p[j]))
+    anims += [FadeIn(destino.p[j]) for j in range(len(destino.p)) if j not in hechos]
+    escena.play(*anims, run_time=run_time)
+    escena.remove(*sobran)
+#+END_SRC
+
+** Utilidades del vídeo
+
+Copiadas de =L06-V01-EspaciosVectoriales.org= (=tx=, =marco=, =destaca=, =suelta=, =rotulo=) y de
+=L02-V04-RectasYPlanos.org= (=flecha= y =plano2d=, aquí =plano=, con el tamaño como argumento). Nuevas: =con_fondo=,
+=aspa=, =visto= y =texto_mat= (un rótulo con varias fórmulas coloreadas).
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def marco(mob, color=COLOR_ESCALAR, buff=0.1):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def rotulo(antes, conj, despues, font_size=36, color=GRAY_A):
+    """Un rótulo con un símbolo de conjunto (en rosa) en medio: antes + $conj$ + despues."""
+    r = Tex(antes, f"${conj}$", despues, tex_template=myTemplate, font_size=font_size).set_color(color)
+    r[1].set_color(COLOR_CONJ)
+    return r
+
+
+def texto_mat(*trozos, font_size=34, color=GRAY_A):
+    """Un rótulo hecho de trozos: una cadena es texto; una tupla (tex, color) es una fórmula de ese color."""
+    r = Tex(*[t if isinstance(t, str) else f"${t[0]}$" for t in trozos], tex_template=myTemplate, font_size=font_size).set_color(color)
+    for k, t in enumerate(trozos):
+        if not isinstance(t, str) and t[1] is not None:
+            r[k].set_color(t[1])
+    return r
+
+
+def con_fondo(mob, buff=0.12):
+    """El objeto sobre un fondo oscuro, para que se lea encima de una cuadrícula."""
+    return VGroup(BackgroundRectangle(mob, fill_opacity=0.85, buff=buff), mob)
+
+
+def flecha(ini, fin, color, ancho=5):
+    return Arrow(ini, fin, buff=0, color=color, stroke_width=ancho, max_tip_length_to_length_ratio=0.12, tip_length=0.22)
+
+
+def plano(xr, yr, unidad, origen):
+    """Una cuadrícula de R^2 con el origen en el punto `origen` de la pantalla."""
+    p = NumberPlane(x_range=(xr[0], xr[1], 1), y_range=(yr[0], yr[1], 1), x_length=unidad*(xr[1] - xr[0]), y_length=unidad*(yr[1] - yr[0]),
+                    background_line_style={"stroke_width": 3, "stroke_opacity": 0.4})
+    return p.shift(np.array(origen, dtype=float) - p.c2p(0, 0))
+
+
+def aspa(lado=0.32, color=RED):
+    return VGroup(Line([-1, -1, 0], [1, 1, 0]), Line([-1, 1, 0], [1, -1, 0])).set_color(color).set_stroke(width=6).scale(lado/2)
+
+
+def visto(alto=0.24, color=WHITE):
+    v = VMobject(color=color, stroke_width=5)
+    v.set_points_as_corners([[-0.5, 0, 0], [-0.15, -0.4, 0], [0.55, 0.5, 0]])
+    return v.scale_to_fit_height(alto)
+#+END_SRC
+
+** Piezas añadidas en L06-V04
+
+Ampliación de los chunks anteriores (que están copiados de =L06-V03-Subespacios.org= sin tocar): los dos subespacios
+$\EV{V}_1$ (rosa) y $\EV{V}_2$ (magenta), que son *dos* glifos cada uno (letra y subíndice); $\cap$ y $\cup$, un glifo;
+$\R[3]$, dos; los vectores de $\R[3]$ en horizontal (=lista_r3=, con componentes numéricas o con subíndice); el esquema
+de dos conjuntos que se solapan (=venn=, con la zona común en blanco) y una línea de lista con su marca (=con_visto=).
+
+#+name: Piezas añadidas en L06-V04
+#+BEGIN_SRC python :eval no
+EV1 = (r"\EV{V}_1", 2, COLOR_CONJ)     # primer subespacio: rosa
+EV2 = (r"\EV{V}_2", 2, COLOR_CONJ2)    # segundo subespacio: magenta
+CAP, CUP, DP = (r"\cap", 1), (r"\cup", 1), (":", 1)
+R3 = (r"\R[3]", 2, COLOR_CONJ)
+
+def lista_r3(t, color=WHITE):
+    """Un vector de R^3 en horizontal, como el libro: lista_r3("0,2,0") es (0, 2, 0,) y lista_r3("0,x_2,x_3"), (0, x_2, x_3,).
+    Un glifo por carácter (sin contar «_»), más los paréntesis y las tres comas."""
+    comps = t.split(",")
+    assert len(comps) == 3, t
+    return ("(" + r",\,".join(comps) + ",)", sum(len(c.replace("_", "")) for c in comps) + 5, color, "v")
+
+
+def venn(centro, ancho=3.6, alto=3.2, sep=1.8):
+    """Dos conjuntos que se solapan: el primero en rosa, el segundo en magenta y la zona común en blanco."""
+    c = np.array(centro, dtype=float)
+    e1 = Ellipse(width=ancho, height=alto, color=COLOR_CONJ, stroke_width=3).set_fill(COLOR_CONJ, opacity=0.12).move_to(c + sep/2*LEFT)
+    e2 = Ellipse(width=ancho, height=alto, color=COLOR_CONJ2, stroke_width=3).set_fill(COLOR_CONJ2, opacity=0.15).move_to(c + sep/2*RIGHT)
+    lente = Intersection(e1, e2, color=WHITE, stroke_width=3, fill_opacity=0.3)
+    return e1, e2, lente
+
+
+def con_visto(texto, font_size=30):
+    """Una línea de una lista de comprobaciones: la marca y el texto."""
+    return VGroup(visto(alto=0.2), Tex(texto, font_size=font_size)).arrange(RIGHT, buff=0.22)
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - Un ejemplo en $\R[3]$
+
+El ejemplo antes del teorema: los dos conjuntos que el libro usa para la unión (vectores de $\R[3]$ con la primera
+componente nula, y con la última componente nula), aquí para la intersección. A la derecha, los tres conjuntos como
+listas genéricas, con los dos puntos alineados, y debajo una suma y un múltiplo con números. A la izquierda, un dibujo
+plano: dos paralelogramos (el plano «vertical» $\EV{V}_1$, rosa, y el «horizontal» $\EV{V}_2$, magenta) que se cortan
+en un segmento blanco (la intersección). *Ilustra*.
+
+#+name: Un ejemplo en R3
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+c = np.array([-3.9, -0.8, 0]); d, e, u = np.array([1.7, 0.55, 0]), np.array([0.9, -0.65, 0]), np.array([0, 1.25, 0])
+suelo = Polygon(c - d - e, c + d - e, c + d + e, c - d + e, color=COLOR_CONJ2, stroke_width=3).set_fill(COLOR_CONJ2, opacity=0.22)   # V_2: última componente nula
+pared = Polygon(c - d - u, c + d - u, c + d + u, c - d + u, color=COLOR_CONJ, stroke_width=3).set_fill(COLOR_CONJ, opacity=0.22)     # V_1: primera componente nula
+corte = Line(c - d, c + d, color=WHITE, stroke_width=7)
+origen = Dot(c, radius=0.07, color=WHITE)
+l_v1 = formula(EV1, font_size=40).move_to(c + np.array([-1.0, 1.75, 0]))
+l_v2 = formula(EV2, font_size=40).move_to(c + np.array([2.2, -0.95, 0]))
+l_r3 = formula(R3, font_size=44).move_to([-6.2, 1.9, 0])
+S1 = formula(EV1, DP, lista_r3("0,x_2,x_3"), font_size=44).move_to([3.2, 1.9, 0])
+S2 = formula(EV2, DP, lista_r3("x_1,x_2,0"), font_size=44).move_to([3.2, 1.1, 0])
+SI = formula(EV1, CAP, EV2, DP, lista_r3("0,x_2,0"), font_size=44).move_to([3.2, 0.1, 0])
+for f, k in ((S1, 1), (S2, 1), (SI, 3)):          # los dos puntos, unos debajo de otros
+    f.shift((2.3 - f.p[k].get_x())*RIGHT)
+FS = formula(lista_r3("0,2,0", COLOR_V1), "+", lista_r3("0,3,0", COLOR_V2), "=", lista_r3("0,5,0"), font_size=40).move_to([3.3, -1.2, 0])
+FM = formula(en("4"), lista_r3("0,2,0", COLOR_V1), "=", lista_r3("0,8,0"), font_size=40).move_to([3.3, -2.0, 0])
+cerr = Tex(tr("cerrada para las dos operaciones", "closed under both operations"), font_size=32).set_color(GRAY_A).move_to([3.3, -2.9, 0])
+
+with self.voiceover(text=tr("""En este vídeo veremos que la intersección de dos subespacios es un subespacio, y que con la unión no ocurre lo mismo.""",
+                            """In this video we will see that the intersection of two subspaces is a subspace, and that the same is not true of their union.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Empecemos con un ejemplo en R tres. Los vectores <bookmark mark='a'/> con la primera componente nula forman un subespacio. <bookmark mark='b'/> Y los vectores con la última componente nula forman otro. <bookmark mark='p'/> Son dos planos que pasan por el origen.""",
+                            """Let us start with an example in R three. The vectors <bookmark mark='a'/> whose first component is zero form a subspace. <bookmark mark='b'/> And the vectors whose last component is zero form another one. <bookmark mark='p'/> They are two planes through the origin.""")) as tracker:
+    self.play(FadeIn(l_r3), run_time=0.6)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(S1), run_time=0.7)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(S2), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(suelo), FadeIn(pared), FadeIn(l_v1), FadeIn(l_v2), FadeIn(origen), run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Su intersección <bookmark mark='i'/> la forman los vectores que están en los dos a la vez: <bookmark mark='c'/> los que tienen nulas la primera y la última componente. <bookmark mark='l'/> Es la recta en la que se cortan los dos planos.""",
+                            """Their intersection <bookmark mark='i'/> is made up of the vectors that are in both at once: <bookmark mark='c'/> those whose first and last components are zero. <bookmark mark='l'/> It is the line where the two planes meet.""")) as tracker:
+    self.wait_until_bookmark("i")
+    self.play(*[FadeIn(g) for g in SI.p[:4]], run_time=0.7)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(SI.p[4]), run_time=0.7)
+    self.wait_until_bookmark("l")
+    self.add(corte, origen)
+    self.play(Create(corte), run_time=0.9)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Sumemos <bookmark mark='s'/> dos vectores de la intersección. <bookmark mark='r'/> La suma también tiene nulas esas dos componentes.""",
+                            """Let us add <bookmark mark='s'/> two vectors of the intersection. <bookmark mark='r'/> Their sum also has those two components equal to zero.""")) as tracker:
+    self.wait_until_bookmark("s")
+    self.play(*[FadeIn(g) for g in FS.p[:3]], run_time=0.7)
+    self.wait_until_bookmark("r")
+    self.play(*[FadeIn(g) for g in FS.p[3:]], run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Y si multiplicamos <bookmark mark='m'/> uno de ellos por un número, <bookmark mark='p'/> el resultado sigue en la intersección.""",
+                            """And if we multiply <bookmark mark='m'/> one of them by a number, <bookmark mark='p'/> the result stays in the intersection.""")) as tracker:
+    self.wait_until_bookmark("m")
+    self.play(*[FadeIn(g) for g in FM.p[:2]], run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(*[FadeIn(g) for g in FM.p[2:]], run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""En este ejemplo, <bookmark mark='k'/> la intersección es cerrada para la suma y para el producto por escalares.""",
+                            """In this example, <bookmark mark='k'/> the intersection is closed under addition and under scalar multiplication.""")) as tracker:
+    self.wait_until_bookmark("k")
+    self.play(FadeIn(cerr), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 2 - La intersección de dos subespacios es un subespacio
+
+Teorema 6.2.3 del libro (=thm:interseccionDeSubespacios=) con su demostración. Arriba, el enunciado y las dos cosas por
+demostrar (el criterio de L06-V03: no vacía y cerrada para las combinaciones lineales de dos vectores), que se van
+marcando. A la izquierda, el esquema de los dos subespacios (=venn=) con los puntos que la voz nombra. A la derecha, el
+razonamiento en cuatro filas; cada una nace de la anterior (=nace_p=): los dos vectores están en la intersección, luego
+en cada subespacio; cada subespacio contiene a su combinación lineal; luego está en la intersección. Se propone antes
+con la tarjeta de pausa (con pista). *Demuestra*.
+
+#+name: La intersección es un subespacio
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("La intersección es un subespacio", "The intersection is a subspace"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+cv = np.array([-4.0, -0.9, 0])
+e1, e2, lente = venn(cv)
+l_v1 = formula(EV1, font_size=40).move_to(cv + np.array([-2.0, 1.75, 0]))
+l_v2 = formula(EV2, font_size=40).move_to(cv + np.array([2.0, 1.75, 0]))
+def punto(pos, f, color, lado=UP):
+    p = Dot(cv + np.array(pos), radius=0.07, color=color)
+    return VGroup(p, f.next_to(p, lado, buff=0.1))
+p_0 = punto([0, 0.72, 0], formula(V0, font_size=30), WHITE)
+p_x = punto([-0.4, 0.05, 0], formula(VX, font_size=30), COLOR_V1)
+p_y = punto([0.4, 0.05, 0], formula(VY, font_size=30), COLOR_V2)
+p_c = punto([0, -0.6, 0], formula(EA, VX, "+", EB, VY, font_size=28), WHITE, lado=DOWN)
+ENU = VGroup(formula(EV1, CAP, EV2, font_size=46), Tex(tr("es un subespacio", "is a subspace"), font_size=38)).arrange(RIGHT, buff=0.25).move_to([0, 2.35, 0])
+tareas = VGroup(Tex(tr("no es vacía", "it is not empty"), font_size=30), Tex(tr("cerrada para las combinaciones lineales", "closed under linear combinations"), font_size=30))
+tareas.arrange(RIGHT, buff=1.1).move_to([0, 1.6, 0]).set_color(GRAY_B).set_opacity(0.45)
+vistos = [visto(alto=0.2).next_to(t, RIGHT, buff=0.15) for t in tareas]
+def hecho(k):
+    self.play(tareas[k].animate.set_opacity(1).set_color(WHITE), FadeIn(vistos[k]), run_time=0.5)
+XI, XD, XC, FSZ = 1.3, 4.9, 3.1, 44
+Z1 = formula(V0, EN, EV1, font_size=FSZ).move_to([XI, 0.5, 0])
+Z2 = formula(V0, EN, EV2, font_size=FSZ).move_to([XD, 0.5, 0])
+ZF = formula(V0, EN, EV1, CAP, EV2, font_size=FSZ).move_to([XC, -0.7, 0])
+XY = formula(VX, ",", VY, EN, EV1, CAP, EV2, font_size=FSZ).move_to([XC, 0.6, 0])     # piezas: x , y en V1 cap V2
+XY1 = formula(VX, ",", VY, EN, EV1, font_size=FSZ).move_to([XI, -0.4, 0])
+XY2 = formula(VX, ",", VY, EN, EV2, font_size=FSZ).move_to([XD, -0.4, 0])
+C1 = formula(EA, VX, "+", EB, VY, EN, EV1, font_size=FSZ).move_to([XI, -1.4, 0])       # piezas: a x + b y en V1
+C2 = formula(EA, VX, "+", EB, VY, EN, EV2, font_size=FSZ).move_to([XD, -1.4, 0])
+CF = formula(EA, VX, "+", EB, VY, EN, EV1, CAP, EV2, font_size=46).move_to([XC, -2.8, 0])
+r1 = texto_mat((r"\EV{V}_1", COLOR_CONJ), tr(" es un subespacio", " is a subspace"), font_size=28).next_to(C1, DOWN, buff=0.22)
+r2 = texto_mat((r"\EV{V}_2", COLOR_CONJ2), tr(" es un subespacio", " is a subspace"), font_size=28).next_to(C2, DOWN, buff=0.22)
+def enciende(conj):
+    self.play(conj.animate.set_fill(opacity=0.4), run_time=0.25)
+def apaga(conj, opacidad):
+    self.play(conj.animate.set_fill(opacity=opacidad), run_time=0.25)
+
+with self.voiceover(text=tr("""Tomemos ahora <bookmark mark='a'/> dos subespacios de un mismo espacio vectorial. <bookmark mark='i'/> Su intersección es el conjunto de los vectores que están en los dos.""",
+                            """Now let us take <bookmark mark='a'/> two subspaces of the same vector space. <bookmark mark='i'/> Their intersection is the set of the vectors that are in both.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(e1), FadeIn(e2), FadeIn(l_v1), FadeIn(l_v2), run_time=0.8)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(lente), FadeIn(ENU[0]), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Vamos a demostrar que <bookmark mark='t'/> es un subespacio. Ya vimos que para ello basta <bookmark mark='n'/> que no sea vacía, <bookmark mark='c'/> y que sea cerrada para las combinaciones lineales de dos vectores.""",
+                            """We are going to prove that <bookmark mark='t'/> it is a subspace. We already saw that it is enough <bookmark mark='n'/> that it is not empty, <bookmark mark='c'/> and that it is closed under linear combinations of two vectors.""")) as tracker:
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(ENU[1]), run_time=0.6)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(tareas[0]), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(tareas[1]), run_time=0.5)
+self.wait(0.6)
+
+self.pausa_para_pensar(invitacion=tr(r"Demuestre que $\EV{V}_1\cap\EV{V}_2$ es un subespacio.", r"Prove that $\EV{V}_1\cap\EV{V}_2$ is a subspace."),
+                       invitacion_voz=tr("Pause el vídeo e intente demostrar que la intersección de dos subespacios es un subespacio.",
+                                         "Pause the video and try to prove that the intersection of two subspaces is a subspace."),
+                       pista=tr("un vector de la intersección está en los dos subespacios.", "a vector of the intersection is in both subspaces."),
+                       pista_voz=tr("un vector de la intersección está en los dos subespacios.", "a vector of the intersection is in both subspaces."))
+
+with self.voiceover(text=tr("""Todo subespacio contiene al vector nulo. Así que el vector nulo <bookmark mark='z'/> está en los dos subespacios, <bookmark mark='n'/> y la intersección no es vacía.""",
+                            """Every subspace contains the zero vector. So the zero vector <bookmark mark='z'/> is in both subspaces, <bookmark mark='n'/> and the intersection is not empty.""")) as tracker:
+    self.wait_until_bookmark("z")
+    self.play(FadeIn(Z1), FadeIn(Z2), run_time=0.7)
+    self.wait_until_bookmark("n")
+    self.play(*[TransformFromCopy(Z1.p[k], ZF.p[k]) for k in range(3)], TransformFromCopy(Z2.p[2], ZF.p[4]), FadeIn(ZF.p[3]), FadeIn(p_0), run_time=0.9)
+hecho(0)
+self.wait(0.8)
+self.play(FadeOut(Z1), FadeOut(Z2), FadeOut(ZF), run_time=0.5)
+
+with self.voiceover(text=tr("""Tomemos ahora <bookmark mark='x'/> dos vectores de la intersección. Los dos están <bookmark mark='d'/> en el primer subespacio, <bookmark mark='e'/> y también en el segundo.""",
+                            """Now let us take <bookmark mark='x'/> two vectors of the intersection. Both are <bookmark mark='d'/> in the first subspace, <bookmark mark='e'/> and also in the second.""")) as tracker:
+    self.wait_until_bookmark("x")
+    self.play(FadeIn(XY), FadeIn(p_x), FadeIn(p_y), run_time=0.7)
+    self.wait_until_bookmark("d")
+    enciende(e1)
+    nace_p(self, XY, XY1, [(k, k) for k in range(5)], run_time=0.8)
+    self.wait_until_bookmark("e")
+    apaga(e1, 0.12); enciende(e2)
+    nace_p(self, XY, XY2, [(0, 0), (1, 1), (2, 2), (3, 3), (6, 4)], run_time=0.8)
+apaga(e2, 0.15)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Como el primero es un subespacio, <bookmark mark='p'/> contiene a cualquier combinación lineal de los dos vectores. <bookmark mark='q'/> Y el segundo, por la misma razón, también.""",
+                            """Since the first one is a subspace, <bookmark mark='p'/> it contains every linear combination of the two vectors. <bookmark mark='q'/> And so does the second, for the same reason.""")) as tracker:
+    self.play(FadeIn(r1), run_time=0.5)
+    self.wait_until_bookmark("p")
+    nace_p(self, XY1, C1, [(0, 1), (2, 4), (3, 5), (4, 6)], run_time=1.0)
+    self.wait_until_bookmark("q")
+    self.play(FadeIn(r2), run_time=0.4)
+    nace_p(self, XY2, C2, [(0, 1), (2, 4), (3, 5), (4, 6)], run_time=1.0)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""La combinación lineal está en los dos subespacios: <bookmark mark='f'/> es decir, en su intersección.""",
+                            """The linear combination is in both subspaces: <bookmark mark='f'/> that is, in their intersection.""")) as tracker:
+    self.wait_until_bookmark("f")
+    self.play(*[TransformFromCopy(C1.p[k], CF.p[k]) for k in range(7)], TransformFromCopy(C2.p[6], CF.p[8]), FadeIn(CF.p[7]), FadeIn(p_c), run_time=1.0)
+hecho(1)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así pues, <bookmark mark='t'/> la intersección de dos subespacios es un subespacio.""",
+                            """So <bookmark mark='t'/> the intersection of two subspaces is a subspace.""")) as tracker:
+    self.wait_until_bookmark("t")
+    self.play(Create(marco(ENU, buff=0.15)), run_time=0.7)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 3 - La unión de dos subespacios
+
+El párrafo del libro que sigue al teorema, con el ejemplo de las anotaciones de la transparencia de clase: los dos ejes
+de $\R[2]$. A la izquierda, la cuadrícula con las dos rectas (los múltiplos de $(1,\,0,)$, en rosa, y los de
+$(0,\,1,)$, en magenta) y la suma de un vector de cada una, que cae fuera de las dos. A la derecha, lo que la unión sí
+cumple (contiene al vector nulo y a los opuestos, y es cerrada para el producto por escalares) y lo que no (la suma).
+Es un *contraejemplo*: demuestra que la unión de estos dos subespacios no es un subespacio, y sostiene el aviso de
+L06-V03 de que contener al vector nulo y a los opuestos no basta.
+
+#+name: La unión
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("La unión de dos subespacios", "The union of two subspaces"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+ejes = plano((-3, 3), (-2.5, 2.5), 1.0, [-3.6, -0.6, 0])
+P = lambda x, y: ejes.c2p(x, y)
+r1 = Line(P(-3, 0), P(3, 0), color=COLOR_CONJ, stroke_width=6)
+r2 = Line(P(0, -2.5), P(0, 2.5), color=COLOR_CONJ2, stroke_width=6)
+l_r1 = con_fondo(formula(EV1, font_size=40), buff=0.06).move_to(P(2.55, 0.45))
+l_r2 = con_fondo(formula(EV2, font_size=40), buff=0.06).move_to(P(0.5, 2.15))
+l_r2d = con_fondo(formula(R2, font_size=44), buff=0.06).move_to(P(-2.5, 2.1))
+fx, fy = flecha(P(0, 0), P(1, 0), COLOR_V1), flecha(P(0, 0), P(0, 1), COLOR_V2)
+fy2 = flecha(P(1, 0), P(1, 1), COLOR_V2)
+fs = flecha(P(0, 0), P(1, 1), WHITE)
+p_s = Dot(P(1, 1), radius=0.09, color=WHITE)
+o = Dot(P(0, 0), radius=0.08, color=WHITE)
+l_x = con_fondo(formula(lista_r2("1,0", COLOR_V1), font_size=34), buff=0.06).move_to(P(0.75, -0.42))
+l_y = con_fondo(formula(lista_r2("0,1", COLOR_V2), font_size=34), buff=0.06).move_to(P(-0.8, 0.65))
+l_s = con_fondo(formula(lista_r2("1,1"), font_size=34), buff=0.06).move_to(P(1.85, 1.3))
+UN = formula(EV1, CUP, EV2, font_size=52).move_to([3.6, 2.2, 0])
+items = VGroup(con_visto(tr("contiene al vector nulo", "it contains the zero vector")),
+               con_visto(tr("contiene a los opuestos", "it contains the opposites")),
+               con_visto(tr("cerrada para el producto por escalares", "closed under scalar multiplication")))
+items.arrange(DOWN, buff=0.3, aligned_edge=LEFT).move_to([1.0, 0.6, 0], aligned_edge=LEFT)
+FS = formula(lista_r2("1,0", COLOR_V1), "+", lista_r2("0,1", COLOR_V2), "=", lista_r2("1,1"), font_size=40).move_to([3.6, -1.1, 0])
+x_s = aspa(lado=0.28).move_to([1.2, -1.9, 0])
+t_s = Tex(tr("no es cerrada para la suma", "it is not closed under addition"), font_size=30).next_to(x_s, RIGHT, buff=0.25)
+fin = VGroup(formula(EV1, CUP, EV2, font_size=42), Tex(tr("no es un subespacio", "is not a subspace"), font_size=36)).arrange(RIGHT, buff=0.25).move_to([3.6, -2.9, 0])
+
+with self.voiceover(text=tr("""La unión de dos subespacios <bookmark mark='u'/> es el conjunto de los vectores que están en alguno de los dos.""",
+                            """The union of two subspaces <bookmark mark='u'/> is the set of the vectors that are in at least one of them.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(UN), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Veamos un ejemplo en el plano. Los múltiplos <bookmark mark='h'/> de este vector <bookmark mark='a'/> forman un subespacio: una recta que pasa por el origen. <bookmark mark='v'/> Y los múltiplos de este otro vector <bookmark mark='b'/> forman otro.""",
+                            """Let us look at an example in the plane. The multiples <bookmark mark='h'/> of this vector <bookmark mark='a'/> form a subspace: a line through the origin. <bookmark mark='v'/> And the multiples of this other vector <bookmark mark='b'/> form another one.""")) as tracker:
+    self.play(FadeIn(ejes), FadeIn(l_r2d), run_time=0.8)
+    self.wait_until_bookmark("h")
+    self.play(GrowArrow(fx), FadeIn(l_x), run_time=0.6)
+    self.wait_until_bookmark("a")
+    self.add(r1, fx)      # la recta, por debajo del vector
+    self.play(Create(r1), FadeIn(l_r1), run_time=0.9)
+    self.wait_until_bookmark("v")
+    self.play(GrowArrow(fy), FadeIn(l_y), run_time=0.6)
+    self.wait_until_bookmark("b")
+    self.add(r2, fx, fy)
+    self.play(Create(r2), FadeIn(l_r2), run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Su unión es el conjunto de los vectores de las dos rectas. <bookmark mark='z'/> Contiene al vector nulo, <bookmark mark='o'/> y al opuesto de cada uno de sus vectores. <bookmark mark='m'/> Y un múltiplo de un vector de la unión sigue en la misma recta.""",
+                            """Their union is the set of the vectors of the two lines. <bookmark mark='z'/> It contains the zero vector, <bookmark mark='o'/> and the opposite of each of its vectors. <bookmark mark='m'/> And a multiple of a vector of the union stays on the same line.""")) as tracker:
+    self.wait_until_bookmark("z")
+    self.play(FadeIn(items[0]), FadeIn(o), run_time=0.6)
+    self.wait_until_bookmark("o")
+    self.play(FadeIn(items[1]), run_time=0.6)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(items[2]), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Pero sumemos <bookmark mark='s'/> estos dos vectores, uno de cada recta. <bookmark mark='r'/> La suma no está en ninguna de las dos.""",
+                            """But let us add <bookmark mark='s'/> these two vectors, one from each line. <bookmark mark='r'/> Their sum is on neither of them.""")) as tracker:
+    self.wait_until_bookmark("s")
+    self.play(*[FadeIn(g) for g in FS.p[:3]], TransformFromCopy(fy, fy2), run_time=1.0)
+    self.wait_until_bookmark("r")
+    self.play(GrowArrow(fs), FadeIn(p_s), FadeIn(l_s), *[FadeIn(g) for g in FS.p[3:]], run_time=0.8)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""La unión de estas dos rectas <bookmark mark='x'/> no es cerrada para la suma, <bookmark mark='n'/> así que no es un subespacio.""",
+                            """The union of these two lines <bookmark mark='x'/> is not closed under addition, <bookmark mark='n'/> so it is not a subspace.""")) as tracker:
+    self.wait_until_bookmark("x")
+    self.play(FadeIn(x_s), FadeIn(t_s), run_time=0.6)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(fin), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Así pues, la unión de dos subespacios puede no ser un subespacio. Y este ejemplo enseña algo más: <bookmark mark='n'/> que un conjunto contenga al vector nulo y a los opuestos de sus vectores no basta para que sea un subespacio.""",
+                            """So the union of two subspaces may fail to be a subspace. And this example shows something else: <bookmark mark='n'/> for a set to be a subspace, it is not enough that it contains the zero vector and the opposites of its vectors.""")) as tracker:
+    self.wait_until_bookmark("n")
+    caja = marco(VGroup(items[0], items[1]), buff=0.12)
+    self.play(Create(caja), run_time=0.7)
+self.wait(1.5)   # antes del resumen
+#+END_SRC
+
+*** Escena 4 - Resumen y anuncio
+
+A la izquierda, la intersección (el esquema de la escena 2 y el resultado); a la derecha, la unión (las dos rectas de
+la escena 3, con la suma que queda fuera). El anuncio enlaza con el arranque de L06-V05 («En este vídeo definiremos las
+funciones lineales...»).
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+e1, e2, lente = venn([-3.6, 0.5, 0], ancho=3.0, alto=2.6, sep=1.5)
+RI = VGroup(formula(EV1, CAP, EV2, font_size=46), Tex(tr("es un subespacio", "is a subspace"), font_size=36)).arrange(RIGHT, buff=0.25).move_to([-3.6, -1.7, 0])
+v_i = visto().next_to(RI, RIGHT, buff=0.25)
+cu = np.array([3.6, 0.5, 0]); U = 0.85
+r1 = Line(cu + 1.9*LEFT, cu + 1.9*RIGHT, color=COLOR_CONJ, stroke_width=6)
+r2 = Line(cu + 1.5*DOWN, cu + 1.5*UP, color=COLOR_CONJ2, stroke_width=6)
+fx, fy = flecha(cu, cu + U*RIGHT, COLOR_V1), flecha(cu, cu + U*UP, COLOR_V2)
+fs = flecha(cu, cu + U*(RIGHT + UP), WHITE)
+x_u = aspa(lado=0.26).move_to(cu + U*(RIGHT + UP) + 0.3*(RIGHT + UP))
+RU = VGroup(formula(EV1, CUP, EV2, font_size=46), Tex(tr("puede no ser un subespacio", "may fail to be a subspace"), font_size=36)).arrange(RIGHT, buff=0.25).move_to([3.6, -1.7, 0])
+
+with self.voiceover(text=tr("""Resumamos. <bookmark mark='i'/> La intersección de dos subespacios es un subespacio. <bookmark mark='u'/> Su unión, en cambio, puede no serlo: <bookmark mark='s'/> la suma de dos de sus vectores puede quedar fuera.""",
+                            """Let us sum up. <bookmark mark='i'/> The intersection of two subspaces is a subspace. <bookmark mark='u'/> Their union, by contrast, may fail to be one: <bookmark mark='s'/> the sum of two of its vectors may fall outside it.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(e1), FadeIn(e2), FadeIn(lente), FadeIn(RI), FadeIn(v_i), run_time=0.8)
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(r1), FadeIn(r2), FadeIn(RU), run_time=0.8)
+    self.wait_until_bookmark("s")
+    self.play(GrowArrow(fx), GrowArrow(fy), run_time=0.5)
+    self.play(GrowArrow(fs), FadeIn(x_u), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En el próximo vídeo definiremos las funciones lineales.""",
+                            """In the next video we will define linear functions.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L06_V04_InterseccionDeSubespacios", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L06_V04_SubspaceIntersection", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L06_V04_InterseccionDeSubespacios", escenas="L06_V04_E00_Portada L06_V04_E01_Ejemplo L06_V04_E02_Interseccion L06_V04_E03_Union L06_V04_E04_Resumen ZCreditosFinales", cierre="L06_V04_E04_Resumen", video="L06_V04_InterseccionDeSubespacios", idioma="es")
+# +call: montaje(fichero="L06_V04_SubspaceIntersection", escenas="L06_V04_E00_Portada L06_V04_E01_Ejemplo L06_V04_E02_Interseccion L06_V04_E03_Union L06_V04_E04_Resumen ZCreditosFinales", cierre="L06_V04_E04_Resumen", video="L06_V04_SubspaceIntersection", idioma="en")
+
+# +call: guion(fichero="L06_V04_InterseccionDeSubespacios", idioma="es")
+# +call: guion(fichero="L06_V04_InterseccionDeSubespacios", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L06_V04_InterseccionDeSubespacios" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L06_V04_InterseccionDeSubespacios" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L06-V04-InterseccionDeSubespacios.org")'
+#+END_SRC

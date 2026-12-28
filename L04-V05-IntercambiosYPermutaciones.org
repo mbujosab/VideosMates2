@@ -1,0 +1,1976 @@
+#+TITLE: Lección 4 del curso - Vídeo 5: intercambios y permutaciones
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Intercambios y permutaciones - L04 V05
+
+Quinto vídeo de la lección 4. Cubre los apartados «Intercambios» y «Permutaciones» de la Sección 4.1 del libro
+(=Cap04-TransfElementalesYEliminacion.tex=, líneas 842-1167): el intercambio $\OEin{i}{j}$ de dos columnas, que no es
+un tercer tipo de transformación elemental sino una secuencia de tres transformaciones de Tipo I y una de Tipo II (la
+que multiplica por $-1$); la matriz de intercambio $\Mint{i}{j}$, que es simétrica, es un producto de cuatro matrices
+elementales y cuyo cuadrado es la identidad; la igualdad $\TEIC{i}{j}{\Mat{A}}=\Mat{A}\TEICpE{i}{j}{\Mat{I}}$,
+demostrada columna a columna; y las permutaciones y las matrices de permutación $\MP$, que son productos de matrices
+de intercambio y pueden no ser simétricas. *No entran* las definiciones de los dos tipos de transformaciones
+elementales (L04-V01 y V02), la notación de las matrices elementales (L04-V03) ni la teoría de las secuencias
+(L04-V04), de la que solo se recuerda, en una frase, que aplicar una secuencia es multiplicar por sus matrices
+elementales.
+
+Ficheros: =./lib/L04_V05_IntercambiosYPermutaciones.py= (español) y
+=../videoMath2/lib/L04_V05_InterchangesPermutations.py= (inglés). Títulos de YouTube: «Intercambios y permutaciones |
+Álgebra lineal 4.5» (47 caracteres) y «Interchanges and permutations | Linear algebra 4.5» (50 caracteres).
+
+Idea en una frase: /intercambiar dos columnas se consigue con tres transformaciones elementales de Tipo I y una de
+Tipo II; equivale a multiplicar por una matriz de intercambio, que es simétrica y cuyo cuadrado es la identidad; y con
+varios intercambios se reordenan las columnas: una permutación/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda de las lecciones
+3 a 5, =tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=). Nada está aprobado. Informe: =tmp/informe_L04-V05.md=.
+Índices de glifos: =tmp/glifos_L04-V05/glifos.py=; ensayo del código sin imagen ni voz: =tmp/glifos_L04-V05/ensayo.py=.
+
+L04-V04 (secuencias de transformaciones) se escribió a la vez que este vídeo; su org se leyó al terminar la primera
+versión de este, y de él se toma, sin cambios, la notación de las secuencias (apartado «Añadido en L04-V04»): las
+transformaciones seguidas como subíndice de la matriz (=subindices=, escena 2) y el esquema de matrices y flechas con
+la transformación encima (=flecha_tau= y =esquema=, escena 7). Se supone lo que ya cuenta: que aplicar una secuencia
+de transformaciones elementales es multiplicar, por la derecha, por las matrices elementales de la secuencia, en el
+mismo orden, y que la identidad transformada con una secuencia es un producto de matrices elementales. Su anuncio
+(«En el próximo vídeo usaremos una secuencia de transformaciones elementales para intercambiar dos columnas») encaja
+con este vídeo.
+
+** Decisiones por validar
+
+1. *Reparto en ocho escenas*: el intercambio y su notación; el intercambio como secuencia de cuatro transformaciones
+   elementales, con números; lo mismo con letras (demostración); la matriz de intercambio (definición, simétrica,
+   producto de cuatro matrices elementales); intercambiar columnas es multiplicar (ejemplo y demostración columna a
+   columna); el cuadrado es la identidad (con tarjeta de pausa); permutaciones; resumen. Unos ocho minutos.
+2. *Ejemplo numérico propio*: la matriz de columnas $(1,2)$, $(3,4)$ y $(5,6)$, con el intercambio de las columnas
+   primera y tercera. No es la matriz de L04-V01 a V03 (columnas $(1,2)$, $(0,1)$, $(1,1)$): en aquella, la primera
+   fila queda igual al intercambiar y el intercambio se ve peor. El libro hace el ejercicio sobre la identidad de
+   orden 3 ($\Mint{1}{2}$) y pone el ejemplo del producto con una matriz de letras $a$, $b$, $c$; aquí los cuatro pasos
+   se ven sobre una matriz con todas las columnas distintas, y la identidad queda para la escena de la matriz de
+   intercambio.
+3. *Columnas con color en los ejemplos*: la columna que empieza en primer lugar, azul; la que empieza en tercer lugar,
+   verde vivo (colores de los vectores del plan); en los pasos intermedios, las columnas que no son ninguna de las
+   originales, en blanco. Así se sigue a cada columna de un vistazo (como en L02-V06). El plan dice «números en
+   blanco» para los ejemplos: es una excepción deliberada. En la tabla con letras (escena 3), $\VectC{A}{i}$ entera en
+   azul y $\VectC{A}{j}$ entera en verde vivo (la letra $\Mat{A}$ no va en naranja en esa tabla; sí en las demás
+   fórmulas). En la escena 7, las tres columnas de la identidad en azul, naranja y verde vivo.
+4. *Los cuatro pasos se cuentan dos veces*: con números (escena 2: una sola matriz que cambia, a la derecha de la
+   original, y las cuatro transformaciones como subíndices de la original, que es la segunda escritura de las
+   secuencias de L04-V04; no una flecha por paso, que pediría cinco matrices en fila) y con letras
+   (escena 3: una tabla con las dos columnas que cambian, una fila por paso). La segunda es la demostración del
+   apartado b del ejercicio del libro, hecha con las columnas de una matriz cualquiera $\Mat{A}$ en vez de las de
+   $\Mat{I}$: así demuestra de una vez que la secuencia intercambia dos columnas de cualquier matriz. En los pasos
+   segundo y tercero se escribe la cuenta ($\VectC{A}{i}-\big(\VectC{A}{i}+\VectC{A}{j}\big)$) antes de simplificarla
+   (el libro da solo el resultado).
+5. *«Restar»*: la voz dice «restamos la tercera columna a la primera, que es sumarle menos una vez la tercera» (la
+   transformación es $\OEsu{-1}{3}{1}$). En la tabla con letras, la voz nombra las columnas de la tabla como «la de la
+   izquierda» y «la de la derecha» (las letras $i$ y $j$ ya no dicen lo que hay en cada posición).
+6. *La simetría se razona sobre el ejemplo* ($\Mint{1}{2}$ de orden 3): fuera de la diagonal solo hay dos unos, en
+   posiciones simétricas; al transponer intercambian sus posiciones. El libro lo demuestra por casos con $p$, $q$, $j$
+   y $k$; en el vídeo no hay demostración con letras, solo la fórmula $\Transp{\Mint{i}{j}}=\Mint{i}{j}$. *Letras*:
+   el libro llama $p$ y $q$ a los índices en la definición y en la simetría, e $i$ y $j$ en el resto; el vídeo usa
+   siempre $i$ y $j$.
+7. *$\Mint{i}{j}$ como producto de cuatro matrices elementales* (fórmula del libro): se justifica con una frase que
+   recuerda L04-V04 («aplicar una secuencia es multiplicar por sus matrices elementales, en el mismo orden»). No se
+   demuestra aquí.
+8. *Demostración de $\TEIC{i}{j}{\Mat{A}}=\Mat{A}\TEICpE{i}{j}{\Mat{I}}$*: la del libro, columna a columna, con una
+   cadena de tres pasos para la columna $i$ (el intercambio; una matriz por una columna de la identidad; las columnas
+   de la matriz de intercambio) y un cuarto paso sin línea (la definición del producto de matrices), como en L04-V01.
+   La columna $j$ y las demás se despachan en una frase («ocurre lo mismo», «no cambian»). Antes, el ejemplo numérico
+   del producto. Otra demostración posible, más corta: como el intercambio es una secuencia de transformaciones
+   elementales, basta lo visto en L04-V04; no se usa para que el vídeo se sostenga solo y siga al libro.
+   $\Mat{A}\elemR{\TEICPE{i}{j}{\Mat{I}}}{i}$ se escribe sin paréntesis alrededor del producto (regla de L03-V02).
+9. *El cuadrado de una matriz de intercambio*: con tarjeta de pausa (una pausa, sin pista: «Pause el vídeo e intente
+   calcular este producto») sobre $\Mint{1}{2}$ de orden 3; después el razonamiento del libro (multiplicar por la
+   matriz de intercambio intercambia otra vez las columnas, que vuelven a su sitio). La fórmula en pantalla es
+   $\TEICpE{i}{j}{\Mat{I}}\TEICpE{i}{j}{\Mat{I}}=\Mat{I}$, sin el paso intermedio del libro
+   ($\TEIC{i}{j}{\big(\Mint{i}{j}\big)}$, un subíndice sobre otro, difícil de leer en pantalla).
+10. *Permutaciones*: el ejemplo del libro, $\big(\Mint{1}{3}\big)\big(\Mint{1}{2}\big)$, contado como secuencia de dos
+    intercambios sobre la identidad de orden 3. La notación $\MP$ se enseña con una frase («La escribimos con una ese
+    mayúscula gótica bajo la letra tau»); si a Marcos no le convence nombrar la letra, se quita la frase y el símbolo
+    queda para el vídeo en que haga falta (lección 5). Añadido de las transparencias: multiplicar por la derecha por
+    una matriz de permutación reordena las columnas ($\PC{\Mat{A}}=\Mat{A}\parentesis{\MP}$), en una frase.
+    Que no es simétrica se enseña con dos componentes (un uno en la fila 1 y columna 3, un cero en la fila 3 y
+    columna 1), sin la nota al pie del libro (producto de simétricas).
+11. *La voz no dice las letras sueltas*: «la columna i-ésima», «la columna j-ésima» (como L04-V01); «tau» solo al
+    presentar la notación; «Tipo uno/dos» en la voz y «Tipo I/II» en pantalla.
+12. *Colores*: los del plan y los de L04-V01: $\TrEl$, sus detalles y la $\Mat{I}$ de una matriz de intercambio o de
+    permutación, celeste; $\Mat{A}$ naranja; los números $1$ y $-1$ de las transformaciones de Tipo I y II, amarillos.
+    Franjas: amarilla en la columna que se multiplica y celeste en la que cambia.
+13. *Anuncio*: «En el próximo vídeo usaremos las transformaciones elementales para simplificar una matriz, con el
+    método de eliminación.» (L04-V06).
+14. *En inglés*, «interchange» (sustantivo y verbo), «interchange matrix» y «permutation matrix», como las
+    transparencias de clase (=L04.tex=); «elementary operation», «Type one».
+15. *Notación ampliada*: el apartado «Añadido en L04-V05» (más abajo) añade las funciones del intercambio y de la
+    permutación (=t_in=, =t_Min=, =k_tau3=, =partes_tau3=, =tau_in=, =elem_in=, =elem_per=, =intercambia=,
+    =pasos_intercambio=, =aplica=, =tau_paso=). Los cuatro apartados anteriores (L04-V01 a V04) van copiados
+    literalmente, aunque de los de L04-V03 y V04 solo se usan =subindices=, =flecha_tau= y =esquema=.
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                                   | Pausas |
+|--------+---------------------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                                     |        |
+|      1 | Arranque; el intercambio de dos columnas y su notación                                      |        |
+|      2 | El intercambio con cuatro transformaciones elementales, con números                         |        |
+|      3 | Lo mismo con las columnas de cualquier matriz (demostración)                                |        |
+|      4 | Matriz de intercambio: definición, simétrica, producto de cuatro matrices elementales       |        |
+|      5 | Intercambiar columnas es multiplicar por la matriz de intercambio (ejemplo y demostración)  |        |
+|      6 | El cuadrado de una matriz de intercambio es la identidad                                    |      1 |
+|      7 | Permutaciones y matrices de permutación                                                     |        |
+|      8 | Resumen y anuncio                                                                           |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - El intercambio de dos columnas
+1. «En este vídeo veremos el intercambio de dos columnas de una matriz. Veremos que es una secuencia de
+   transformaciones elementales, y conoceremos las matrices de intercambio y las matrices de permutación.» [título]
+2. [la matriz] «Tomemos esta matriz, [franja en la primera columna] e intercambiemos su primera columna [franja en la
+   tercera] y su tercera columna.»
+3. [flecha y corchetes; la primera columna viaja] «La primera columna pasa al tercer lugar, [la tercera viaja] la
+   tercera pasa al primero, [la segunda baja] y la segunda no cambia.»
+4. [rótulo] «Esta operación es un intercambio. [$\TrEl$ y los corchetes] Lo escribimos con la letra tau y, debajo,
+   entre corchetes, [los índices y las flechas] los índices de las dos columnas, unidos por dos flechas.»
+5. «Como transforma las columnas, va como subíndice a la derecha de la matriz. [la flecha se convierte en el igual]
+   Así, la matriz con su subíndice es igual a la matriz transformada.»
+
+*** Escena 2 - Con cuatro transformaciones elementales
+1. [la matriz] «El intercambio no es un tipo nuevo de transformación elemental. Podemos conseguirlo con cuatro
+   transformaciones elementales, aplicadas una detrás de otra. Las escribiremos como subíndices de la matriz, [una
+   copia de la matriz, a la derecha] y a su derecha veremos la matriz transformada.»
+2. «Primero sumamos [$\OEsu{1}{1}{3}$ y el igual; franja amarilla] la primera columna [franja celeste; la columna cambia] a la
+   tercera.»
+3. «Después restamos [$\OEsu{-1}{3}{1}$; franja] la tercera columna [franja; cambia] a la primera, que es sumarle
+   menos una vez la tercera. [la columna nueva y la tercera original, señaladas] Ahora la primera columna es el
+   opuesto de la tercera columna original.»
+4. «Volvemos a sumar [$\OEsu{1}{1}{3}$; franja] la primera columna [franja; cambia] a la tercera. [señaladas] En el
+   tercer lugar queda la primera columna original.»
+5. «Por último, multiplicamos [$\OEpr{-1}{1}$; franja] la primera columna [cambia] por menos uno, [señaladas] y en el
+   primer lugar queda la tercera columna original.»
+6. «Las dos columnas han intercambiado sus posiciones. [«Tipo I» bajo tres de ellas] Hemos usado tres
+   transformaciones de Tipo uno [«Tipo II» bajo la última] y una de Tipo dos.»
+
+*** Escena 3 - Con cualquier matriz
+1. «Estos cuatro pasos intercambian dos columnas de cualquier matriz. Para demostrarlo, sigamos las dos columnas que
+   cambian: [$\VectC{A}{i}$] la columna i-ésima [$\VectC{A}{j}$] y la columna j-ésima.»
+2. «Primero sumamos [$\OEsu{1}{i}{j}$ y la fila nueva] la columna de la izquierda a la de la derecha.»
+3. «Después restamos [$\OEsu{-1}{j}{i}$ y la cuenta] la de la derecha a la de la izquierda. [se van los dos
+   $\VectC{A}{i}$] La columna i-ésima se cancela, y queda el opuesto de la columna j-ésima.»
+4. «Volvemos a sumar [$\OEsu{1}{i}{j}$ y la cuenta] la de la izquierda a la de la derecha. [se van los dos
+   $\VectC{A}{j}$] Ahora se cancela la columna j-ésima.»
+5. «Por último, multiplicamos [$\OEpr{-1}{i}$ y la última fila] la de la izquierda por menos uno.»
+6. [la primera fila y la última, señaladas] «Las dos columnas han intercambiado sus posiciones, y las demás columnas
+   de la matriz no han cambiado.»
+7. [$\TEIC{i}{j}{\Mat{A}}$] «Así pues, el intercambio [el igual y la matriz con las cuatro transformaciones como
+   subíndice] es una secuencia de cuatro transformaciones elementales: tres de Tipo uno, y una de Tipo dos que
+   multiplica por menos uno.»
+
+*** Escena 4 - Matrices de intercambio
+1. [la identidad de orden 3] «Tomemos una matriz identidad, [el subíndice, el igual; las columnas viajan] e
+   intercambiemos sus dos primeras columnas.»
+2. [rótulo con la definición] «El resultado es una matriz de intercambio. [$\Mint{i}{j}$] La escribimos con la letra
+   de la identidad, y el intercambio como subíndice.»
+3. «Toda matriz de intercambio es simétrica. [los dos unos, amarillos] Fuera de la diagonal solo tiene dos unos,
+   [línea de la diagonal] en posiciones simétricas. [los dos unos intercambian sus posiciones; la fórmula] Al
+   transponer la matriz, los dos unos intercambian sus posiciones, y la matriz no cambia.»
+4. «El intercambio es una secuencia de cuatro transformaciones elementales, y aplicar una secuencia es multiplicar por
+   sus matrices elementales, en el mismo orden. [la fórmula] Por tanto, una matriz de intercambio es un producto de cuatro
+   matrices elementales.»
+
+*** Escena 5 - Intercambiar columnas es multiplicar
+1. [la matriz] «Multipliquemos la matriz del principio [la matriz de intercambio, su nombre, el igual y los corchetes]
+   por la matriz de intercambio de las columnas primera y tercera.»
+2. [una franja recorre las columnas del producto] «Cada columna del producto es la primera matriz por una columna de
+   la segunda. Y las columnas de la matriz de intercambio son columnas de la identidad: [franja] la tercera, [franja]
+   la segunda [franja] y la primera.»
+3. «Una matriz por una columna de la identidad da la columna correspondiente de la matriz. Así que el producto tiene
+   [franjas; la columna viaja] la tercera columna de la matriz, [lo mismo] la segunda [lo mismo] y la primera: es la
+   matriz con las dos columnas intercambiadas.»
+4. [el ejemplo se va; $\TEIC{i}{j}{\Mat{A}}$] «Intercambiar dos columnas de una matriz [$=\Mat{A}$] da lo mismo que
+   multiplicarla, por la derecha, [$\TEICpE{i}{j}{\Mat{I}}$] por la matriz de intercambio.» [órdenes]
+5. «Vamos a demostrarlo, columna a columna. [$\elemR{\TEICPE{i}{j}{\Mat{A}}}{i}$] La columna i-ésima de la matriz
+   transformada [$=\VectC{A}{j}$] es la columna j-ésima de la matriz original.»
+6. [rótulo: la regla] «Ya vimos que una matriz por una columna de la identidad da la columna correspondiente de la
+   matriz. [$=\Mat{A}\VectCpE{I}{j}$] Así que podemos escribirla como uno de esos productos.»
+7. [rótulo: las columnas de la matriz de intercambio] «Y esa columna de la identidad
+   [$=\Mat{A}\elemR{\TEICPE{i}{j}{\Mat{I}}}{i}$] es la columna i-ésima de la matriz de intercambio.»
+8. [rótulo] «Por la definición del producto de matrices, [$\Mat{A}$ y la matriz de intercambio, señaladas] hemos
+   llegado a la columna i-ésima del producto.»
+9. «Con la columna j-ésima ocurre lo mismo, y las demás columnas no cambian. [recuadro del enunciado] Así pues, las
+   dos matrices son iguales columna a columna.»
+
+*** Escena 6 - Dos veces el mismo intercambio
+1. [la matriz de intercambio] «Multipliquemos una matriz de intercambio [otra vez la misma, el igual y los corchetes]
+   por ella misma.»
+2. Tarjeta: «Pause el vídeo e intente calcular este producto.»
+3. [franjas en las dos primeras columnas] «Multiplicar por la derecha por una matriz de intercambio intercambia dos
+   columnas. [las columnas viajan] Así que las dos primeras columnas de la matriz de la izquierda vuelven a su sitio,
+   [la tercera] y obtenemos la matriz identidad.»
+4. [$\TEICpE{i}{j}{\Mat{I}}\TEICpE{i}{j}{\Mat{I}}$] «Así pues, el cuadrado de una matriz de intercambio [$=\Mat{I}$]
+   es la matriz identidad.»
+
+*** Escena 7 - Permutaciones
+1. «Con varios intercambios, uno detrás de otro, podemos reordenar las columnas de una matriz. [la identidad] En esta
+   matriz identidad, [flecha, $\OEin{1}{3}$ y la matriz nueva] intercambiamos las columnas primera y tercera, [flecha,
+   $\OEin{1}{2}$ y la matriz nueva] y después, las columnas primera y segunda.»
+2. [rótulo] «Una secuencia de intercambios es una permutación. [rótulo; recuadro en la última matriz] Y la matriz que
+   resulta al aplicarla a una matriz identidad es una matriz de permutación.»
+3. «La escribimos [$\MP$] con una ese mayúscula gótica bajo la letra tau.»
+4. [$\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}$] «Cada intercambio equivale a multiplicar por una matriz de intercambio.
+   [$=\TEICpE{1}{3}{\Mat{I}}\TEICpE{1}{2}{\Mat{I}}$] Así que toda matriz de permutación es un producto de matrices de
+   intercambio.»
+5. «Las matrices de intercambio son simétricas, pero una matriz de permutación puede no serlo. [recuadro] Esta tiene un
+   uno en la primera fila y la tercera columna, [recuadro] y un cero en la tercera fila y la primera columna.»
+6. [$\Mat{A}\parentesis{\MP}$] «Y multiplicar una matriz, por la derecha, por una matriz de permutación
+   [$\PC{\Mat{A}}=$] reordena sus columnas del mismo modo.»
+
+*** Escena 8 - Resumen y anuncio
+1. «Resumamos. El intercambio de dos columnas [$\OEin{i}{j}$ y rótulo] es una secuencia de tres transformaciones
+   elementales de Tipo uno y una de Tipo dos.»
+2. «Al aplicarlo a una matriz identidad [$\Mint{i}{j}$ y rótulo] obtenemos una matriz de intercambio. Es simétrica, y
+   su cuadrado es la matriz identidad.»
+3. [$\TEIC{i}{j}{\Mat{A}}$] «Intercambiar dos columnas de una matriz [el resto, recuadrado] da lo mismo que
+   multiplicarla, por la derecha, por la matriz de intercambio.»
+4. «Y una secuencia de intercambios es una permutación. [$\MP$ y rótulo] Su matriz de permutación es un producto de
+   matrices de intercambio.»
+5. «En el próximo vídeo usaremos las transformaciones elementales para simplificar una matriz, con el método de
+   eliminación.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L04_V05_IntercambiosYPermutaciones.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Matrices elementales con su letra>>
+
+<<Notación de las secuencias>>
+
+<<Notación del intercambio y la permutación>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L04_V05_InterchangesPermutations.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Matrices elementales con su letra>>
+
+<<Notación de las secuencias>>
+
+<<Notación del intercambio y la permutación>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L04_V05_IntercambiosYPermutaciones(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Intercambio>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Secuencia con números>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Secuencia con letras>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Matriz de intercambio>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Producto>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Cuadrado>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Permutaciones>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L04_V05_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L04_V05_E01_Intercambio(MiEscenaConVoz):
+    def construct(self):
+        <<Intercambio>>
+
+class L04_V05_E02_SecuenciaNumeros(MiEscenaConVoz):
+    def construct(self):
+        <<Secuencia con números>>
+
+class L04_V05_E03_SecuenciaLetras(MiEscenaConVoz):
+    def construct(self):
+        <<Secuencia con letras>>
+
+class L04_V05_E04_MatrizDeIntercambio(MiEscenaConVoz):
+    def construct(self):
+        <<Matriz de intercambio>>
+
+class L04_V05_E05_Producto(MiEscenaConVoz):
+    def construct(self):
+        <<Producto>>
+
+class L04_V05_E06_Cuadrado(MiEscenaConVoz):
+    def construct(self):
+        <<Cuadrado>>
+
+class L04_V05_E07_Permutaciones(MiEscenaConVoz):
+    def construct(self):
+        <<Permutaciones>>
+
+class L04_V05_E08_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Intercambios y permutaciones", "Interchanges and permutations")
+#+END_SRC
+
+** Notación de las transformaciones elementales (para toda la lección 4)
+
+Este apartado es el que deben copiar los vídeos siguientes de la lección 4 (y los de la 5 que usen $\TrEl$). La
+notación es la del libro (Sección 4.1) y las macros, las de =nacal.sty= (bloque «Operaciones elementales y
+permutaciones»); no se define ninguna macro nueva.
+
+*Macros de =nacal.sty=* (las de este vídeo, y las que vendrán):
+
+| Macro                                   | Resultado                                      | Qué es                                                     |
+|-----------------------------------------+------------------------------------------------+------------------------------------------------------------|
+| =\TrEl=                                 | $\TrEl$                                        | la letra de la transformación (tau en negrita)             |
+| =\OpE{detalles}=                        | $\OpE{\text{detalles}}$                        | $\TrEl$ con los detalles debajo, entre corchetes           |
+| =\su{\lambda}{i}{j}=                    | $\su{\lambda}{i}{j}$                           | detalles de Tipo I (índices en negrita, número entre paréntesis) |
+| =\OEsu{\lambda}{i}{j}=                  | $\OEsu{\lambda}{i}{j}$                         | transformación de Tipo I: suma $\lambda$ veces el vector $i$ al $j$ |
+| =\TESC{\lambda}{i}{j}{\Mat{A}}=         | $\TESC{\lambda}{i}{j}{\Mat{A}}$                | Tipo I sobre las columnas de $\Mat{A}$ (subíndice a la derecha) |
+| =\TESCpE{...}=, =\TESCPE{...}=          | $\TESCPE{\lambda}{i}{j}{\Mat{I}}$              | lo mismo entre paréntesis (=pE= pequeños, =PE= grandes); con =p= o =P=, los paréntesis rodean solo a la matriz |
+| =\elemR{\TESCPE{...}{\Mat{A}}}{k}=      | $\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}$   | columna $k$ de la matriz transformada                      |
+| =\pr{\alpha}{i}=, =\OEpr=, =\TEPC=      | $\TEPC{\alpha}{i}{\Mat{A}}$                    | Tipo II (L04-V02): multiplica por $\alpha$ el vector $i$   |
+| =\OEg=, =\TEC{\Mat{A}}=, =\TECpE=       | $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$         | transformación genérica, sin detalles (L04-V02 y V03)      |
+| =\pe{i}{j}=, =\OEin=, =\TEIC=           | $\TEIC{i}{j}{\Mat{A}}$                         | intercambio (L04-V05)                                      |
+| =\TESF=, =\TEPF=, =\TEIF=               | $\TESF{\lambda}{i}{j}{\Mat{A}}$                | sobre las filas: subíndice a la izquierda (Apéndice 4.A)   |
+
+*Cuenta de glifos* de =MathTex= (comprobada con =tmp/glifos_L04-V01/glifos.py=, 2026-12-24), con $\lambda$, $i$ y $j$ de
+un glifo cada uno. Ojo: $\TrEl$ va *antes* que sus detalles, aunque se dibuje centrada sobre ellos.
+
+- =\OEsu{\lambda}{i}{j}=, 9: $\TrEl$ 0, [ 1, ( 2, $\lambda$ 3, ) 4, $i$ 5, + 6, $j$ 7, ] 8.
+- =\TESC{\lambda}{i}{j}{\Mat{A}}=, 10: $\Mat{A}$ 0 y la transformación del 1 al 9.
+- =\TESCPE{\lambda}{i}{j}{\Mat{I}}= (y =\TESCpE=), 12: ( 0, $\Mat{I}$ 1, la transformación del 2 al 10, ) 11.
+- =\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}=, 14: lo anterior, | 12, $k$ 13.
+- Si el número tiene más glifos ($-2$ son dos), los siguientes se desplazan: =k_tau= y =partes_tau= tienen el
+  parámetro =nl= (número de glifos del número).
+
+*Colores* (plan de la tanda): $\TrEl$ y sus detalles, celeste (=COLOR_TAU=, =#4FC3F7=); el número, amarillo
+(=COLOR_ESCALAR=), también dentro de los detalles; en una matriz elemental, la $\Mat{I}$ también celeste; en una matriz
+transformada, la letra conserva su color ($\Mat{A}$ naranja). Franjas de los ejemplos: amarilla en la columna que se
+multiplica y celeste en la que cambia.
+
+*Funciones*:
+- =t_su(l, i, j)= y =t_Msu(l, i, j, M, par)=: las cadenas de LaTeX (=\OEsu{...}= y =\TESC{...}{\Mat{M}}=, con =par= igual
+  a =""=, ="p"=, ="P"=, ="pE"= o ="PE"=).
+- =k_tau(k0, nl=1)=: los colores de los glifos de una transformación de Tipo I cuyo glifo $\TrEl$ es el =k0= (para
+  =colorea=).
+- =partes_tau(m, k0=0, nl=1)=: las piezas de la transformación dentro de una fórmula (=tau=, =corchetes=, =escalar= con
+  sus paréntesis, =i=, =mas=, =j=), para señalarlas o hacerlas aparecer una a una.
+- =tau_su(l, i, j, font_size)=: la transformación sola, ya coloreada.
+- =subindice(m, op)=: coloca una transformación como subíndice a la derecha de una matriz *numérica* (=IntegerMatrix=):
+  la letra $\TrEl$ a la altura del pie del corchete y los detalles colgando debajo, como en el libro. Colocar la
+  matriz antes de llamarla.
+- =suma_columna(cols, l, i, j)=: la cuenta (matriz dada por columnas; índices desde 1, como en el libro);
+  =identidad(n)=.
+
+#+name: Notación de las transformaciones elementales
+#+BEGIN_SRC python :eval no
+COLOR_TAU = ManimColor("#4FC3F7")   # transformaciones elementales y matrices elementales (lecciones 4 y 5): celeste
+
+
+def t_su(l, i, j):
+    r"""LaTeX de una transformación elemental de Tipo I, \OEsu{l}{i}{j}: suma l veces el vector i al vector j."""
+    return rf"\OEsu{{{l}}}{{{i}}}{{{j}}}"
+
+
+def t_Msu(l, i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo I como subíndice a la derecha (sobre las columnas):
+    \TESC{l}{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o
+    grandes (el libro usa los grandes al seleccionar una columna y al multiplicar)."""
+    return rf"\TESC{par}{{{l}}}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo I cuyo glifo tau es el k0 (tau [ ( l ) i + j ]: 8 + nl
+    glifos, con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(8 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo I dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 7 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl], "mas": g[k0 + 5 + nl], "j": g[k0 + 6 + nl]}
+
+
+def tau_su(l, i, j, font_size=44, nl=1):
+    """La transformación de Tipo I sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_su(l, i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def subindice(m, op, k0=0, dx=0.06):
+    """Coloca la transformación op (una MathTex cuyo glifo tau es el k0) como subíndice a la derecha de la matriz
+    numérica m, que ya debe estar en su sitio: tau a la altura del pie del corchete, los detalles debajo."""
+    op.shift([m.get_right()[0] + dx - op.get_left()[0], m.get_bottom()[1] + 0.02 - op[0][k0].get_y(), 0])
+    return op
+
+
+def identidad(n):
+    """Las columnas de la matriz identidad de orden n."""
+    return [[1 if f == c else 0 for f in range(n)] for c in range(n)]
+
+
+def suma_columna(cols, l, i, j):
+    """Transformación elemental de Tipo I sobre una matriz dada por sus columnas: suma l veces la columna i a la
+    columna j (índices desde 1, como en el libro; j distinto de i). Devuelve las columnas nuevas."""
+    assert i != j, "en una transformación de Tipo I los dos índices son distintos"
+    nuevas = [list(c) for c in cols]
+    nuevas[j-1] = [l*a + b for a, b in zip(cols[i-1], cols[j-1])]
+    return nuevas
+#+END_SRC
+
+*** Añadido en L04-V02: Tipo II y transformación genérica
+
+Lo que sigue amplía el apartado anterior (que es copia literal del de L04-V01) con las transformaciones de Tipo II y
+con la transformación genérica, sin detalles. Mismas macros de =nacal.sty=; ninguna nueva.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V02/glifos.py=, 2026-12-24), con $\alpha$ e $i$ de un glifo:
+
+- =\OEpr{\alpha}{i}=, 7: $\TrEl$ 0, [ 1, ( 2, $\alpha$ 3, ) 4, $i$ 5, ] 6.
+- =\TEPC{\alpha}{i}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la transformación del 1 al 7.
+- =\TEPCPE{\alpha}{i}{\Mat{I}}= (y =\TEPCpE=), 10: ( 0, $\Mat{I}$ 1, la transformación del 2 al 8, ) 9.
+- =\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}=, 12: lo anterior, | 10, $k$ 11.
+- =\TEPCp{3}{1}{\Mat{A}\Mat{B}}= (los paréntesis rodean solo a las matrices), 11: ( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3 y la
+  transformación del 4 al 10.
+- Genérica, sin detalles: =\OEg=, 1 ($\TrEl$); =\TEC{\Mat{A}}=, 2 ($\Mat{A}$ 0, $\TrEl$ 1, como subíndice corriente);
+  =\TECpE{\Mat{I}}=, 4 (( 0, $\Mat{I}$ 1, $\TrEl$ 2, ) 3); =\TECp{\Mat{A}\Mat{B}}=, 5 (( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3,
+  $\TrEl$ 4); =\TrC[\OEg]{\Mat{A}\Mat{B}}=, 3 ($\Mat{A}$ 0, $\Mat{B}$ 1, $\TrEl$ 2).
+
+*Funciones* (las de Tipo II llevan un 2 o =pr= en el nombre):
+- =t_pr(a, i)= y =t_Mpr(a, i, M, par)=: las cadenas de LaTeX (=\OEpr{...}= y =\TEPC{...}{\Mat{M}}=).
+- =k_tau2(k0, nl=1)=: colores de los glifos de una transformación de Tipo II cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau2(m, k0=0, nl=1)=: sus piezas (=tau=, =corchetes=, =escalar= con sus paréntesis, =i=).
+- =tau_pr(a, i, font_size)=: la transformación sola, ya coloreada (=subindice= sirve igual para ella).
+- =multiplica_columna(cols, a, i)=: la cuenta (matriz dada por columnas; índice desde 1).
+- =T_G= y =K_G=: la regla general $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$ (8 glifos: $\Mat{A}$ 0, $\TrEl$ 1, = 2,
+  $\Mat{A}$ 3, ( 4, $\Mat{I}$ 5, $\TrEl$ 6, ) 7) y sus colores; =regla_general(font_size)= la devuelve coloreada.
+
+#+name: Notación de Tipo II y genérica
+#+BEGIN_SRC python :eval no
+def t_pr(a, i):
+    r"""LaTeX de una transformación elemental de Tipo II, \OEpr{a}{i}: multiplica por a el vector i (a distinto de 0)."""
+    return rf"\OEpr{{{a}}}{{{i}}}"
+
+
+def t_Mpr(a, i, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo II como subíndice a la derecha (sobre las columnas):
+    \TEPC{a}{i}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEPC{par}{{{a}}}{{{i}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau2(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo II cuyo glifo tau es el k0 (tau [ ( a ) i ]: 6 + nl glifos,
+    con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(6 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau2(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo II dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl]}
+
+
+def tau_pr(a, i, font_size=44, nl=1):
+    """La transformación de Tipo II sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_pr(a, i), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau2(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def multiplica_columna(cols, a, i):
+    """Transformación elemental de Tipo II sobre una matriz dada por sus columnas: multiplica por a la columna i
+    (índice desde 1, como en el libro; a distinto de cero). Devuelve las columnas nuevas."""
+    assert a != 0, "en una transformación de Tipo II el número es distinto de cero"
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1] = [a*x for x in cols[i-1]]
+    return nuevas
+
+
+# la regla para cualquier transformación elemental (tau sin detalles): A_tau = A (I_tau)
+T_G = r"\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}"
+K_G = {0: COLOR_B, 1: COLOR_TAU, 3: COLOR_B, 5: COLOR_TAU, 6: COLOR_TAU}
+
+
+def regla_general(font_size=52):
+    """A_tau = A (I_tau), con tau sin detalles: 8 glifos; el lado izquierdo, 0-1; el igual, 2."""
+    m = MathTex(T_G, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8, (m.tex_string, len(m[0]))
+    for k, c in K_G.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V03: las matrices elementales con su letra
+
+Los dos apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I) y
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica). Este vídeo solo añade dos funciones, que devuelven
+ya coloreada una matriz elemental escrita con su letra: =elem_su(l, i, j, font_size, nl)=, $\TESC{\lambda}{i}{j}{\Mat{I}}$,
+y =elem_pr(a, i, font_size, nl)=, $\TEPC{\alpha}{i}{\Mat{I}}$. En las dos la $\Mat{I}$ es el glifo 0 y $\TrEl$ el 1, así
+que sus piezas se sacan con =partes_tau(m, 1, nl)= y =partes_tau2(m, 1, nl)=.
+
+Cuenta de glifos (=tmp/glifos_L04-V03/glifos.py=, 2026-12-24): $\TESC{-7}{1}{2}{\Mat{I}}$, 11 (el número $-7$ son dos
+glifos, =nl=2=); $\TEPC{-10}{3}{\Mat{I}}$, 10 (=nl=3=). Ojo: cuando la transformación es subíndice de una letra (=\TESC=,
+=\TEPC=), los detalles salen en tamaño de subíndice, más pequeños que bajo la letra $\TrEl$ suelta de =\OEsu= y =\OEpr=.
+
+#+name: Matrices elementales con su letra
+#+BEGIN_SRC python :eval no
+def elem_su(l, i, j, font_size=56, nl=1):
+    """La matriz elemental de Tipo I con su letra, I con la transformación como subíndice: I 0, tau 1 y los detalles
+    hasta el 8 + nl. Todo celeste y el número amarillo."""
+    m = MathTex(t_Msu(l, i, j, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 9 + nl, (m.tex_string, len(m[0]))
+    m[0][0].set_color(COLOR_TAU)
+    for k, c in k_tau(1, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def elem_pr(a, i, font_size=56, nl=1):
+    """La matriz elemental de Tipo II con su letra: I 0, tau 1 y los detalles hasta el 6 + nl."""
+    m = MathTex(t_Mpr(a, i, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 7 + nl, (m.tex_string, len(m[0]))
+    m[0][0].set_color(COLOR_TAU)
+    for k, c in k_tau2(1, nl).items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V04: secuencias de transformaciones
+
+Los tres apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I),
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica) y =L04-V03-NotacionDeLasTransformaciones.org= (las
+matrices elementales con su letra). Este vídeo añade la notación de las secuencias, con las macros de =nacal.sty= que
+usa el libro; ninguna nueva.
+
+| Macro                                         | Resultado                                  | Qué es                                                    |
+|-----------------------------------------------+--------------------------------------------+-----------------------------------------------------------|
+| =\OEg[1]=                                     | $\OEg[1]$                                  | transformación genérica numerada                           |
+| =\TEC[1]{\Mat{A}}=, =\TECpE[1]{\Mat{I}}=      | $\TEC[1]{\Mat{A}}$, $\TECpE[1]{\Mat{I}}$   | la matriz transformada y la matriz elemental, numeradas    |
+| =\TECp[2]{...}=, =\TECP[2]{...}=              | $\TECp[2]{\TEC[1]{\Mat{A}}}$               | transformación de lo que va entre paréntesis (pequeños o grandes) |
+| =\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}=             | $\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}$          | la secuencia que se le dé, como subíndice                  |
+| =\SITEC{1}{k}{\Mat{A}}=                       | $\SITEC{1}{k}{\Mat{A}}$                    | secuencia de la primera a la $k$-ésima sobre las columnas   |
+| =\SITECpE{1}{k}{\Mat{I}}=, =\SITECPE=         | $\SITECpE{1}{k}{\Mat{I}}$                  | lo mismo entre paréntesis (pequeños o grandes)             |
+| =\xrightarrow{\OEpr{3}{2}}=                   | $\xrightarrow{\OEpr{3}{2}}$                | un paso del esquema: la transformación, sobre la flecha    |
+
+*Cuenta de glifos* (=tmp/glifos_L04-V04/glifos.py=, 2026-12-24):
+
+- =\SITEC{1}{k}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la secuencia del 1 al 7 ($\TrEl$ 1, 1 2, tres puntos 3 a 5, $\TrEl$ 6,
+  $k$ 7). =\SITECpE{1}{k}{\Mat{I}}=, 10: ( 0, $\Mat{I}$ 1, la secuencia del 2 al 8, ) 9.
+- =\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}=, 5: $\Mat{A}$ 0, $\TrEl$ 1, 1 2, $\TrEl$ 3, 2 4.
+- =\TECpE[1]{\Mat{I}}=, 5: ( 0, $\Mat{I}$ 1, $\TrEl$ 2, 1 3, ) 4.
+- =\xrightarrow{\OEpr{3}{2}}=: la transformación va *primero* (7 glifos: $\TrEl$ 0 y los detalles del 1 al 6) y
+  después la flecha, partida en varios trozos de asta (tantos como pida su anchura) y la punta, que es el *último*
+  glifo. Con =\OEsu{2}{1}{2}=, la transformación son los glifos 0 a 8.
+- La flecha con los detalles apilados (la del libro, =\underset= de un =subarray= bajo =\OEg=): $\TrEl$ 0, los
+  detalles de la primera transformación, los de la segunda, y la flecha; el número de cada transformación es el tercer
+  glifo de sus detalles.
+- En $\TrC[\OEpr{3}{2}\OEsu{2}{1}{2}]{\Mat{I}}$ (17 glifos) cada $\TrEl$ va delante de sus detalles: $\Mat{I}$ 0,
+  primera transformación del 1 al 7, segunda del 8 al 16.
+
+*Funciones*:
+- =k_sec(k0)=: colores de la secuencia $\OEg[1]\cdots\OEg[k]$ cuyo primer glifo es el =k0= (siete glifos, celestes).
+- =flecha_tau(op_tex, colores, n_op, font_size)=: un paso del esquema, la flecha con la transformación encima; lleva
+  el atributo =op= (los glifos de la transformación) y =punta= (el último glifo, que se pone a la altura del centro de
+  las matrices). =flecha_pr(a, i)= y =flecha_su(l, i, j)= la dan ya coloreada para cada tipo.
+- =flecha_apilada(detalles, font_size)=: la flecha que agrupa varios pasos; =detalles= es una lista de pares (LaTeX de
+  los detalles, número de glifos), que dan =det_pr(a, i)= y =det_su(l, i, j)=. Lleva los atributos =tau=, =bloques=
+  (los detalles de cada transformación), =asta= (la flecha entera) y =punta=.
+- =esquema(piezas, y, buff, x)=: coloca en fila matrices y flechas (las flechas, con la punta a la altura =y=).
+- =subindices(m, ops, buff)=: coloca varias transformaciones seguidas como subíndice a la derecha de una matriz
+  numérica (la primera con =subindice=; las demás, a su derecha, con las $\TrEl$ a la misma altura).
+- =regla_secuencia(font_size)=: $\SITEC{1}{k}{\Mat{A}}=\Mat{A}\SITECpE{1}{k}{\Mat{I}}$, coloreada (20 glifos: el lado
+  izquierdo, 0 a 7; el igual, 8; $\Mat{A}$ 9; la identidad transformada, entre paréntesis, 10 a 19).
+
+#+name: Notación de las secuencias
+#+BEGIN_SRC python :eval no
+def k_sec(k0):
+    r"""Colores de los siete glifos de la secuencia \OEg[1]\cdots\OEg[k] cuyo primer glifo es el k0: celestes."""
+    return {k0 + d: COLOR_TAU for d in range(7)}
+
+
+def flecha_tau(op_tex, colores, n_op, font_size=60):
+    """Un paso del esquema: una flecha con la transformación encima. Los n_op primeros glifos son la transformación
+    (atributo `op`); el último, la punta de la flecha (atributo `punta`)."""
+    m = MathTex(r"\xrightarrow{" + op_tex + "}", tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) >= n_op + 2, (m.tex_string, len(m[0]))
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    m.op, m.punta = VGroup(*m[0][:n_op]), m[0][-1]
+    return m
+
+
+def flecha_pr(a, i, font_size=60, nl=1):
+    """El paso de una transformación de Tipo II."""
+    return flecha_tau(t_pr(a, i), k_tau2(0, nl), 6 + nl, font_size)
+
+
+def flecha_su(l, i, j, font_size=60, nl=1):
+    """El paso de una transformación de Tipo I."""
+    return flecha_tau(t_su(l, i, j), k_tau(0, nl), 8 + nl, font_size)
+
+
+def det_pr(a, i, nl=1):
+    """Detalles de una transformación de Tipo II, como los escribe el libro en una flecha que agrupa varios pasos, y
+    su número de glifos."""
+    return rf"\left[\left({a}\right)\mathbf{{{i}}}\right]", 5 + nl
+
+
+def det_su(l, i, j, nl=1):
+    """Detalles de una transformación de Tipo I, y su número de glifos."""
+    return rf"\left[\left({l}\right)\mathbf{{{i}}}+\mathbf{{{j}}}\right]", 7 + nl
+
+
+def flecha_apilada(detalles, font_size=52):
+    """La flecha que agrupa varios pasos (libro, Sección 4.1): bajo la letra tau, los detalles de cada transformación,
+    apilados en el orden en que se aplican. `detalles`: lista de pares (LaTeX, número de glifos), de det_pr y det_su.
+    Atributos: `tau`, `bloques` (los glifos de cada transformación), `asta` (la flecha entera) y `punta`."""
+    cuerpo = r"\\".join(t for t, _ in detalles)
+    m = MathTex(r"\xrightarrow{\underset{\begin{subarray}{c}" + cuerpo + r"\end{subarray}}{\OEg}}",
+                tex_template=myTemplate, font_size=font_size)
+    n_op = 1 + sum(n for _, n in detalles)
+    assert len(m[0]) >= n_op + 2, (m.tex_string, len(m[0]))
+    m[0][:n_op].set_color(COLOR_TAU)
+    m.tau, m.bloques, k = m[0][0], [], 1
+    for _, n in detalles:
+        m.bloques.append(VGroup(*m[0][k:k + n]))
+        m[0][k + 2].set_color(COLOR_ESCALAR)   # el número: tras el corchete y el paréntesis (un glifo)
+        k += n
+    m.asta, m.punta = VGroup(*m[0][n_op:]), m[0][-1]
+    return m
+
+
+def esquema(piezas, y, buff=0.3, x=0):
+    """Coloca en fila, centradas en x, las piezas de un esquema: matrices (su centro, a la altura y) y flechas de
+    flecha_tau o flecha_apilada (su punta, a la altura y)."""
+    for k, pz in enumerate(piezas):
+        if k:
+            pz.next_to(piezas[k-1], RIGHT, buff=buff)
+        ref = getattr(pz, "punta", pz)
+        pz.shift([0, y - ref.get_y(), 0])
+    VGroup(*piezas).set_x(x)
+    return piezas
+
+
+def subindices(m, ops, buff=0.1):
+    """Coloca las transformaciones ops (MathTex con la tau en el glifo 0) una tras otra como subíndice a la derecha de
+    la matriz numérica m, que ya debe estar en su sitio: a la izquierda, la que se aplica primero."""
+    subindice(m, ops[0])
+    for a, b in zip(ops, ops[1:]):
+        b.next_to(a, RIGHT, buff=buff)
+        b.shift([0, a[0][0].get_y() - b[0][0].get_y(), 0])
+    return ops
+
+
+# la regla de las secuencias: A con la secuencia = A por la identidad transformada con la secuencia
+T_R = r"\SITEC{1}{k}{\Mat{A}}=\Mat{A}\SITECpE{1}{k}{\Mat{I}}"
+
+
+def regla_secuencia(font_size=52):
+    """20 glifos: A 0, la secuencia 1-7, = 8, A 9, ( 10, I 11, la secuencia 12-18, ) 19."""
+    m = MathTex(T_R, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 20, (m.tex_string, len(m[0]))
+    for k, c in {0: COLOR_B, **k_sec(1), 9: COLOR_B, 11: COLOR_TAU, **k_sec(12)}.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V05: intercambio y permutación
+
+Los cuatro apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I),
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica), =L04-V03-NotacionDeLasTransformaciones.org= (las
+matrices elementales con su letra) y =L04-V04-SecuenciasDeTransformaciones.org= (secuencias). Este amplía la notación con el intercambio y la
+permutación (Sección 4.1 del libro, apartados «Intercambios» y «Permutaciones»). Mismas macros de =nacal.sty=; ninguna
+nueva: =\pe{i}{j}= ($\pe{i}{j}$, los detalles), =\OEin{i}{j}= ($\OEin{i}{j}$), =\TEIC{i}{j}{\Mat{A}}=
+($\TEIC{i}{j}{\Mat{A}}$; con =p=, =P=, =pE= o =PE=, entre paréntesis), =\Mint{i}{j}= ($\Mint{i}{j}$, la matriz de
+intercambio), =\OEper= ($\OEper$, la permutación), =\PC{\Mat{A}}= ($\PC{\Mat{A}}$) y =\MP= ($\MP$, la matriz de
+permutación). Una secuencia se escribe con las transformaciones seguidas en el subíndice, como en el libro y en
+L04-V04: =\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=, $\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}$.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V05/glifos.py=, 2026-12-24), con $i$ y $j$ de un glifo:
+
+- =\OEin{i}{j}=, 6: $\TrEl$ 0, [ 1, $i$ 2, $\rightleftharpoons$ 3 (un solo glifo), $j$ 4, ] 5.
+- =\TEIC{i}{j}{\Mat{A}}= (y =\Mint{i}{j}=, con $\Mat{I}$), 7: la letra 0 y la transformación del 1 al 6.
+- =\TEICpE{i}{j}{\Mat{I}}= (y =\TEICPE=), 9: ( 0, $\Mat{I}$ 1, la transformación del 2 al 7, ) 8.
+- =\elemR{\TEICPE{i}{j}{\Mat{A}}}{k}=, 11: lo anterior, | 9, $k$ 10.
+- =\OEper=, 4: $\TrEl$ 0, [ 1, $\perm$ 2, ] 3. =\MP= (y =\PC{\Mat{A}}=), 5: la letra 0 y la permutación del 1 al 4.
+- En una secuencia (=\TrC[...]{\Mat{A}}=): la letra 0 y, después, cada transformación con su $\TrEl$ delante de sus
+  detalles, una tras otra (=\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=, 13: $\Mat{I}$ 0, $\TrEl$ 1 y 7).
+
+*Colores*: como las demás transformaciones, todo celeste (=COLOR_TAU=), también la $\Mat{I}$ de una matriz de
+intercambio o de permutación; los índices del intercambio no llevan otro color.
+
+*Funciones* (las del intercambio llevan un 3 o =in= en el nombre):
+- =t_in(i, j)= y =t_Min(i, j, M, par)=: las cadenas de LaTeX (=\OEin{...}= y =\TEIC{...}{\Mat{M}}=).
+- =k_tau3(k0)=: colores de los glifos de un intercambio cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau3(m, k0=0)=: sus piezas (=tau=, =corchetes=, =i=, =flechas=, =j=).
+- =tau_in(i, j, font_size)=: el intercambio solo, ya coloreado (=subindice= sirve igual para él).
+- =elem_in(i, j, font_size)=: la matriz de intercambio con su letra, $\Mint{i}{j}$ ($\Mat{I}$ 0, $\TrEl$ 1).
+- =elem_per(font_size)=: la matriz de permutación con su letra, $\MP$.
+- =intercambia(cols, i, j)=: la cuenta (matriz dada por columnas; índices desde 1).
+- =pasos_intercambio(i, j)=: las cuatro transformaciones elementales que hacen el intercambio (ejercicio del libro),
+  cada una como una tupla (tres elementos, Tipo I; dos, Tipo II); =aplica(cols, paso)= aplica una de ellas y
+  =tau_paso(paso, font_size)= la escribe.
+
+#+name: Notación del intercambio y la permutación
+#+BEGIN_SRC python :eval no
+def t_in(i, j):
+    r"""LaTeX de un intercambio, \OEin{i}{j}: intercambia los vectores i y j."""
+    return rf"\OEin{{{i}}}{{{j}}}"
+
+
+def t_Min(i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con el intercambio como subíndice a la derecha (sobre las columnas):
+    \TEIC{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEIC{par}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau3(k0):
+    """Colores de los glifos de un intercambio cuyo glifo tau es el k0 (tau [ i <=> j ]: 6 glifos): todo celeste."""
+    return {k0 + d: COLOR_TAU for d in range(6)}
+
+
+def partes_tau3(m, k0=0):
+    """Las piezas de un intercambio dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5]), "i": g[k0 + 2], "flechas": g[k0 + 3], "j": g[k0 + 4]}
+
+
+def tau_in(i, j, font_size=44):
+    """El intercambio solo (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_in(i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def elem_in(i, j, font_size=56):
+    """La matriz de intercambio con su letra, I con el intercambio como subíndice: I 0, tau 1 y los detalles hasta el 6."""
+    m = MathTex(t_Min(i, j, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 7, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def elem_per(font_size=56):
+    r"""La matriz de permutación con su letra, \MP: I 0, tau 1, [ 2, la letra de la permutación 3, ] 4."""
+    m = MathTex(r"\MP", tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 5, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def intercambia(cols, i, j):
+    """Intercambio de las columnas i y j de una matriz dada por sus columnas (índices desde 1, como en el libro).
+    Devuelve las columnas nuevas."""
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1], nuevas[j-1] = list(cols[j-1]), list(cols[i-1])
+    return nuevas
+
+
+def pasos_intercambio(i, j):
+    """Las cuatro transformaciones elementales que intercambian los vectores i y j (ejercicio del libro): tres de
+    Tipo I (número, índice que se multiplica, índice que cambia) y una de Tipo II (número, índice)."""
+    return [(1, i, j), (-1, j, i), (1, i, j), (-1, i)]
+
+
+def aplica(cols, paso):
+    """Aplica una transformación elemental (una tupla de pasos_intercambio) a una matriz dada por sus columnas."""
+    return suma_columna(cols, *paso) if len(paso) == 3 else multiplica_columna(cols, *paso)
+
+
+def tau_paso(paso, font_size=40):
+    """La transformación elemental de una tupla de pasos_intercambio, escrita y coloreada."""
+    nl = len(str(paso[0]))
+    return tau_su(*paso, font_size=font_size, nl=nl) if len(paso) == 3 else tau_pr(*paso, font_size=font_size, nl=nl)
+#+END_SRC
+
+** Utilidades del vídeo
+
+Copiadas de =L04-V01-MatricesElementalesTipoI.org= y =L04-V03-NotacionDeLasTransformaciones.org= (que las tomaron de
+L03-V01 y L03-V05; no hay nada nuevo en =Comunes.org=): =matriz=, =tx=, =colorea=, =fila=, =marco=, =destaca=,
+=suelta=, =franja_columna=, =recorre=, =en_linea=, =baja=, =regla_AI=, =rotulo=, =rotulo2= y =en_fila=. Nuevas:
+=pinta= (color de algunas columnas de una matriz numérica), =viaja_columna= (una columna de una matriz viaja a una
+columna de otra), =cambia_columna= y =paso_num= (un paso de la secuencia sobre la matriz que va cambiando), =celda= (una
+casilla de la tabla de la escena 3), =col_in= y =enunciado_in=. De la notación de las secuencias de L04-V04 se usan
+=subindices= (escena 2) y =flecha_tau= y =esquema= (escena 7).
+
+Glifos (=tmp/glifos_L04-V05/glifos.py=, 2026-12-24), además de los de los apartados de notación:
+- Enunciado $\TEIC{i}{j}{\Mat{A}}=\Mat{A}\TEICpE{i}{j}{\Mat{I}}$, 18: $\Mat{A}$ 0, $\TrEl$ 1 (hasta el 6), = 7,
+  $\Mat{A}$ 8, ( 9, $\Mat{I}$ 10, $\TrEl$ 11 (hasta el 16), ) 17.
+- K0, $\elemR{\TEICPE{i}{j}{\Mat{A}}}{i}$, 11: ( 0, $\Mat{A}$ 1, $\TrEl$ 2, [ 3, $i$ 4, $\rightleftharpoons$ 5, $j$ 6,
+  ] 7, ) 8, | 9, $i$ 10.
+- K1, $=\VectC{A}{j}$, 4: = 0, $\Mat{A}$ 1, | 2, $j$ 3. K2, $=\Mat{A}\VectCpE{I}{j}$, 7: = 0, $\Mat{A}$ 1, ( 2,
+  $\Mat{I}$ 3, | 4, $j$ 5, ) 6.
+- K3, $=\Mat{A}\elemR{\TEICPE{i}{j}{\Mat{I}}}{i}$, 13: = 0, $\Mat{A}$ 1, ( 2, $\Mat{I}$ 3, $\TrEl$ 4, [ 5, $i$ 6,
+  $\rightleftharpoons$ 7, $j$ 8, ] 9, ) 10, | 11, $i$ 12.
+- Rótulo $\elemR{\TEICPE{i}{j}{\Mat{I}}}{i}=\VectC{I}{j}$, 15 ($\Mat{I}$ 1, $\TrEl$ 2 a 7).
+- Casillas de la tabla: $\VectC{A}{i}$, 3; $\VectC{A}{i}+\VectC{A}{j}$, 7 (+ 3); $-\VectC{A}{j}$, 4 ($-$ 0);
+  $\VectC{A}{i}-\big(\VectC{A}{i}+\VectC{A}{j}\big)$, 13 ($-$ 3, ( 4, + 8, ) 12);
+  $\VectC{A}{i}+\VectC{A}{j}-\VectC{A}{j}$, 11 (+ 3, $-$ 7).
+- Secuencia $\TEIC{i}{j}{\Mat{A}}=\TrC[\OEsu{1}{i}{j}\OEsu{-1}{j}{i}\OEsu{1}{i}{j}\OEpr{-1}{i}]{\Mat{A}}$, 45: $\Mat{A}$
+  0, $\TrEl$ 1 (hasta el 6), = 7, $\Mat{A}$ 8, y las cuatro transformaciones con su $\TrEl$ en el 9 (hasta el 17), el
+  18 (hasta el 27; $-1$, 21 y 22), el 28 (hasta el 36) y el 37 (hasta el 44; $-1$, 40 y 41).
+- Producto
+  $\Mint{i}{j}=\TESCpE{1}{i}{j}{\Mat{I}}\TESCpE{-1}{j}{i}{\Mat{I}}\TESCpE{1}{i}{j}{\Mat{I}}\TEPCpE{-1}{i}{\Mat{I}}$, 56:
+  $\Mat{I}$ 0, $\TrEl$ 1 (hasta el 6), = 7, y cuatro factores: ( 8, $\Mat{I}$ 9, $\TrEl$ 10 (hasta el 18), ) 19;
+  ( 20, $\Mat{I}$ 21, $\TrEl$ 22 (hasta el 31), ) 32; ( 33, $\Mat{I}$ 34, $\TrEl$ 35 (hasta el 43), ) 44; ( 45,
+  $\Mat{I}$ 46, $\TrEl$ 47 (hasta el 54), ) 55.
+- $\Transp{\Mint{i}{j}}=\Mint{i}{j}$, 18: ( 0, $\Mat{I}$ 1, $\TrEl$ 2 (hasta el 7), ) 8, $\intercal$ 9, = 10,
+  $\Mat{I}$ 11, $\TrEl$ 12 (hasta el 17).
+- $\TEICpE{i}{j}{\Mat{I}}\TEICpE{i}{j}{\Mat{I}}=\Mat{I}$, 20: ( 0, $\Mat{I}$ 1, $\TrEl$ 2 (hasta el 7), ) 8, ( 9,
+  $\Mat{I}$ 10, $\TrEl$ 11 (hasta el 16), ) 17, = 18, $\Mat{I}$ 19.
+- $\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=\TEICpE{1}{3}{\Mat{I}}\TEICpE{1}{2}{\Mat{I}}$, 32: $\Mat{I}$ 0, $\TrEl$ 1
+  (hasta el 6) y 7 (hasta el 12), = 13, ( 14, $\Mat{I}$ 15, $\TrEl$ 16 (hasta el 21), ) 22, ( 23, $\Mat{I}$ 24,
+  $\TrEl$ 25 (hasta el 30), ) 31.
+- $\PC{\Mat{A}}=\Mat{A}\parentesis{\MP}$, 14: $\Mat{A}$ 0, $\TrEl$ 1 (hasta el 4), = 5, $\Mat{A}$ 6, ( 7, $\Mat{I}$ 8,
+  $\TrEl$ 9 (hasta el 12), ) 13.
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+COLOR_MA = COLOR_B                    # la matriz A, naranja (colores de la tanda de las lecciones 3 a 5)
+COLOR_V1 = COLOR_A                    # la columna que empieza en la primera de las dos posiciones: azul
+COLOR_V2 = ManimColor("#57E05A")      # la que empieza en la otra posición: verde vivo
+
+A_COLS = [[1, 2], [3, 4], [5, 6]]     # la matriz del ejemplo, de orden 2 por 3 (todas las columnas distintas)
+IN = (1, 3)                           # el intercambio del ejemplo: columnas primera y tercera
+
+# el enunciado: intercambiar dos columnas de A es multiplicar A, por la derecha, por la matriz de intercambio
+T_EIN = t_Min("i", "j") + r"=\Mat{A}" + t_Min("i", "j", "I", "pE")
+K_EIN = {0: COLOR_MA, **k_tau3(1), 8: COLOR_MA, 10: COLOR_TAU, **k_tau3(11)}
+
+
+def col_in(M, k, par="PE"):
+    r"""LaTeX de la columna k de la matriz M con las columnas i y j intercambiadas: \elemR{\TEICPE{i}{j}{\Mat{M}}}{k}."""
+    return rf"\elemR{{{t_Min('i', 'j', M, par)}}}{{{k}}}"
+
+
+def matriz(columnas, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    return m.scale(escala)
+
+
+def pinta(m, colores):
+    """Color de algunas columnas (desde 0) de una matriz numérica: {columna: color}."""
+    for c, color in colores.items():
+        m.get_columns()[c].set_color(color)
+    return m
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def colorea(m, colores, n):
+    """Colores de los glifos de una fórmula; n es el número de glifos que debe tener (contados con una lista numerada)."""
+    assert len(m[0]) == n, (m.tex_string, len(m[0]), n)
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    return m
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados (un coeficiente y su vector)."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:   # alineadas en altura por el centro
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+def marco(mob, color=COLOR_ESCALAR, buff=0.12):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def franja_columna(m, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la columna j (desde 0) de la matriz m."""
+    col = m.get_columns()[j]
+    return Rectangle(width=col.width + 0.3, height=m.get_brackets()[0].height, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([col.get_x(), m.get_y(), 0])
+
+
+def recorre(escena, franjas, pausa=0.12):
+    """La franja recorre las columnas: aparece en la primera, pasa a las siguientes y se va. Cada elemento de
+    `franjas` puede ser un grupo de franjas (la misma columna en dos matrices)."""
+    actual = franjas[0]
+    escena.play(FadeIn(actual), run_time=0.25)
+    for nueva in franjas[1:]:
+        escena.wait(pausa)
+        escena.play(ReplacementTransform(actual, nueva), run_time=0.3)
+        actual = nueva
+    escena.wait(pausa)
+    escena.play(FadeOut(actual), run_time=0.25)
+
+
+def viaja_columna(M, c, N, d, arco=0):
+    """La columna c (desde 0) de la matriz M viaja, copiada, a la columna d de la matriz N (en arco si se da)."""
+    return [TransformFromCopy(a, b, path_arc=arco) for a, b in zip(M.get_columns()[c], N.get_columns()[d])]
+
+
+def cambia_columna(escena, cur, br, M, c, run_time=0.8):
+    """La matriz que va cambiando (escena 2): sus columnas en pantalla son las de la lista `cur` y sus corchetes, `br`.
+    La columna c (desde 0) se funde en la de la matriz M (el estado siguiente, colocada en el mismo sitio) y los
+    corchetes se ajustan a los de M. Nada se deforma: la columna vieja se desvanece mientras llega la nueva."""
+    nueva = M.get_columns()[c]
+    escena.play(FadeTransform(cur[c], nueva), Transform(br, M.get_brackets()), run_time=run_time)
+    cur[c] = nueva
+
+
+def paso_num(escena, op, M_antes, M_despues, cur, br, mult, camb, con=()):
+    """Un paso de la secuencia de la escena 2, dentro de una locución con las marcas 'a' y 'b'. En 'a' aparece la
+    transformación op (subíndice de la matriz original) y una franja amarilla señala la columna que se multiplica (mult, desde 0); en
+    'b', una franja celeste señala la columna que cambia (camb) y la columna cambia. En el Tipo II (mult es None) solo
+    hay una columna: la franja celeste llega en 'a' y el cambio en 'b'. `con`: lo que aparece a la vez que op."""
+    escena.wait_until_bookmark("a")
+    f2 = franja_columna(M_antes, camb, COLOR_TAU)
+    if mult is None:
+        escena.play(FadeIn(op), FadeIn(f2), *[FadeIn(x) for x in con], run_time=0.4)
+        escena.wait_until_bookmark("b")
+        cambia_columna(escena, cur, br, M_despues, camb)
+        escena.play(FadeOut(f2), run_time=0.3)
+        return
+    f1 = franja_columna(M_antes, mult, COLOR_ESCALAR)
+    escena.play(FadeIn(op), FadeIn(f1), *[FadeIn(x) for x in con], run_time=0.4)
+    escena.wait_until_bookmark("b")
+    escena.play(FadeIn(f2), run_time=0.25)
+    cambia_columna(escena, cur, br, M_despues, camb, run_time=0.7)
+    escena.play(FadeOut(f1), FadeOut(f2), run_time=0.2)
+
+
+def celda(t, colores, n, x, y, font_size=44):
+    """Una casilla de la tabla de la escena 3: la fórmula t (n glifos, con sus colores), centrada en (x, y)."""
+    m = colorea(tx(t, font_size=font_size), colores, n)
+    return m.move_to([x, y, 0])
+
+
+def kv(k0, color):
+    """Colores de los tres glifos de una columna A|i que empieza en el glifo k0."""
+    return {k0: color, k0 + 1: color, k0 + 2: color}
+
+
+def en_linea(lineas, y, buff=0.22):
+    """Una cadena en una sola línea, centrada: la primera expresión (que empieza por un paréntesis grande) y las
+    siguientes, que empiezan por el igual; los iguales y el paréntesis, a la altura y."""
+    for k, l in enumerate(lineas):
+        if k:
+            l.next_to(lineas[k-1], RIGHT, buff=buff)
+        l.shift([0, y - l[0][0].get_y(), 0])
+    VGroup(*lineas).set_x(0)
+    return lineas
+
+
+def baja(Lo, Ld, copias=(), viajan=(), aparecen=(), funden=(), arco=0):
+    """Un paso de una cadena, de la línea Lo a la línea Ld (L03-V05): el igual (glifo 0 de Ld) aparece con la línea; los
+    pares (a, b) de `copias` se copian del glifo a de Lo al b de Ld; los de `viajan`, también (son los que el paso
+    mueve: van con arco si se da); los glifos de `aparecen` nacen en Ld. Lo que no se nombra de Lo, no baja.
+    `funden`: pares (a, b) en los que el glifo b de Ld ya recibe otra copia (dos letras iguales que se juntan en una):
+    una copia del glifo a viaja hasta b y se desvanece allí."""
+    return ([FadeIn(Ld[0][0])] + [TransformFromCopy(Lo[0][a], Ld[0][b]) for a, b in copias] +
+            [TransformFromCopy(Lo[0][a], Ld[0][b], path_arc=arco) for a, b in viajan] +
+            [FadeOut(Lo[0][a].copy(), target_position=Ld[0][b].get_center()) for a, b in funden] +
+            [FadeIn(Ld[0][k]) for k in aparecen])
+
+
+def enunciado_in(font_size=52):
+    """A con el intercambio = A (I con el intercambio): 18 glifos; el lado izquierdo, 0-6; el igual, 7."""
+    return colorea(tx(T_EIN, font_size=font_size), K_EIN, 18)
+
+
+def regla_AI(font_size=34):
+    """A(I|k) = A|k: una matriz por una columna de la identidad da la columna correspondiente de la matriz (L02-V05)."""
+    return colorea(tx(r"\Mat{A}\VectCpE{I}{k}=\VectC{A}{k}", font_size=font_size), {0: COLOR_MA, 7: COLOR_MA}, 10)
+
+
+def rotulo(es, en, font_size=34, color=GRAY_A):
+    return Tex(tr(es, en), tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def rotulo2(es, en, font_size=34, color=GRAY_A, buff=0.14):
+    """Un rótulo en dos líneas centradas (cada idioma, un par de líneas): Tex parte por su cuenta una línea larga y
+    deja la segunda a la izquierda."""
+    return VGroup(*[rotulo(a, b, font_size, color) for a, b in zip(es, en)]).arrange(DOWN, buff=buff)
+
+
+def en_fila(piezas, y, buffs, x=0):
+    """Piezas en fila a la altura y, centradas en x. Cada pieza es un mobject o un par (mobject, referencia): la
+    referencia (un glifo: la letra de una matriz con subíndice) es lo que se pone a la altura y; sin ella, el centro.
+    `buffs`: la separación entre cada pieza y la siguiente."""
+    mobs = []
+    for k, pz in enumerate(piezas):
+        mob, ref = pz if isinstance(pz, tuple) else (pz, pz)
+        if k:
+            mob.next_to(mobs[-1], RIGHT, buff=buffs[k-1])
+        mob.shift([0, y - ref.get_y(), 0])
+        mobs.append(mob)
+    VGroup(*mobs).set_x(x)
+    return mobs
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - El intercambio de dos columnas
+
+En el centro, la matriz del ejemplo con sus columnas primera (azul) y tercera (verde) y, a su derecha, tras una flecha,
+la matriz transformada: cada columna viaja en arco a su nuevo lugar cuando la voz lo dice. Después llega la notación:
+$\TrEl$ como subíndice a la derecha de la matriz y, debajo, los dos índices unidos por las dos flechas. Cuando el
+subíndice está completo, la flecha se convierte en el signo igual.
+
+#+name: Intercambio
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+i, j = IN
+A, T = matriz(A_COLS), matriz(intercambia(A_COLS, i, j))
+pinta(A, {i-1: COLOR_V1, j-1: COLOR_V2}); pinta(T, {i-1: COLOR_V2, j-1: COLOR_V1})
+op = tau_in(i, j, font_size=44); p = partes_tau3(op)
+ig, flecha = tx("="), tx(r"\longrightarrow")
+A.move_to([0, 0.9, 0]); subindice(A, op)
+ig.next_to(op, RIGHT, buff=0.35).set_y(A.get_y())
+T.next_to(ig, RIGHT, buff=0.35).set_y(A.get_y())
+VGroup(A, op, ig, T).set_x(0)
+flecha.move_to(ig)
+lA = tx(r"\Mat{A}", COLOR_MA, 40).next_to(A, DOWN, buff=0.22)
+nombre = rotulo("Intercambio: dos columnas cambian de posición entre sí",
+                "Interchange: two columns trade places", 38, COLOR_TAU).move_to([0, -2.0, 0])
+
+with self.voiceover(text=tr("""En este vídeo veremos el intercambio de dos columnas de una matriz. Veremos que es una secuencia de transformaciones elementales, y conoceremos las matrices de intercambio y las matrices de permutación.""",
+                            """In this video we will see the interchange of two columns of a matrix. We will see that it is a sequence of elementary operations, and we will meet interchange matrices and permutation matrices.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Tomemos esta matriz, <bookmark mark='p'/> e intercambiemos su primera columna <bookmark mark='t'/> y su tercera columna.""",
+                            """Take this matrix, <bookmark mark='p'/> and let us interchange its first column <bookmark mark='t'/> and its third column.""")) as tracker:
+    self.play(FadeIn(A), FadeIn(lA), run_time=0.8)
+    self.wait_until_bookmark("p")
+    f1 = franja_columna(A, i-1, COLOR_V1)
+    self.play(FadeIn(f1), run_time=0.3)
+    self.wait_until_bookmark("t")
+    f3 = franja_columna(A, j-1, COLOR_V2)
+    self.play(FadeIn(f3), run_time=0.3)
+self.wait(0.5)
+
+with self.voiceover(text=tr("""La primera columna pasa al tercer lugar, <bookmark mark='b'/> la tercera pasa al primero, <bookmark mark='n'/> y la segunda no cambia.""",
+                            """The first column moves to third place, <bookmark mark='b'/> the third moves to first place, <bookmark mark='n'/> and the second does not change.""")) as tracker:
+    self.play(FadeIn(flecha), FadeIn(T.get_brackets()), run_time=0.4)
+    self.play(*viaja_columna(A, i-1, T, j-1, arco=-PI/4), run_time=1.0)
+    self.wait_until_bookmark("b")
+    self.play(*viaja_columna(A, j-1, T, i-1, arco=-PI/4), run_time=1.0)
+    self.wait_until_bookmark("n")
+    self.play(FadeOut(f1), FadeOut(f3), *viaja_columna(A, 1, T, 1), run_time=0.8)
+self.wait(0.8)
+
+# el nombre y la notación: tau y, debajo, los dos índices unidos por dos flechas
+with self.voiceover(text=tr("""Esta operación es un intercambio. <bookmark mark='s'/> Lo escribimos con la letra tau y, debajo, entre corchetes, <bookmark mark='c'/> los índices de las dos columnas, unidos por dos flechas.""",
+                            """This operation is an interchange. <bookmark mark='s'/> We write it with the letter tau and, below it, in square brackets, <bookmark mark='c'/> the indices of the two columns, joined by two arrows.""")) as tracker:
+    self.play(FadeIn(nombre), run_time=0.6)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(p["tau"]), run_time=0.4)
+    self.play(FadeIn(p["corchetes"]), run_time=0.4)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(p["i"]), FadeIn(p["j"]), run_time=0.4)
+    self.play(FadeIn(p["flechas"]), run_time=0.4)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Como transforma las columnas, va como subíndice a la derecha de la matriz. <bookmark mark='e'/> Así, la matriz con su subíndice es igual a la matriz transformada.""",
+                            """Since it operates on the columns, it goes as a subscript on the right of the matrix. <bookmark mark='e'/> So the matrix with its subscript is equal to the transformed matrix.""")) as tracker:
+    antes = destaca(self, [op], factor=1.3)
+    self.wait_until_bookmark("e")
+    suelta(self, [op], antes, run_time=0.2)
+    self.play(FadeOut(flecha), FadeIn(ig), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 2 - Con cuatro transformaciones elementales
+
+A la izquierda, la matriz original, que no cambia; a la derecha, una copia que va cambiando: en cada paso una sola de
+sus columnas se funde en la nueva (franja amarilla en la columna que se multiplica y celeste en la que cambia). Las
+cuatro transformaciones se van escribiendo como subíndices de la matriz original, a la izquierda la que se aplica
+primero (la escritura de las secuencias de L04-V04, =subindices=); con la primera llega el signo igual. Las columnas
+originales conservan su color: cuando la azul reaparece en el tercer lugar y la verde en el primero, se ve que se han
+intercambiado. Al final, bajo cada transformación, su tipo.
+
+#+name: Secuencia con números
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Con cuatro transformaciones elementales", "With four elementary operations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+i, j = IN
+pasos = pasos_intercambio(i, j)
+estados = [A_COLS]
+for ps in pasos:
+    estados.append(aplica(estados[-1], ps))
+assert estados[-1] == intercambia(A_COLS, i, j)   # los cuatro pasos hacen el intercambio
+y0 = 0.6
+A = pinta(matriz(A_COLS), {i-1: COLOR_V1, j-1: COLOR_V2}).move_to([0, y0, 0])
+ops = subindices(A, [tau_paso(ps, 40) for ps in pasos])
+ig = tx("=").next_to(ops[-1], RIGHT, buff=0.35).set_y(y0)
+Ms = [matriz(e) for e in estados]
+ancha = max(Ms, key=lambda M: M.width)
+ancha.next_to(ig, RIGHT, buff=0.35).set_y(y0)
+VGroup(A, *ops, ig, ancha).set_x(0)
+ancla = ancha.get_columns()[1].get_center()
+for M in Ms:   # la columna central no cambia: siempre en el mismo sitio
+    M.shift(ancla - M.get_columns()[1].get_center())
+for M, colores in zip(Ms, ({i-1: COLOR_V1, j-1: COLOR_V2}, {i-1: COLOR_V1}, {}, {j-1: COLOR_V1}, {i-1: COLOR_V2, j-1: COLOR_V1})):
+    pinta(M, colores)
+y_t = min(o.get_bottom()[1] for o in ops) - 0.35
+tipos = [rotulo("Tipo I", "Type I", 28).move_to([o.get_x(), y_t, 0]) for o in ops[:3]] + [
+    rotulo("Tipo II", "Type II", 28).move_to([ops[3].get_x(), y_t, 0])]
+br = Ms[0].get_brackets().copy()
+cur = [c.copy() for c in Ms[0].get_columns()]   # las columnas en pantalla de la matriz que va cambiando
+
+with self.voiceover(text=tr("""El intercambio no es un tipo nuevo de transformación elemental. Podemos conseguirlo con cuatro transformaciones elementales, aplicadas una detrás de otra. Las escribiremos como subíndices de la matriz, <bookmark mark='c'/> y a su derecha veremos la matriz transformada.""",
+                            """The interchange is not a new type of elementary operation. We can get it with four elementary operations, applied one after another. We will write them as subscripts of the matrix, <bookmark mark='c'/> and on its right we will see the transformed matrix.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(A), run_time=1.0)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(br), *[TransformFromCopy(a, b, path_arc=-PI/6) for a, b in zip(A.get_columns(), cur)], run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Primero sumamos <bookmark mark='a'/> la primera columna <bookmark mark='b'/> a la tercera.""",
+                            """First we add <bookmark mark='a'/> the first column <bookmark mark='b'/> to the third.""")) as tracker:
+    paso_num(self, ops[0], Ms[0], Ms[1], cur, br, i-1, j-1, con=[ig])
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Después restamos <bookmark mark='a'/> la tercera columna <bookmark mark='b'/> a la primera, que es sumarle menos una vez la tercera. <bookmark mark='c'/> Ahora la primera columna es el opuesto de la tercera columna original.""",
+                            """Then we subtract <bookmark mark='a'/> the third column <bookmark mark='b'/> from the first, which is adding minus one times the third. <bookmark mark='c'/> Now the first column is the opposite of the original third column.""")) as tracker:
+    paso_num(self, ops[1], Ms[1], Ms[2], cur, br, j-1, i-1)
+    self.wait_until_bookmark("c")
+    senal = [cur[i-1], A.get_columns()[j-1]]; antes = destaca(self, senal, factor=1.25)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, senal, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Volvemos a sumar <bookmark mark='a'/> la primera columna <bookmark mark='b'/> a la tercera. <bookmark mark='c'/> En el tercer lugar queda la primera columna original.""",
+                            """We add <bookmark mark='a'/> the first column <bookmark mark='b'/> to the third once more. <bookmark mark='c'/> The original first column is now in third place.""")) as tracker:
+    paso_num(self, ops[2], Ms[2], Ms[3], cur, br, i-1, j-1)
+    self.wait_until_bookmark("c")
+    senal = [cur[j-1], A.get_columns()[i-1]]; antes = destaca(self, senal, factor=1.25)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, senal, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por último, multiplicamos <bookmark mark='a'/> la primera columna <bookmark mark='b'/> por menos uno, <bookmark mark='c'/> y en el primer lugar queda la tercera columna original.""",
+                            """Finally, we multiply <bookmark mark='a'/> the first column <bookmark mark='b'/> by minus one, <bookmark mark='c'/> and the original third column ends up in first place.""")) as tracker:
+    paso_num(self, ops[3], Ms[3], Ms[4], cur, br, None, i-1)
+    self.wait_until_bookmark("c")
+    senal = [cur[i-1], A.get_columns()[j-1]]; antes = destaca(self, senal, factor=1.25)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, senal, antes)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Las dos columnas han intercambiado sus posiciones. <bookmark mark='t'/> Hemos usado tres transformaciones de Tipo uno <bookmark mark='u'/> y una de Tipo dos.""",
+                            """The two columns have traded places. <bookmark mark='t'/> We have used three operations of Type one <bookmark mark='u'/> and one of Type two.""")) as tracker:
+    self.wait_until_bookmark("t")
+    self.play(*[FadeIn(t) for t in tipos[:3]], run_time=0.5)
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(tipos[3]), run_time=0.5)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 3 - Con cualquier matriz
+
+Una tabla: a la izquierda, la transformación de cada paso; en el centro y a la derecha, lo que hay en las posiciones
+$i$ y $j$ de la matriz ($\VectC{A}{i}$ en azul y $\VectC{A}{j}$ en verde, enteras). Cada fila nace de la anterior: lo
+que no cambia baja copiado y lo que cambia viaja. En los pasos segundo y tercero se escribe primero la cuenta
+($\VectC{A}{i}-\big(\VectC{A}{i}+\VectC{A}{j}\big)$) y, cuando la voz dice que una columna se cancela, sus dos copias
+se desvanecen y queda el resultado. Abajo, la conclusión: la matriz con el intercambio como subíndice es la matriz con
+las cuatro transformaciones como subíndice.
+
+#+name: Secuencia con letras
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Con cualquier matriz", "With any matrix"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+pasos = pasos_intercambio("i", "j")
+xo, xi, xj = -4.9, -1.0, 3.2
+ys = [1.75, 0.9, 0.05, -0.8, -1.65]
+hi = rotulo("columna $i$", "column $i$", 32).move_to([xi, 2.55, 0])
+hj = rotulo("columna $j$", "column $j$", 32).move_to([xj, 2.55, 0])
+ops = [tau_paso(ps, 36).move_to([xo, y, 0]) for ps, y in zip(pasos, ys[1:])]
+VI, VJ = r"\VectC{A}{i}", r"\VectC{A}{j}"
+ki, kj = lambda k0: kv(k0, COLOR_V1), lambda k0: kv(k0, COLOR_V2)
+R0i, R0j = celda(VI, ki(0), 3, xi, ys[0]), celda(VJ, kj(0), 3, xj, ys[0])
+R1i, R1j = celda(VI, ki(0), 3, xi, ys[1]), celda(VI + "+" + VJ, {**ki(0), **kj(4)}, 7, xj, ys[1])
+I2 = celda(VI + r"-\big(" + VI + "+" + VJ + r"\big)", {**ki(0), **ki(5), **kj(9)}, 13, xi, ys[2])   # la cuenta del paso 2
+R2i, R2j = celda("-" + VJ, kj(1), 4, xi, ys[2]), celda(VI + "+" + VJ, {**ki(0), **kj(4)}, 7, xj, ys[2])
+I3 = celda(VI + "+" + VJ + "-" + VJ, {**ki(0), **kj(4), **kj(8)}, 11, xj, ys[3])                    # la cuenta del paso 3
+R3i, R3j = celda("-" + VJ, kj(1), 4, xi, ys[3]), celda(VI, ki(0), 3, xj, ys[3])
+R4i, R4j = celda(VJ, kj(0), 3, xi, ys[4]), celda(VI, ki(0), 3, xj, ys[4])
+SEQ = colorea(tx(t_Min("i", "j") + r"=\TrC[" + "".join(t_su(*ps) if len(ps) == 3 else t_pr(*ps) for ps in pasos) + r"]{\Mat{A}}", font_size=52),
+              {0: COLOR_MA, **k_tau3(1), 8: COLOR_MA, **k_tau(9), **k_tau(18, 2), **k_tau(28), **k_tau2(37, 2)}, 45)
+SEQ.move_to([0, -3.0, 0])
+
+with self.voiceover(text=tr("""Estos cuatro pasos intercambian dos columnas de cualquier matriz. Para demostrarlo, sigamos las dos columnas que cambian: <bookmark mark='a'/> la columna i-ésima <bookmark mark='b'/> y la columna j-ésima.""",
+                            """These four steps interchange two columns of any matrix. To prove it, let us follow the two columns that change: <bookmark mark='a'/> the i-th column <bookmark mark='b'/> and the j-th column.""")) as tracker:
+    self.play(Write(cabecera), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(hi), FadeIn(R0i), run_time=0.5)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(hj), FadeIn(R0j), run_time=0.5)
+self.wait(0.8)
+
+# paso 1: la columna de la izquierda se suma a la de la derecha
+with self.voiceover(text=tr("""Primero sumamos <bookmark mark='a'/> la columna de la izquierda a la de la derecha.""",
+                            """First we add <bookmark mark='a'/> the left one to the right one.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(ops[0]), run_time=0.4)
+    self.play(TransformFromCopy(R0i[0], R1i[0]), *[TransformFromCopy(R0j[0][k], R1j[0][4+k]) for k in range(3)], run_time=0.7)
+    self.play(*[TransformFromCopy(R0i[0][k], R1j[0][k]) for k in range(3)], FadeIn(R1j[0][3]), run_time=0.8)
+self.wait(0.8)
+
+# paso 2: la cuenta y, cuando la voz lo dice, la columna i-ésima se cancela
+with self.voiceover(text=tr("""Después restamos <bookmark mark='a'/> la de la derecha a la de la izquierda. <bookmark mark='b'/> La columna i-ésima se cancela, y queda el opuesto de la columna j-ésima.""",
+                            """Then we subtract <bookmark mark='a'/> the right one from the left one. <bookmark mark='b'/> The i-th column cancels, and we are left with the opposite of the j-th column.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(ops[1]), run_time=0.4)
+    self.play(TransformFromCopy(R1j[0], R2j[0]), *[TransformFromCopy(R1i[0][k], I2[0][k]) for k in range(3)],
+              *[TransformFromCopy(R1j[0][k], I2[0][5+k]) for k in range(7)], *[FadeIn(I2[0][k]) for k in (3, 4, 12)], run_time=1.1)
+    self.wait_until_bookmark("b")
+    self.play(*[FadeOut(I2[0][k]) for k in (0, 1, 2, 4, 5, 6, 7, 8, 12)], run_time=0.6)
+    self.play(ReplacementTransform(I2[0][3], R2i[0][0]), *[ReplacementTransform(I2[0][9+k], R2i[0][1+k]) for k in range(3)], run_time=0.6)
+self.wait(0.8)
+
+# paso 3: la cuenta y la cancelación de la columna j-ésima
+with self.voiceover(text=tr("""Volvemos a sumar <bookmark mark='a'/> la de la izquierda a la de la derecha. <bookmark mark='b'/> Ahora se cancela la columna j-ésima.""",
+                            """We add <bookmark mark='a'/> the left one to the right one once more. <bookmark mark='b'/> Now the j-th column cancels.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(ops[2]), run_time=0.4)
+    self.play(TransformFromCopy(R2i[0], R3i[0]), *[TransformFromCopy(R2j[0][k], I3[0][k]) for k in range(7)],
+              *[TransformFromCopy(R2i[0][k], I3[0][7+k]) for k in range(4)], run_time=1.1)
+    self.wait_until_bookmark("b")
+    self.play(*[FadeOut(I3[0][k]) for k in range(3, 11)], run_time=0.6)
+    self.play(*[ReplacementTransform(I3[0][k], R3j[0][k]) for k in range(3)], run_time=0.6)
+self.wait(0.8)
+
+# paso 4: el signo menos desaparece
+with self.voiceover(text=tr("""Por último, multiplicamos <bookmark mark='a'/> la de la izquierda por menos uno.""",
+                            """Finally, we multiply <bookmark mark='a'/> the left one by minus one.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(ops[3]), run_time=0.4)
+    self.play(TransformFromCopy(R3j[0], R4j[0]), *[TransformFromCopy(R3i[0][1+k], R4i[0][k]) for k in range(3)], run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Las dos columnas han intercambiado sus posiciones, y las demás columnas de la matriz no han cambiado.""",
+                            """The two columns have traded places, and the other columns of the matrix have not changed.""")) as tracker:
+    extremos = [R0i, R0j, R4i, R4j]; antes = destaca(self, extremos, factor=1.25)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, extremos, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así pues, el intercambio <bookmark mark='s'/> es una secuencia de cuatro transformaciones elementales: tres de Tipo uno, y una de Tipo dos que multiplica por menos uno.""",
+                            """So the interchange <bookmark mark='s'/> is a sequence of four elementary operations: three of Type one, and one of Type two that multiplies by minus one.""")) as tracker:
+    self.play(FadeIn(SEQ[0][:7]), run_time=0.6)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(SEQ[0][7:]), run_time=0.8)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 4 - Matrices de intercambio
+
+Arriba, la identidad de orden 3 con el intercambio como subíndice, un igual y la matriz de intercambio, cuyas columnas
+llegan viajando desde las de la identidad; a la derecha, su escritura con letras. Debajo, la definición. Para la
+simetría, los dos unos de fuera de la diagonal se ponen amarillos, una línea de trazos marca la diagonal y, al
+transponer, los dos unos intercambian sus posiciones en arco (la matriz queda como estaba). Abajo, la fórmula de la
+simetría y, después, la matriz de intercambio como producto de cuatro matrices elementales.
+
+#+name: Matriz de intercambio
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Matrices de intercambio", "Interchange matrices"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+p_, q_ = 1, 2
+I3, E = matriz(identidad(3), escala=0.7), matriz(intercambia(identidad(3), p_, q_), escala=0.7)
+op, ig = tau_in(p_, q_, font_size=40), tx("=")
+I3.move_to([0, 1.6, 0]); subindice(I3, op)
+ig.next_to(op, RIGHT, buff=0.35).set_y(I3.get_y())
+E.next_to(ig, RIGHT, buff=0.35).set_y(I3.get_y())
+VGroup(I3, op, ig, E).set_x(-1.3)
+G = elem_in("i", "j", font_size=72).move_to([5.3, 1.6, 0])
+defi = rotulo2(("Matriz de intercambio: la que se obtiene al intercambiar", "dos columnas de una matriz identidad"),
+               ("Interchange matrix: the one we get by interchanging", "two columns of an identity matrix"), 34, COLOR_TAU).move_to([0, -0.35, 0])
+SIM = colorea(tx(r"\Transp{\Mint{i}{j}}=\Mint{i}{j}", font_size=52), {1: COLOR_TAU, **k_tau3(2), 11: COLOR_TAU, **k_tau3(12)}, 18)
+SIM.move_to([0, -1.65, 0])
+ps = pasos_intercambio("i", "j")
+PROD = colorea(tx(r"\Mint{i}{j}=" + "".join(t_Msu(*x, "I", "pE") if len(x) == 3 else t_Mpr(*x, "I", "pE") for x in ps), font_size=44),
+               {0: COLOR_TAU, **k_tau3(1), 9: COLOR_TAU, **k_tau(10), 21: COLOR_TAU, **k_tau(22, 2), 34: COLOR_TAU, **k_tau(35),
+                46: COLOR_TAU, **k_tau2(47, 2)}, 56)
+PROD.move_to([0, -3.0, 0])
+u1, u2 = E.get_rows()[p_-1][q_-1], E.get_rows()[q_-1][p_-1]   # los dos unos de fuera de la diagonal
+d0, d1 = E.get_rows()[0][0].get_center(), E.get_rows()[2][2].get_center()
+diag = DashedLine(d0 + 0.35*(d0 - d1)/np.linalg.norm(d0 - d1), d1 + 0.35*(d1 - d0)/np.linalg.norm(d0 - d1), color=GRAY_B, stroke_width=2)
+
+with self.voiceover(text=tr("""Tomemos una matriz identidad, <bookmark mark='a'/> e intercambiemos sus dos primeras columnas.""",
+                            """Take an identity matrix, <bookmark mark='a'/> and let us interchange its first two columns.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(I3), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(op), FadeIn(ig), FadeIn(E.get_brackets()), run_time=0.6)
+    self.play(*viaja_columna(I3, p_-1, E, q_-1, arco=-PI/4), *viaja_columna(I3, q_-1, E, p_-1, arco=-PI/4),
+              *viaja_columna(I3, 2, E, 2), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El resultado es una matriz de intercambio. <bookmark mark='n'/> La escribimos con la letra de la identidad, y el intercambio como subíndice.""",
+                            """The result is an interchange matrix. <bookmark mark='n'/> We write it with the letter of the identity, and the interchange as a subscript.""")) as tracker:
+    self.play(FadeIn(defi), run_time=0.6)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(G), run_time=0.6)
+self.wait(1.0)
+
+# simétrica: los dos unos de fuera de la diagonal están en posiciones simétricas
+with self.voiceover(text=tr("""Toda matriz de intercambio es simétrica. <bookmark mark='a'/> Fuera de la diagonal solo tiene dos unos, <bookmark mark='b'/> en posiciones simétricas. <bookmark mark='c'/> Al transponer la matriz, los dos unos intercambian sus posiciones, y la matriz no cambia.""",
+                            """Every interchange matrix is symmetric. <bookmark mark='a'/> Off the diagonal it has only two ones, <bookmark mark='b'/> in symmetric positions. <bookmark mark='c'/> When we transpose the matrix, the two ones trade places, and the matrix does not change.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(u1.animate.set_color(COLOR_ESCALAR).scale(1.3), u2.animate.set_color(COLOR_ESCALAR).scale(1.3), run_time=0.3)
+    self.wait_until_bookmark("b")
+    self.play(Create(diag), run_time=0.5)
+    self.wait_until_bookmark("c")
+    c1, c2 = u1.get_center(), u2.get_center()
+    self.play(u1.animate(path_arc=PI/2).move_to(c2), u2.animate(path_arc=PI/2).move_to(c1), run_time=1.3)
+    self.play(FadeIn(SIM), run_time=0.6)
+self.wait(1.0)
+
+# producto de cuatro matrices elementales
+with self.voiceover(text=tr("""El intercambio es una secuencia de cuatro transformaciones elementales, y aplicar una secuencia es multiplicar por sus matrices elementales, en el mismo orden. <bookmark mark='p'/> Por tanto, una matriz de intercambio es un producto de cuatro matrices elementales.""",
+                            """The interchange is a sequence of four elementary operations, and applying a sequence means multiplying by its elementary matrices, in the same order. <bookmark mark='p'/> Therefore, an interchange matrix is a product of four elementary matrices.""")) as tracker:
+    self.play(FadeOut(diag), u1.animate.set_color(WHITE).scale(1/1.3), u2.animate.set_color(WHITE).scale(1/1.3), run_time=0.4)
+    self.play(FadeIn(PROD[0][:7]), run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(PROD[0][7:]), run_time=0.8)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 5 - Intercambiar columnas es multiplicar
+
+Primero el ejemplo: la matriz del principio por la matriz de intercambio de las columnas primera y tercera. Sobre cada
+columna de la matriz de intercambio aparece la columna de la identidad que es; después, cada columna del producto llega
+desde la columna correspondiente de la matriz. El ejemplo se va y queda sitio para el enunciado con letras (arriba, con
+los órdenes a su derecha) y la cadena de la columna $i$, en una línea, con un rótulo bajo cada paso. El cuarto paso (la
+definición del producto de matrices) no añade nada a la línea: se señalan $\Mat{A}$ y la matriz de intercambio. Al final
+se recuadra el enunciado.
+
+#+name: Producto
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Intercambiar columnas es multiplicar", "Interchanging columns is multiplying"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+i, j = IN
+A = pinta(matriz(A_COLS, escala=0.7), {i-1: COLOR_V1, j-1: COLOR_V2})
+Em = matriz(intercambia(identidad(3), i, j), escala=0.7)
+T = pinta(matriz(intercambia(A_COLS, i, j), escala=0.7), {i-1: COLOR_V2, j-1: COLOR_V1})
+ig = tx("=")
+en_fila([A, Em, ig, T], 0.9, [0.25, 0.35, 0.35])
+lE = elem_in(i, j, font_size=44).next_to(Em, DOWN, buff=0.25)
+lA = tx(r"\Mat{A}", COLOR_MA, 44).next_to(A, DOWN, buff=0.25); lA.shift([0, lE[0][0].get_y() - lA.get_y(), 0])
+origen = [j-1, 1, i-1]   # la columna de la identidad (y de A) que hay en cada posición de la matriz de intercambio
+cI = [colorea(tx(rf"\VectC{{I}}{{{c+1}}}", font_size=32), {}, 3).set_color(COLOR_TAU).next_to(Em.get_columns()[k], UP, buff=0.3)
+      for k, c in enumerate(origen)]
+# con letras
+EE = enunciado_in(56).move_to([-2.0, 2.0, 0])
+cond = colorea(tx(r"\Mat{A}\in\R[m\times n],\quad \Mat{I}\in\R[n\times n]", GRAY_A, 32), {0: COLOR_MA}, 13)
+cond.next_to(EE, RIGHT, buff=0.8)
+fs = 48
+K0 = colorea(tx(col_in("A", "i"), font_size=fs), {1: COLOR_MA, **k_tau3(2)}, 11)
+K1 = colorea(tx(r"=\VectC{A}{j}", font_size=fs), {1: COLOR_MA}, 4)
+K2 = colorea(tx(r"=\Mat{A}\VectCpE{I}{j}", font_size=fs), {1: COLOR_MA}, 7)
+K3 = colorea(tx(r"=\Mat{A}" + col_in("I", "i"), font_size=fs), {1: COLOR_MA, 3: COLOR_TAU, **k_tau3(4)}, 13)
+en_linea([K0, K1, K2, K3], y=0.2, buff=0.5)
+S1 = rotulo("intercambio", "interchange", 30).move_to([K1.get_x() + 0.2, -1.0, 0])
+S2 = regla_AI(30).move_to([K2.get_x() + 0.2, -1.0, 0])
+S3 = colorea(tx(col_in("I", "i") + r"=\VectC{I}{j}", font_size=30), {1: COLOR_TAU, **k_tau3(2)}, 15).move_to([K3.get_x() + 0.2, -1.0, 0])
+S4 = rotulo("definición del producto de matrices", "definition of the product of matrices").move_to([K3.get_x(), -2.2, 0])
+
+with self.voiceover(text=tr("""Multipliquemos la matriz del principio <bookmark mark='a'/> por la matriz de intercambio de las columnas primera y tercera.""",
+                            """Let us multiply the matrix from the beginning <bookmark mark='a'/> by the interchange matrix of the first and third columns.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(A), FadeIn(lA), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(Em), FadeIn(lE), run_time=0.6)
+    self.play(FadeIn(ig), FadeIn(T.get_brackets()), run_time=0.5)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Cada columna del producto es la primera matriz por una columna de la segunda. Y las columnas de la matriz de intercambio son columnas de la identidad: <bookmark mark='b'/> la tercera, <bookmark mark='c'/> la segunda <bookmark mark='d'/> y la primera.""",
+                            """Each column of the product is the first matrix times a column of the second. And the columns of the interchange matrix are columns of the identity: <bookmark mark='b'/> the third, <bookmark mark='c'/> the second <bookmark mark='d'/> and the first.""")) as tracker:
+    recorre(self, [VGroup(franja_columna(Em, c, COLOR_TAU), franja_columna(T, c, COLOR_TAU)) for c in range(3)], pausa=0.3)
+    fr = None
+    for k, marca in enumerate("bcd"):
+        self.wait_until_bookmark(marca)
+        nueva = franja_columna(Em, k, COLOR_TAU)
+        self.play(FadeIn(nueva) if fr is None else ReplacementTransform(fr, nueva), FadeIn(cI[k]), run_time=0.35)
+        fr = nueva
+    self.wait(max(0.5, tracker.get_remaining_duration()))
+    self.play(FadeOut(fr), run_time=0.3)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Una matriz por una columna de la identidad da la columna correspondiente de la matriz. Así que el producto tiene <bookmark mark='b'/> la tercera columna de la matriz, <bookmark mark='c'/> la segunda <bookmark mark='d'/> y la primera: es la matriz con las dos columnas intercambiadas.""",
+                            """A matrix times a column of the identity gives the corresponding column of the matrix. So the product has <bookmark mark='b'/> the third column of the matrix, <bookmark mark='c'/> the second <bookmark mark='d'/> and the first: it is the matrix with the two columns interchanged.""")) as tracker:
+    for k, marca in enumerate("bcd"):
+        self.wait_until_bookmark(marca)
+        fE, fA = franja_columna(Em, k, COLOR_TAU), franja_columna(A, origen[k], COLOR_TAU)
+        self.play(FadeIn(fE), FadeIn(fA), run_time=0.25)
+        self.play(*viaja_columna(A, origen[k], T, k), run_time=0.7)
+        self.play(FadeOut(fE), FadeOut(fA), run_time=0.2)
+self.wait(1.2)
+
+# el ejemplo se va; el enunciado con letras
+self.play(*[FadeOut(x) for x in (A, lA, Em, lE, ig, T, *cI)], run_time=0.6)
+with self.voiceover(text=tr("""Intercambiar dos columnas de una matriz <bookmark mark='i'/> da lo mismo que multiplicarla, por la derecha, <bookmark mark='e'/> por la matriz de intercambio.""",
+                            """Interchanging two columns of a matrix <bookmark mark='i'/> gives the same as multiplying it, on the right, <bookmark mark='e'/> by the interchange matrix.""")) as tracker:
+    self.play(FadeIn(EE[0][:7]), run_time=0.6)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(EE[0][7:9]), run_time=0.5)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(EE[0][9:]), run_time=0.6)
+self.play(FadeIn(cond), run_time=0.5)
+self.wait(1.0)
+
+# primer paso: en la posición i, el intercambio pone la columna j (el índice j viaja desde los detalles)
+with self.voiceover(text=tr("""Vamos a demostrarlo, columna a columna. <bookmark mark='a'/> La columna i-ésima de la matriz transformada <bookmark mark='b'/> es la columna j-ésima de la matriz original.""",
+                            """Let us prove it, column by column. <bookmark mark='a'/> The i-th column of the transformed matrix <bookmark mark='b'/> is the j-th column of the original matrix.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(K0), run_time=0.6)
+    self.wait_until_bookmark("b")
+    self.play(*baja(K0, K1, copias=((1, 1), (9, 2)), viajan=((6, 3),)), FadeIn(S1), run_time=1.0)
+self.wait(0.6)
+
+# segundo paso: esa columna es A por una columna de la identidad
+with self.voiceover(text=tr("""Ya vimos que una matriz por una columna de la identidad da la columna correspondiente de la matriz. <bookmark mark='c'/> Así que podemos escribirla como uno de esos productos.""",
+                            """We already saw that a matrix times a column of the identity gives the corresponding column of the matrix. <bookmark mark='c'/> So we can write it as one of those products.""")) as tracker:
+    self.play(FadeIn(S2), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(*baja(K1, K2, copias=((1, 1), (2, 4), (3, 5)), aparecen=(2, 3, 6)), run_time=1.0)
+self.wait(0.6)
+
+# tercer paso: esa columna de la identidad es la columna i de la matriz de intercambio
+with self.voiceover(text=tr("""Y esa columna de la identidad <bookmark mark='d'/> es la columna i-ésima de la matriz de intercambio.""",
+                            """And that column of the identity <bookmark mark='d'/> is the i-th column of the interchange matrix.""")) as tracker:
+    self.play(FadeIn(S3), run_time=0.5)
+    self.wait_until_bookmark("d")
+    self.play(*baja(K2, K3, copias=((1, 1), (2, 2), (3, 3), (6, 10), (4, 11)), viajan=((5, 8),), aparecen=(4, 5, 6, 7, 9, 12)), run_time=1.1)
+self.wait(0.6)
+
+# cuarto paso, sin línea nueva: A por una columna de la matriz de intercambio es una columna del producto
+with self.voiceover(text=tr("""Por la definición del producto de matrices, <bookmark mark='g'/> hemos llegado a la columna i-ésima del producto.""",
+                            """By the definition of the product of matrices, <bookmark mark='g'/> we have reached the i-th column of the product.""")) as tracker:
+    self.play(FadeIn(S4), run_time=0.5)
+    self.wait_until_bookmark("g")
+    prod, sel = VGroup(*K3[0][1:11]), VGroup(*K3[0][11:])
+    antes = destaca(self, [prod], atenua=[sel], factor=1.12)
+    self.wait(max(1.0, tracker.get_remaining_duration()))
+    suelta(self, [prod, sel], antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Con la columna j-ésima ocurre lo mismo, y las demás columnas no cambian. <bookmark mark='x'/> Así pues, las dos matrices son iguales columna a columna.""",
+                            """The same happens with the j-th column, and the other columns do not change. <bookmark mark='x'/> So the two matrices are equal column by column.""")) as tracker:
+    self.wait_until_bookmark("x")
+    self.play(Create(marco(EE)), run_time=0.8)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 6 - Dos veces el mismo intercambio
+
+La matriz de intercambio de las dos primeras columnas, de orden 3, por ella misma. Tras la tarjeta de pausa, las dos
+primeras columnas de la matriz de la izquierda viajan en arco a su sitio en el producto, que resulta ser la identidad.
+Debajo, la fórmula con letras.
+
+#+name: Cuadrado
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Dos veces el mismo intercambio", "The same interchange twice"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+p_, q_ = 1, 2
+E1, E2 = [matriz(intercambia(identidad(3), p_, q_), escala=0.7) for _ in range(2)]
+R, ig = matriz(identidad(3), escala=0.7), tx("=")
+en_fila([E1, E2, ig, R], 1.3, [0.25, 0.35, 0.35])
+CU = colorea(tx(t_Min("i", "j", "I", "pE")*2 + r"=\Mat{I}", font_size=64), {1: COLOR_TAU, **k_tau3(2), 10: COLOR_TAU, **k_tau3(11)}, 20)
+CU.move_to([0, -1.4, 0])
+
+with self.voiceover(text=tr("""Multipliquemos una matriz de intercambio <bookmark mark='a'/> por ella misma.""",
+                            """Let us multiply an interchange matrix <bookmark mark='a'/> by itself.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(E1), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(E2), FadeIn(ig), FadeIn(R.get_brackets()), run_time=0.6)
+self.wait(0.5)
+
+self.pausa_para_pensar(invitacion=tr("Calcule este producto.", "Calculate this product."),
+                       invitacion_voz=tr("Pause el vídeo e intente calcular este producto.",
+                                         "Pause the video and try to calculate this product."))
+
+with self.voiceover(text=tr("""Multiplicar por la derecha por una matriz de intercambio intercambia dos columnas. <bookmark mark='b'/> Así que las dos primeras columnas de la matriz de la izquierda vuelven a su sitio, <bookmark mark='c'/> y obtenemos la matriz identidad.""",
+                            """Multiplying on the right by an interchange matrix interchanges two columns. <bookmark mark='b'/> So the first two columns of the matrix on the left go back to their places, <bookmark mark='c'/> and we get the identity matrix.""")) as tracker:
+    f1, f2 = franja_columna(E1, p_-1, COLOR_TAU), franja_columna(E1, q_-1, COLOR_TAU)
+    self.play(FadeIn(f1), FadeIn(f2), run_time=0.4)
+    self.wait_until_bookmark("b")
+    self.play(*viaja_columna(E1, p_-1, R, q_-1, arco=-PI/4), *viaja_columna(E1, q_-1, R, p_-1, arco=-PI/4), run_time=1.3)
+    self.wait_until_bookmark("c")
+    self.play(FadeOut(f1), FadeOut(f2), *viaja_columna(E1, 2, R, 2), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así pues, el cuadrado de una matriz de intercambio <bookmark mark='f'/> es la matriz identidad.""",
+                            """So the square of an interchange matrix <bookmark mark='f'/> is the identity matrix.""")) as tracker:
+    self.play(FadeIn(CU[0][:18]), run_time=0.6)
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(CU[0][18:]), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 7 - Permutaciones
+
+Arriba, el esquema de una secuencia de dos intercambios sobre la identidad de orden 3 (cada columna con un color: azul,
+naranja y verde), con la escritura de L04-V04 (=flecha_tau=, =esquema=): matriz, flecha con el intercambio encima,
+matriz, flecha, matriz. Debajo, los dos rótulos
+(permutación y matriz de permutación) y, a su derecha, la escritura $\MP$. Más abajo, la matriz de permutación del
+ejemplo como producto de dos matrices de intercambio; dos recuadros en la última matriz enseñan que no es simétrica; y
+al final, la regla para las columnas de cualquier matriz.
+
+#+name: Permutaciones
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Permutaciones", "Permutations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+C3 = [COLOR_A, COLOR_B, COLOR_V2]       # un color por columna de la identidad
+orden = [[0, 1, 2], [2, 1, 0], [1, 2, 0]]   # la columna de la identidad que hay en cada posición, en cada estado
+e0 = identidad(3); e1 = intercambia(e0, 1, 3); e2 = intercambia(e1, 1, 2)
+assert e2 == [e0[k] for k in orden[2]]
+M0, M1, M2 = [pinta(matriz(e, escala=0.62, h_buff=1.0), {k: C3[c] for k, c in enumerate(o)}) for e, o in zip((e0, e1, e2), orden)]
+fl1, fl2 = flecha_tau(t_in(1, 3), k_tau3(0), 6, 52), flecha_tau(t_in(1, 2), k_tau3(0), 6, 52)
+esquema([M0, fl1, M1, fl2, M2], 1.6, buff=0.3)
+r1 = rotulo("Permutación: una secuencia de intercambios", "Permutation: a sequence of interchanges", 32, COLOR_TAU)
+r2 = rotulo("Matriz de permutación: la que resulta al aplicarla a una matriz identidad",
+            "Permutation matrix: the one we get by applying it to an identity matrix", 32, COLOR_TAU)
+VGroup(r1, r2).arrange(DOWN, buff=0.18).move_to([-0.9, 0.1, 0])
+MPn = elem_per(72).move_to([5.9, 0.1, 0])
+P = colorea(tx(r"\TrC[" + t_in(1, 3) + t_in(1, 2) + r"]{\Mat{I}}=" + t_Min(1, 3, "I", "pE") + t_Min(1, 2, "I", "pE"), font_size=52),
+            {0: COLOR_TAU, **k_tau3(1), **k_tau3(7), 15: COLOR_TAU, **k_tau3(16), 24: COLOR_TAU, **k_tau3(25)}, 32)
+P.move_to([0, -1.55, 0])
+PA = colorea(tx(r"\PC{\Mat{A}}=\Mat{A}\parentesis{\MP}", font_size=52),
+             {0: COLOR_MA, **{k: COLOR_TAU for k in (1, 2, 3, 4, 8, 9, 10, 11, 12)}, 6: COLOR_MA}, 14)
+PA.move_to([0, -3.0, 0])
+
+def viajan(Mo, Md, oo, od):
+    """Cada columna de la matriz Mo viaja a su lugar en la matriz Md (en arco si cambia de lugar)."""
+    return [x for k, c in enumerate(oo) for x in viaja_columna(Mo, k, Md, od.index(c), arco=0 if od.index(c) == k else -PI/4)]
+
+with self.voiceover(text=tr("""Con varios intercambios, uno detrás de otro, podemos reordenar las columnas de una matriz. <bookmark mark='a'/> En esta matriz identidad, <bookmark mark='b'/> intercambiamos las columnas primera y tercera, <bookmark mark='c'/> y después, las columnas primera y segunda.""",
+                            """With several interchanges, one after another, we can reorder the columns of a matrix. <bookmark mark='a'/> In this identity matrix, <bookmark mark='b'/> we interchange the first and third columns, <bookmark mark='c'/> and then the first and second columns.""")) as tracker:
+    self.play(Write(cabecera), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(M0), run_time=0.6)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(fl1), FadeIn(M1.get_brackets()), run_time=0.5)
+    self.play(*viajan(M0, M1, orden[0], orden[1]), run_time=1.1)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(fl2), FadeIn(M2.get_brackets()), run_time=0.5)
+    self.play(*viajan(M1, M2, orden[1], orden[2]), run_time=1.1)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Una secuencia de intercambios es una permutación. <bookmark mark='m'/> Y la matriz que resulta al aplicarla a una matriz identidad es una matriz de permutación.""",
+                            """A sequence of interchanges is a permutation. <bookmark mark='m'/> And the matrix we get by applying it to an identity matrix is a permutation matrix.""")) as tracker:
+    self.play(FadeIn(r1), run_time=0.6)
+    self.wait_until_bookmark("m")
+    mm = marco(M2, COLOR_TAU)
+    self.play(FadeIn(r2), Create(mm), run_time=0.7)
+    self.wait(max(0.5, tracker.get_remaining_duration()))
+    self.play(FadeOut(mm), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""La escribimos <bookmark mark='n'/> con una ese mayúscula gótica bajo la letra tau.""",
+                            """We write it <bookmark mark='n'/> with a capital Gothic S below the letter tau.""")) as tracker:
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(MPn), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Cada intercambio equivale a multiplicar por una matriz de intercambio. <bookmark mark='p'/> Así que toda matriz de permutación es un producto de matrices de intercambio.""",
+                            """Each interchange amounts to multiplying by an interchange matrix. <bookmark mark='p'/> So every permutation matrix is a product of interchange matrices.""")) as tracker:
+    self.play(FadeIn(P[0][:13]), run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(P[0][13:]), run_time=0.8)
+self.wait(1.0)
+
+# no es simétrica: un uno en la fila 1 y columna 3, un cero en la fila 3 y columna 1
+with self.voiceover(text=tr("""Las matrices de intercambio son simétricas, pero una matriz de permutación puede no serlo. <bookmark mark='a'/> Esta tiene un uno en la primera fila y la tercera columna, <bookmark mark='b'/> y un cero en la tercera fila y la primera columna.""",
+                            """Interchange matrices are symmetric, but a permutation matrix may not be. <bookmark mark='a'/> This one has a one in the first row and third column, <bookmark mark='b'/> and a zero in the third row and first column.""")) as tracker:
+    self.wait_until_bookmark("a")
+    m1 = marco(M2.get_rows()[0][2], buff=0.1)
+    self.play(Create(m1), run_time=0.4)
+    self.wait_until_bookmark("b")
+    m2 = marco(M2.get_rows()[2][0], buff=0.1)
+    self.play(Create(m2), run_time=0.4)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Y multiplicar una matriz, por la derecha, por una matriz de permutación <bookmark mark='r'/> reordena sus columnas del mismo modo.""",
+                            """And multiplying a matrix, on the right, by a permutation matrix <bookmark mark='r'/> reorders its columns in the same way.""")) as tracker:
+    self.play(FadeOut(m1), FadeOut(m2), FadeIn(PA[0][6:]), run_time=0.6)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(PA[0][:6]), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 8 - Resumen y anuncio
+
+Cuatro filas, cada una en su frase: el intercambio, la matriz de intercambio, la igualdad demostrada (recuadrada) y la
+matriz de permutación.
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+O = tau_in("i", "j", font_size=72)
+t1 = rotulo("Intercambio: tres transformaciones de Tipo I y una de Tipo II", "Interchange: three operations of Type I and one of Type II", 34)
+fila([O, t1], buff=0.6).move_to([0, 2.2, 0])
+Mi = elem_in("i", "j", font_size=64)
+t2 = rotulo("Matriz de intercambio: simétrica; su cuadrado es la identidad", "Interchange matrix: symmetric; its square is the identity", 34)
+fila([Mi, t2], buff=0.6).move_to([0, 0.75, 0])
+EE = enunciado_in(60).move_to([0, -0.8, 0])
+MPm = elem_per(64)
+t4 = rotulo("Matriz de permutación: producto de matrices de intercambio", "Permutation matrix: a product of interchange matrices", 34)
+fila([MPm, t4], buff=0.6).move_to([0, -2.5, 0])
+
+with self.voiceover(text=tr("""Resumamos. El intercambio de dos columnas <bookmark mark='t'/> es una secuencia de tres transformaciones elementales de Tipo uno y una de Tipo dos.""",
+                            """Let us sum up. The interchange of two columns <bookmark mark='t'/> is a sequence of three elementary operations of Type one and one of Type two.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(O), run_time=1.0)
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(t1), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Al aplicarlo a una matriz identidad <bookmark mark='m'/> obtenemos una matriz de intercambio. Es simétrica, y su cuadrado es la matriz identidad.""",
+                            """When we apply it to an identity matrix <bookmark mark='m'/> we get an interchange matrix. It is symmetric, and its square is the identity matrix.""")) as tracker:
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(Mi), FadeIn(t2), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Intercambiar dos columnas de una matriz <bookmark mark='e'/> da lo mismo que multiplicarla, por la derecha, por la matriz de intercambio.""",
+                            """Interchanging two columns of a matrix <bookmark mark='e'/> gives the same as multiplying it, on the right, by the interchange matrix.""")) as tracker:
+    self.play(FadeIn(EE[0][:7]), run_time=0.6)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(EE[0][7:]), run_time=0.6)
+    self.play(Create(marco(EE)), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Y una secuencia de intercambios es una permutación. <bookmark mark='p'/> Su matriz de permutación es un producto de matrices de intercambio.""",
+                            """And a sequence of interchanges is a permutation. <bookmark mark='p'/> Its permutation matrix is a product of interchange matrices.""")) as tracker:
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(MPm), FadeIn(t4), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En el próximo vídeo usaremos las transformaciones elementales para simplificar una matriz, con el método de eliminación.""",
+                            """In the next video we will use elementary operations to simplify a matrix, with the method of elimination.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L04_V05_IntercambiosYPermutaciones", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L04_V05_InterchangesPermutations", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L04_V05_IntercambiosYPermutaciones", escenas="L04_V05_E00_Portada L04_V05_E01_Intercambio L04_V05_E02_SecuenciaNumeros L04_V05_E03_SecuenciaLetras L04_V05_E04_MatrizDeIntercambio L04_V05_E05_Producto L04_V05_E06_Cuadrado L04_V05_E07_Permutaciones L04_V05_E08_Resumen ZCreditosFinales", cierre="L04_V05_E08_Resumen", video="L04_V05_IntercambiosYPermutaciones", idioma="es")
+# +call: montaje(fichero="L04_V05_InterchangesPermutations", escenas="L04_V05_E00_Portada L04_V05_E01_Intercambio L04_V05_E02_SecuenciaNumeros L04_V05_E03_SecuenciaLetras L04_V05_E04_MatrizDeIntercambio L04_V05_E05_Producto L04_V05_E06_Cuadrado L04_V05_E07_Permutaciones L04_V05_E08_Resumen ZCreditosFinales", cierre="L04_V05_E08_Resumen", video="L04_V05_InterchangesPermutations", idioma="en")
+
+# +call: guion(fichero="L04_V05_IntercambiosYPermutaciones", idioma="es")
+# +call: guion(fichero="L04_V05_IntercambiosYPermutaciones", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L04_V05_IntercambiosYPermutaciones" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L04_V05_IntercambiosYPermutaciones" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L04-V05-IntercambiosYPermutaciones.org")'
+#+END_SRC
+

@@ -1,0 +1,1980 @@
+#+TITLE: Lección 5 del curso - Vídeo 4: matrices pre-escalonadas con inversa
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Matrices pre-escalonadas con inversa - L05 V04
+
+Cuarto vídeo de la lección 5. Cubre el apartado «Matrices pre-escalonadas con inversa» de la Sección 5.1 del libro
+(=Cap05-MatrizInversaYRango.tex=, líneas 643-816): una matriz pre-escalonada, cuadrada y sin columnas nulas se puede
+transformar en la identidad con una secuencia de transformaciones elementales (Teorema 5.1.11), con el ejemplo del
+libro (la matriz $\Mat{K}$ de filas $(0,5,0)$, $(2,0,0)$ y $(6,9,3)$); el corolario (para una matriz pre-escalonada y
+cuadrada son equivalentes no tener columnas nulas, ser un producto de matrices elementales y tener inversa); y el
+recuadro: la inversa es la identidad transformada con la misma secuencia, $\InvMat{K}=\TrC{\Mat{I}}$. *No entra* el
+código de NAcAL del apartado (=ElimGJ=, =R.TrC**-1=: no se enseñan órdenes en pantalla).
+
+Ficheros: =./lib/L05_V04_PreEscalonadasConInversa.py= (español) y =../videoMath2/lib/L05_V04_InvertiblePreEchelon.py=
+(inglés). Títulos de YouTube: «Matrices pre-escalonadas con inversa | Álgebra lineal 5.4» (56 caracteres) y
+«Invertible pre-echelon matrices | Linear algebra 5.4» (52 caracteres).
+
+Idea en una frase: /en una matriz pre-escalonada, cuadrada y sin columnas nulas hay un pivote en cada fila y en cada
+columna; reordenando las columnas, anulando a la izquierda de los pivotes y dividiendo por ellos se llega a la
+identidad, y por eso la matriz tiene inversa: la identidad transformada con esas mismas transformaciones/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda de las lecciones
+3 a 5, =tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=). Nada está aprobado. Informe: =tmp/informe_L05-V04.md=.
+Índices de glifos: =tmp/glifos_L05-V04/glifos.py=; ensayo del código sin imagen ni voz: =tmp/glifos_L05-V04/ensayo.py=.
+El org se monta con =tmp/glifos_L05-V04/monta.py= (cuerpo propio, =cuerpo.org=; apartados de notación copiados
+literalmente de L04-V05, que reúne los de L04-V01 a L04-V05; cola de montaje de L04-V06 con los nombres de este vídeo).
+
+Vídeos de los que depende: L04-V04 (aplicar una secuencia es multiplicar por la identidad transformada), L04-V05
+(intercambio de columnas), L04-V06 (pivote, matriz pre-escalonada, cada pivote en una fila distinta), L05-V01 (la
+inversa de la inversa), L05-V02 (una matriz con una columna nula es singular) y L05-V03 (todo producto de matrices
+elementales es invertible, y su inversa es otro producto de matrices elementales), todos escritos. L04-V07 (matriz
+escalonada, eliminación gaussiana) se escribía a la vez que este y L04-V08 (Gauss-Jordan) no estaba escrito: la
+demostración del libro se apoya en la eliminación Gauss-Jordan, y aquí sus tres pasos (reordenar, anular a la izquierda
+de los pivotes, dividir) se cuentan enteros sobre el caso que interesa, de modo que el vídeo se sostiene solo; solo se
+nombra el método al final de la escena 3 (decisión 3).
+
+** Decisiones por validar
+
+1. *Reparto en siete escenas* (unos seis minutos): el ejemplo y sus pivotes; el ejemplo llevado a la identidad; el
+   teorema y su demostración sobre el esquema de una matriz; la matriz es un producto de matrices elementales y su
+   inversa; la inversa del ejemplo; las tres propiedades equivalentes; resumen. La fila del plan cabe en un vídeo.
+2. *El ejemplo del libro, hecho a mano y en el orden de la demostración.* La matriz $\Mat{K}$ es la del libro. El libro
+   solo enseña la salida de NAcAL (que elimina, divide y deja la reordenación para el final) y avisa de que el orden no
+   es fijo. El vídeo sigue el orden de la demostración: intercambia las dos primeras columnas; resta de la primera
+   columna tres veces la tercera y de la segunda dos veces la tercera; y divide cada columna por su pivote. El último
+   paso se propone con la tarjeta de pausa (una pausa, sin pista).
+3. *La demostración del teorema no se remite a Gauss-Jordan: se hace entera sobre el esquema de una matriz de orden
+   cuatro* (asteriscos, ceros y un cuadrado verde por pivote, como el esquema de L04-V06). El libro dice «basta aplicar
+   la eliminación Gauss-Jordan» y después razona que la forma escalonada reducida es la identidad. El vídeo cuenta lo
+   mismo en el orden en que ocurre: hay un pivote en cada columna y en cada fila; al ordenar las columnas por la fila
+   de su pivote, los pivotes quedan en la diagonal y por encima de cada uno solo hay ceros (es la primera componente no
+   nula de su columna); con cada pivote se anulan las componentes de su izquierda, y las filas de arriba no cambian
+   porque la columna del pivote tiene ceros en ellas; por último se divide cada columna por su pivote. Al final se dice
+   que son los pasos del método de eliminación Gauss-Jordan (L04-V08). Si L04-V08 acaba contando estos pasos con otras
+   palabras, igualarlas. La voz no dice que el dibujo es de orden cuatro; dice «el esquema de una matriz cualquiera de
+   ese tipo».
+4. *«Un intercambio de columnas es una secuencia de transformaciones elementales»* se dice en una frase al acabar el
+   ejemplo (es de L04-V05), para que «secuencia de transformaciones elementales» sea exacto. Sobre la flecha del primer
+   paso va el intercambio con la notación de L04-V05, $\OEin{1}{2}$.
+5. *La identidad transformada se abrevia con la letra $\Mat{E}$* (escena 4), como el recuadro del libro de la
+   Proposición 5.1.9 y la escena 6 de L05-V03. El libro escribe toda la cuenta con $\Invp{\TrC{\Mat{I}}}$; con una
+   letra las igualdades son $\Mat{K}\Mat{E}=\Mat{I}$, $\Mat{K}\Mat{E}\InvMat{E}=\Mat{I}\InvMat{E}$ y
+   $\Mat{K}=\InvMat{E}$, que se leen de un vistazo. La voz solo nombra la letra una vez («la escribimos con la letra
+   E», a final de frase).
+6. *La inversa* (recuadro del libro): el libro la da como consecuencia sin detallar. El vídeo la justifica en una
+   frase: la matriz es la inversa de $\Mat{E}$, y la inversa de la inversa es la matriz de partida (L05-V01), así que
+   $\InvMat{K}=\Mat{E}=\TrC{\Mat{I}}$.
+7. *La inversa del ejemplo* (escena 5): se aplican a la identidad las transformaciones del ejemplo y se enseña la
+   matriz que resulta, con sus fracciones; la voz invita a comprobar que el producto es la identidad, sin hacerlo en
+   pantalla. Adelanta en veinte segundos el método de L05-V07 (calcular la inversa); si Marcos prefiere reservarlo, se
+   quita la escena entera y nada más cambia.
+8. *Las tres propiedades equivalentes* (escena 6): cada implicación se justifica en una frase y con una flecha;
+   $1\Rightarrow2$ es lo demostrado en la escena 4, $2\Rightarrow3$ y $3\Rightarrow1$ son de L05-V03 y L05-V02. Se
+   cierra con dos ejemplos: la matriz del vídeo (sin columnas nulas, tiene inversa) y otra pre-escalonada con la
+   segunda columna nula (singular), que no está en el libro.
+9. *Colores*: los del plan. $\Mat{K}$ y su inversa, naranja (es «la matriz» del vídeo); las transformaciones y la
+   identidad transformada ($\Mat{E}$), celeste; los pivotes, verde vivo (=COLOR_PIVOTE=, como L04-V06), también cuando
+   pasan a ser unos; la franja a la izquierda de un pivote, amarilla mientras hay algo que anular.
+10. *Paréntesis*: los del libro en $\Mat{K}\TrCpE{\Mat{I}}$ (sin ellos la secuencia parecería subíndice de todo el
+    producto).
+11. *Anuncio*: «En el próximo vídeo usaremos este resultado para caracterizar todas las matrices invertibles.»
+    (L05-V05).
+12. *En inglés* (tabla =vocabulario-es-en.org=): «pre-echelon matrix», «zero column», «elementary operation»,
+    «interchange», «eliminate», «the identity transformed with that sequence», «invertible», «singular».
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                                      | Pausas |
+|--------+------------------------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                                        |        |
+|      1 | Arranque; la matriz del ejemplo: pivotes, pre-escalonada, sin columnas nulas, un pivote por fila |        |
+|      2 | El ejemplo hasta la identidad: reordenar, anular a la izquierda de los pivotes, dividir          |      1 |
+|      3 | El teorema y su demostración sobre el esquema de una matriz                                     |        |
+|      4 | La matriz es un producto de matrices elementales; su inversa                                    |        |
+|      5 | La inversa del ejemplo                                                                          |        |
+|      6 | Tres propiedades equivalentes                                                                   |        |
+|      7 | Resumen y anuncio                                                                               |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - El ejemplo
+1. «En este vídeo veremos que una matriz pre-escalonada, cuadrada y sin columnas nulas, se puede transformar en la
+   matriz identidad con transformaciones elementales. De ahí deduciremos que tiene inversa.» [título]
+2. [la matriz] «Tomemos esta matriz de orden tres. El pivote de una columna es su primera componente no nula. [el 2, en
+   verde] En la primera columna es el dos, [el 5] en la segunda el cinco [el 3] y en la tercera el tres.»
+3. «A la derecha de cada pivote [franjas; los ceros crecen] solo hay ceros, [rótulo] así que la matriz es
+   pre-escalonada.»
+4. «Además, ninguna de sus columnas es nula: [una franja recorre las columnas; rótulo] las tres tienen pivote.
+   [franjas en las filas; rótulo] Y los tres pivotes están en filas distintas, así que hay un pivote en cada fila.»
+
+*** Escena 2 - De la matriz a la identidad
+1. [la matriz] «Vamos a transformar esta matriz en la identidad, en tres pasos. Primero reordenamos las columnas,
+   [los pivotes crecen] para que cada pivote quede más abajo que el anterior. [flecha con el intercambio; la matriz]
+   Basta intercambiar las dos primeras columnas.»
+2. «Ahora los tres pivotes [crecen] están en la diagonal.»
+3. «Después usamos los pivotes para anular las componentes que tienen a su izquierda. [franja amarilla; el 9 y el 6
+   crecen] A la izquierda del tres hay un nueve y un seis.»
+4. «Para anular el nueve, [flecha, $\TrEl$ y los primeros detalles; primera columna nueva] restamos de la primera
+   columna tres veces la tercera. [segundos detalles; segunda columna nueva] Y para anular el seis, restamos de la
+   segunda columna dos veces la tercera.»
+5. «A la izquierda de los otros pivotes no hay nada que anular, [rótulo] y ha quedado una matriz diagonal.»
+6. Tarjeta: «Pause el vídeo e intente transformar esta matriz diagonal en la identidad, con transformaciones
+   elementales.»
+7. [la matriz diagonal baja] «Por último dividimos cada columna por su pivote: [flecha y primeros detalles]
+   multiplicamos la primera por un quinto, [segundos] la segunda por un medio [terceros] y la tercera por un tercio.
+   [la identidad] El resultado es la matriz identidad.»
+8. «Un intercambio de columnas [crece la flecha del intercambio] es una secuencia de transformaciones elementales. Así que hemos
+   transformado la matriz en la identidad [recuadros] con una secuencia de transformaciones elementales.»
+
+*** Escena 3 - Siempre se llega a la identidad
+1. «Lo que hemos hecho en el ejemplo se puede hacer siempre. [primera línea del enunciado] Si una matriz cuadrada es
+   pre-escalonada y no tiene columnas nulas, [segunda línea] existe una secuencia de transformaciones elementales que
+   la transforma en la identidad.»
+2. [el esquema] «Vamos a demostrarlo con el esquema de una matriz cualquiera de ese tipo. [un cuadrado verde por
+   columna] Como ninguna columna es nula, cada una tiene su pivote. [ceros y franjas] Y a la derecha de cada pivote
+   solo hay ceros.»
+3. «Ya vimos que en una matriz pre-escalonada cada pivote está en una fila distinta. [franjas en las filas] Esta tiene
+   tantos pivotes como columnas, y tantas filas como columnas. Por tanto, hay un pivote en cada fila.»
+4. «Primero [rótulo 1; las columnas se mueven] reordenamos las columnas según la fila de su pivote. [los pivotes
+   crecen] Como hay un pivote en cada fila, los pivotes quedan en la diagonal. [los ceros de encima] Y por encima de
+   cada pivote solo hay ceros, porque el pivote es la primera componente no nula de su columna.»
+5. «Después, [rótulo 2] con cada pivote anulamos las componentes que tiene a su izquierda. [franja amarilla; los
+   asteriscos pasan a ceros] A cada una de esas columnas le restamos un múltiplo de la columna del pivote.»
+6. «Como la columna del pivote [los ceros de encima] tiene ceros por encima de él, [franjas] las filas de arriba no
+   cambian.»
+7. «Por último [rótulo 3] dividimos cada columna por su pivote, [los cuadrados pasan a unos] y todos los pivotes pasan
+   a ser unos. [$=\Mat{I}$] Hemos llegado a la matriz identidad.»
+8. «Los tres pasos se hacen con transformaciones elementales: [rótulo] son los del método de eliminación
+   Gauss-Jordan.» [el enunciado, recuadrado]
+
+*** Escena 4 - La matriz es invertible
+1. «Acabamos de ver que existe una secuencia de transformaciones elementales [$\TrC{\Mat{K}}=\Mat{I}$] que transforma
+   la matriz en la identidad.»
+2. [rótulo; bajan, atenuadas, las dos letras] «Aplicar una secuencia a las columnas de una matriz es multiplicarla, por
+   la derecha, [la secuencia viaja junto a la identidad] por la identidad transformada con esa secuencia.»
+3. «La identidad transformada [crece; rótulo] es un producto de matrices elementales. [$\Mat{E}=\TrC{\Mat{I}}$] Para
+   abreviar, la escribimos con la letra E.»
+4. «Así, el producto de las dos matrices [$\Mat{K}\Mat{E}=\Mat{I}$] es la identidad.»
+5. «Ya demostramos que todo producto de matrices elementales es invertible. [rótulo; la línea] Multiplicamos los dos
+   lados de la igualdad, por la derecha, por su inversa.»
+6. «A la izquierda, [crecen $\Mat{E}\InvMat{E}$] el producto de una matriz por su inversa es la identidad, [baja
+   $\Mat{K}$] y solo queda la primera matriz. [crece $\Mat{I}$; baja $\InvMat{E}$] A la derecha, la identidad por una
+   matriz da esa misma matriz.»
+7. [recuadro] «Así pues, nuestra matriz es la inversa de un producto de matrices elementales, [la fórmula de L05-V03]
+   que es otro producto de matrices elementales: [crece el subíndice] el de la secuencia inversa.»
+8. «Por tanto, [texto] la matriz es invertible. Y como la inversa de la inversa es la matriz de partida,
+   [$\InvMat{K}=\Mat{E}=\TrC{\Mat{I}}$, recuadrada] su inversa es la identidad transformada con esa misma secuencia.»
+
+*** Escena 5 - La inversa del ejemplo
+1. «Volvamos al ejemplo. [la matriz] Una secuencia de transformaciones elementales [flecha] transformaba esta matriz
+   [la identidad] en la identidad.»
+2. «Si aplicamos esas mismas transformaciones [la identidad y la flecha] a la matriz identidad, [la matriz] obtenemos
+   esta matriz, [$=\InvMat{K}$] que es la inversa.»
+3. «Puede comprobarlo multiplicando las dos matrices: [recuadros; $\Mat{K}\InvMat{K}=\Mat{I}$] el producto es la
+   identidad.»
+
+*** Escena 6 - Tres propiedades equivalentes
+1. «Reunamos lo que sabemos de una matriz pre-escalonada y cuadrada. [propiedad 1] Si no tiene columnas nulas, [flecha
+   y propiedad 2] es un producto de matrices elementales: lo acabamos de demostrar.»
+2. «Si es un producto de matrices elementales, [flecha y propiedad 3] tiene inversa.»
+3. «Y si tiene inversa, [flecha de vuelta] no tiene columnas nulas, porque una matriz cuadrada con una columna nula es
+   singular.»
+4. «Cada propiedad lleva a la siguiente, [recuadro] así que las tres son equivalentes: una matriz pre-escalonada y
+   cuadrada que cumple una de ellas, cumple las tres.»
+5. «Por eso basta mirar las columnas. [la matriz; rótulo] La matriz del ejemplo no tiene columnas nulas, y tiene
+   inversa. [la otra matriz] Esta otra también es pre-escalonada, [franja] pero su segunda columna es nula, [rótulo]
+   así que es singular.»
+
+*** Escena 7 - Resumen y anuncio
+1. «Resumamos. Una matriz pre-escalonada, cuadrada y sin columnas nulas [la igualdad] se puede transformar en la
+   identidad con una secuencia de transformaciones elementales.»
+2. «Su inversa [la igualdad] es la identidad transformada con esa misma secuencia.»
+3. «Y una matriz pre-escalonada y cuadrada [texto, recuadrado] tiene inversa si no tiene columnas nulas, y solo en ese
+   caso.»
+4. «En el próximo vídeo usaremos este resultado para caracterizar todas las matrices invertibles.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L05_V04_PreEscalonadasConInversa.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Matrices elementales con su letra>>
+
+<<Notación de las secuencias>>
+
+<<Notación del intercambio y la permutación>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L05_V04_InvertiblePreEchelon.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Matrices elementales con su letra>>
+
+<<Notación de las secuencias>>
+
+<<Notación del intercambio y la permutación>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L05_V04_PreEscalonadasConInversa(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<El ejemplo>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<De la matriz a la identidad>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Siempre se llega a la identidad>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<La matriz es invertible>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<La inversa del ejemplo>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Tres propiedades equivalentes>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L05_V04_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L05_V04_E01_Ejemplo(MiEscenaConVoz):
+    def construct(self):
+        <<El ejemplo>>
+
+class L05_V04_E02_HastaLaIdentidad(MiEscenaConVoz):
+    def construct(self):
+        <<De la matriz a la identidad>>
+
+class L05_V04_E03_Teorema(MiEscenaConVoz):
+    def construct(self):
+        <<Siempre se llega a la identidad>>
+
+class L05_V04_E04_Invertible(MiEscenaConVoz):
+    def construct(self):
+        <<La matriz es invertible>>
+
+class L05_V04_E05_InversaDelEjemplo(MiEscenaConVoz):
+    def construct(self):
+        <<La inversa del ejemplo>>
+
+class L05_V04_E06_Equivalentes(MiEscenaConVoz):
+    def construct(self):
+        <<Tres propiedades equivalentes>>
+
+class L05_V04_E07_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Matrices pre-escalonadas con inversa", "Invertible pre-echelon matrices")
+#+END_SRC
+
+** Notación de las transformaciones elementales (para toda la lección 4)
+
+Este apartado es el que deben copiar los vídeos siguientes de la lección 4 (y los de la 5 que usen $\TrEl$). La
+notación es la del libro (Sección 4.1) y las macros, las de =nacal.sty= (bloque «Operaciones elementales y
+permutaciones»); no se define ninguna macro nueva.
+
+*Macros de =nacal.sty=* (las de este vídeo, y las que vendrán):
+
+| Macro                                   | Resultado                                      | Qué es                                                     |
+|-----------------------------------------+------------------------------------------------+------------------------------------------------------------|
+| =\TrEl=                                 | $\TrEl$                                        | la letra de la transformación (tau en negrita)             |
+| =\OpE{detalles}=                        | $\OpE{\text{detalles}}$                        | $\TrEl$ con los detalles debajo, entre corchetes           |
+| =\su{\lambda}{i}{j}=                    | $\su{\lambda}{i}{j}$                           | detalles de Tipo I (índices en negrita, número entre paréntesis) |
+| =\OEsu{\lambda}{i}{j}=                  | $\OEsu{\lambda}{i}{j}$                         | transformación de Tipo I: suma $\lambda$ veces el vector $i$ al $j$ |
+| =\TESC{\lambda}{i}{j}{\Mat{A}}=         | $\TESC{\lambda}{i}{j}{\Mat{A}}$                | Tipo I sobre las columnas de $\Mat{A}$ (subíndice a la derecha) |
+| =\TESCpE{...}=, =\TESCPE{...}=          | $\TESCPE{\lambda}{i}{j}{\Mat{I}}$              | lo mismo entre paréntesis (=pE= pequeños, =PE= grandes); con =p= o =P=, los paréntesis rodean solo a la matriz |
+| =\elemR{\TESCPE{...}{\Mat{A}}}{k}=      | $\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}$   | columna $k$ de la matriz transformada                      |
+| =\pr{\alpha}{i}=, =\OEpr=, =\TEPC=      | $\TEPC{\alpha}{i}{\Mat{A}}$                    | Tipo II (L04-V02): multiplica por $\alpha$ el vector $i$   |
+| =\OEg=, =\TEC{\Mat{A}}=, =\TECpE=       | $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$         | transformación genérica, sin detalles (L04-V02 y V03)      |
+| =\pe{i}{j}=, =\OEin=, =\TEIC=           | $\TEIC{i}{j}{\Mat{A}}$                         | intercambio (L04-V05)                                      |
+| =\TESF=, =\TEPF=, =\TEIF=               | $\TESF{\lambda}{i}{j}{\Mat{A}}$                | sobre las filas: subíndice a la izquierda (Apéndice 4.A)   |
+
+*Cuenta de glifos* de =MathTex= (comprobada con =tmp/glifos_L04-V01/glifos.py=, 2026-12-24), con $\lambda$, $i$ y $j$ de
+un glifo cada uno. Ojo: $\TrEl$ va *antes* que sus detalles, aunque se dibuje centrada sobre ellos.
+
+- =\OEsu{\lambda}{i}{j}=, 9: $\TrEl$ 0, [ 1, ( 2, $\lambda$ 3, ) 4, $i$ 5, + 6, $j$ 7, ] 8.
+- =\TESC{\lambda}{i}{j}{\Mat{A}}=, 10: $\Mat{A}$ 0 y la transformación del 1 al 9.
+- =\TESCPE{\lambda}{i}{j}{\Mat{I}}= (y =\TESCpE=), 12: ( 0, $\Mat{I}$ 1, la transformación del 2 al 10, ) 11.
+- =\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}=, 14: lo anterior, | 12, $k$ 13.
+- Si el número tiene más glifos ($-2$ son dos), los siguientes se desplazan: =k_tau= y =partes_tau= tienen el
+  parámetro =nl= (número de glifos del número).
+
+*Colores* (plan de la tanda): $\TrEl$ y sus detalles, celeste (=COLOR_TAU=, =#4FC3F7=); el número, amarillo
+(=COLOR_ESCALAR=), también dentro de los detalles; en una matriz elemental, la $\Mat{I}$ también celeste; en una matriz
+transformada, la letra conserva su color ($\Mat{A}$ naranja). Franjas de los ejemplos: amarilla en la columna que se
+multiplica y celeste en la que cambia.
+
+*Funciones*:
+- =t_su(l, i, j)= y =t_Msu(l, i, j, M, par)=: las cadenas de LaTeX (=\OEsu{...}= y =\TESC{...}{\Mat{M}}=, con =par= igual
+  a =""=, ="p"=, ="P"=, ="pE"= o ="PE"=).
+- =k_tau(k0, nl=1)=: los colores de los glifos de una transformación de Tipo I cuyo glifo $\TrEl$ es el =k0= (para
+  =colorea=).
+- =partes_tau(m, k0=0, nl=1)=: las piezas de la transformación dentro de una fórmula (=tau=, =corchetes=, =escalar= con
+  sus paréntesis, =i=, =mas=, =j=), para señalarlas o hacerlas aparecer una a una.
+- =tau_su(l, i, j, font_size)=: la transformación sola, ya coloreada.
+- =subindice(m, op)=: coloca una transformación como subíndice a la derecha de una matriz *numérica* (=IntegerMatrix=):
+  la letra $\TrEl$ a la altura del pie del corchete y los detalles colgando debajo, como en el libro. Colocar la
+  matriz antes de llamarla.
+- =suma_columna(cols, l, i, j)=: la cuenta (matriz dada por columnas; índices desde 1, como en el libro);
+  =identidad(n)=.
+
+#+name: Notación de las transformaciones elementales
+#+BEGIN_SRC python :eval no
+COLOR_TAU = ManimColor("#4FC3F7")   # transformaciones elementales y matrices elementales (lecciones 4 y 5): celeste
+
+
+def t_su(l, i, j):
+    r"""LaTeX de una transformación elemental de Tipo I, \OEsu{l}{i}{j}: suma l veces el vector i al vector j."""
+    return rf"\OEsu{{{l}}}{{{i}}}{{{j}}}"
+
+
+def t_Msu(l, i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo I como subíndice a la derecha (sobre las columnas):
+    \TESC{l}{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o
+    grandes (el libro usa los grandes al seleccionar una columna y al multiplicar)."""
+    return rf"\TESC{par}{{{l}}}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo I cuyo glifo tau es el k0 (tau [ ( l ) i + j ]: 8 + nl
+    glifos, con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(8 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo I dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 7 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl], "mas": g[k0 + 5 + nl], "j": g[k0 + 6 + nl]}
+
+
+def tau_su(l, i, j, font_size=44, nl=1):
+    """La transformación de Tipo I sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_su(l, i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def subindice(m, op, k0=0, dx=0.06):
+    """Coloca la transformación op (una MathTex cuyo glifo tau es el k0) como subíndice a la derecha de la matriz
+    numérica m, que ya debe estar en su sitio: tau a la altura del pie del corchete, los detalles debajo."""
+    op.shift([m.get_right()[0] + dx - op.get_left()[0], m.get_bottom()[1] + 0.02 - op[0][k0].get_y(), 0])
+    return op
+
+
+def identidad(n):
+    """Las columnas de la matriz identidad de orden n."""
+    return [[1 if f == c else 0 for f in range(n)] for c in range(n)]
+
+
+def suma_columna(cols, l, i, j):
+    """Transformación elemental de Tipo I sobre una matriz dada por sus columnas: suma l veces la columna i a la
+    columna j (índices desde 1, como en el libro; j distinto de i). Devuelve las columnas nuevas."""
+    assert i != j, "en una transformación de Tipo I los dos índices son distintos"
+    nuevas = [list(c) for c in cols]
+    nuevas[j-1] = [l*a + b for a, b in zip(cols[i-1], cols[j-1])]
+    return nuevas
+#+END_SRC
+
+*** Añadido en L04-V02: Tipo II y transformación genérica
+
+Lo que sigue amplía el apartado anterior (que es copia literal del de L04-V01) con las transformaciones de Tipo II y
+con la transformación genérica, sin detalles. Mismas macros de =nacal.sty=; ninguna nueva.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V02/glifos.py=, 2026-12-24), con $\alpha$ e $i$ de un glifo:
+
+- =\OEpr{\alpha}{i}=, 7: $\TrEl$ 0, [ 1, ( 2, $\alpha$ 3, ) 4, $i$ 5, ] 6.
+- =\TEPC{\alpha}{i}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la transformación del 1 al 7.
+- =\TEPCPE{\alpha}{i}{\Mat{I}}= (y =\TEPCpE=), 10: ( 0, $\Mat{I}$ 1, la transformación del 2 al 8, ) 9.
+- =\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}=, 12: lo anterior, | 10, $k$ 11.
+- =\TEPCp{3}{1}{\Mat{A}\Mat{B}}= (los paréntesis rodean solo a las matrices), 11: ( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3 y la
+  transformación del 4 al 10.
+- Genérica, sin detalles: =\OEg=, 1 ($\TrEl$); =\TEC{\Mat{A}}=, 2 ($\Mat{A}$ 0, $\TrEl$ 1, como subíndice corriente);
+  =\TECpE{\Mat{I}}=, 4 (( 0, $\Mat{I}$ 1, $\TrEl$ 2, ) 3); =\TECp{\Mat{A}\Mat{B}}=, 5 (( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3,
+  $\TrEl$ 4); =\TrC[\OEg]{\Mat{A}\Mat{B}}=, 3 ($\Mat{A}$ 0, $\Mat{B}$ 1, $\TrEl$ 2).
+
+*Funciones* (las de Tipo II llevan un 2 o =pr= en el nombre):
+- =t_pr(a, i)= y =t_Mpr(a, i, M, par)=: las cadenas de LaTeX (=\OEpr{...}= y =\TEPC{...}{\Mat{M}}=).
+- =k_tau2(k0, nl=1)=: colores de los glifos de una transformación de Tipo II cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau2(m, k0=0, nl=1)=: sus piezas (=tau=, =corchetes=, =escalar= con sus paréntesis, =i=).
+- =tau_pr(a, i, font_size)=: la transformación sola, ya coloreada (=subindice= sirve igual para ella).
+- =multiplica_columna(cols, a, i)=: la cuenta (matriz dada por columnas; índice desde 1).
+- =T_G= y =K_G=: la regla general $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$ (8 glifos: $\Mat{A}$ 0, $\TrEl$ 1, = 2,
+  $\Mat{A}$ 3, ( 4, $\Mat{I}$ 5, $\TrEl$ 6, ) 7) y sus colores; =regla_general(font_size)= la devuelve coloreada.
+
+#+name: Notación de Tipo II y genérica
+#+BEGIN_SRC python :eval no
+def t_pr(a, i):
+    r"""LaTeX de una transformación elemental de Tipo II, \OEpr{a}{i}: multiplica por a el vector i (a distinto de 0)."""
+    return rf"\OEpr{{{a}}}{{{i}}}"
+
+
+def t_Mpr(a, i, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo II como subíndice a la derecha (sobre las columnas):
+    \TEPC{a}{i}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEPC{par}{{{a}}}{{{i}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau2(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo II cuyo glifo tau es el k0 (tau [ ( a ) i ]: 6 + nl glifos,
+    con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(6 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau2(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo II dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl]}
+
+
+def tau_pr(a, i, font_size=44, nl=1):
+    """La transformación de Tipo II sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_pr(a, i), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau2(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def multiplica_columna(cols, a, i):
+    """Transformación elemental de Tipo II sobre una matriz dada por sus columnas: multiplica por a la columna i
+    (índice desde 1, como en el libro; a distinto de cero). Devuelve las columnas nuevas."""
+    assert a != 0, "en una transformación de Tipo II el número es distinto de cero"
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1] = [a*x for x in cols[i-1]]
+    return nuevas
+
+
+# la regla para cualquier transformación elemental (tau sin detalles): A_tau = A (I_tau)
+T_G = r"\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}"
+K_G = {0: COLOR_B, 1: COLOR_TAU, 3: COLOR_B, 5: COLOR_TAU, 6: COLOR_TAU}
+
+
+def regla_general(font_size=52):
+    """A_tau = A (I_tau), con tau sin detalles: 8 glifos; el lado izquierdo, 0-1; el igual, 2."""
+    m = MathTex(T_G, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8, (m.tex_string, len(m[0]))
+    for k, c in K_G.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V03: las matrices elementales con su letra
+
+Los dos apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I) y
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica). Este vídeo solo añade dos funciones, que devuelven
+ya coloreada una matriz elemental escrita con su letra: =elem_su(l, i, j, font_size, nl)=, $\TESC{\lambda}{i}{j}{\Mat{I}}$,
+y =elem_pr(a, i, font_size, nl)=, $\TEPC{\alpha}{i}{\Mat{I}}$. En las dos la $\Mat{I}$ es el glifo 0 y $\TrEl$ el 1, así
+que sus piezas se sacan con =partes_tau(m, 1, nl)= y =partes_tau2(m, 1, nl)=.
+
+Cuenta de glifos (=tmp/glifos_L04-V03/glifos.py=, 2026-12-24): $\TESC{-7}{1}{2}{\Mat{I}}$, 11 (el número $-7$ son dos
+glifos, =nl=2=); $\TEPC{-10}{3}{\Mat{I}}$, 10 (=nl=3=). Ojo: cuando la transformación es subíndice de una letra (=\TESC=,
+=\TEPC=), los detalles salen en tamaño de subíndice, más pequeños que bajo la letra $\TrEl$ suelta de =\OEsu= y =\OEpr=.
+
+#+name: Matrices elementales con su letra
+#+BEGIN_SRC python :eval no
+def elem_su(l, i, j, font_size=56, nl=1):
+    """La matriz elemental de Tipo I con su letra, I con la transformación como subíndice: I 0, tau 1 y los detalles
+    hasta el 8 + nl. Todo celeste y el número amarillo."""
+    m = MathTex(t_Msu(l, i, j, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 9 + nl, (m.tex_string, len(m[0]))
+    m[0][0].set_color(COLOR_TAU)
+    for k, c in k_tau(1, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def elem_pr(a, i, font_size=56, nl=1):
+    """La matriz elemental de Tipo II con su letra: I 0, tau 1 y los detalles hasta el 6 + nl."""
+    m = MathTex(t_Mpr(a, i, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 7 + nl, (m.tex_string, len(m[0]))
+    m[0][0].set_color(COLOR_TAU)
+    for k, c in k_tau2(1, nl).items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V04: secuencias de transformaciones
+
+Los tres apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I),
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica) y =L04-V03-NotacionDeLasTransformaciones.org= (las
+matrices elementales con su letra). Este vídeo añade la notación de las secuencias, con las macros de =nacal.sty= que
+usa el libro; ninguna nueva.
+
+| Macro                                         | Resultado                                  | Qué es                                                    |
+|-----------------------------------------------+--------------------------------------------+-----------------------------------------------------------|
+| =\OEg[1]=                                     | $\OEg[1]$                                  | transformación genérica numerada                           |
+| =\TEC[1]{\Mat{A}}=, =\TECpE[1]{\Mat{I}}=      | $\TEC[1]{\Mat{A}}$, $\TECpE[1]{\Mat{I}}$   | la matriz transformada y la matriz elemental, numeradas    |
+| =\TECp[2]{...}=, =\TECP[2]{...}=              | $\TECp[2]{\TEC[1]{\Mat{A}}}$               | transformación de lo que va entre paréntesis (pequeños o grandes) |
+| =\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}=             | $\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}$          | la secuencia que se le dé, como subíndice                  |
+| =\SITEC{1}{k}{\Mat{A}}=                       | $\SITEC{1}{k}{\Mat{A}}$                    | secuencia de la primera a la $k$-ésima sobre las columnas   |
+| =\SITECpE{1}{k}{\Mat{I}}=, =\SITECPE=         | $\SITECpE{1}{k}{\Mat{I}}$                  | lo mismo entre paréntesis (pequeños o grandes)             |
+| =\xrightarrow{\OEpr{3}{2}}=                   | $\xrightarrow{\OEpr{3}{2}}$                | un paso del esquema: la transformación, sobre la flecha    |
+
+*Cuenta de glifos* (=tmp/glifos_L04-V04/glifos.py=, 2026-12-24):
+
+- =\SITEC{1}{k}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la secuencia del 1 al 7 ($\TrEl$ 1, 1 2, tres puntos 3 a 5, $\TrEl$ 6,
+  $k$ 7). =\SITECpE{1}{k}{\Mat{I}}=, 10: ( 0, $\Mat{I}$ 1, la secuencia del 2 al 8, ) 9.
+- =\TrC[{\OEg[1]\OEg[2]}]{\Mat{A}}=, 5: $\Mat{A}$ 0, $\TrEl$ 1, 1 2, $\TrEl$ 3, 2 4.
+- =\TECpE[1]{\Mat{I}}=, 5: ( 0, $\Mat{I}$ 1, $\TrEl$ 2, 1 3, ) 4.
+- =\xrightarrow{\OEpr{3}{2}}=: la transformación va *primero* (7 glifos: $\TrEl$ 0 y los detalles del 1 al 6) y
+  después la flecha, partida en varios trozos de asta (tantos como pida su anchura) y la punta, que es el *último*
+  glifo. Con =\OEsu{2}{1}{2}=, la transformación son los glifos 0 a 8.
+- La flecha con los detalles apilados (la del libro, =\underset= de un =subarray= bajo =\OEg=): $\TrEl$ 0, los
+  detalles de la primera transformación, los de la segunda, y la flecha; el número de cada transformación es el tercer
+  glifo de sus detalles.
+- En $\TrC[\OEpr{3}{2}\OEsu{2}{1}{2}]{\Mat{I}}$ (17 glifos) cada $\TrEl$ va delante de sus detalles: $\Mat{I}$ 0,
+  primera transformación del 1 al 7, segunda del 8 al 16.
+
+*Funciones*:
+- =k_sec(k0)=: colores de la secuencia $\OEg[1]\cdots\OEg[k]$ cuyo primer glifo es el =k0= (siete glifos, celestes).
+- =flecha_tau(op_tex, colores, n_op, font_size)=: un paso del esquema, la flecha con la transformación encima; lleva
+  el atributo =op= (los glifos de la transformación) y =punta= (el último glifo, que se pone a la altura del centro de
+  las matrices). =flecha_pr(a, i)= y =flecha_su(l, i, j)= la dan ya coloreada para cada tipo.
+- =flecha_apilada(detalles, font_size)=: la flecha que agrupa varios pasos; =detalles= es una lista de pares (LaTeX de
+  los detalles, número de glifos), que dan =det_pr(a, i)= y =det_su(l, i, j)=. Lleva los atributos =tau=, =bloques=
+  (los detalles de cada transformación), =asta= (la flecha entera) y =punta=.
+- =esquema(piezas, y, buff, x)=: coloca en fila matrices y flechas (las flechas, con la punta a la altura =y=).
+- =subindices(m, ops, buff)=: coloca varias transformaciones seguidas como subíndice a la derecha de una matriz
+  numérica (la primera con =subindice=; las demás, a su derecha, con las $\TrEl$ a la misma altura).
+- =regla_secuencia(font_size)=: $\SITEC{1}{k}{\Mat{A}}=\Mat{A}\SITECpE{1}{k}{\Mat{I}}$, coloreada (20 glifos: el lado
+  izquierdo, 0 a 7; el igual, 8; $\Mat{A}$ 9; la identidad transformada, entre paréntesis, 10 a 19).
+
+#+name: Notación de las secuencias
+#+BEGIN_SRC python :eval no
+def k_sec(k0):
+    r"""Colores de los siete glifos de la secuencia \OEg[1]\cdots\OEg[k] cuyo primer glifo es el k0: celestes."""
+    return {k0 + d: COLOR_TAU for d in range(7)}
+
+
+def flecha_tau(op_tex, colores, n_op, font_size=60):
+    """Un paso del esquema: una flecha con la transformación encima. Los n_op primeros glifos son la transformación
+    (atributo `op`); el último, la punta de la flecha (atributo `punta`)."""
+    m = MathTex(r"\xrightarrow{" + op_tex + "}", tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) >= n_op + 2, (m.tex_string, len(m[0]))
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    m.op, m.punta = VGroup(*m[0][:n_op]), m[0][-1]
+    return m
+
+
+def flecha_pr(a, i, font_size=60, nl=1):
+    """El paso de una transformación de Tipo II."""
+    return flecha_tau(t_pr(a, i), k_tau2(0, nl), 6 + nl, font_size)
+
+
+def flecha_su(l, i, j, font_size=60, nl=1):
+    """El paso de una transformación de Tipo I."""
+    return flecha_tau(t_su(l, i, j), k_tau(0, nl), 8 + nl, font_size)
+
+
+def det_pr(a, i, nl=1):
+    """Detalles de una transformación de Tipo II, como los escribe el libro en una flecha que agrupa varios pasos, y
+    su número de glifos."""
+    return rf"\left[\left({a}\right)\mathbf{{{i}}}\right]", 5 + nl
+
+
+def det_su(l, i, j, nl=1):
+    """Detalles de una transformación de Tipo I, y su número de glifos."""
+    return rf"\left[\left({l}\right)\mathbf{{{i}}}+\mathbf{{{j}}}\right]", 7 + nl
+
+
+def flecha_apilada(detalles, font_size=52):
+    """La flecha que agrupa varios pasos (libro, Sección 4.1): bajo la letra tau, los detalles de cada transformación,
+    apilados en el orden en que se aplican. `detalles`: lista de pares (LaTeX, número de glifos), de det_pr y det_su.
+    Atributos: `tau`, `bloques` (los glifos de cada transformación), `asta` (la flecha entera) y `punta`."""
+    cuerpo = r"\\".join(t for t, _ in detalles)
+    m = MathTex(r"\xrightarrow{\underset{\begin{subarray}{c}" + cuerpo + r"\end{subarray}}{\OEg}}",
+                tex_template=myTemplate, font_size=font_size)
+    n_op = 1 + sum(n for _, n in detalles)
+    assert len(m[0]) >= n_op + 2, (m.tex_string, len(m[0]))
+    m[0][:n_op].set_color(COLOR_TAU)
+    m.tau, m.bloques, k = m[0][0], [], 1
+    for _, n in detalles:
+        m.bloques.append(VGroup(*m[0][k:k + n]))
+        m[0][k + 2].set_color(COLOR_ESCALAR)   # el número: tras el corchete y el paréntesis (un glifo)
+        k += n
+    m.asta, m.punta = VGroup(*m[0][n_op:]), m[0][-1]
+    return m
+
+
+def esquema(piezas, y, buff=0.3, x=0):
+    """Coloca en fila, centradas en x, las piezas de un esquema: matrices (su centro, a la altura y) y flechas de
+    flecha_tau o flecha_apilada (su punta, a la altura y)."""
+    for k, pz in enumerate(piezas):
+        if k:
+            pz.next_to(piezas[k-1], RIGHT, buff=buff)
+        ref = getattr(pz, "punta", pz)
+        pz.shift([0, y - ref.get_y(), 0])
+    VGroup(*piezas).set_x(x)
+    return piezas
+
+
+def subindices(m, ops, buff=0.1):
+    """Coloca las transformaciones ops (MathTex con la tau en el glifo 0) una tras otra como subíndice a la derecha de
+    la matriz numérica m, que ya debe estar en su sitio: a la izquierda, la que se aplica primero."""
+    subindice(m, ops[0])
+    for a, b in zip(ops, ops[1:]):
+        b.next_to(a, RIGHT, buff=buff)
+        b.shift([0, a[0][0].get_y() - b[0][0].get_y(), 0])
+    return ops
+
+
+# la regla de las secuencias: A con la secuencia = A por la identidad transformada con la secuencia
+T_R = r"\SITEC{1}{k}{\Mat{A}}=\Mat{A}\SITECpE{1}{k}{\Mat{I}}"
+
+
+def regla_secuencia(font_size=52):
+    """20 glifos: A 0, la secuencia 1-7, = 8, A 9, ( 10, I 11, la secuencia 12-18, ) 19."""
+    m = MathTex(T_R, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 20, (m.tex_string, len(m[0]))
+    for k, c in {0: COLOR_B, **k_sec(1), 9: COLOR_B, 11: COLOR_TAU, **k_sec(12)}.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+*** Añadido en L04-V05: intercambio y permutación
+
+Los cuatro apartados anteriores son copia literal de los de =L04-V01-MatricesElementalesTipoI.org= (Tipo I),
+=L04-V02-TipoIIYColumnas.org= (Tipo II y transformación genérica), =L04-V03-NotacionDeLasTransformaciones.org= (las
+matrices elementales con su letra) y =L04-V04-SecuenciasDeTransformaciones.org= (secuencias). Este amplía la notación con el intercambio y la
+permutación (Sección 4.1 del libro, apartados «Intercambios» y «Permutaciones»). Mismas macros de =nacal.sty=; ninguna
+nueva: =\pe{i}{j}= ($\pe{i}{j}$, los detalles), =\OEin{i}{j}= ($\OEin{i}{j}$), =\TEIC{i}{j}{\Mat{A}}=
+($\TEIC{i}{j}{\Mat{A}}$; con =p=, =P=, =pE= o =PE=, entre paréntesis), =\Mint{i}{j}= ($\Mint{i}{j}$, la matriz de
+intercambio), =\OEper= ($\OEper$, la permutación), =\PC{\Mat{A}}= ($\PC{\Mat{A}}$) y =\MP= ($\MP$, la matriz de
+permutación). Una secuencia se escribe con las transformaciones seguidas en el subíndice, como en el libro y en
+L04-V04: =\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=, $\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}$.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V05/glifos.py=, 2026-12-24), con $i$ y $j$ de un glifo:
+
+- =\OEin{i}{j}=, 6: $\TrEl$ 0, [ 1, $i$ 2, $\rightleftharpoons$ 3 (un solo glifo), $j$ 4, ] 5.
+- =\TEIC{i}{j}{\Mat{A}}= (y =\Mint{i}{j}=, con $\Mat{I}$), 7: la letra 0 y la transformación del 1 al 6.
+- =\TEICpE{i}{j}{\Mat{I}}= (y =\TEICPE=), 9: ( 0, $\Mat{I}$ 1, la transformación del 2 al 7, ) 8.
+- =\elemR{\TEICPE{i}{j}{\Mat{A}}}{k}=, 11: lo anterior, | 9, $k$ 10.
+- =\OEper=, 4: $\TrEl$ 0, [ 1, $\perm$ 2, ] 3. =\MP= (y =\PC{\Mat{A}}=), 5: la letra 0 y la permutación del 1 al 4.
+- En una secuencia (=\TrC[...]{\Mat{A}}=): la letra 0 y, después, cada transformación con su $\TrEl$ delante de sus
+  detalles, una tras otra (=\TrC[\OEin{1}{3}\OEin{1}{2}]{\Mat{I}}=, 13: $\Mat{I}$ 0, $\TrEl$ 1 y 7).
+
+*Colores*: como las demás transformaciones, todo celeste (=COLOR_TAU=), también la $\Mat{I}$ de una matriz de
+intercambio o de permutación; los índices del intercambio no llevan otro color.
+
+*Funciones* (las del intercambio llevan un 3 o =in= en el nombre):
+- =t_in(i, j)= y =t_Min(i, j, M, par)=: las cadenas de LaTeX (=\OEin{...}= y =\TEIC{...}{\Mat{M}}=).
+- =k_tau3(k0)=: colores de los glifos de un intercambio cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau3(m, k0=0)=: sus piezas (=tau=, =corchetes=, =i=, =flechas=, =j=).
+- =tau_in(i, j, font_size)=: el intercambio solo, ya coloreado (=subindice= sirve igual para él).
+- =elem_in(i, j, font_size)=: la matriz de intercambio con su letra, $\Mint{i}{j}$ ($\Mat{I}$ 0, $\TrEl$ 1).
+- =elem_per(font_size)=: la matriz de permutación con su letra, $\MP$.
+- =intercambia(cols, i, j)=: la cuenta (matriz dada por columnas; índices desde 1).
+- =pasos_intercambio(i, j)=: las cuatro transformaciones elementales que hacen el intercambio (ejercicio del libro),
+  cada una como una tupla (tres elementos, Tipo I; dos, Tipo II); =aplica(cols, paso)= aplica una de ellas y
+  =tau_paso(paso, font_size)= la escribe.
+
+#+name: Notación del intercambio y la permutación
+#+BEGIN_SRC python :eval no
+def t_in(i, j):
+    r"""LaTeX de un intercambio, \OEin{i}{j}: intercambia los vectores i y j."""
+    return rf"\OEin{{{i}}}{{{j}}}"
+
+
+def t_Min(i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con el intercambio como subíndice a la derecha (sobre las columnas):
+    \TEIC{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEIC{par}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau3(k0):
+    """Colores de los glifos de un intercambio cuyo glifo tau es el k0 (tau [ i <=> j ]: 6 glifos): todo celeste."""
+    return {k0 + d: COLOR_TAU for d in range(6)}
+
+
+def partes_tau3(m, k0=0):
+    """Las piezas de un intercambio dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5]), "i": g[k0 + 2], "flechas": g[k0 + 3], "j": g[k0 + 4]}
+
+
+def tau_in(i, j, font_size=44):
+    """El intercambio solo (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_in(i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def elem_in(i, j, font_size=56):
+    """La matriz de intercambio con su letra, I con el intercambio como subíndice: I 0, tau 1 y los detalles hasta el 6."""
+    m = MathTex(t_Min(i, j, "I"), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 7, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def elem_per(font_size=56):
+    r"""La matriz de permutación con su letra, \MP: I 0, tau 1, [ 2, la letra de la permutación 3, ] 4."""
+    m = MathTex(r"\MP", tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 5, (m.tex_string, len(m[0]))
+    return m.set_color(COLOR_TAU)
+
+
+def intercambia(cols, i, j):
+    """Intercambio de las columnas i y j de una matriz dada por sus columnas (índices desde 1, como en el libro).
+    Devuelve las columnas nuevas."""
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1], nuevas[j-1] = list(cols[j-1]), list(cols[i-1])
+    return nuevas
+
+
+def pasos_intercambio(i, j):
+    """Las cuatro transformaciones elementales que intercambian los vectores i y j (ejercicio del libro): tres de
+    Tipo I (número, índice que se multiplica, índice que cambia) y una de Tipo II (número, índice)."""
+    return [(1, i, j), (-1, j, i), (1, i, j), (-1, i)]
+
+
+def aplica(cols, paso):
+    """Aplica una transformación elemental (una tupla de pasos_intercambio) a una matriz dada por sus columnas."""
+    return suma_columna(cols, *paso) if len(paso) == 3 else multiplica_columna(cols, *paso)
+
+
+def tau_paso(paso, font_size=40):
+    """La transformación elemental de una tupla de pasos_intercambio, escrita y coloreada."""
+    nl = len(str(paso[0]))
+    return tau_su(*paso, font_size=font_size, nl=nl) if len(paso) == 3 else tau_pr(*paso, font_size=font_size, nl=nl)
+#+END_SRC
+
+** Utilidades del vídeo
+
+Copiadas de =L04-V06-EliminacionPorColumnas.org= (no hay nada nuevo en =Comunes.org=): =matriz=, =tx=, =colorea=,
+=marco=, =destaca=, =senala=, =suelta=, =franja_columna=, =franja_fila=, =franja_derecha=, =rotulo=, =rotulo2= y las
+de la eliminación: =COLOR_PIVOTE=, =COLOR_NO=, =pivotes=, =es_preescalonada=, =comp=, =pinta_pivotes=, =nombra_pivote=
+y =esq_matriz=. No se copia su =aplica= (lista de transformaciones de Tipo I): el apartado de notación de L04-V05 ya
+define otra función con ese nombre. De =L05-V03-InversaDeLasElementales.org=: =por=, =producto=, =texto= y =entero=.
+
+Nuevas (pueden copiarlas L05-V05 a L05-V07):
+- =transforma(cols, pasos)=: aplica a una matriz dada por sus columnas una lista de transformaciones: =("in", i, j)=
+  (intercambio), =(l, i, j)= (Tipo I) o =(a, i)= (Tipo II; el número puede ser una fracción de =fractions.Fraction=).
+- =q_tex(q)=: el LaTeX de un número racional (entero, o fracción con el signo delante); =matriz_q(cols, ...)=: una
+  matriz numérica con fracciones, dada por sus columnas (sus componentes son fórmulas, como las de =esq_matriz=).
+- =franja_izquierda(m, i, j, color)=: franja translúcida sobre las componentes que hay a la izquierda de la componente
+  (=i=, =j=), en su misma fila, desde el corchete (la gemela de =franja_derecha=).
+- =flecha_sec(font_size)=: la flecha de un esquema con la secuencia $\OEg[1]\cdots\OEg[k]$ encima.
+- =nace_eq(escena, mo, md, fijos, moviles, aparecen, marca, ...)=: una igualdad entera nace de otra, glifo a glifo. Lo
+  que no cambia baja atenuado y *sin el igual* (solo, se leería como una igualdad falsa); en la marca viaja lo que el
+  paso mueve, surge lo nuevo (el igual incluido) y lo atenuado se enciende. Comprueba que cada glifo del destino tiene
+  origen o aparece.
+
+Glifos (=tmp/glifos_L05-V04/glifos.py=, 2026-12-24), además de los de los apartados de notación:
+- =Q0=, $\TrC{\Mat{K}}=\Mat{I}$, 10: $\Mat{K}$ 0, la secuencia 1 a 7, = 8, $\Mat{I}$ 9.
+- =Q1=, $\Mat{K}\TrCpE{\Mat{I}}=\Mat{I}$, 13: $\Mat{K}$ 0, ( 1, $\Mat{I}$ 2, la secuencia 3 a 9, ) 10, = 11, $\Mat{I}$ 12.
+- =DE=, $\Mat{E}=\TrC{\Mat{I}}$, 10: $\Mat{E}$ 0, = 1, $\Mat{I}$ 2, la secuencia 3 a 9.
+- =Q2=, $\Mat{K}\Mat{E}=\Mat{I}$, 4. =Q3=, $\Mat{K}\Mat{E}\InvMat{E}=\Mat{I}\InvMat{E}$, 10: $\Mat{K}$ 0, $\Mat{E}$ 1,
+  $\Mat{E}$ 2, $-1$ 3 y 4, = 5, $\Mat{I}$ 6, $\Mat{E}$ 7, $-1$ 8 y 9. =Q4=, $\Mat{K}=\InvMat{E}$, 5.
+- =EI=, $\InvMat{E}=\TrC[\InvOEg[k]\cdots\InvOEg[1]]{\Mat{I}}$, 16: $\Mat{E}$ 0, $-1$ 1 y 2, = 3, $\Mat{I}$ 4 y el
+  subíndice del 5 al 15.
+- =KI=, $\InvMat{K}=\Mat{E}=\TrC{\Mat{I}}$, 14: $\Mat{K}$ 0, $-1$ 1 y 2, = 3, $\Mat{E}$ 4, = 5, $\Mat{I}$ 6, la
+  secuencia 7 a 13. =KI2=, $\InvMat{K}=\TrC{\Mat{I}}$, 12: $\Mat{K}$ 0, $-1$ 1 y 2, = 3, $\Mat{I}$ 4, la secuencia 5 a 11.
+- =\xrightarrow{\OEin{1}{2}}=, 10: el intercambio 0 a 5, asta 6 a 8, punta 9.
+- La flecha del segundo paso, con los detalles $[(-3)\mathbf{3}+\mathbf{1}]$ y $[(-2)\mathbf{3}+\mathbf{2}]$ apilados,
+  26: $\TrEl$ 0, primeros detalles 1 a 9 (el número, 3 y 4), segundos 10 a 18 (el número, 12 y 13), asta 19 a 24,
+  punta 25.
+- La flecha del tercer paso, con tres detalles de Tipo II con fracción, 30: $\TrEl$ 0, detalles 1 a 8, 9 a 16 y 17 a 24
+  (en cada uno, la fracción son los glifos tercero a quinto), asta 25 a 28, punta 29.
+- =\xrightarrow{\OEg[1]\cdots\OEg[k]}=, 12: la secuencia 0 a 6, asta 7 a 10, punta 11.
+- $\Mat{K}=$, 2; $=\InvMat{K}$, 4 (= 0); $\Mat{K}\InvMat{K}=\Mat{I}$, 6 ($\Mat{K}$ 0, $\Mat{K}$ 1, $-1$ 2 y 3, = 4).
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+from fractions import Fraction
+
+COLOR_MA = COLOR_B                      # la matriz K (y su inversa), naranja (colores de la tanda de las lecciones 3 a 5)
+COLOR_PIVOTE = ManimColor("#57E05A")    # los pivotes: verde vivo (L04-V06)
+COLOR_NO = RED_C                        # lo que impide la inversa: una columna nula
+
+
+def por(A_cols, v):
+    """La matriz de columnas A_cols por el vector v: la combinación lineal de las columnas."""
+    return [sum(col[i]*k for col, k in zip(A_cols, v)) for i in range(len(A_cols[0]))]
+
+
+def producto(A_cols, B_cols):
+    """Las columnas del producto: la primera matriz por cada columna de la segunda."""
+    return [por(A_cols, b) for b in B_cols]
+
+
+def matriz(columnas, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    return m.scale(escala)
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def texto(t, font_size=36, color=GRAY_A):
+    return Tex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def colorea(m, colores, n):
+    """Colores de los glifos de una fórmula; n es el número de glifos que debe tener (contados con una lista numerada)."""
+    assert len(m[0]) == n, (m.tex_string, len(m[0]), n)
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    return m
+
+
+def marco(mob, color=COLOR_ESCALAR, buff=0.12):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def senala(escena, mobs, color=COLOR_ESCALAR, factor=1.35, run_time=0.25):
+    """Indicación habitual de algo blanco que la voz nombra: crece y pasa a amarillo. Se deshace con
+    suelta(escena, mobs, antes)."""
+    antes = [x.copy() for x in mobs]
+    escena.play(*[x.animate.scale(factor).set_color(color) for x in mobs], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def franja_columna(m, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la columna j (desde 0) de la matriz m (L02-V09; Marcos, 2026-12-19)."""
+    col = m.get_columns()[j]
+    return Rectangle(width=col.width + 0.3, height=m.get_brackets()[0].height, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([col.get_x(), m.get_y(), 0])
+
+
+def franja_fila(m, i, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la fila i (desde 0) de la matriz m (L02-V09)."""
+    fila_i = m.get_rows()[i]
+    return Rectangle(width=m.width, height=fila_i.height + 0.22, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([m.get_x(), fila_i.get_y(), 0])
+
+
+def franja_derecha(m, i, j, color=COLOR_PIVOTE):
+    """Franja translúcida sobre las componentes que hay a la derecha de la componente (i, j) (desde 0) de la matriz m,
+    en su misma fila, hasta el corchete: las que la eliminación anula cuando (i, j) es un pivote."""
+    cols, filas = m.get_columns(), m.get_rows()
+    assert j < len(cols) - 1, "a la derecha de la última columna no hay componentes"
+    paso = cols[1].get_x() - cols[0].get_x()
+    x0, x1 = cols[j].get_x() + paso/2, cols[-1].get_x() + paso/2
+    alto = 0.8*abs(filas[0].get_y() - filas[1].get_y())
+    return Rectangle(width=x1 - x0, height=alto, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([(x0 + x1)/2, filas[i].get_y(), 0])
+
+
+def franja_izquierda(m, i, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre las componentes que hay a la izquierda de la componente (i, j) (desde 0) de la matriz
+    m, en su misma fila, desde el corchete: las que se anulan con el pivote (i, j) para llegar a la identidad."""
+    cols, filas = m.get_columns(), m.get_rows()
+    assert j > 0, "a la izquierda de la primera columna no hay componentes"
+    paso = cols[1].get_x() - cols[0].get_x()
+    x0, x1 = cols[0].get_x() - paso/2, cols[j].get_x() - paso/2
+    alto = 0.8*abs(filas[0].get_y() - filas[1].get_y())
+    return Rectangle(width=x1 - x0, height=alto, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([(x0 + x1)/2, filas[i].get_y(), 0])
+
+
+def rotulo(es, en, font_size=34, color=GRAY_A):
+    return Tex(tr(es, en), tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def rotulo2(es, en, font_size=34, color=GRAY_A, buff=0.14):
+    """Un rótulo en dos líneas centradas (cada idioma, un par de líneas): Tex parte por su cuenta una línea larga y
+    deja la segunda a la izquierda."""
+    return VGroup(*[rotulo(a, b, font_size, color) for a, b in zip(es, en)]).arrange(DOWN, buff=buff)
+
+
+def pivotes(cols):
+    """Los pivotes de una matriz dada por sus columnas: pares (fila, columna), desde 0, de la primera componente no
+    nula de cada columna no nula."""
+    return [(next(i for i, x in enumerate(c) if x != 0), j) for j, c in enumerate(cols) if any(c)]
+
+
+def es_preescalonada(cols):
+    """Las componentes a la derecha de cada pivote son nulas."""
+    return all(cols[k][i] == 0 for i, j in pivotes(cols) for k in range(j + 1, len(cols)))
+
+
+def comp(m, i, j):
+    """La componente de la fila i y la columna j (desde 0) de una matriz numérica."""
+    return m.get_rows()[i][j]
+
+
+def pinta_pivotes(m, cols):
+    for i, j in pivotes(cols):
+        comp(m, i, j).set_color(COLOR_PIVOTE)
+    return m
+
+
+def nombra_pivote(escena, e, factor=1.4, run_time=0.3):
+    """El pivote pasa a verde (y se queda así) y crece un instante, cuando la voz lo nombra."""
+    escena.play(e.animate.set_color(COLOR_PIVOTE).scale(factor), run_time=run_time)
+    escena.play(e.animate.scale(1/factor), run_time=run_time)
+
+
+def esq_matriz(filas, escala=0.85, h_buff=0.9, v_buff=0.7):
+    """El esquema de una matriz cualquiera: sus componentes son fórmulas (asteriscos, ceros, un cuadrado)."""
+    m = Matrix(filas, left_bracket="[", right_bracket="]", h_buff=h_buff, v_buff=v_buff,
+               element_to_mobject_config={"tex_template": myTemplate})
+    return m.scale(escala)
+
+
+def transforma(cols, pasos):
+    """Aplica a una matriz dada por sus columnas una lista de transformaciones (índices desde 1, como en el libro):
+    ("in", i, j), intercambio de las columnas i y j; (l, i, j), Tipo I: suma l veces la columna i a la j; (a, i),
+    Tipo II: multiplica por a la columna i."""
+    for p in pasos:
+        if p[0] == "in":
+            cols = intercambia(cols, p[1], p[2])
+        elif len(p) == 3:
+            cols = suma_columna(cols, *p)
+        else:
+            cols = multiplica_columna(cols, *p)
+    return cols
+
+
+def q_tex(q):
+    """LaTeX de un número racional: el entero, o la fracción con el signo delante."""
+    q = Fraction(q)
+    if q.denominator == 1:
+        return str(q.numerator)
+    return ("-" if q < 0 else "") + rf"\frac{{{abs(q.numerator)}}}{{{q.denominator}}}"
+
+
+def matriz_q(columnas, escala=0.7, h_buff=1.25, v_buff=1.2):
+    """Una matriz numérica con fracciones, dada por sus columnas (sus componentes son fórmulas)."""
+    return esq_matriz([[q_tex(x) for x in fila] for fila in zip(*columnas)], escala, h_buff, v_buff)
+
+
+def flecha_sec(font_size=52):
+    """La flecha de un esquema con la secuencia tau_1 ... tau_k encima (12 glifos: la secuencia, 0 a 6)."""
+    return flecha_tau(r"\OEg[1]\cdots\OEg[k]", k_sec(0), 7, font_size)
+
+
+def entero(escena, m):
+    """Tras nacer glifo a glifo, la fórmula m (una MathTex) vuelve a estar en la escena como un solo objeto."""
+    escena.remove(*m[0]); escena.add(m)
+
+
+def nace_eq(escena, mo, md, fijos=(), moviles=(), aparecen=(), marca=None, extra=(), t_fijos=0.8, t_moviles=1.0, arco=0):
+    """Una igualdad entera (MathTex md) nace de otra (mo), glifo a glifo; índices de glifos de mo y md. Lo que no
+    cambia (fijos) baja atenuado y sin el igual, que iría en `aparecen` (solo, se leería como una igualdad falsa); en
+    la marca viaja lo que el paso mueve (moviles), surge lo nuevo y lo atenuado se enciende. Si dos glifos de origen
+    van al mismo destino, el segundo viaja como copia y se retira. Comprueba que cada glifo del destino tiene origen o
+    aparece."""
+    go, gd = mo[0], md[0]
+    cubiertos = sorted({j for _, j in fijos} | {j for _, j in moviles} | set(aparecen))
+    assert cubiertos == list(range(len(gd))), (cubiertos, len(gd))
+    for _, j in fijos:
+        gd[j].set_opacity(0.3)
+    if fijos or extra:
+        escena.play(*extra, *[TransformFromCopy(go[i], gd[j]) for i, j in fijos], run_time=t_fijos)
+    if marca is not None:
+        escena.wait_until_bookmark(marca)
+    vistos, sobran, anims = {j for _, j in fijos}, [], []
+    for i, j in moviles:
+        if j in vistos:
+            viajero = go[i].copy(); sobran.append(viajero)
+            anims.append(Transform(viajero, gd[j].copy(), path_arc=arco))
+        else:
+            vistos.add(j); anims.append(TransformFromCopy(go[i], gd[j], path_arc=arco))
+    escena.play(*anims, *[gd[j].animate.set_opacity(1) for _, j in fijos], *[FadeIn(gd[j]) for j in aparecen], run_time=t_moviles)
+    escena.remove(*sobran)
+    entero(escena, md)
+
+
+# el ejemplo del libro (Sección 5.1, «Matrices pre-escalonadas con inversa»): filas (0,5,0), (2,0,0) y (6,9,3)
+K_COLS = [[0, 2, 6], [5, 0, 9], [0, 0, 3]]
+assert es_preescalonada(K_COLS) and pivotes(K_COLS) == [(1, 0), (0, 1), (2, 2)]   # pivotes 2, 5 y 3: uno por columna
+assert sorted(i for i, j in pivotes(K_COLS)) == [0, 1, 2]                          # y uno por fila
+PASO_R = [("in", 1, 2)]                       # reordenar: intercambio de las dos primeras columnas
+PASO_E = [(-3, 3, 1), (-2, 3, 2)]             # anular a la izquierda del pivote 3: el 9 y el 6
+PASO_D = [(Fraction(1, 5), 1), (Fraction(1, 2), 2), (Fraction(1, 3), 3)]   # dividir cada columna por su pivote
+K1_COLS = transforma(K_COLS, PASO_R)
+K2_COLS = transforma(K1_COLS, PASO_E)
+assert K1_COLS == [[5, 0, 9], [0, 2, 6], [0, 0, 3]] and pivotes(K1_COLS) == [(0, 0), (1, 1), (2, 2)]
+assert K2_COLS == [[5, 0, 0], [0, 2, 0], [0, 0, 3]]
+assert all(l*K1_COLS[2][2] == -K1_COLS[j-1][2] for l, i, j in PASO_E)       # cada número: menos la componente entre el pivote
+assert transforma(K2_COLS, PASO_D) == identidad(3)
+KINV_COLS = transforma(identidad(3), PASO_R + PASO_E + PASO_D)              # la inversa: la identidad transformada
+assert producto(K_COLS, KINV_COLS) == identidad(3) and producto(KINV_COLS, K_COLS) == identidad(3)
+# otra matriz pre-escalonada y cuadrada, con la segunda columna nula (escena 6)
+N_COLS = [[1, 2, 0], [0, 0, 0], [0, 0, 4]]
+assert es_preescalonada(N_COLS) and not any(N_COLS[1])
+
+# las fórmulas del vídeo y sus colores (glifos contados con tmp/glifos_L05-V04/glifos.py)
+Q0 = r"\TrC{\Mat{K}}=\Mat{I}"                                    # 10 glifos
+Q1 = r"\Mat{K}\TrCpE{\Mat{I}}=\Mat{I}"                           # 13
+DE = r"\Mat{E}=\TrC{\Mat{I}}"                                    # 10
+Q2 = r"\Mat{K}\Mat{E}=\Mat{I}"                                   # 4
+Q3 = r"\Mat{K}\Mat{E}\InvMat{E}=\Mat{I}\InvMat{E}"               # 10
+Q4 = r"\Mat{K}=\InvMat{E}"                                       # 5
+EI = r"\InvMat{E}=\TrC[\InvOEg[k]\cdots\InvOEg[1]]{\Mat{I}}"     # 16
+KI = r"\InvMat{K}=\Mat{E}=\TrC{\Mat{I}}"                         # 14
+KI2 = r"\InvMat{K}=\TrC{\Mat{I}}"                                # 12
+K_Q0 = {0: COLOR_MA, **k_sec(1)}
+K_Q1 = {0: COLOR_MA, 2: COLOR_TAU, **k_sec(3)}
+K_DE = {0: COLOR_TAU, 2: COLOR_TAU, **k_sec(3)}
+K_Q2 = {0: COLOR_MA, 1: COLOR_TAU}
+K_Q3 = {0: COLOR_MA, **{k: COLOR_TAU for k in (1, 2, 3, 4, 7, 8, 9)}}
+K_Q4 = {0: COLOR_MA, 2: COLOR_TAU, 3: COLOR_TAU, 4: COLOR_TAU}
+K_EI = {k: COLOR_TAU for k in (0, 1, 2, *range(4, 16))}
+K_KI = {0: COLOR_MA, 1: COLOR_MA, 2: COLOR_MA, 4: COLOR_TAU, 6: COLOR_TAU, **k_sec(7)}
+K_KI2 = {0: COLOR_MA, 1: COLOR_MA, 2: COLOR_MA, 4: COLOR_TAU, **k_sec(5)}
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - El ejemplo
+
+A la izquierda, la matriz $\Mat{K}$ del libro con su nombre. Los pivotes pasan a verde cuando la voz los nombra. A la
+derecha se apilan cuatro rótulos, cada uno en su palabra: «cuadrada, de orden 3», «pre-escalonada», «sin columnas
+nulas» y «un pivote en cada fila». Franjas verdes del pivote al corchete para los ceros de la derecha; una franja gris
+recorre las columnas; franjas verdes en las filas de los pivotes.
+
+#+name: El ejemplo
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+K = matriz(K_COLS, escala=0.9).move_to([-2.4, -0.5, 0])
+nomK = colorea(tx(r"\Mat{K}=", font_size=52), {0: COLOR_MA}, 2).next_to(K, LEFT, buff=0.25)
+piv = pivotes(K_COLS)   # (1, 0), (0, 1), (2, 2)
+XD = 3.4
+d_ord = rotulo("cuadrada, de orden 3", "square, of order 3", 38).move_to([XD, 1.0, 0])
+d_pre = rotulo("pre-escalonada", "pre-echelon", 38, COLOR_ESCALAR).move_to([XD, 0.0, 0])
+d_sin = rotulo("sin columnas nulas", "no zero columns", 38, COLOR_ESCALAR).move_to([XD, -1.0, 0])
+d_fil = rotulo("un pivote en cada fila", "a pivot in every row", 38, COLOR_PIVOTE).move_to([XD, -2.0, 0])
+
+with self.voiceover(text=tr("""En este vídeo veremos que una matriz pre-escalonada, cuadrada y sin columnas nulas, se puede transformar en la matriz identidad con transformaciones elementales. De ahí deduciremos que tiene inversa.""",
+                            """In this video we will see that a square pre-echelon matrix with no zero columns can be turned into the identity matrix with elementary operations. From that we will deduce that it is invertible.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Tomemos esta matriz de orden tres. El pivote de una columna es su primera componente no nula. <bookmark mark='a'/> En la primera columna es el dos, <bookmark mark='b'/> en la segunda el cinco <bookmark mark='c'/> y en la tercera el tres.""",
+                            """Take this matrix of order three. The pivot of a column is its first nonzero component. <bookmark mark='a'/> In the first column it is the two, <bookmark mark='b'/> in the second the five, <bookmark mark='c'/> and in the third the three.""")) as tracker:
+    self.play(FadeIn(nomK), FadeIn(K), FadeIn(d_ord), run_time=0.8)
+    for marca, (i, j) in zip("abc", piv):
+        self.wait_until_bookmark(marca)
+        nombra_pivote(self, comp(K, i, j))
+self.wait(0.6)
+
+with self.voiceover(text=tr("""A la derecha de cada pivote <bookmark mark='f'/> solo hay ceros, <bookmark mark='r'/> así que la matriz es pre-escalonada.""",
+                            """To the right of each pivot <bookmark mark='f'/> there are only zeros, <bookmark mark='r'/> so the matrix is pre-echelon.""")) as tracker:
+    self.wait_until_bookmark("f")
+    fv = [franja_derecha(K, i, j) for i, j in piv if j < 2]
+    self.play(*[FadeIn(f) for f in fv], run_time=0.4)
+    ceros = [comp(K, i, c) for i, j in piv for c in range(j + 1, 3)]; antes = senala(self, ceros)
+    self.wait_until_bookmark("r")
+    suelta(self, ceros, antes)
+    self.play(FadeIn(d_pre), run_time=0.6)
+self.play(*[FadeOut(f) for f in fv], run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Además, ninguna de sus columnas es nula: <bookmark mark='c'/> las tres tienen pivote. <bookmark mark='h'/> Y los tres pivotes están en filas distintas, así que hay un pivote en cada fila.""",
+                            """Besides, none of its columns is a zero column: <bookmark mark='c'/> all three have a pivot. <bookmark mark='h'/> And the three pivots are in different rows, so there is a pivot in every row.""")) as tracker:
+    self.wait_until_bookmark("c")
+    for j in range(3):
+        f = franja_columna(K, j, GRAY_B)
+        self.play(FadeIn(f), run_time=0.25)
+        self.play(FadeOut(f), run_time=0.25)
+    self.play(FadeIn(d_sin), run_time=0.5)
+    self.wait_until_bookmark("h")
+    ff = [franja_fila(K, i, COLOR_PIVOTE) for i, j in piv]
+    self.play(LaggedStart(*[FadeIn(f) for f in ff], lag_ratio=0.5), run_time=1.2)
+    self.wait(max(0.2, tracker.get_remaining_duration() - 1.6))
+    self.play(FadeIn(d_fil), run_time=0.6)
+self.play(*[FadeOut(f) for f in ff], run_time=0.3)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 2 - De la matriz a la identidad
+
+El ejemplo del libro, llevado a mano hasta la identidad con el esquema de la Sección 4.1 (funciones de L04-V04). Arriba,
+una fila con la matriz, la flecha del intercambio, la matriz con los pivotes en la diagonal, la flecha del segundo paso
+(dos transformaciones de Tipo I con los detalles apilados, que aparecen de uno en uno) y la matriz diagonal. Abajo, la
+matriz diagonal otra vez (baja como copia), la flecha del tercer paso (tres transformaciones de Tipo II) y la
+identidad. Franjas: celestes en las columnas que cambian, amarilla en la columna que se suma y a la izquierda del
+pivote mientras hay algo que anular. Antes del tercer paso, la tarjeta de pausa.
+
+#+name: De la matriz a la identidad
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("De la matriz a la identidad", "From the matrix to the identity"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+E2 = 0.7
+M0, M1, M2, M2b = [pinta_pivotes(matriz(c, escala=E2), c) for c in (K_COLS, K1_COLS, K2_COLS, K2_COLS)]
+MI = pinta_pivotes(matriz(identidad(3), escala=E2), identidad(3))
+f1 = flecha_tau(t_in(1, 2), k_tau3(0), 6, 52)
+f2 = flecha_apilada([det_su(*p, nl=2) for p in PASO_E], font_size=52)
+for b in f2.bloques:
+    b[2:4].set_color(COLOR_ESCALAR)       # el número, -3 o -2, son dos glifos
+f3 = flecha_apilada([det_pr(q_tex(a), i, nl=3) for a, i in PASO_D], font_size=52)
+for b in f3.bloques:
+    b[2:5].set_color(COLOR_ESCALAR)       # la fracción son tres glifos
+esquema([M0, f1, M1, f2, M2], 1.1)
+esquema([M2b, f3, MI], -2.2)
+d_diag = rotulo("matriz diagonal", "diagonal matrix", 32).next_to(M2, DOWN, buff=0.2)
+pv0, pv1 = [comp(M0, i, j) for i, j in pivotes(K_COLS)], [comp(M1, k, k) for k in range(3)]
+
+with self.voiceover(text=tr("""Vamos a transformar esta matriz en la identidad, en tres pasos. Primero reordenamos las columnas, <bookmark mark='o'/> para que cada pivote quede más abajo que el anterior. <bookmark mark='i'/> Basta intercambiar las dos primeras columnas.""",
+                            """Let us turn this matrix into the identity, in three steps. First we reorder the columns, <bookmark mark='o'/> so that each pivot lies lower than the previous one. <bookmark mark='i'/> It is enough to interchange the first two columns.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(M0), run_time=1.0)
+    self.wait_until_bookmark("o")
+    antes = destaca(self, pv0, factor=1.4)
+    self.wait_until_bookmark("i")
+    suelta(self, pv0, antes)
+    fa, fb = franja_columna(M0, 0, COLOR_TAU), franja_columna(M0, 1, COLOR_TAU)
+    self.play(FadeIn(fa), FadeIn(fb), FadeIn(f1, shift=0.3*RIGHT), run_time=0.6)
+    self.play(FadeIn(M1.get_brackets()), TransformFromCopy(M0.get_columns()[0], M1.get_columns()[1], path_arc=-PI/3),
+              TransformFromCopy(M0.get_columns()[1], M1.get_columns()[0], path_arc=-PI/3),
+              TransformFromCopy(M0.get_columns()[2], M1.get_columns()[2]), run_time=1.1)
+self.play(FadeOut(fa), FadeOut(fb), run_time=0.3)
+self.wait(0.5)
+
+with self.voiceover(text=tr("""Ahora los tres pivotes <bookmark mark='d'/> están en la diagonal.""",
+                            """Now the three pivots <bookmark mark='d'/> are on the diagonal.""")) as tracker:
+    self.wait_until_bookmark("d")
+    antes = destaca(self, pv1, factor=1.4)
+    self.wait(max(0.6, tracker.get_remaining_duration()))
+    suelta(self, pv1, antes)
+self.wait(0.8)
+
+# segundo paso: con el pivote 3, anular el 9 y el 6 de su izquierda
+with self.voiceover(text=tr("""Después usamos los pivotes para anular las componentes que tienen a su izquierda. <bookmark mark='t'/> A la izquierda del tres hay un nueve y un seis.""",
+                            """Next we use the pivots to eliminate the components on their left. <bookmark mark='t'/> To the left of the three there are a nine and a six.""")) as tracker:
+    self.wait_until_bookmark("t")
+    fz = franja_izquierda(M1, 2, 2)
+    self.play(FadeIn(fz), run_time=0.4)
+    quedan = [comp(M1, 2, 0), comp(M1, 2, 1)]; antes = destaca(self, quedan, factor=1.35)
+    self.wait(max(0.6, tracker.get_remaining_duration()))
+    suelta(self, quedan, antes)
+self.wait(0.5)
+
+with self.voiceover(text=tr("""Para anular el nueve, <bookmark mark='s'/> restamos de la primera columna tres veces la tercera. <bookmark mark='u'/> Y para anular el seis, restamos de la segunda columna dos veces la tercera.""",
+                            """To eliminate the nine, <bookmark mark='s'/> we subtract three times the third column from the first. <bookmark mark='u'/> And to eliminate the six, we subtract twice the third column from the second.""")) as tracker:
+    self.wait_until_bookmark("s")
+    fi, fj = franja_columna(M1, 2, COLOR_ESCALAR), franja_columna(M1, 0, COLOR_TAU)
+    self.play(FadeOut(fz), FadeIn(fi), FadeIn(fj), FadeIn(f2.asta), FadeIn(f2.tau), FadeIn(f2.bloques[0]), run_time=0.6)
+    self.play(FadeIn(M2.get_brackets()), TransformFromCopy(M1.get_columns()[2], M2.get_columns()[2]),
+              FadeIn(M2.get_columns()[0]), run_time=0.9)
+    self.wait_until_bookmark("u")
+    fk = franja_columna(M1, 1, COLOR_TAU)
+    self.play(FadeOut(fj), FadeIn(fk), FadeIn(f2.bloques[1]), run_time=0.5)
+    self.play(FadeIn(M2.get_columns()[1]), run_time=0.8)
+self.play(FadeOut(fi), FadeOut(fk), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""A la izquierda de los otros pivotes no hay nada que anular, <bookmark mark='g'/> y ha quedado una matriz diagonal.""",
+                            """There is nothing to eliminate to the left of the other pivots, <bookmark mark='g'/> and we are left with a diagonal matrix.""")) as tracker:
+    self.wait_until_bookmark("g")
+    self.play(FadeIn(d_diag), run_time=0.5)
+self.wait(0.5)
+
+self.pausa_para_pensar(invitacion=tr("Transforme esta matriz diagonal en la identidad.",
+                                     "Turn this diagonal matrix into the identity."),
+                       invitacion_voz=tr("Pause el vídeo e intente transformar esta matriz diagonal en la identidad, con transformaciones elementales.",
+                                         "Pause the video and try to turn this diagonal matrix into the identity, with elementary operations."))
+
+# tercer paso: dividir cada columna por su pivote
+with self.voiceover(text=tr("""Por último dividimos cada columna por su pivote: <bookmark mark='m'/> multiplicamos la primera por un quinto, <bookmark mark='n'/> la segunda por un medio <bookmark mark='q'/> y la tercera por un tercio. <bookmark mark='e'/> El resultado es la matriz identidad.""",
+                            """Finally we divide each column by its pivot: <bookmark mark='m'/> we multiply the first by one fifth, <bookmark mark='n'/> the second by one half, <bookmark mark='q'/> and the third by one third. <bookmark mark='e'/> The result is the identity matrix.""")) as tracker:
+    self.play(TransformFromCopy(M2, M2b), run_time=0.9)
+    fc = None
+    for k, marca in enumerate("mnq"):
+        self.wait_until_bookmark(marca)
+        nueva = franja_columna(M2b, k, COLOR_TAU)
+        self.play(*([FadeOut(fc)] if fc is not None else [FadeIn(f3.asta), FadeIn(f3.tau)]), FadeIn(nueva),
+                  FadeIn(f3.bloques[k]), run_time=0.5)
+        fc = nueva
+    self.wait_until_bookmark("e")
+    self.play(FadeOut(fc), FadeIn(MI), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Un intercambio de columnas <bookmark mark='x'/> es una secuencia de transformaciones elementales. Así que hemos transformado la matriz en la identidad <bookmark mark='y'/> con una secuencia de transformaciones elementales.""",
+                            """An interchange of columns <bookmark mark='x'/> is a sequence of elementary operations. So we have turned the matrix into the identity <bookmark mark='y'/> with a sequence of elementary operations.""")) as tracker:
+    self.wait_until_bookmark("x")
+    antes = destaca(self, [f1], factor=1.25)
+    self.wait(1.6)
+    suelta(self, [f1], antes)
+    self.wait_until_bookmark("y")
+    self.play(Create(marco(M0)), Create(marco(MI)), run_time=0.7)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 3 - Siempre se llega a la identidad
+
+Teorema 5.1.11 del libro (líneas 649-680). Arriba, el enunciado en dos líneas. A la izquierda, el esquema de una
+matriz de orden cuatro (asteriscos grises; un cuadrado verde por pivote; ceros blancos), como el de la escena 6 de
+L04-V06. La fila del pivote de cada columna la da =SIG=: tercera, primera, segunda y cuarta. A la derecha, los tres
+pasos, cada uno con su rótulo, y al final el nombre del método.
+
+Lo que ocurre en el esquema: cada columna recibe su pivote y los ceros de encima; a la derecha de cada pivote, ceros
+(franjas verdes); una franja verde por fila (un pivote en cada fila); las columnas se reordenan (viajan a su sitio) y
+los pivotes quedan en la diagonal; los asteriscos de la izquierda de cada pivote pasan a ceros, fila a fila (franja
+amarilla); los cuadrados pasan a unos y aparece $=\Mat{I}$.
+
+Las componentes del esquema se cambian con =pone= (la vieja se desvanece y la nueva aparece en su sitio); =cel= guarda
+la que hay en cada posición y =tipo= lo que es (="*"=, ="0"= o ="p"=).
+
+#+name: Siempre se llega a la identidad
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Siempre se llega a la identidad", "We always reach the identity"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+e1 = Tex(tr("Si ", "If "), r"$\Mat{K}$", tr(" es cuadrada, pre-escalonada y sin columnas nulas,",
+                                            " is square and pre-echelon, with no zero columns,"), tex_template=myTemplate, font_size=34)
+e1[1].set_color(COLOR_MA)
+e2 = VGroup(Tex(tr("existen transformaciones elementales tales que", "there are elementary operations such that"),
+                tex_template=myTemplate, font_size=34), colorea(tx(Q0, font_size=40), K_Q0, 10)).arrange(RIGHT, buff=0.25)
+enun = VGroup(e1, e2).arrange(DOWN, buff=0.16).move_to([0, 2.3, 0])
+NS, ESQ, SIG = 4, 0.85, [2, 0, 1, 3]     # orden, escala y fila del pivote de cada columna (desde 0)
+ORD = sorted(range(NS), key=lambda j: SIG[j])   # las columnas, ordenadas por la fila de su pivote
+S = esq_matriz([[r"\ast"]*NS for _ in range(NS)], ESQ).move_to([-3.7, -1.0, 0])
+cel = {(i, j): S.get_rows()[i][j].set_color(GRAY_B) for i in range(NS) for j in range(NS)}
+tipo = {ij: "*" for ij in cel}
+xs, ys = [c.get_x() for c in S.get_columns()], [f.get_y() for f in S.get_rows()]
+
+def pone(i, j, t, color=WHITE):
+    """La componente (i, j) del esquema pasa a ser t: animaciones."""
+    vieja = cel[(i, j)]
+    cel[(i, j)] = MathTex(t, tex_template=myTemplate).scale(ESQ).set_color(color).move_to([xs[j], ys[i], 0])
+    tipo[(i, j)] = {r"\blacksquare": "p", "0": "0"}.get(t, t)
+    return [FadeOut(vieja), FadeIn(cel[(i, j)])]
+
+XD = 3.3
+pasos = [rotulo("1. Reordenar las columnas", "1. Reorder the columns", 34, WHITE),
+         rotulo("2. Anular a la izquierda de cada pivote", "2. Eliminate to the left of each pivot", 34, WHITE),
+         rotulo("3. Dividir cada columna por su pivote", "3. Divide each column by its pivot", 34, WHITE)]
+for r, y in zip(pasos, (-0.4, -1.2, -2.0)):
+    r.move_to([XD, y, 0]).align_to([0.4, 0, 0], LEFT)
+d_gj = rotulo("Eliminación Gauss-Jordan", "Gauss-Jordan elimination", 36, COLOR_ESCALAR).move_to([XD, 0.5, 0]).align_to([0.4, 0, 0], LEFT)
+igI = tx(r"=\Mat{I}", WHITE, 52).next_to(S, RIGHT, buff=0.25)
+
+with self.voiceover(text=tr("""Lo que hemos hecho en el ejemplo se puede hacer siempre. <bookmark mark='e'/> Si una matriz cuadrada es pre-escalonada y no tiene columnas nulas, <bookmark mark='f'/> existe una secuencia de transformaciones elementales que la transforma en la identidad.""",
+                            """What we did in the example can always be done. <bookmark mark='e'/> If a square matrix is pre-echelon and has no zero columns, <bookmark mark='f'/> there is a sequence of elementary operations that turns it into the identity.""")) as tracker:
+    self.play(Write(cabecera), run_time=1.0)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(e1), run_time=0.7)
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(e2), run_time=0.7)
+self.wait(1.0)
+
+# la matriz: un pivote en cada columna y ceros a su derecha
+with self.voiceover(text=tr("""Vamos a demostrarlo con el esquema de una matriz cualquiera de ese tipo. <bookmark mark='p'/> Como ninguna columna es nula, cada una tiene su pivote. <bookmark mark='z'/> Y a la derecha de cada pivote solo hay ceros.""",
+                            """Let us prove it on the sketch of an arbitrary matrix of that kind. <bookmark mark='p'/> Since no column is a zero column, each one has its pivot. <bookmark mark='z'/> And to the right of each pivot there are only zeros.""")) as tracker:
+    self.play(FadeIn(S.get_brackets()), *[FadeIn(c) for c in cel.values()], run_time=0.8)
+    self.wait_until_bookmark("p")
+    anims = []
+    for j in range(NS):
+        anims += pone(SIG[j], j, r"\blacksquare", COLOR_PIVOTE)
+        for i in range(SIG[j]):
+            anims += pone(i, j, "0")
+    self.play(*anims, run_time=0.9)
+    self.wait_until_bookmark("z")
+    fv = [franja_derecha(S, SIG[j], j) for j in range(NS - 1)]
+    anims = []
+    for j in range(NS):
+        for c in range(j + 1, NS):
+            if tipo[(SIG[j], c)] == "*":
+                anims += pone(SIG[j], c, "0")
+    self.play(*[FadeIn(f) for f in fv], *anims, run_time=0.9)
+self.play(*[FadeOut(f) for f in fv], run_time=0.3)
+assert all(tipo[(SIG[j], j)] == "p" for j in range(NS)) and sum(t == "*" for t in tipo.values()) == 4
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Ya vimos que en una matriz pre-escalonada cada pivote está en una fila distinta. <bookmark mark='h'/> Esta tiene tantos pivotes como columnas, y tantas filas como columnas. Por tanto, hay un pivote en cada fila.""",
+                            """We already saw that in a pre-echelon matrix each pivot is in a different row. <bookmark mark='h'/> This one has as many pivots as columns, and as many rows as columns. Therefore, there is a pivot in every row.""")) as tracker:
+    self.wait_until_bookmark("h")
+    ff = [franja_fila(S, SIG[j], COLOR_PIVOTE) for j in range(NS)]
+    self.play(LaggedStart(*[FadeIn(f) for f in ff], lag_ratio=0.6), run_time=2.0)
+self.play(*[FadeOut(f) for f in ff], run_time=0.3)
+self.wait(0.8)
+
+# paso 1: reordenar las columnas según la fila de su pivote
+with self.voiceover(text=tr("""Primero <bookmark mark='u'/> reordenamos las columnas según la fila de su pivote. <bookmark mark='r'/> Como hay un pivote en cada fila, los pivotes quedan en la diagonal. <bookmark mark='c'/> Y por encima de cada pivote solo hay ceros, porque el pivote es la primera componente no nula de su columna.""",
+                            """First <bookmark mark='u'/> we reorder the columns by the row of their pivot. <bookmark mark='r'/> Since there is a pivot in every row, the pivots end up on the diagonal. <bookmark mark='c'/> And above each pivot there are only zeros, because the pivot is the first nonzero component of its column.""")) as tracker:
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(pasos[0]), run_time=0.4)
+    anims = [cel[(i, j)].animate(path_arc=(-PI/2 if ORD.index(j) > j else 0)).set_x(xs[ORD.index(j)])
+             for i in range(NS) for j in range(NS) if ORD.index(j) != j]
+    self.play(*anims, run_time=1.4)
+    cel = {(i, ORD.index(j)): m for (i, j), m in cel.items()}
+    tipo = {(i, ORD.index(j)): t for (i, j), t in tipo.items()}
+    assert all(tipo[(k, k)] == "p" for k in range(NS)) and all(tipo[(i, j)] == "0" for i in range(NS) for j in range(i + 1, NS))
+    self.wait_until_bookmark("r")
+    diag = [cel[(k, k)] for k in range(NS)]; antes = destaca(self, diag, factor=1.3)
+    self.wait_until_bookmark("c")
+    suelta(self, diag, antes)
+    arriba = [cel[(i, j)] for i in range(NS) for j in range(i + 1, NS)]; antes = senala(self, arriba, factor=1.25)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, arriba, antes)
+self.wait(0.8)
+
+# paso 2: con cada pivote, anular las componentes de su izquierda
+with self.voiceover(text=tr("""Después, <bookmark mark='u'/> con cada pivote anulamos las componentes que tiene a su izquierda. <bookmark mark='s'/> A cada una de esas columnas le restamos un múltiplo de la columna del pivote.""",
+                            """Next, <bookmark mark='u'/> with each pivot we eliminate the components on its left. <bookmark mark='s'/> From each of those columns we subtract a multiple of the pivot's column.""")) as tracker:
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(pasos[1]), run_time=0.4)
+    self.wait_until_bookmark("s")
+    for i in range(1, NS):
+        quedan = [j for j in range(i) if tipo[(i, j)] == "*"]
+        if not quedan:
+            continue
+        fz = franja_izquierda(S, i, i)
+        self.play(FadeIn(fz), run_time=0.3)
+        anims = []
+        for j in quedan:
+            anims += pone(i, j, "0")
+        self.play(*anims, run_time=0.6)
+        self.play(FadeOut(fz), run_time=0.3)
+assert all(t != "*" for t in tipo.values())
+self.wait(0.5)
+
+with self.voiceover(text=tr("""Como la columna del pivote <bookmark mark='z'/> tiene ceros por encima de él, <bookmark mark='f'/> las filas de arriba no cambian.""",
+                            """Since the pivot's column <bookmark mark='z'/> has zeros above the pivot, <bookmark mark='f'/> the rows above do not change.""")) as tracker:
+    fc = franja_columna(S, NS - 1, COLOR_PIVOTE)
+    self.play(FadeIn(fc), run_time=0.4)
+    self.wait_until_bookmark("z")
+    arriba = [cel[(i, NS - 1)] for i in range(NS - 1)]; antes = senala(self, arriba, factor=1.25)
+    self.wait_until_bookmark("f")
+    suelta(self, arriba, antes)
+    ff = [franja_fila(S, i, GRAY_B) for i in range(NS - 1)]
+    self.play(FadeOut(fc), *[FadeIn(f) for f in ff], run_time=0.5)
+self.play(*[FadeOut(f) for f in ff], run_time=0.3)
+self.wait(0.8)
+
+# paso 3: dividir cada columna por su pivote
+with self.voiceover(text=tr("""Por último <bookmark mark='u'/> dividimos cada columna por su pivote, <bookmark mark='n'/> y todos los pivotes pasan a ser unos. <bookmark mark='i'/> Hemos llegado a la matriz identidad.""",
+                            """Finally <bookmark mark='u'/> we divide each column by its pivot, <bookmark mark='n'/> and every pivot becomes a one. <bookmark mark='i'/> We have reached the identity matrix.""")) as tracker:
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(pasos[2]), run_time=0.4)
+    self.wait_until_bookmark("n")
+    anims = []
+    for k in range(NS):
+        anims += pone(k, k, "1", COLOR_PIVOTE)
+    self.play(*anims, run_time=0.8)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(igI), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Los tres pasos se hacen con transformaciones elementales: <bookmark mark='g'/> son los del método de eliminación Gauss-Jordan.""",
+                            """All three steps are carried out with elementary operations: <bookmark mark='g'/> they are the steps of Gauss-Jordan elimination.""")) as tracker:
+    antes = destaca(self, pasos, factor=1.08)
+    self.wait_until_bookmark("g")
+    suelta(self, pasos, antes)
+    self.play(FadeIn(d_gj), run_time=0.6)
+self.play(Create(marco(enun)), run_time=0.7)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 4 - La matriz es invertible
+
+Primera implicación del corolario (líneas 705-727 del libro) y recuadro (739-753). A la izquierda, cinco igualdades
+alineadas por su signo igual; cada una nace de la anterior glifo a glifo (=nace_eq=: lo que no cambia baja atenuado y
+sin el igual). A la derecha, lo que justifica cada paso: la regla de las secuencias (L04-V04), el nombre $\Mat{E}$ de
+la identidad transformada, «multiplicamos por $\InvMat{E}$» y la inversa de un producto de matrices elementales
+(L05-V03). Abajo, la conclusión: la matriz es invertible y $\InvMat{K}=\Mat{E}=\TrC{\Mat{I}}$, recuadrada.
+
+- $\TrC{\Mat{K}}=\Mat{I}$ → $\Mat{K}\TrCpE{\Mat{I}}=\Mat{I}$: bajan $\Mat{K}$ e $\Mat{I}$; la secuencia viaja junto a
+  una identidad nueva, entre paréntesis.
+- → $\Mat{K}\Mat{E}=\Mat{I}$: el paréntesis entero se reúne en la letra $\Mat{E}$.
+- → $\Mat{K}\Mat{E}\InvMat{E}=\Mat{I}\InvMat{E}$: aparecen las dos inversas.
+- → $\Mat{K}=\InvMat{E}$: a la izquierda crece $\Mat{E}\InvMat{E}$ y baja solo $\Mat{K}$; a la derecha crece $\Mat{I}$
+  y baja $\InvMat{E}$.
+
+#+name: La matriz es invertible
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("La matriz es invertible", "The matrix is invertible"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+YS, XI, XD = [2.2, 1.2, 0.1, -0.95, -1.9], -2.6, 3.4
+G = [colorea(tx(t, font_size=50), k, n) for t, k, n in ((Q0, K_Q0, 10), (Q1, K_Q1, 13), (Q2, K_Q2, 4), (Q3, K_Q3, 10), (Q4, K_Q4, 5))]
+for g, ig, y in zip(G, (8, 11, 2, 5, 1), YS):   # alineadas por su signo igual
+    g.move_to([0, y, 0])
+    g.shift((XI - g[0][ig].get_x())*RIGHT)
+r1 = rotulo2(["transformar las columnas con una secuencia", "es multiplicar por la identidad transformada"],
+             ["operating on the columns with a sequence", "is multiplying by the transformed identity"], 30).move_to([XD, YS[1], 0])
+dE = colorea(tx(DE, font_size=46), K_DE, 10)
+r2 = rotulo("producto de matrices elementales", "product of elementary matrices", 30)
+gE = VGroup(dE, r2).arrange(DOWN, buff=0.14).move_to([XD, YS[2], 0])
+r3 = Tex(tr("multiplicamos los dos lados por ", "we multiply both sides by "), r"$\InvMat{E}$", tex_template=myTemplate,
+         font_size=30).set_color(GRAY_A).move_to([XD, YS[3], 0])
+r3[1].set_color(COLOR_TAU)
+fEI = colorea(tx(EI, font_size=46), K_EI, 16).move_to([XD, YS[4], 0])
+t_inv = Tex(r"$\Mat{K}$", tr(" es invertible", " is invertible"), tex_template=myTemplate, font_size=40)
+t_inv[0].set_color(COLOR_MA)
+fKI = colorea(tx(KI, font_size=50), K_KI, 14)
+VGroup(t_inv, fKI).arrange(RIGHT, buff=1.2).move_to([0, -3.05, 0])
+
+with self.voiceover(text=tr("""Acabamos de ver que existe una secuencia de transformaciones elementales <bookmark mark='a'/> que transforma la matriz en la identidad.""",
+                            """We have just seen that there is a sequence of elementary operations <bookmark mark='a'/> that turns the matrix into the identity.""")) as tracker:
+    self.play(Write(cabecera), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(G[0]), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Aplicar una secuencia a las columnas de una matriz es multiplicarla, por la derecha, <bookmark mark='m'/> por la identidad transformada con esa secuencia.""",
+                            """Applying a sequence to the columns of a matrix is the same as multiplying it, on the right, <bookmark mark='m'/> by the identity transformed with that sequence.""")) as tracker:
+    nace_eq(self, G[0], G[1], fijos=[(0, 0), (9, 12)], moviles=[(k, k + 2) for k in range(1, 8)], aparecen=[1, 2, 10, 11],
+            marca="m", extra=[FadeIn(r1)])
+self.wait(1.0)
+
+with self.voiceover(text=tr("""La identidad transformada <bookmark mark='d'/> es un producto de matrices elementales. <bookmark mark='n'/> Para abreviar, la escribimos con la letra E.""",
+                            """The transformed identity <bookmark mark='d'/> is a product of elementary matrices. <bookmark mark='n'/> For short, we write it with the letter 'E'.""")) as tracker:
+    par = [VGroup(*G[1][0][1:11])]
+    antes = destaca(self, par, factor=1.2)
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(r2), run_time=0.5)
+    self.wait_until_bookmark("n")
+    suelta(self, par, antes)
+    self.play(FadeIn(dE), run_time=0.6)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Así, el producto de las dos matrices <bookmark mark='p'/> es la identidad.""",
+                            """So the product of the two matrices <bookmark mark='p'/> is the identity.""")) as tracker:
+    nace_eq(self, G[1], G[2], fijos=[(0, 0)], moviles=[(k, 1) for k in range(1, 11)] + [(12, 3)], aparecen=[2], marca="p")
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Ya demostramos que todo producto de matrices elementales es invertible. <bookmark mark='m'/> Multiplicamos los dos lados de la igualdad, por la derecha, por su inversa.""",
+                            """We already proved that every product of elementary matrices is invertible. <bookmark mark='m'/> We multiply both sides of the equality, on the right, by its inverse.""")) as tracker:
+    antes = destaca(self, [r2], factor=1.12)
+    self.wait_until_bookmark("m")
+    suelta(self, [r2], antes)
+    nace_eq(self, G[2], G[3], fijos=[(0, 0), (1, 1), (3, 6)], aparecen=[2, 3, 4, 5, 7, 8, 9], extra=[FadeIn(r3)], t_fijos=0.7)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""A la izquierda, <bookmark mark='i'/> el producto de una matriz por su inversa es la identidad, <bookmark mark='k'/> y solo queda la primera matriz. <bookmark mark='d'/> A la derecha, la identidad por una matriz da esa misma matriz.""",
+                            """On the left, <bookmark mark='i'/> the product of a matrix and its inverse is the identity, <bookmark mark='k'/> and only the first matrix remains. <bookmark mark='d'/> On the right, the identity times a matrix gives that same matrix.""")) as tracker:
+    g3, g4 = G[3][0], G[4][0]
+    self.wait_until_bookmark("i")
+    par = [VGroup(*g3[1:5])]; antes = destaca(self, par, factor=1.2)
+    self.wait_until_bookmark("k")
+    suelta(self, par, antes)
+    self.play(TransformFromCopy(g3[0], g4[0]), run_time=0.8)
+    self.wait_until_bookmark("d")
+    uno = [g3[6]]; antes = destaca(self, uno, factor=1.4)
+    self.wait(1.0)
+    suelta(self, uno, antes)
+    self.play(FadeIn(g4[1]), *[TransformFromCopy(g3[k + 5], g4[k]) for k in (2, 3, 4)], run_time=0.9)
+entero(self, G[4])
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Así pues, nuestra matriz es la inversa de un producto de matrices elementales, <bookmark mark='o'/> que es otro producto de matrices elementales: <bookmark mark='s'/> el de la secuencia inversa.""",
+                            """So our matrix is the inverse of a product of elementary matrices, <bookmark mark='o'/> which is another product of elementary matrices: <bookmark mark='s'/> the one given by the inverse sequence.""")) as tracker:
+    self.play(Create(marco(G[4])), run_time=0.6)
+    self.wait_until_bookmark("o")
+    self.play(FadeIn(fEI), run_time=0.7)
+    self.wait_until_bookmark("s")
+    sub = [VGroup(*fEI[0][5:16])]; antes = destaca(self, sub, factor=1.2)
+    self.wait(max(0.6, tracker.get_remaining_duration()))
+    suelta(self, sub, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por tanto, <bookmark mark='t'/> la matriz es invertible. Y como la inversa de la inversa es la matriz de partida, <bookmark mark='v'/> su inversa es la identidad transformada con esa misma secuencia.""",
+                            """Therefore, <bookmark mark='t'/> the matrix is invertible. And since the inverse of the inverse is the matrix we started with, <bookmark mark='v'/> its inverse is the identity transformed with that same sequence.""")) as tracker:
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(t_inv), run_time=0.6)
+    self.wait_until_bookmark("v")
+    self.play(FadeIn(fKI), run_time=0.7)
+    self.play(Create(marco(fKI)), run_time=0.6)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 5 - La inversa del ejemplo
+
+Dos esquemas, uno encima del otro, con la misma flecha (la secuencia $\OEg[1]\cdots\OEg[k]$): arriba, la matriz del
+ejemplo se transforma en la identidad; abajo, la identidad se transforma en la inversa, con sus fracciones
+(=KINV_COLS=, calculada y comprobada en las utilidades). A la derecha, al final, $\Mat{K}\InvMat{K}=\Mat{I}$.
+
+#+name: La inversa del ejemplo
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("La inversa del ejemplo", "The inverse in the example"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+E5 = 0.7
+Ka, Ia, Ib = pinta_pivotes(matriz(K_COLS, escala=E5), K_COLS), matriz(identidad(3), escala=E5), matriz(identidad(3), escala=E5)
+Kb = matriz_q(KINV_COLS, E5)
+fa, fb = flecha_sec(), flecha_sec()
+esquema([Ka, fa, Ia], 1.45, x=-1.9)
+esquema([Ib, fb, Kb], -1.5)
+VGroup(Ib, fb, Kb).shift((Ka.get_x() - Ib.get_x())*RIGHT)
+nK = colorea(tx(r"\Mat{K}=", font_size=48), {0: COLOR_MA}, 2).next_to(Ka, LEFT, buff=0.2)
+nKi = colorea(tx(r"=\InvMat{K}", font_size=48), {1: COLOR_MA, 2: COLOR_MA, 3: COLOR_MA}, 4).next_to(Kb, RIGHT, buff=0.2)
+chk = colorea(tx(r"\Mat{K}\InvMat{K}=\Mat{I}", font_size=50), {0: COLOR_MA, 1: COLOR_MA, 2: COLOR_MA, 3: COLOR_MA}, 6).move_to([4.6, 1.45, 0])
+
+with self.voiceover(text=tr("""Volvamos al ejemplo. <bookmark mark='k'/> Una secuencia de transformaciones elementales <bookmark mark='f'/> transformaba esta matriz <bookmark mark='i'/> en la identidad.""",
+                            """Back to the example. <bookmark mark='k'/> A sequence of elementary operations <bookmark mark='f'/> turned this matrix <bookmark mark='i'/> into the identity.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.9)
+    self.wait_until_bookmark("k")
+    self.play(FadeIn(nK), FadeIn(Ka), run_time=0.6)
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(fa, shift=0.3*RIGHT), run_time=0.6)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(Ia), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Si aplicamos esas mismas transformaciones <bookmark mark='j'/> a la matriz identidad, <bookmark mark='r'/> obtenemos esta matriz, <bookmark mark='n'/> que es la inversa.""",
+                            """If we apply those same operations <bookmark mark='j'/> to the identity matrix, <bookmark mark='r'/> we get this matrix, <bookmark mark='n'/> which is the inverse.""")) as tracker:
+    self.play(TransformFromCopy(fa, fb), run_time=0.9)
+    self.wait_until_bookmark("j")
+    self.play(FadeIn(Ib), run_time=0.6)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(Kb), run_time=0.7)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(nKi), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Puede comprobarlo multiplicando las dos matrices: <bookmark mark='p'/> el producto es la identidad.""",
+                            """You can check it by multiplying the two matrices: <bookmark mark='p'/> the product is the identity.""")) as tracker:
+    self.play(Create(marco(Ka)), Create(marco(Kb)), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(chk), run_time=0.7)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 6 - Tres propiedades equivalentes
+
+Corolario 5.1.12 del libro (líneas 695-737). A la izquierda, la hipótesis («$\Mat{K}$ pre-escalonada y cuadrada») y
+las tres propiedades, una debajo de otra; entre ellas, una flecha hacia abajo con lo que la justifica, y a la izquierda
+una flecha curva que vuelve de la tercera a la primera. A la derecha, dos ejemplos: la matriz del vídeo y otra
+pre-escalonada con la segunda columna nula.
+
+#+name: Tres propiedades equivalentes
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Tres propiedades equivalentes", "Three equivalent properties"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+XP, YP = -5.5, [1.2, -0.15, -1.5]
+hip = Tex(r"$\Mat{K}$", tr(" pre-escalonada y cuadrada:", " pre-echelon and square:"), tex_template=myTemplate, font_size=36).set_color(GRAY_A)
+hip[0].set_color(COLOR_MA)
+hip.move_to([0, 2.3, 0]).align_to([XP, 0, 0], LEFT)
+frases = [tr(" no tiene columnas nulas", " has no zero columns"),
+          tr(" es un producto de matrices elementales", " is a product of elementary matrices"),
+          tr(" tiene inversa", " is invertible")]
+props = []
+for k, (f, y) in enumerate(zip(frases, YP)):
+    p = Tex(rf"{k + 1}.\;", r"$\Mat{K}$", f, tex_template=myTemplate, font_size=38)
+    p[0].set_color(COLOR_ESCALAR); p[1].set_color(COLOR_MA)
+    props.append(p.move_to([0, y, 0]).align_to([XP, 0, 0], LEFT))
+baja = [tx(r"\Downarrow", COLOR_ESCALAR, 44).move_to([XP + 1.0, (YP[k] + YP[k + 1])/2, 0]) for k in (0, 1)]
+j1 = rotulo("lo acabamos de demostrar", "we have just proved it", 28).next_to(baja[0], RIGHT, buff=0.3)
+j2 = rotulo("todo producto de matrices elementales es invertible", "every product of elementary matrices is invertible", 28).next_to(baja[1], RIGHT, buff=0.3)
+vuelve = CurvedArrow(props[2].get_left() + 0.2*LEFT, props[0].get_left() + 0.2*LEFT, angle=-PI/2, color=COLOR_ESCALAR, stroke_width=4, tip_length=0.22)
+j3 = rotulo("con una columna nula sería singular", "with a zero column it would be singular", 28).move_to([0, -2.35, 0]).align_to([XP, 0, 0], LEFT)
+XE = 4.7
+Kx = pinta_pivotes(matriz(K_COLS, escala=0.6), K_COLS).move_to([XE, 1.35, 0])
+Nx = pinta_pivotes(matriz(N_COLS, escala=0.6), N_COLS).move_to([XE, -1.55, 0])
+ex1 = rotulo("tiene inversa", "invertible", 32, COLOR_PIVOTE).next_to(Kx, DOWN, buff=0.18)
+ex2 = rotulo("singular", "singular", 32, COLOR_NO).next_to(Nx, DOWN, buff=0.18)
+
+with self.voiceover(text=tr("""Reunamos lo que sabemos de una matriz pre-escalonada y cuadrada. <bookmark mark='a'/> Si no tiene columnas nulas, <bookmark mark='b'/> es un producto de matrices elementales: lo acabamos de demostrar.""",
+                            """Let us gather what we know about a square pre-echelon matrix. <bookmark mark='a'/> If it has no zero columns, <bookmark mark='b'/> it is a product of elementary matrices: we have just proved it.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(hip), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(props[0]), run_time=0.6)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(baja[0]), FadeIn(props[1]), FadeIn(j1), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Si es un producto de matrices elementales, <bookmark mark='c'/> tiene inversa.""",
+                            """If it is a product of elementary matrices, <bookmark mark='c'/> it is invertible.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(baja[1]), FadeIn(props[2]), FadeIn(j2), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Y si tiene inversa, <bookmark mark='v'/> no tiene columnas nulas, porque una matriz cuadrada con una columna nula es singular.""",
+                            """And if it is invertible, <bookmark mark='v'/> it has no zero columns, because a square matrix with a zero column is singular.""")) as tracker:
+    self.wait_until_bookmark("v")
+    self.play(Create(vuelve), FadeIn(j3), run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Cada propiedad lleva a la siguiente, <bookmark mark='e'/> así que las tres son equivalentes: una matriz pre-escalonada y cuadrada que cumple una de ellas, cumple las tres.""",
+                            """Each property leads to the next one, <bookmark mark='e'/> so the three are equivalent: a square pre-echelon matrix that has one of them has all three.""")) as tracker:
+    flechas = [baja[0], baja[1], vuelve]
+    for f in flechas:
+        self.play(f.animate.set_stroke(width=8), run_time=0.25)
+        self.play(f.animate.set_stroke(width=4), run_time=0.25)
+    self.wait_until_bookmark("e")
+    self.play(*[p[0].animate.scale(1.3) for p in props], run_time=0.3)
+    self.play(*[p[0].animate.scale(1/1.3) for p in props], run_time=0.3)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por eso basta mirar las columnas. <bookmark mark='k'/> La matriz del ejemplo no tiene columnas nulas, y tiene inversa. <bookmark mark='n'/> Esta otra también es pre-escalonada, <bookmark mark='z'/> pero su segunda columna es nula, <bookmark mark='s'/> así que es singular.""",
+                            """So it is enough to look at the columns. <bookmark mark='k'/> The matrix of the example has no zero columns, and it is invertible. <bookmark mark='n'/> This other one is also pre-echelon, <bookmark mark='z'/> but its second column is a zero column, <bookmark mark='s'/> so it is singular.""")) as tracker:
+    self.wait_until_bookmark("k")
+    self.play(FadeIn(Kx), run_time=0.6)
+    for j in range(3):
+        f = franja_columna(Kx, j, GRAY_B)
+        self.play(FadeIn(f), run_time=0.2)
+        self.play(FadeOut(f), run_time=0.2)
+    self.play(FadeIn(ex1), run_time=0.5)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(Nx), run_time=0.6)
+    self.wait_until_bookmark("z")
+    fn = franja_columna(Nx, 1, COLOR_NO)
+    self.play(FadeIn(fn), run_time=0.4)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(ex2), run_time=0.5)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 7 - Resumen y anuncio
+
+Tres filas: las dos igualdades con su rótulo a la derecha, y debajo, recuadrada, la equivalencia.
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+hip = Tex(r"$\Mat{K}$", tr(" pre-escalonada, cuadrada y sin columnas nulas:", " pre-echelon, square, with no zero columns:"),
+          tex_template=myTemplate, font_size=36).set_color(GRAY_A).move_to([0, 2.3, 0])
+hip[0].set_color(COLOR_MA)
+f1 = colorea(tx(Q0, font_size=50), K_Q0, 10).move_to([-3.6, 1.1, 0])
+f2 = colorea(tx(KI2, font_size=50), K_KI2, 12).move_to([-3.6, -0.3, 0])
+t1 = rotulo2(["se transforma en la identidad con", "una secuencia de transformaciones elementales"],
+             ["it is turned into the identity by", "a sequence of elementary operations"], 30).move_to([2.6, 1.1, 0])
+t2 = rotulo2(["su inversa es la identidad", "transformada con la misma secuencia"],
+             ["its inverse is the identity", "transformed with the same sequence"], 30).move_to([2.6, -0.3, 0])
+f3 = Tex(r"$\Mat{K}$", tr(r" pre-escalonada y cuadrada:\quad tiene inversa $\iff$ no tiene columnas nulas",
+                          r" pre-echelon and square:\quad invertible $\iff$ no zero columns"), tex_template=myTemplate, font_size=36)
+f3[0].set_color(COLOR_MA)
+f3.scale_to_fit_width(min(f3.width, 11.6)).move_to([0, -2.1, 0])
+
+with self.voiceover(text=tr("""Resumamos. Una matriz pre-escalonada, cuadrada y sin columnas nulas <bookmark mark='a'/> se puede transformar en la identidad con una secuencia de transformaciones elementales.""",
+                            """Let us sum up. A square pre-echelon matrix with no zero columns <bookmark mark='a'/> can be turned into the identity with a sequence of elementary operations.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(hip), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(f1), FadeIn(t1), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Su inversa <bookmark mark='b'/> es la identidad transformada con esa misma secuencia.""",
+                            """Its inverse <bookmark mark='b'/> is the identity transformed with that same sequence.""")) as tracker:
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(f2), FadeIn(t2), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Y una matriz pre-escalonada y cuadrada <bookmark mark='c'/> tiene inversa si no tiene columnas nulas, y solo en ese caso.""",
+                            """And a square pre-echelon matrix <bookmark mark='c'/> is invertible if it has no zero columns, and only in that case.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(f3), run_time=0.8)
+    self.play(Create(marco(f3, buff=0.2)), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En el próximo vídeo usaremos este resultado para caracterizar todas las matrices invertibles.""",
+                            """In the next video we will use this result to characterize all invertible matrices.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L05_V04_PreEscalonadasConInversa", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L05_V04_InvertiblePreEchelon", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L05_V04_PreEscalonadasConInversa", escenas="L05_V04_E00_Portada L05_V04_E01_Ejemplo L05_V04_E02_HastaLaIdentidad L05_V04_E03_Teorema L05_V04_E04_Invertible L05_V04_E05_InversaDelEjemplo L05_V04_E06_Equivalentes L05_V04_E07_Resumen ZCreditosFinales", cierre="L05_V04_E07_Resumen", video="L05_V04_PreEscalonadasConInversa", idioma="es")
+# +call: montaje(fichero="L05_V04_InvertiblePreEchelon", escenas="L05_V04_E00_Portada L05_V04_E01_Ejemplo L05_V04_E02_HastaLaIdentidad L05_V04_E03_Teorema L05_V04_E04_Invertible L05_V04_E05_InversaDelEjemplo L05_V04_E06_Equivalentes L05_V04_E07_Resumen ZCreditosFinales", cierre="L05_V04_E07_Resumen", video="L05_V04_InvertiblePreEchelon", idioma="en")
+
+# +call: guion(fichero="L05_V04_PreEscalonadasConInversa", idioma="es")
+# +call: guion(fichero="L05_V04_PreEscalonadasConInversa", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L05_V04_PreEscalonadasConInversa" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L05_V04_PreEscalonadasConInversa" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L05-V04-PreEscalonadasConInversa.org")'
+#+END_SRC
+
+
+

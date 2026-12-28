@@ -1,0 +1,1270 @@
+#+TITLE: Lección 6 del curso - Vídeo 1: espacios vectoriales
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Espacios vectoriales - L06 V01
+
+Primer vídeo de la lección 6. Cubre la introducción de la lección y la Sección 6.1 del libro hasta el ejercicio de los
+números positivos (=Cap06-EspaciosVectorialesYFuncionesLineales.tex=, líneas 1-391): las ocho propiedades comunes a las
+operaciones con vectores de $\R[n]$ y con matrices, la definición de espacio vectorial (Definición 6.1), los tres
+ejemplos conocidos ($\R[n]$, $\R[m\times n]$ y $\R$), la notación ($\vect{x}$ con flecha para un vector de un espacio
+cualquiera), el recuadro que dice que la definición es abstracta, el ejercicio de $\R[+]$ (la suma es el producto de
+los números y el producto por un escalar es una potencia) y la primera parte del ejercicio de la unicidad (el vector
+nulo es único). *No entran* el teorema de las propiedades elementales ($0\vect{x}=\vect{0}$...) ni las combinaciones
+lineales en un espacio cualquiera (L06-V02), ni los esquemas con la notación de las funciones
+($\EV{V}\times\EV{V}\to\EV{V}$: las remisiones del libro a esa notación son de ampliación).
+
+Ficheros: =./lib/L06_V01_EspaciosVectoriales.py= (español) y =../videoMath2/lib/L06_V01_VectorSpaces.py= (inglés).
+Títulos de YouTube: «Espacios vectoriales | Álgebra lineal 6.1» (41 caracteres) y «Vector spaces | Linear algebra 6.1»
+(34 caracteres).
+
+Idea en una frase: /un espacio vectorial es un conjunto de objetos, llamados vectores, con una suma y un producto por
+escalares que cumplen las ocho propiedades que ya demostramos para los vectores de $\R[n]$ y para las matrices/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda de las lecciones
+3 a 6, =tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=). Nada está aprobado. Informe: =tmp/informe_L06-V01.md=.
+Índices de glifos: =tmp/glifos_L06-V01/glifos.py= (hoja numerada =glifos.png=); ensayo del código sin imagen ni voz:
+=tmp/glifos_L06-V01/ensayo.py=. El org se monta con =tmp/glifos_L06-V01/monta.py= (cuerpo propio, =cuerpo.org=, y la
+cola de montaje de =L03-V01-ProductoDeMatrices.org= con los nombres de este vídeo).
+
+Se apoya en vídeos anteriores: las ocho propiedades de las operaciones con vectores (L01-V06 y L01-V07, cuyo resumen ya
+anunció que «estas ocho propiedades serán las que definan qué es un espacio vectorial») y las mismas ocho para las
+matrices (L01-V13, escena 8, de la que se copia la pantalla de las dos listas). El anterior, L05-V09, anuncia «una
+lección nueva, dedicada a los espacios vectoriales».
+
+** Colores de la lección 6 (para copiar en L06-V02 a L06-V06)
+
+Decididos en este vídeo; el código está en el chunk =Colores y piezas de la lección 6=, que los vídeos siguientes de la
+lección deben copiar literalmente (colores, piezas y la función =formula=).
+
+| Qué                                                        | Constante                    | Color                               |
+|------------------------------------------------------------+------------------------------+-------------------------------------|
+| Conjuntos, espacios y subespacios ($\EV{V}$, $\R[n]$, $\R[+]$, $\EV{W}$...) | =COLOR_CONJ=    | rosa claro, =#F48FB1=               |
+| Un segundo conjunto o subespacio en la misma pantalla      | =COLOR_CONJ2=                | magenta, =#DA5BE8=                  |
+| Primer vector ($\vect{x}$)                                 | =COLOR_V1= (= =COLOR_A=)     | azul                                |
+| Segundo vector ($\vect{y}$)                                | =COLOR_V2=                   | verde vivo, =#57E05A=               |
+| Tercer vector ($\vect{z}$)                                 | =COLOR_V3= (= =COLOR_B=)     | naranja                             |
+| Escalares ($a$, $b$, $\lambda$)                            | =COLOR_ESCALAR=              | amarillo                            |
+| Vector nulo ($\vect{0}$), resultados                       | blanco                       |                                     |
+
+- *El rosa es el color de los conjuntos*: el símbolo del conjunto ($\EV{V}$, $\R[n]$, $\R[m\times n]$, $\R$, $\R[+]$) y,
+  en los vídeos siguientes, la región o la figura que lo represente (con relleno translúcido del mismo color). Se
+  eligió porque es el único tono libre: azul, naranja, verde, amarillo, teal, morado y celeste ya significan otra cosa
+  en la serie, y el rojo se usa para las aspas de «no está definido». El subespacio lleva el color de los conjuntos; si
+  hay que distinguir en una misma pantalla el espacio y un subespacio, o dos subespacios, el segundo va en magenta
+  (=COLOR_CONJ2=) y su intersección, en blanco. El magenta no se usa en este vídeo: está sin probar.
+- *Los vectores llevan el color de su papel*, no el de su letra: el primero azul, el segundo verde vivo, el tercero
+  naranja, sean vectores con flecha, listas de números en negrita, matrices o números (en $\R[+]$, el número $x$ es
+  del mismo azul que el vector $\vect{x}$: son el mismo objeto). En este vídeo también las matrices $\Mat{A}$,
+  $\Mat{B}$, $\Mat{C}$ de la lista de propiedades van en azul, verde y naranja, y no en los colores del plan de las
+  lecciones 3 a 5 (naranja, morado, verde): aquí no son factores de un producto, son vectores de un espacio.
+- *Cuenta de glifos* (=glifos.py=): $\vect{x}$ son *tres* glifos (asta de la flecha, punta y letra, en ese orden),
+  $\EV{V}$ uno, $\R[n]$ dos, $\R[m\times n]$ cuatro, $\R[+]$ dos, $\notin$ dos, $\frac{1}{x}$ tres (1, raya, $x$).
+  La función =formula= construye cada fórmula a partir de piezas con su número de glifos y su color, comprueba la
+  cuenta total con un =assert= y deja las piezas en =.p= (y las letras de los vectores en =.vec=), de modo que ningún
+  índice se escribe a mano.
+
+** Decisiones por validar
+
+1. *Reparto en siete escenas*: arranque con las dos operaciones (ejemplo numérico de vectores y de matrices); las dos
+   listas de ocho propiedades; la definición; los ejemplos y la notación; el espacio de los números positivos; el
+   vector nulo es único; resumen. 849 palabras de narración en español (851 en inglés); el ensayo sin voz (15 caracteres
+   por segundo, con las dos tarjetas de pausa) da 6:46 más los créditos: unos siete minutos.
+2. *Las dos listas de propiedades (escena 2) son la pantalla de L01-V13* (escena 8), ahora con color. No se repite
+   ninguna demostración: la voz dice dónde se demostraron («en la primera lección») y qué se gana («todo lo que se
+   deduzca solo de estas ocho propiedades valdrá igual para los vectores y para las matrices»). El libro pone delante
+   una tercera lista, la de los números reales; aquí $\R$ entra después, como tercer ejemplo, sin lista (la del libro
+   usa las mismas letras $a$, $b$, $c$ para lo que hace de vector y lo que hace de escalar, y no se puede colorear por
+   papeles).
+3. *Escalares de la definición: $a$ y $b$*, como la Definición 6.1 del libro (las transparencias de clase usan
+   $\alpha$ y $\beta$, y las listas de la lección 1, $\lambda$ y $\varphi$). Por eso la lista de la definición no nace
+   de las dos listas de la escena 2 (cambiarían a la vez las letras de los vectores y las de los escalares): aparece
+   propiedad a propiedad, cada una cuando la voz la nombra.
+4. *La voz nombra las propiedades y no lee las fórmulas*: «conmutativa y asociativa», «debe existir un vector nulo: un
+   vector que, al sumarlo a cualquier otro, no lo cambia», «cada vector debe tener un opuesto», «distributivo respecto a
+   la suma de vectores y respecto a la suma de escalares», «asociativo», «multiplicar por uno no debe cambiar el
+   vector». Son los nombres de la Definición 6.1.
+5. *«Cerrado»* se dice para las dos operaciones a la vez (el libro lo dice de la suma; las transparencias, de las dos
+   al hablar de subespacios), con los dos «$\in\EV{V}$» recuadrados. Prepara la definición de subespacio de L06-V03.
+6. *No se enseñan los esquemas* $\EV{V}\times\EV{V}\to\EV{V}$ y $\R\times\EV{V}\to\EV{V}$ (notación de funciones del
+   apéndice 6.A, de ampliación): en pantalla, $\vect{x}+\vect{y}\in\EV{V}$ y $a\vect{x}\in\EV{V}$. Tampoco el punto del
+   producto ($a\cdot\vect{x}$), que el libro escribe una vez para decir que se omite.
+7. *Notación* (escena 4): una tabla con el conjunto y sus vectores, y la frase «La flecha es para los vectores de
+   un espacio vectorial cualquiera. Con negrita minúscula escribimos las listas de números, y con negrita mayúscula,
+   las matrices». En la escena 3 solo se dice «escribimos estos vectores con una flecha encima».
+8. *Contraejemplo antes de $\R[+]$* (no está en el libro): con las operaciones habituales los números positivos no
+   forman un espacio vectorial, porque $(-1)\cdot 2=-2\notin\R[+]$. Es una frase; da sentido a «cerrado» y a que haga
+   falta definir otras operaciones. Si sobra, se quita el bloque =voiceover= sin tocar lo demás.
+9. *$\R[+]$ con ejemplo numérico primero* ($\vect{x}=2$, $\vect{y}=3$, $a=3$: la suma es $6$ y el producto $2^3=8$) y
+   *tarjeta de pausa*: «busque el vector nulo de este espacio» (es la pregunta del ejercicio del libro). Después se
+   demuestran tres de las ocho propiedades (la 3, con $\vect{0}=1$; la 4, con $-\vect{x}=1/x$; y la 5, «la potencia de
+   un producto es el producto de las potencias») y la voz dice que las demás se deducen igual. El escalar del
+   ejercicio se llama $a$ (el enunciado del libro dice $c$ y su solución, $a$ y $b$).
+10. *El vector nulo es único* (primera parte del ejercicio de la unicidad, líneas 268-281), propuesto con la *tarjeta
+    de pausa* con pista («sume ese vector y el vector nulo») y demostrado después con las dos sustituciones a la vista
+    ($\vect{x}=\vect{z}$ en la propiedad 3 y $\vect{x}=\vect{0}$ en lo supuesto de $\vect{z}$) y la cadena
+    $\vect{z}=\vect{z}+\vect{0}=\vect{0}$. La unicidad del opuesto (cadena de seis pasos) solo se enuncia: «De forma
+    parecida se demuestra que cada vector tiene un solo opuesto». Si se quiere demostrada, cabe en L06-V02, que
+    deduce las demás propiedades elementales. La resta, $\vect{x}-\vect{y}=\vect{x}+(-\vect{y})$, en una frase.
+11. *La introducción de la lección* (sistemas de ecuaciones, subespacios, secciones con estrella) no se cuenta: el
+    arranque dice solo «Con este vídeo empezamos una lección nueva. En él definiremos los espacios vectoriales», como
+    pide la regla del arranque. No se dice que los escalares serán siempre números reales (transparencia de clase):
+    en pantalla el producto dice «un número real por un vector».
+12. *La voz no dice «R n»*: «los vectores con el mismo número de componentes», «las matrices del mismo orden», «los
+    números reales», «los números positivos». Los símbolos están en pantalla.
+13. *Colores*: los del apartado anterior. El rosa de los conjuntos y los colores por papeles (también para las
+    matrices de la escena 2) son decisiones nuevas.
+14. *Anuncio*: «En el próximo vídeo veremos otras propiedades que se deducen de estas ocho, y que por tanto se cumplen
+    en cualquier espacio vectorial.» (L06-V02).
+
+En inglés: «vector space», «a set of objects, called vectors», «addition» y «scalar multiplication», «closed under both
+operations» (transparencias de clase), «zero vector», «opposite» (la primera vez, «its opposite», sin más, como en los
+vídeos), «identity element» no se dice, «distributive over vector addition / over scalar addition», «lists of
+numbers», «the positive numbers», «the power of a product is the product of the powers», cabecera del resumen «Key
+Takeaways».
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                                       | Pausas |
+|--------+-------------------------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                                         |        |
+|      1 | Arranque: dos operaciones con vectores y con matrices; el resultado es del mismo tipo (ilustra) |        |
+|      2 | Las mismas ocho propiedades: la lista de los vectores y la de las matrices                      |        |
+|      3 | Definición de espacio vectorial: conjunto, dos operaciones, ocho propiedades, cerrado           |        |
+|      4 | Ejemplos ($\R[n]$, $\R[m\times n]$, $\R$), notación, y qué hay que dar para definir un espacio   |        |
+|      5 | Otro espacio vectorial: los números positivos con el producto y la potencia (demuestra 3 de 8)  | 1      |
+|      6 | El vector nulo es único (demuestra); el opuesto y la resta                                      | 2      |
+|      7 | Resumen y anuncio                                                                               |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - Dos operaciones
+1. «Con este vídeo empezamos una lección nueva. En él definiremos los espacios vectoriales.» [título]
+2. «Con los vectores hemos hecho dos operaciones: [una suma de vectores] los hemos sumado [un vector por dos] y los
+   hemos multiplicado por escalares.»
+3. «Y con las matrices [una suma de matrices, y una matriz por dos] hemos hecho las mismas dos operaciones.»
+4. «En los dos casos el resultado es un objeto del mismo tipo: [recuadros y rótulo] otro vector con el mismo número de
+   componentes, [recuadros y rótulo] u otra matriz del mismo orden.»
+
+*** Escena 2 - Las mismas ocho propiedades
+1. «En la primera lección demostramos que las operaciones con vectores cumplen ocho propiedades: [las cuatro primeras]
+   cuatro de la suma [las otras cuatro] y cuatro del producto por escalares.»
+2. «Después vimos que las operaciones con matrices [la segunda lista nace de la primera] cumplen las mismas ocho.»
+3. «Las dos listas dicen lo mismo. Solo cambian las letras: [crecen las letras de la primera lista] minúsculas para los
+   vectores [crecen las de la segunda] y mayúsculas para las matrices.»
+4. «Así que todo lo que se deduzca solo de estas ocho propiedades [rótulo] valdrá igual para los vectores y para las
+   matrices. Y también para cualquier otro conjunto de objetos cuyas operaciones las cumplan.»
+
+*** Escena 3 - Definición
+1. «Un espacio vectorial es [$\EV{V}$] un conjunto de objetos, [$\vect{x},\vect{y},\vect{z},\ldots\in$] a los que
+   llamamos vectores, junto con dos operaciones.»
+2. «Escribimos estos vectores [crecen las flechas] con una flecha encima.»
+3. «La primera operación es la suma: [$\vect{x}+\vect{y}\in\EV{V}$] la suma de dos vectores del conjunto debe ser otro
+   vector del conjunto.»
+4. «La suma debe cumplir cuatro propiedades. [1] Debe ser conmutativa [2] y asociativa. [3] Debe existir un vector
+   nulo: un vector que, al sumarlo a cualquier otro, no lo cambia. [4] Y cada vector debe tener un opuesto: sumar un
+   vector y su opuesto da el vector nulo.»
+5. «La segunda operación es el producto por escalares: [$a\vect{x}\in\EV{V}$] un número real por un vector del
+   conjunto debe dar otro vector del conjunto.»
+6. «También debe cumplir cuatro propiedades. [5] Debe ser distributivo respecto a la suma de vectores [6] y respecto a
+   la suma de escalares. [7] Debe ser asociativo. [8] Y multiplicar por uno no debe cambiar el vector.»
+7. «Como las dos operaciones dan siempre vectores del conjunto, [recuadros en los dos «$\in\EV{V}$»; rótulo] decimos que
+   el conjunto es cerrado para la suma y para el producto por escalares.»
+
+*** Escena 4 - Ejemplos y notación
+1. «Ya conocemos tres espacios vectoriales. [fila de $\R[n]$] Los vectores con el mismo número de componentes forman
+   uno. [fila de $\R[m\times n]$] Las matrices del mismo orden forman otro. [fila de $\R$] Y los números reales, otro
+   más.»
+2. «Así que un vector no tiene por qué ser una lista de números. [crecen las matrices] En el segundo ejemplo los
+   vectores son matrices, [crecen los números] y en el tercero son números.»
+3. «Por eso usamos una notación para cada caso. [fila de $\EV{V}$] La flecha es para los vectores de un espacio
+   vectorial cualquiera. [crecen las negritas] Con negrita minúscula escribimos las listas de números, [crecen las
+   mayúsculas] y con negrita mayúscula, las matrices.»
+4. «La definición no fija los objetos del conjunto ni la manera de operar con ellos: [rótulo] solo pide las ocho
+   propiedades.»
+5. «Para dar un espacio vectorial concreto debemos indicar tres cosas: [rótulo] sus vectores, [rótulo] la definición de
+   su suma [rótulo] y la de su producto por escalares.»
+
+*** Escena 5 - Otro espacio vectorial
+1. «Veamos un ejemplo muy distinto. [$\R[+]$] Ahora los vectores serán los números positivos.»
+2. «Con las operaciones habituales no forman un espacio vectorial. [$(-1)\cdot 2$] Al multiplicar un número positivo
+   por menos uno [$=-2\notin\R[+]$] obtenemos un número negativo, que no está en el conjunto.»
+3. «Pero podemos definir otras dos operaciones. [$\vect{x}+\vect{y}=xy$] La suma de dos vectores será el producto de
+   los dos números. [$a\vect{x}=x^a$] Y el producto de un escalar por un vector será el número elevado a ese escalar.»
+4. «Por ejemplo, [$\vect{x}=2$, $\vect{y}=3$, $a=3$] si los vectores son el dos y el tres, [$=2\cdot 3=6$] su suma es
+   seis. [$=2^3=8$] Y el producto del escalar tres por el vector dos es dos al cubo, es decir, ocho.»
+5. «Con estas operaciones el resultado siempre es un número positivo: [rótulo] el conjunto es cerrado para las dos.»
+   Tarjeta: «Pause el vídeo y busque el vector nulo de este espacio: el vector que, al sumarlo, no cambia a ningún
+   otro.»
+6. «Aquí sumar dos vectores es multiplicar los números. Así que el vector nulo [$\vect{0}=1$, recuadrado] es el número
+   uno, [la cadena de la propiedad 3] porque multiplicar por uno no cambia nada.»
+7. «El opuesto de un vector [$-\vect{x}=\frac1x$, recuadrado] es el inverso del número: [la cadena de la propiedad 4] un
+   número por su inverso da uno, que es el vector nulo.»
+8. «Las demás propiedades se deducen de las propiedades del producto y de las potencias. [lado izquierdo de la 5] La
+   distributiva respecto a la suma de vectores, por ejemplo, [el resto de la cadena] dice aquí que la potencia de un
+   producto es el producto de las potencias.»
+9. «Se cumplen las ocho. Así pues, [rótulo] los números positivos, con estas dos operaciones, forman un espacio
+   vectorial.»
+
+*** Escena 6 - El vector nulo es único
+1. «La definición pide que exista un vector nulo: [propiedad 3] un vector que no cambia a ningún otro al sumarlo. De
+   las ocho propiedades se deduce que solo hay uno.»
+2. «Supongamos que hay otro vector [$\vect{z}+\vect{x}=\vect{x}$] con esa misma propiedad.» Tarjeta: «Pause el vídeo
+   e intente demostrar que ese vector es el vector nulo.» Pista: «sume ese vector y el vector nulo.»
+3. «Sumemos los dos vectores. [$\vect{z}+\vect{0}=\vect{z}$ nace de la propiedad 3] Como el vector nulo no cambia nada,
+   [«$\vect{z}=$» en la cadena] la suma es el otro vector. [$\vect{z}+\vect{0}=\vect{0}$ nace de lo supuesto] Y como el
+   otro vector tampoco cambia nada, [«$=\vect{0}$» en la cadena] la suma es el vector nulo.»
+4. «Así pues, [crecen los dos extremos de la cadena] los dos son el mismo vector: el vector nulo es único.»
+5. «De forma parecida se demuestra que cada vector tiene un solo opuesto. [$\vect{x}-\vect{y}=\vect{x}+(-\vect{y})$] Y,
+   como siempre, restar un vector es sumar su opuesto.»
+
+*** Escena 7 - Resumen y anuncio
+1. «Resumamos. Un espacio vectorial es un conjunto de objetos, llamados vectores, [las dos operaciones] con una suma y
+   un producto por escalares [las dos listas] que cumplen ocho propiedades.»
+2. «Son espacios vectoriales [$\R[n]$] los vectores con el mismo número de componentes, [$\R[m\times n]$] las matrices
+   del mismo orden [$\R$] y los números reales. [$\R[+]$] Y también los números positivos, con otras operaciones.»
+3. «En el próximo vídeo veremos otras propiedades que se deducen de estas ocho, y que por tanto se cumplen en
+   cualquier espacio vectorial.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L06_V01_EspaciosVectoriales.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Colores y piezas de la lección 6>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L06_V01_VectorSpaces.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Colores y piezas de la lección 6>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L06_V01_EspaciosVectoriales(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Dos operaciones>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Ocho propiedades>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Definición>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Ejemplos y notación>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Números positivos>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Vector nulo único>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L06_V01_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L06_V01_E01_DosOperaciones(MiEscenaConVoz):
+    def construct(self):
+        <<Dos operaciones>>
+
+class L06_V01_E02_OchoPropiedades(MiEscenaConVoz):
+    def construct(self):
+        <<Ocho propiedades>>
+
+class L06_V01_E03_Definicion(MiEscenaConVoz):
+    def construct(self):
+        <<Definición>>
+
+class L06_V01_E04_Ejemplos(MiEscenaConVoz):
+    def construct(self):
+        <<Ejemplos y notación>>
+
+class L06_V01_E05_Positivos(MiEscenaConVoz):
+    def construct(self):
+        <<Números positivos>>
+
+class L06_V01_E06_NuloUnico(MiEscenaConVoz):
+    def construct(self):
+        <<Vector nulo único>>
+
+class L06_V01_E07_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Espacios vectoriales", "Vector spaces")
+#+END_SRC
+
+** Colores y piezas de la lección 6
+
+Para copiar literalmente en L06-V02 a L06-V06 (véase el apartado «Colores de la lección 6» del principio). Una
+fórmula se construye con =formula(pieza, pieza, ...)=: cada pieza es una cadena de símbolos sueltos (=+-=()= , cifras
+y comas: un glifo por carácter, en blanco) o una tupla =(tex, glifos, color, papel)=. Las piezas de uso corriente
+tienen nombre: =vg("x", color)= es un vector con flecha (tres glifos), =vn= uno de $\R[n]$, =mt= una matriz, =es= un
+escalar, =nu= un número que hace de vector, =EN= el símbolo $\in$ y =EVV=, =RN=, =RMN=, =RR=, =RP= los conjuntos. La
+fórmula devuelta guarda sus piezas en =.p= (grupos de glifos, en el orden en que se dieron), las letras de los vectores
+en =.vec=, los escalares en =.esc= y los índices de los signos «=» en =.ig=. =ocho= da las ocho propiedades para las
+letras que se le pasen y =lista= las numera y las coloca en columna.
+
+#+name: Colores y piezas de la lección 6
+#+BEGIN_SRC python :eval no
+# --- Colores de la lección 6 (decididos en L06-V01) ---
+VERDE_VIVO  = ManimColor("#57E05A")
+COLOR_CONJ  = ManimColor("#F48FB1")   # conjuntos, espacios y subespacios: rosa claro
+COLOR_CONJ2 = ManimColor("#DA5BE8")   # un segundo conjunto o subespacio en la misma pantalla: magenta
+COLOR_V1, COLOR_V2, COLOR_V3 = COLOR_A, VERDE_VIVO, COLOR_B   # primer, segundo y tercer vector: azul, verde vivo, naranja
+
+SUELTOS = set("+-=()0123456789,")     # símbolos que pueden ir en una pieza sin contar: un glifo cada uno
+
+
+def formula(*piezas, font_size=40):
+    """Una MathTex hecha de piezas. Cada pieza: una cadena de símbolos sueltos o una tupla (tex, glifos[, color[, papel]]);
+    el color puede ser una lista, con un color (o None) por glifo. Comprueba la cuenta de glifos."""
+    tex, trozos, n, igs = "", [], 0, []
+    for p in piezas:
+        if isinstance(p, str):
+            assert set(p) <= SUELTOS, p
+            igs += [n + i for i, ch in enumerate(p) if ch == "="]
+            p = (p, len(p))
+        t, k, c, papel = (*p, None, None)[:4]
+        trozos.append((n, n + k, c, papel)); n += k
+        tex += t + " "
+    m = MathTex(tex, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == n, (tex, len(m[0]), n)
+    m.p, m.vec, m.esc, m.ig = [], [], [], igs
+    for a, b, c, papel in trozos:
+        g = m[0][a:b]
+        if isinstance(c, (list, tuple)):
+            for x, cc in zip(g, c):
+                if cc is not None:
+                    x.set_color(cc)
+        elif c is not None:
+            g.set_color(c)
+        m.p.append(g)
+        if papel == "v":
+            m.vec.append(g)
+        elif papel == "e":
+            m.esc.append(g)
+    return m
+
+
+def vg(letra, color=WHITE):
+    """Vector de un espacio cualquiera, con flecha: tres glifos (asta, punta y letra)."""
+    return (rf"\vect{{{letra}}}", 3, color, "v")
+
+def vn(letra, color=WHITE):
+    """Vector de R^n, en negrita."""
+    return (rf"\Vect{{{letra}}}", 1, color, "v")
+
+def mt(letra, color=WHITE):
+    """Matriz."""
+    return (rf"\Mat{{{letra}}}", 1, color, "v")
+
+def nu(letra, color=WHITE):
+    """Número que hace de vector (en R o en R^+)."""
+    return (letra, 1, color, "v")
+
+def es(letra):
+    """Escalar."""
+    return (letra, 1, COLOR_ESCALAR, "e")
+
+def elevado(a):
+    """Exponente escalar: x^a se escribe nu("x", c), elevado("a")."""
+    return (rf"^{{{a}}}", 1, COLOR_ESCALAR, "e")
+
+EN, NOEN, CDOT = (r"\in", 1), (r"\notin", 2), (r"\cdot", 1)
+EVV = (r"\EV{V}", 1, COLOR_CONJ)
+RN, RMN = (r"\R[n]", 2, COLOR_CONJ), (r"\R[m\times n]", 4, COLOR_CONJ)
+RR, RP = (r"\R", 1, COLOR_CONJ), (r"\R[+]", 2, COLOR_CONJ)
+VX, VY, VZ, V0 = vg("x", COLOR_V1), vg("y", COLOR_V2), vg("z", COLOR_V3), vg("0")   # los vectores genéricos
+EA, EB = es("a"), es("b")                                                           # y los escalares
+
+
+def ocho(u, v, w, o, s, t, font_size=40):
+    """Las ocho propiedades para los vectores u, v, w, el nulo o y los escalares s, t (piezas de formula)."""
+    f = lambda *p: formula(*p, font_size=font_size)
+    return [f(u, "+", v, "=", v, "+", u),
+            f(u, "+(", v, "+", w, ")=(", u, "+", v, ")+", w),
+            f(u, "+", o, "=", u),
+            f(u, "+(-", u, ")=", o),
+            f(s, "(", u, "+", v, ")=", s, u, "+", s, v),
+            f("(", s, "+", t, ")", u, "=", s, u, "+", t, u),
+            f(s, "(", t, u, ")=(", s, t, ")", u),
+            f("1", u, "=", u)]
+
+
+def numerada(f, k, x, y):
+    """La fórmula f con su número k delante: el número empieza en x y el primer «=» queda a la altura y."""
+    num = Tex(f"{k}.", font_size=f.font_size).set_color(GRAY_B)
+    num.move_to([x, y, 0], aligned_edge=LEFT)
+    f.next_to(num, RIGHT, buff=0.25)
+    f.shift((y - f[0][f.ig[0]].get_y())*UP)
+    num.set_y(y + 0.04)
+    return VGroup(num, f)
+
+
+def lista(props, x, y0, dy, desde=1):
+    """Las fórmulas numeradas (desde `desde`), en columna: empiezan en x, la primera a la altura y0 y cada una dy más abajo."""
+    return VGroup(*[numerada(f, desde + k, x, y0 - k*dy) for k, f in enumerate(props)])
+#+END_SRC
+
+** Utilidades del vídeo
+
+Copiadas de =L03-V01-ProductoDeMatrices.org= (que las tomó de L02-V05 y L02-V09; no hay nada nuevo en =Comunes.org=):
+=vector_col=, =matriz=, =tx=, =fila=, =marco=, =senala=, =destaca=, =resalta= y =suelta=. Nuevas: =rotulo= (un rótulo
+con un símbolo de conjunto en rosa) y los datos del ejemplo de la escena 1.
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+def vector_col(valores, color=WHITE, escala=0.8):
+    """Un vector numérico en vertical, entre paréntesis, con sus componentes accesibles (L02-V05)."""
+    v = IntegerMatrix([[x] for x in valores], v_buff=0.62, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(color)
+    return v.scale(escala)
+
+
+def matriz(columnas, colores=None, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    for col, c in zip(m.get_columns(), colores or []):
+        col.set_color(c)
+    return m.scale(escala)
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:   # alineadas en altura por el centro
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+def marco(mob, color=COLOR_ESCALAR, buff=0.1):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
+
+
+def senala(escena, mobs, factor=1.2, run_time=0.25):
+    """La indicación habitual (más grande y en amarillo, sin recuadro). Devuelve copias del estado anterior."""
+    antes = [x.copy() for x in mobs]
+    escena.play(*[x.animate.set_color(COLOR_ESCALAR).scale(factor) for x in mobs], run_time=run_time)
+    return antes
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def rotulo(antes, conj, despues, font_size=36, color=GRAY_A):
+    """Un rótulo con un símbolo de conjunto (en rosa) en medio: antes + $conj$ + despues."""
+    r = Tex(antes, f"${conj}$", despues, tex_template=myTemplate, font_size=font_size).set_color(color)
+    r[1].set_color(COLOR_CONJ)
+    return r
+
+
+# el ejemplo de la escena 1: dos vectores de R^2 y dos matrices de orden 2 (por columnas)
+EJ_A, EJ_B = [1, 2], [3, 1]
+EJ_MA, EJ_MB = [[1, 2], [0, 1]], [[0, 1], [1, 3]]
+suma_v = lambda u, v: [x + y for x, y in zip(u, v)]
+suma_m = lambda A, B: [suma_v(c, d) for c, d in zip(A, B)]
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - Dos operaciones
+
+Un ejemplo numérico de las dos operaciones, con vectores (a la izquierda) y con matrices (a la derecha): una suma y un
+producto por el escalar $2$ (en amarillo). Al final se recuadran los cuatro resultados: son objetos del mismo tipo que
+los de partida (otro vector de $\R[2]$, otra matriz de $\R[2\times 2]$). Ilustra; prepara la palabra «cerrado» de la
+definición.
+
+#+name: Dos operaciones
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+r_vec = Tex(tr("Vectores", "Vectors"), font_size=36).set_color(GRAY_B).move_to([-3.8, 2.35, 0])
+r_mat = Tex("Matrices", font_size=36).set_color(GRAY_B).move_to([3.2, 2.35, 0])
+va, vb, vs = vector_col(EJ_A), vector_col(EJ_B), vector_col(suma_v(EJ_A, EJ_B))
+SV = fila([va, tx("+"), vb, tx("="), vs]).move_to([-3.8, 1.05, 0])
+vc, vp = vector_col(EJ_A), vector_col([2*x for x in EJ_A])
+PV = fila([tx("2", COLOR_ESCALAR), vc, tx("="), vp], pegados=(0,)).move_to([-3.8, -0.95, 0])
+ma, mb, ms = matriz(EJ_MA), matriz(EJ_MB), matriz(suma_m(EJ_MA, EJ_MB))
+SM = fila([ma, tx("+"), mb, tx("="), ms]).move_to([3.2, 1.05, 0])
+mc, mp = matriz(EJ_MA), matriz([[2*x for x in c] for c in EJ_MA])
+PM = fila([tx("2", COLOR_ESCALAR), mc, tx("="), mp], pegados=(0,)).move_to([3.2, -0.95, 0])
+t_vec = rotulo(tr("otro vector de ", "another vector of "), r"\R[2]", "").move_to([-3.8, -2.55, 0])
+t_mat = rotulo(tr("otra matriz de ", "another matrix of "), r"\R[2\times 2]", "").move_to([3.2, -2.55, 0])
+
+with self.voiceover(text=tr("""Con este vídeo empezamos una lección nueva. En él definiremos los espacios vectoriales.""",
+                            """With this video we begin a new lecture. In it we will define vector spaces.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Con los vectores hemos hecho dos operaciones: <bookmark mark='s'/> los hemos sumado <bookmark mark='p'/> y los hemos multiplicado por escalares.""",
+                            """With vectors we have performed two operations: <bookmark mark='s'/> we have added them <bookmark mark='p'/> and we have multiplied them by scalars.""")) as tracker:
+    self.play(FadeIn(r_vec), run_time=0.5)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(SV), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(PV), run_time=0.7)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Y con las matrices <bookmark mark='s'/> hemos hecho las mismas dos operaciones.""",
+                            """And with matrices <bookmark mark='s'/> we have performed the same two operations.""")) as tracker:
+    self.play(FadeIn(r_mat), run_time=0.5)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(SM), run_time=0.7)
+    self.play(FadeIn(PM), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""En los dos casos el resultado es un objeto del mismo tipo: <bookmark mark='v'/> otro vector con el mismo número de componentes, <bookmark mark='m'/> u otra matriz del mismo orden.""",
+                            """In both cases the result is an object of the same kind: <bookmark mark='v'/> another vector with the same number of components, <bookmark mark='m'/> or another matrix of the same order.""")) as tracker:
+    self.wait_until_bookmark("v")
+    self.play(Create(marco(vs)), Create(marco(vp)), FadeIn(t_vec), run_time=0.6)
+    self.wait_until_bookmark("m")
+    self.play(Create(marco(ms)), Create(marco(mp)), FadeIn(t_mat), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 2 - Las mismas ocho propiedades
+
+La pantalla de la escena 8 de L01-V13: a la izquierda, las ocho propiedades de las operaciones con vectores de $\R[n]$
+(Proposición 1.2.1; L01-V06 y V07); a la derecha, las ocho de las matrices (Proposición 1.5.1; L01-V13), que nacen de
+las primeras. Aquí con los colores por papeles: primer objeto azul, segundo verde, tercero naranja, escalares
+amarillos. No se demuestra nada: se recuerda, y se dice para qué sirve verlas juntas.
+
+#+name: Ocho propiedades
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Las mismas ocho propiedades", "The same eight properties"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+LAM, PHI = es(r"\lambda"), es(r"\varphi")
+PV = ocho(vn("a", COLOR_V1), vn("b", COLOR_V2), vn("c", COLOR_V3), vn("0"), LAM, PHI, font_size=34)
+PM = ocho(mt("A", COLOR_V1), mt("B", COLOR_V2), mt("C", COLOR_V3), mt("0"), LAM, PHI, font_size=34)
+LV, LM = lista(PV, -6.0, 1.95, 0.6), lista(PM, 0.9, 1.95, 0.6)
+r_vec = Tex(tr("Vectores", "Vectors"), font_size=36).set_color(GRAY_B).move_to([-3.9, 2.65, 0])
+r_mat = Tex("Matrices", font_size=36).set_color(GRAY_B).move_to([3.0, 2.65, 0])
+nota = Tex(tr("lo que se deduzca de las ocho propiedades vale para los dos",
+              "whatever follows from the eight properties holds for both"), font_size=36).set_color(GRAY_A).move_to([0, -3.2, 0])
+
+with self.voiceover(text=tr("""En la primera lección demostramos que las operaciones con vectores cumplen ocho propiedades: <bookmark mark='s'/> cuatro de la suma <bookmark mark='p'/> y cuatro del producto por escalares.""",
+                            """In the first lecture we proved that vector operations satisfy eight properties: <bookmark mark='s'/> four for addition <bookmark mark='p'/> and four for scalar multiplication.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(r_vec), run_time=1)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(LV[:4]), run_time=0.8)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(LV[4:]), run_time=0.8)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Después vimos que las operaciones con matrices <bookmark mark='m'/> cumplen las mismas ocho.""",
+                            """Later we saw that matrix operations <bookmark mark='m'/> satisfy the same eight.""")) as tracker:
+    self.play(FadeIn(r_mat), run_time=0.5)
+    self.wait_until_bookmark("m")
+    self.play(*[TransformFromCopy(v, m) for v, m in zip(LV, LM)], run_time=2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Las dos listas dicen lo mismo. Solo cambian las letras: <bookmark mark='u'/> minúsculas para los vectores <bookmark mark='M'/> y mayúsculas para las matrices.""",
+                            """The two lists say the same thing. Only the letters change: <bookmark mark='u'/> lowercase for vectors <bookmark mark='M'/> and uppercase for matrices.""")) as tracker:
+    self.wait_until_bookmark("u")
+    letras = [g for f in PV for g in f.vec]; antes = destaca(self, letras, factor=1.25)
+    self.wait_until_bookmark("M")
+    suelta(self, letras, antes)
+    letras = [g for f in PM for g in f.vec]; antes = destaca(self, letras, factor=1.25)
+self.wait(0.5)
+suelta(self, letras, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así que todo lo que se deduzca solo de estas ocho propiedades <bookmark mark='v'/> valdrá igual para los vectores y para las matrices. Y también para cualquier otro conjunto de objetos cuyas operaciones las cumplan.""",
+                            """So anything that follows from these eight properties alone <bookmark mark='v'/> will hold equally for vectors and for matrices. And also for any other set of objects whose operations satisfy them.""")) as tracker:
+    self.wait_until_bookmark("v")
+    self.play(FadeIn(nota), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 3 - Definición
+
+Definición 6.1 del libro, con la disposición de la transparencia de clase: arriba el conjunto y sus vectores; debajo,
+a la izquierda la suma con sus cuatro propiedades y a la derecha el producto por escalares con las suyas. Cada
+propiedad aparece cuando la voz la nombra (la voz dice el nombre, no lee la fórmula). Al final, los dos «$\in\EV{V}$»
+se recuadran: el conjunto es cerrado para las dos operaciones.
+
+#+name: Definición
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Definición", "Definition"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+L1 = formula(VX, ",", VY, ",", VZ, ",", (r"\ldots", 3), EN, EVV, font_size=48).move_to([0, 2.4, 0])
+r_vec = Tex(tr("vectores", "vectors"), font_size=36).set_color(GRAY_A).next_to(L1, LEFT, buff=0.6)
+r_con = Tex(tr("conjunto", "set"), font_size=36).set_color(GRAY_A).next_to(L1, RIGHT, buff=0.6)
+FS = formula(VX, "+", VY, EN, EVV, font_size=44)
+HS = VGroup(Tex(tr("Suma:", "Addition:"), font_size=36).set_color(GRAY_B), FS).arrange(RIGHT, buff=0.35).move_to([-3.5, 1.35, 0])
+FP = formula(EA, VX, EN, EVV, font_size=44)
+HP = VGroup(Tex(tr("Producto por escalares:", "Scalar multiplication:"), font_size=36).set_color(GRAY_B), FP).arrange(RIGHT, buff=0.35).move_to([3.3, 1.35, 0])
+P = ocho(VX, VY, VZ, V0, EA, EB, font_size=40)
+LS, LP = lista(P[:4], -6.3, 0.45, 0.75), lista(P[4:], 0.7, 0.45, 0.75, desde=5)
+cerrado = rotulo("", r"\EV{V}", tr(" es cerrado para la suma y para el producto por escalares",
+                                   " is closed under addition and under scalar multiplication")).move_to([0, -2.95, 0])
+
+with self.voiceover(text=tr("""Un espacio vectorial es <bookmark mark='c'/> un conjunto de objetos, <bookmark mark='v'/> a los que llamamos vectores, junto con dos operaciones.""",
+                            """A vector space is <bookmark mark='c'/> a set of objects, <bookmark mark='v'/> which we call vectors, together with two operations.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(L1.p[-1]), FadeIn(r_con), run_time=0.6)
+    self.wait_until_bookmark("v")
+    self.play(*[FadeIn(g) for g in L1.p[:-1]], FadeIn(r_vec), run_time=0.8)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Escribimos estos vectores <bookmark mark='f'/> con una flecha encima.""",
+                            """We write these vectors <bookmark mark='f'/> with an arrow on top.""")) as tracker:
+    self.wait_until_bookmark("f")
+    flechas = [g[0:2] for g in L1.vec]; antes = senala(self, flechas, factor=1.3)
+self.wait(0.5)
+suelta(self, flechas, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""La primera operación es la suma: <bookmark mark='s'/> la suma de dos vectores del conjunto debe ser otro vector del conjunto.""",
+                            """The first operation is addition: <bookmark mark='s'/> the sum of two vectors of the set must be another vector of the set.""")) as tracker:
+    self.play(FadeIn(HS[0]), run_time=0.5)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(FS), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""La suma debe cumplir cuatro propiedades. <bookmark mark='a'/> Debe ser conmutativa <bookmark mark='b'/> y asociativa. <bookmark mark='c'/> Debe existir un vector nulo: un vector que, al sumarlo a cualquier otro, no lo cambia. <bookmark mark='d'/> Y cada vector debe tener un opuesto: sumar un vector y su opuesto da el vector nulo.""",
+                            """Addition must satisfy four properties. <bookmark mark='a'/> It must be commutative <bookmark mark='b'/> and associative. <bookmark mark='c'/> There must be a zero vector: a vector that, added to any other, leaves it unchanged. <bookmark mark='d'/> And each vector must have an opposite: adding a vector and its opposite gives the zero vector.""")) as tracker:
+    for k, marca in enumerate("abcd"):
+        self.wait_until_bookmark(marca)
+        self.play(FadeIn(LS[k]), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""La segunda operación es el producto por escalares: <bookmark mark='p'/> un número real por un vector del conjunto debe dar otro vector del conjunto.""",
+                            """The second operation is scalar multiplication: <bookmark mark='p'/> a real number times a vector of the set must give another vector of the set.""")) as tracker:
+    self.play(FadeIn(HP[0]), run_time=0.5)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(FP), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""También debe cumplir cuatro propiedades. <bookmark mark='a'/> Debe ser distributivo respecto a la suma de vectores <bookmark mark='b'/> y respecto a la suma de escalares. <bookmark mark='c'/> Debe ser asociativo. <bookmark mark='d'/> Y multiplicar por uno no debe cambiar el vector.""",
+                            """It must also satisfy four properties. <bookmark mark='a'/> It must be distributive over vector addition <bookmark mark='b'/> and over scalar addition. <bookmark mark='c'/> It must be associative. <bookmark mark='d'/> And multiplying by one must not change the vector.""")) as tracker:
+    for k, marca in enumerate("abcd"):
+        self.wait_until_bookmark(marca)
+        self.play(FadeIn(LP[k]), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Como las dos operaciones dan siempre vectores del conjunto, <bookmark mark='k'/> decimos que el conjunto es cerrado para la suma y para el producto por escalares.""",
+                            """Since both operations always give vectors of the set, <bookmark mark='k'/> we say that the set is closed under addition and under scalar multiplication.""")) as tracker:
+    self.play(Create(marco(VGroup(*FS.p[3:5]))), Create(marco(VGroup(*FP.p[2:4]))), run_time=0.6)
+    self.wait_until_bookmark("k")
+    self.play(FadeIn(cerrado), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 4 - Ejemplos y notación
+
+Una tabla: a la izquierda el conjunto (en rosa), en el centro qué son sus elementos y a la derecha cómo se escriben
+sus vectores. Primero las tres filas de los ejemplos conocidos ($\R[n]$, $\R[m\times n]$ y $\R$; el libro, tras la
+definición); después, arriba, la fila del espacio cualquiera, con la flecha (recuadro de notación del libro). Los
+números $a$ y $b$ de la fila de $\R$ van en azul y verde: allí son vectores. Al final, el recuadro del libro que dice
+que la definición es abstracta: qué hay que dar para definir un espacio vectorial concreto.
+
+#+name: Ejemplos y notación
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Ejemplos y notación", "Examples and notation"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+ys = [1.65, 0.75, -0.15, -1.05]
+conj = [formula(c, font_size=50) for c in (EVV, RN, RMN, RR)]
+desc = [Tex(t, tex_template=myTemplate, font_size=36).set_color(GRAY_A) for t in (
+    tr("un espacio vectorial cualquiera", "any vector space"),
+    tr("listas de $n$ números", "lists of $n$ numbers"),
+    tr(r"matrices de orden $m\times n$", r"matrices of order $m\times n$"),
+    tr("números reales", "real numbers"))]
+vecs = [formula(u, ",", v, ",", o, font_size=48) for u, v, o in (
+    (VX, VY, V0), (vn("a", COLOR_V1), vn("b", COLOR_V2), vn("0")),
+    (mt("A", COLOR_V1), mt("B", COLOR_V2), mt("0")), (nu("a", COLOR_V1), nu("b", COLOR_V2), nu("0")))]
+for y, c, d, v in zip(ys, conj, desc, vecs):
+    c.move_to([-5.5, y, 0]); d.move_to([-4.3, y, 0], aligned_edge=LEFT); v.move_to([3.8, y, 0])
+filas = [VGroup(c, d, v) for c, d, v in zip(conj, desc, vecs)]
+r_con = Tex(tr("conjunto", "set"), font_size=34).set_color(GRAY_B).move_to([-5.5, 2.5, 0])
+r_vec = Tex(tr("sus vectores", "its vectors"), font_size=34).set_color(GRAY_B).move_to([3.8, 2.5, 0])
+solo = Tex(tr("la definición solo pide las ocho propiedades", "the definition only asks for the eight properties"),
+           font_size=36).set_color(GRAY_A).move_to([0, -2.05, 0])
+dar = VGroup(*[Tex(t, font_size=38) for t in (tr("1. los vectores", "1. the vectors"), tr("2. la suma", "2. the addition"),
+                                              tr("3. el producto por escalares", "3. the scalar multiplication"))])
+dar.arrange(RIGHT, buff=0.9).move_to([0, -3.0, 0])
+
+with self.voiceover(text=tr("""Ya conocemos tres espacios vectoriales. <bookmark mark='n'/> Los vectores con el mismo número de componentes forman uno. <bookmark mark='m'/> Las matrices del mismo orden forman otro. <bookmark mark='r'/> Y los números reales, otro más.""",
+                            """We already know three vector spaces. <bookmark mark='n'/> Vectors with the same number of components form one. <bookmark mark='m'/> Matrices of the same order form another. <bookmark mark='r'/> And the real numbers form a third.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(r_con), FadeIn(r_vec), run_time=1)
+    for k, marca in enumerate("nmr"):
+        self.wait_until_bookmark(marca)
+        self.play(FadeIn(filas[k+1]), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así que un vector no tiene por qué ser una lista de números. <bookmark mark='m'/> En el segundo ejemplo los vectores son matrices, <bookmark mark='r'/> y en el tercero son números.""",
+                            """So a vector need not be a list of numbers. <bookmark mark='m'/> In the second example the vectors are matrices, <bookmark mark='r'/> and in the third they are numbers.""")) as tracker:
+    self.wait_until_bookmark("m")
+    letras = list(vecs[2].vec); antes = destaca(self, letras, factor=1.3)
+    self.wait_until_bookmark("r")
+    suelta(self, letras, antes)
+    letras = list(vecs[3].vec); antes = destaca(self, letras, factor=1.3)
+self.wait(0.5)
+suelta(self, letras, antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por eso usamos una notación para cada caso. <bookmark mark='f'/> La flecha es para los vectores de un espacio vectorial cualquiera. <bookmark mark='b'/> Con negrita minúscula escribimos las listas de números, <bookmark mark='M'/> y con negrita mayúscula, las matrices.""",
+                            """That is why we use a notation for each case. <bookmark mark='f'/> The arrow is for the vectors of any vector space. <bookmark mark='b'/> We write lists of numbers in lowercase boldface, <bookmark mark='M'/> and matrices in uppercase boldface.""")) as tracker:
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(filas[0]), run_time=0.7)
+    self.wait_until_bookmark("b")
+    letras = list(vecs[1].vec); antes = destaca(self, letras, factor=1.3)
+    self.wait_until_bookmark("M")
+    suelta(self, letras, antes)
+    letras = list(vecs[2].vec); antes = destaca(self, letras, factor=1.3)
+self.wait(0.5)
+suelta(self, letras, antes)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""La definición no fija los objetos del conjunto ni la manera de operar con ellos: <bookmark mark='s'/> solo pide las ocho propiedades.""",
+                            """The definition fixes neither the objects of the set nor the way to operate with them: <bookmark mark='s'/> it only asks for the eight properties.""")) as tracker:
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(solo), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Para dar un espacio vectorial concreto debemos indicar tres cosas: <bookmark mark='v'/> sus vectores, <bookmark mark='s'/> la definición de su suma <bookmark mark='p'/> y la de su producto por escalares.""",
+                            """To give a specific vector space we must state three things: <bookmark mark='v'/> its vectors, <bookmark mark='s'/> the definition of its addition <bookmark mark='p'/> and that of its scalar multiplication.""")) as tracker:
+    for k, marca in enumerate("vsp"):
+        self.wait_until_bookmark(marca)
+        self.play(FadeIn(dar[k]), run_time=0.5)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 5 - Otro espacio vectorial: los números positivos
+
+El ejercicio del libro (líneas 311-391). Arriba el conjunto; debajo, en una línea, por qué las operaciones habituales
+no sirven ($(-1)\cdot 2=-2\notin\R[+]$; no está en el libro); después las dos definiciones, $\vect{x}+\vect{y}=xy$ y
+$a\vect{x}=x^a$ (el número $x$ lleva el color del vector $\vect{x}$), con un ejemplo numérico debajo de cada una. La
+tarjeta de pausa propone buscar el vector nulo (la pregunta del ejercicio). Después de la tarjeta, el ejemplo numérico
+se va y en su sitio se demuestran tres de las ocho propiedades, cada una con su número: la 3 ($\vect{0}=1$), la 4
+($-\vect{x}=1/x$) y la 5. *Demuestra* tres; de las otras cinco, la voz dice de dónde salen.
+
+#+name: Números positivos
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Otro espacio vectorial", "Another vector space"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+NX, NY = nu("x", COLOR_V1), nu("y", COLOR_V2)
+FX = (r"\frac{1}{x}", 3, [None, None, COLOR_V1])
+conj = VGroup(formula(RP, font_size=54), Tex(tr(": los números reales positivos", ": the positive real numbers"), font_size=40))
+conj.arrange(RIGHT, buff=0.15).move_to([0, 2.45, 0])
+NO = formula("(-1)", CDOT, "2", "=-2", NOEN, RP, font_size=42)
+no = VGroup(Tex(tr("con las operaciones habituales:", "with the usual operations:"), font_size=34).set_color(GRAY_A), NO)
+no.arrange(RIGHT, buff=0.4).move_to([0, 1.5, 0])
+DS = formula(VX, "+", VY, "=", NX, NY, font_size=48).move_to([-3.4, 0.45, 0])
+DP = formula(EA, VX, "=", NX, elevado("a"), font_size=48).move_to([3.4, 0.45, 0])
+EJ = formula(VX, "=", ("2", 1, COLOR_V1), ",", (r"\quad", 0), VY, "=", ("3", 1, COLOR_V2), ",", (r"\quad", 0), EA, "=", ("3", 1, COLOR_ESCALAR),
+             font_size=40).move_to([0, -0.5, 0])
+E1 = formula(VX, "+", VY, "=", ("2", 1, COLOR_V1), CDOT, ("3", 1, COLOR_V2), "=6", font_size=44).move_to([-3.4, -1.35, 0])
+E2 = formula(EA, VX, "=", ("2", 1, COLOR_V1), elevado("3"), "=8", font_size=44).move_to([3.4, -1.35, 0])
+cerr = rotulo(tr("resultados positivos: ", "positive results: "), r"\R[+]",
+              tr(" es cerrado para las dos operaciones", " is closed under both operations")).move_to([0, -2.1, 0])
+# las tres propiedades que se demuestran, cada una con su número (el de la definición)
+C3 = numerada(formula(VX, "+", V0, "=", NX, CDOT, "1", "=", NX, "=", VX, font_size=40), 3, -6.3, -0.65)
+C4 = numerada(formula(VX, "+(-", VX, ")", "=", NX, CDOT, FX, "=1", "=", V0, font_size=40), 4, -6.3, -1.7)
+C5 = numerada(formula(EA, "(", VX, "+", VY, ")", "=", "(", NX, NY, ")", elevado("a"), "=", NX, elevado("a"), NY, elevado("a"),
+                      "=", EA, VX, "+", EA, VY, font_size=40), 5, -6.3, -2.7)
+N0 = formula(V0, "=1", font_size=44).move_to([4.9, -0.65, 0])
+OP = formula("-", VX, "=", FX, font_size=44).move_to([4.9, -1.7, 0])
+fin = rotulo("", r"\R[+]", tr(", con estas dos operaciones, es un espacio vectorial", ", with these two operations, is a vector space"),
+             color=WHITE).move_to([0, -3.5, 0])
+
+with self.voiceover(text=tr("""Veamos un ejemplo muy distinto. <bookmark mark='c'/> Ahora los vectores serán los números positivos.""",
+                            """Let us look at a very different example. <bookmark mark='c'/> Now the vectors will be the positive numbers.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(conj), run_time=0.7)
+self.wait(0.6)
+
+# Contraejemplo (no está en el libro). Locución aparte: si sobra, se quita este bloque y el grupo `no`
+with self.voiceover(text=tr("""Con las operaciones habituales no forman un espacio vectorial. <bookmark mark='e'/> Al multiplicar un número positivo por menos uno <bookmark mark='r'/> obtenemos un número negativo, que no está en el conjunto.""",
+                            """With the usual operations they do not form a vector space. <bookmark mark='e'/> When we multiply a positive number by minus one <bookmark mark='r'/> we get a negative number, which is not in the set.""")) as tracker:
+    self.play(FadeIn(no[0]), run_time=0.5)
+    self.wait_until_bookmark("e")
+    self.play(*[FadeIn(g) for g in NO.p[:3]], run_time=0.6)
+    self.wait_until_bookmark("r")
+    self.play(*[FadeIn(g) for g in NO.p[3:]], run_time=0.6)
+    self.play(NO.p[4].animate.set_color(RED), run_time=0.3)
+self.wait(0.8)
+self.play(no.animate.set_opacity(0.35), run_time=0.4)
+
+with self.voiceover(text=tr("""Pero podemos definir otras dos operaciones. <bookmark mark='s'/> La suma de dos vectores será el producto de los dos números. <bookmark mark='p'/> Y el producto de un escalar por un vector será el número elevado a ese escalar.""",
+                            """But we can define two other operations. <bookmark mark='s'/> The sum of two vectors will be the product of the two numbers. <bookmark mark='p'/> And the product of a scalar by a vector will be the number raised to that scalar.""")) as tracker:
+    self.wait_until_bookmark("s")
+    self.play(*[FadeIn(g) for g in DS.p[:3]], run_time=0.6)
+    self.play(*[FadeIn(g) for g in DS.p[3:]], run_time=0.6)
+    self.wait_until_bookmark("p")
+    self.play(*[FadeIn(g) for g in DP.p[:2]], run_time=0.6)
+    self.play(*[FadeIn(g) for g in DP.p[2:]], run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Por ejemplo, <bookmark mark='j'/> si los vectores son el dos y el tres, <bookmark mark='s'/> su suma es seis. <bookmark mark='p'/> Y el producto del escalar tres por el vector dos es dos al cubo, es decir, ocho.""",
+                            """For example, <bookmark mark='j'/> if the vectors are two and three, <bookmark mark='s'/> their sum is six. <bookmark mark='p'/> And the product of the scalar three by the vector two is two cubed, that is, eight.""")) as tracker:
+    self.wait_until_bookmark("j")
+    self.play(FadeIn(EJ), run_time=0.6)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(E1), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(E2), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Con estas operaciones el resultado siempre es un número positivo: <bookmark mark='k'/> el conjunto es cerrado para las dos.""",
+                            """With these operations the result is always a positive number: <bookmark mark='k'/> the set is closed under both.""")) as tracker:
+    res = [E1.p[-1][1:], E2.p[-1][1:]]; antes = senala(self, res, factor=1.3)
+    self.wait_until_bookmark("k")
+    suelta(self, res, antes)
+    self.play(FadeIn(cerr), run_time=0.6)
+self.wait(0.8)
+
+self.pausa_para_pensar(invitacion=tr(r"¿Cuál es el vector nulo, $\vect{0}$?", r"Which one is the zero vector, $\vect{0}$?"),
+                       invitacion_voz=tr("Pause el vídeo y busque el vector nulo de este espacio: el vector que, al sumarlo, no cambia a ningún otro.",
+                                         "Pause the video and look for the zero vector of this space: the vector that, when added, leaves every other vector unchanged."))
+
+self.play(FadeOut(EJ), FadeOut(E1), FadeOut(E2), FadeOut(cerr), run_time=0.6)
+
+with self.voiceover(text=tr("""Aquí sumar dos vectores es multiplicar los números. Así que el vector nulo <bookmark mark='u'/> es el número uno, <bookmark mark='c'/> porque multiplicar por uno no cambia nada.""",
+                            """Here adding two vectors means multiplying the numbers. So the zero vector <bookmark mark='u'/> is the number one, <bookmark mark='c'/> because multiplying by one changes nothing.""")) as tracker:
+    antes = destaca(self, [DS], factor=1.12)
+    self.wait_until_bookmark("u")
+    suelta(self, [DS], antes)
+    caja0 = marco(N0)
+    self.play(FadeIn(N0), Create(caja0), run_time=0.6)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(C3), run_time=0.8)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""El opuesto de un vector <bookmark mark='o'/> es el inverso del número: <bookmark mark='c'/> un número por su inverso da uno, que es el vector nulo.""",
+                            """The opposite of a vector <bookmark mark='o'/> is the inverse of the number: <bookmark mark='c'/> a number times its inverse gives one, which is the zero vector.""")) as tracker:
+    self.wait_until_bookmark("o")
+    cajao = marco(OP)
+    self.play(FadeIn(OP), Create(cajao), run_time=0.6)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(C4), run_time=0.8)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Las demás propiedades se deducen de las propiedades del producto y de las potencias. <bookmark mark='d'/> La distributiva respecto a la suma de vectores, por ejemplo, <bookmark mark='q'/> dice aquí que la potencia de un producto es el producto de las potencias.""",
+                            """The remaining properties follow from the properties of products and powers. <bookmark mark='d'/> Distributivity over vector addition, for example, <bookmark mark='q'/> says here that the power of a product is the product of the powers.""")) as tracker:
+    f5 = C5[1]
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(C5[0]), *[FadeIn(g) for g in f5.p[:6]], run_time=0.7)
+    self.wait_until_bookmark("q")
+    self.play(*[FadeIn(g) for g in f5.p[6:17]], run_time=0.8)
+    self.play(*[FadeIn(g) for g in f5.p[17:]], run_time=0.8)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Se cumplen las ocho. Así pues, <bookmark mark='f'/> los números positivos, con estas dos operaciones, forman un espacio vectorial.""",
+                            """All eight hold. So <bookmark mark='f'/> the positive numbers, with these two operations, form a vector space.""")) as tracker:
+    self.wait_until_bookmark("f")
+    self.play(FadeIn(fin), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 6 - El vector nulo es único
+
+Primera parte del ejercicio de la unicidad (líneas 268-281). Arriba, a la izquierda, la propiedad 3 y, a la derecha,
+lo que se supone del otro vector, $\vect{z}$ (naranja). Tarjeta de pausa con pista. La demostración hace visibles las
+dos sustituciones: de la propiedad 3 nace $\vect{z}+\vect{0}=\vect{z}$ (con $\vect{x}=\vect{z}$) y de lo supuesto,
+$\vect{z}+\vect{0}=\vect{0}$ (con $\vect{x}=\vect{0}$). En el centro se forma la cadena
+$\vect{z}=\vect{z}+\vect{0}=\vect{0}$: primero la suma, y cada extremo llega cuando la voz dice cuánto vale. Al acabar
+se señalan los dos extremos. La unicidad del opuesto solo se enuncia, y la resta se escribe.
+
+#+name: Vector nulo único
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("El vector nulo es único", "The zero vector is unique"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+P3 = formula(VX, "+", V0, "=", VX, font_size=46).move_to([-3.4, 2.3, 0])
+HZ = formula(VZ, "+", VX, "=", VX, font_size=46).move_to([3.4, 2.3, 0])
+r_p3 = Tex(tr(r"propiedad 3, para todo $\vect{x}$", r"property 3, for every $\vect{x}$"), tex_template=myTemplate, font_size=32).set_color(GRAY_A).next_to(P3, DOWN, buff=0.25)
+r_hz = Tex(tr(r"otro vector, $\vect{z}$, para todo $\vect{x}$", r"another vector, $\vect{z}$, for every $\vect{x}$"), tex_template=myTemplate, font_size=32).set_color(GRAY_A).next_to(HZ, DOWN, buff=0.25)
+P3z = formula(VZ, "+", V0, "=", VZ, font_size=46).move_to([-3.4, 0.45, 0])
+HZ0 = formula(VZ, "+", V0, "=", V0, font_size=46).move_to([3.4, 0.45, 0])
+s_p3 = Tex(tr(r"con $\vect{x}=\vect{z}$:", r"with $\vect{x}=\vect{z}$:"), tex_template=myTemplate, font_size=32).set_color(GRAY_A).next_to(P3z, LEFT, buff=0.35)
+s_hz = Tex(tr(r"con $\vect{x}=\vect{0}$:", r"with $\vect{x}=\vect{0}$:"), tex_template=myTemplate, font_size=32).set_color(GRAY_A).next_to(HZ0, LEFT, buff=0.35)
+U = formula(VZ, "=", VZ, "+", V0, "=", V0, font_size=54).move_to([0, -1.0, 0])   # piezas: z, =, z, +, 0, =, 0
+RESTA = formula(VX, "-", VY, "=", VX, "+(-", VY, ")", font_size=44).move_to([0, -2.6, 0])
+
+with self.voiceover(text=tr("""La definición pide que exista un vector nulo: <bookmark mark='n'/> un vector que no cambia a ningún otro al sumarlo. De las ocho propiedades se deduce que solo hay uno.""",
+                            """The definition asks for a zero vector to exist: <bookmark mark='n'/> a vector that leaves every other vector unchanged when added to it. From the eight properties it follows that there is only one.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("n")
+    self.play(FadeIn(P3), FadeIn(r_p3), run_time=0.7)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Supongamos que hay otro vector <bookmark mark='z'/> con esa misma propiedad.""",
+                            """Suppose there is another vector <bookmark mark='z'/> with that same property.""")) as tracker:
+    self.wait_until_bookmark("z")
+    self.play(FadeIn(HZ), FadeIn(r_hz), run_time=0.7)
+self.wait(0.6)
+
+self.pausa_para_pensar(invitacion=tr(r"Demuestre que $\vect{z}=\vect{0}$.", r"Prove that $\vect{z}=\vect{0}$."),
+                       invitacion_voz=tr("Pause el vídeo e intente demostrar que ese vector es el vector nulo.",
+                                         "Pause the video and try to prove that this vector is the zero vector."),
+                       pista=tr(r"sume $\vect{z}$ y $\vect{0}$.", r"add $\vect{z}$ and $\vect{0}$."),
+                       pista_voz=tr("sume ese vector y el vector nulo.", "add that vector and the zero vector."))
+
+with self.voiceover(text=tr("""Sumemos los dos vectores. <bookmark mark='a'/> Como el vector nulo no cambia nada, <bookmark mark='p'/> la suma es el otro vector. <bookmark mark='b'/> Y como el otro vector tampoco cambia nada, <bookmark mark='q'/> la suma es el vector nulo.""",
+                            """Let us add the two vectors. <bookmark mark='a'/> Since the zero vector changes nothing, <bookmark mark='p'/> the sum is the other vector. <bookmark mark='b'/> And since the other vector changes nothing either, <bookmark mark='q'/> the sum is the zero vector.""")) as tracker:
+    self.play(TransformFromCopy(HZ.p[0], U.p[2]), TransformFromCopy(P3.p[2], U.p[4]), FadeIn(U.p[3]), run_time=1.0)
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(s_p3), *[TransformFromCopy(a, b) for a, b in zip(P3.p, P3z.p)], run_time=0.9)
+    self.wait_until_bookmark("p")
+    self.play(TransformFromCopy(P3z.p[4], U.p[0]), FadeIn(U.p[1]), run_time=0.8)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(s_hz), *[TransformFromCopy(a, b) for a, b in zip(HZ.p, HZ0.p)], run_time=0.9)
+    self.wait_until_bookmark("q")
+    self.play(TransformFromCopy(HZ0.p[4], U.p[6]), FadeIn(U.p[5]), run_time=0.8)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Así pues, <bookmark mark='c'/> los dos son el mismo vector: el vector nulo es único.""",
+                            """So <bookmark mark='c'/> the two are the same vector: the zero vector is unique.""")) as tracker:
+    self.wait_until_bookmark("c")
+    extremos, medio = [U.p[0], U.p[6]], [U.p[2], U.p[3], U.p[4]]
+    antes = destaca(self, extremos, atenua=medio, factor=1.3)
+self.wait(0.8)
+suelta(self, [*extremos, *medio], antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""De forma parecida se demuestra que cada vector tiene un solo opuesto. <bookmark mark='r'/> Y, como siempre, restar un vector es sumar su opuesto.""",
+                            """In a similar way one proves that each vector has only one opposite. <bookmark mark='r'/> And, as always, subtracting a vector means adding its opposite.""")) as tracker:
+    self.wait_until_bookmark("r")
+    self.play(*[FadeIn(g) for g in RESTA.p[:3]], run_time=0.5)
+    self.play(*[FadeIn(g) for g in RESTA.p[3:]], run_time=0.6)
+self.wait(1.5)   # antes del resumen
+#+END_SRC
+
+*** Escena 7 - Resumen y anuncio
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+OPS = VGroup(formula(VX, "+", VY, EN, EVV, font_size=46), formula(EA, VX, EN, EVV, font_size=46)).arrange(RIGHT, buff=1.8).move_to([0, 2.45, 0])
+P = ocho(VX, VY, VZ, V0, EA, EB, font_size=34)
+LS, LP = lista(P[:4], -5.6, 1.45, 0.62), lista(P[4:], 1.0, 1.45, 0.62, desde=5)
+EJS = VGroup(*[formula(c, font_size=54) for c in (RN, RMN, RR, RP)]).arrange(RIGHT, buff=1.3).move_to([0, -1.75, 0])
+otras = Tex(tr("con otras operaciones", "with other operations"), font_size=30).set_color(GRAY_A).next_to(EJS[3], DOWN, buff=0.3)
+
+with self.voiceover(text=tr("""Resumamos. Un espacio vectorial es un conjunto de objetos, llamados vectores, <bookmark mark='o'/> con una suma y un producto por escalares <bookmark mark='p'/> que cumplen ocho propiedades.""",
+                            """Let us sum up. A vector space is a set of objects, called vectors, <bookmark mark='o'/> with an addition and a scalar multiplication <bookmark mark='p'/> that satisfy eight properties.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("o")
+    self.play(FadeIn(OPS), run_time=0.7)
+    self.wait_until_bookmark("p")
+    self.play(FadeIn(LS), FadeIn(LP), run_time=0.8)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Son espacios vectoriales <bookmark mark='n'/> los vectores con el mismo número de componentes, <bookmark mark='m'/> las matrices del mismo orden <bookmark mark='r'/> y los números reales. <bookmark mark='x'/> Y también los números positivos, con otras operaciones.""",
+                            """Vectors with the same number of components <bookmark mark='n'/> form a vector space, <bookmark mark='m'/> and so do matrices of the same order <bookmark mark='r'/> and the real numbers. <bookmark mark='x'/> And also the positive numbers, with other operations.""")) as tracker:
+    for k, marca in enumerate("nmr"):
+        self.wait_until_bookmark(marca)
+        self.play(FadeIn(EJS[k]), run_time=0.5)
+    self.wait_until_bookmark("x")
+    self.play(FadeIn(EJS[3]), FadeIn(otras), run_time=0.5)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En el próximo vídeo veremos otras propiedades que se deducen de estas ocho, y que por tanto se cumplen en cualquier espacio vectorial.""",
+                            """In the next video we will see other properties that follow from these eight, and that therefore hold in any vector space.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L06_V01_EspaciosVectoriales", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L06_V01_VectorSpaces", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L06_V01_EspaciosVectoriales", escenas="L06_V01_E00_Portada L06_V01_E01_DosOperaciones L06_V01_E02_OchoPropiedades L06_V01_E03_Definicion L06_V01_E04_Ejemplos L06_V01_E05_Positivos L06_V01_E06_NuloUnico L06_V01_E07_Resumen ZCreditosFinales", cierre="L06_V01_E07_Resumen", video="L06_V01_EspaciosVectoriales", idioma="es")
+# +call: montaje(fichero="L06_V01_VectorSpaces", escenas="L06_V01_E00_Portada L06_V01_E01_DosOperaciones L06_V01_E02_OchoPropiedades L06_V01_E03_Definicion L06_V01_E04_Ejemplos L06_V01_E05_Positivos L06_V01_E06_NuloUnico L06_V01_E07_Resumen ZCreditosFinales", cierre="L06_V01_E07_Resumen", video="L06_V01_VectorSpaces", idioma="en")
+
+# +call: guion(fichero="L06_V01_EspaciosVectoriales", idioma="es")
+# +call: guion(fichero="L06_V01_EspaciosVectoriales", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L06_V01_EspaciosVectoriales" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L06_V01_EspaciosVectoriales" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L06-V01-EspaciosVectoriales.org")'
+#+END_SRC

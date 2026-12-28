@@ -1,0 +1,1371 @@
+#+TITLE: Lección 7 del curso - Vídeo 1: sistemas de ecuaciones lineales
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Sistemas de ecuaciones lineales - L07 V01
+
+Primer vídeo de la lección 7 («Resolviendo $\SEL{A}{x}{0}$»). Cubre la introducción de la lección y la Sección 7.1 del
+libro, «Sistemas de ecuaciones lineales» (=Cap07-SistemasDeEcuacionesLinealesHomogeneos.tex=, líneas 1-181): ecuación
+lineal, coeficientes, variables y solución; sistema de ecuaciones lineales y su llave; la notación tradicional no tiene
+un orden; con un orden fijado, el vector de incógnitas, la matriz de coeficientes y el vector del lado derecho; la
+ecuación matricial $\SEL{A}{x}{b}$ ($m$ ecuaciones y $n$ incógnitas); solución de un sistema y «resolver». Añade, como
+pide el plan (=tmp/PLAN_L03-L05.md=, apartado «Lección 7»), la lectura de $\MV{A}{x}$ como combinación lineal de las
+columnas de $\Mat{A}$ (la definición de L02-V05), que el libro no repite en esta sección.
+
+Ficheros: =./lib/L07_V01_SistemasDeEcuaciones.py= (español) y =../videoMath2/lib/L07_V01_SystemsOfEquations.py=
+(inglés). Títulos de YouTube: «Sistemas de ecuaciones lineales | Álgebra lineal 7.1» (51 caracteres) y «Systems of
+linear equations | Linear algebra 7.1» (48 caracteres).
+
+Idea en una frase: /fijado un orden para las incógnitas y para las ecuaciones, un sistema de ecuaciones lineales es
+una sola igualdad, $\SEL{A}{x}{b}$, que pregunta por las combinaciones lineales de las columnas de $\Mat{A}$ que dan
+$\Vect{b}$/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda,
+=tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=, apartado «Lección 7»). Nada está aprobado. Informe:
+=tmp/informe_L07-V01.md=. Índices de glifos: =tmp/glifos_L07-V01/glifos.py=; ensayo del código sin imagen ni voz:
+=tmp/glifos_L07-V01/ensayo.py=.
+
+** Colores de la lección 7 (para copiar en los vídeos siguientes de la lección)
+
+Los del plan. El código está en el chunk =Utilidades de la lección 7=.
+
+| Qué                                                   | Constante                 | Color                 |
+|-------------------------------------------------------+---------------------------+-----------------------|
+| Matriz de coeficientes ($\Mat{A}$, $a_1,\dots,a_n$)   | =COLOR_MA= (= =COLOR_B=)  | naranja               |
+| Incógnitas y vector de incógnitas ($x$, $y$, $z$, $\Vect{x}$), y los números de una solución | =COLOR_X= (= =COLOR_A=) | azul |
+| Vector del lado derecho ($\Vect{b}$, $b$)             | =COLOR_LD=                | verde vivo, =#57E05A= |
+| Conjuntos (la palabra «conjunto» de soluciones)       | =COLOR_CONJ=              | rosa, =#F48FB1= (lección 6) |
+| Números de los ejemplos (coeficientes, lado derecho)  | blanco                    |                       |
+
+- En los ejemplos numéricos los números van en blanco y las letras con su color (regla del plan). *Excepción*: los
+  números de una solución van en azul, porque ocupan el sitio de las incógnitas y así se les sigue la pista en la
+  combinación lineal de las columnas.
+- Lo que la voz nombra crece con su color mientras dura su nombre (=nombra=, =destaca=); lo blanco crece y se pone
+  amarillo (=resalta=). Las filas, las columnas y las ecuaciones se señalan con una franja translúcida.
+- Este vídeo no representa subespacios: del chunk de colores de L06-V01 solo toma el rosa de los conjuntos (no se
+  copia el chunk entero, que es para las fórmulas con vectores de un espacio cualquiera).
+
+** Decisiones por validar
+
+1. *Reparto en ocho escenas* (unos cinco minutos y medio): arranque; ecuación lineal; sistema; notación matricial;
+   por qué la igualdad es el sistema (componente a componente); la misma igualdad como combinación lineal de las
+   columnas; soluciones y «resolver»; resumen. Es el orden del libro, con dos añadidos (decisiones 4 y 5).
+2. *Nada se demuestra*: el vídeo define e ilustra con un solo ejemplo. No hay tarjeta de pausa.
+3. *El ejemplo es el del libro con otro lado derecho*. La matriz de coeficientes es la del libro (filas $(1,1,-2)$,
+   $(1,-2,1)$, $(-2,1,1)$), pero el lado derecho es $(1,-2,1,)$ en vez de $(1,2,-3,)$. Motivo: el sistema del libro
+   no tiene soluciones enteras (son $(\tfrac43,-\tfrac13,0,)+c(1,1,1,)$) y el vídeo necesita enseñar una solución
+   que se compruebe de un vistazo. Con $(1,-2,1,)$ las soluciones son $(1,2,1,)+c(1,1,1,)$: el vídeo enseña
+   $(1,2,1,)$ y $(0,1,0,)$ (el lado derecho es la segunda columna de la matriz), lo que da sentido a «el /conjunto/
+   de soluciones». Si Marcos prefiere el sistema del libro tal cual, hay que renunciar a los números enteros o no
+   enseñar ninguna solución.
+4. *Escena 5, que el libro da por sabida*: comprueba en el ejemplo que $\SEL{A}{x}{b}$ es el sistema, con la regla
+   de L02-V06 (cada componente del producto es el producto punto de una fila por el vector) y la igualdad de vectores
+   «componente a componente». El vector de productos se convierte a la vista en el sistema con su llave. Es una
+   comprobación en un ejemplo; la voz dice «Veamos que...» y no «demostramos».
+5. *Escena 6, pedida por el plan*: $\MV{A}{x}$ como combinación lineal de las columnas (definición de L02-V05, con
+   los coeficientes a la derecha, $\VectC{A}{1}x_1+\cdots+\VectC{A}{n}x_n$, como el libro). La voz dice «el sistema
+   pide que esa combinación sea igual al vector del lado derecho» (en las clases: «nos pregunta por una combinación
+   lineal»).
+6. *La palabra «coeficientes» se reserva para los del sistema* (los números de la matriz). Los coeficientes de la
+   combinación lineal de las columnas son aquí las incógnitas, y la voz lo dice sin la palabra: «cada columna,
+   multiplicada por una incógnita».
+7. *Línea con los coeficientes a la vista* (escena 2): bajo $x+y-2z=1$ nace $1x+1y+(-2)z=1$, para que se vea de
+   dónde salen después los unos y el menos dos de la matriz. El libro no la trae.
+8. *«Variables» e «incógnitas»*: la escena 2 dice «variables» (como el libro al definir la ecuación lineal) y la
+   escena 3 añade «que también se llaman incógnitas»; desde ahí, «incógnitas».
+9. *La advertencia del libro* (recuadro del principio de la Sección 7.1: «por el momento olvide lo que sabe...») se
+   dice en dos frases al final del resumen, no al principio: «Para resolver los sistemas usaremos el método de
+   eliminación de la lección cuatro. Si usted ya conoce otro método, déjelo a un lado por el momento.» El resto de la
+   introducción de la lección (espacio nulo, ecuaciones cartesianas y paramétricas) no se dice: lo irán diciendo los
+   vídeos siguientes.
+10. *Órdenes sin letras en la voz*: «una matriz, y un vector con tantas componentes como filas tiene la matriz,
+    definen un sistema de ecuaciones lineales, con una ecuación por cada fila, y una incógnita por cada columna»; las
+    letras $m$ y $n$ van en pantalla ($\Mat{A}\in\R[m\times n]$, $\Vect{b}\in\R[m]$, «$m$ ecuaciones, $n$
+    incógnitas»).
+11. *El vector de incógnitas se escribe en columna* dentro de la igualdad (como el libro en la ecuación desplegada);
+    no se enseña la forma $\Vect{x}=(x,y,z,)$.
+12. *«Resolver»* se enseña con un rótulo en palabras («encontrar el conjunto de todas sus soluciones»), sin la
+    notación de conjuntos $\{\Vect{x}\in\R[n]\mid\dots\}$, que llegará con el espacio nulo (L07-V03).
+13. *No se dice que un sistema puede no tener solución*: el libro no lo dice aquí (es de la lección 8).
+14. *Anuncio*: «En el próximo vídeo veremos los sistemas homogéneos: aquellos en los que el vector del lado derecho es
+    un vector nulo.» (L07-V02, Sección 7.2).
+15. *Código*: de L06-V05 se copian =por=, =matriz=, =tx=, =colorea=, =fila=, =destaca=, =resalta=, =suelta= y las
+    franjas; de L02-V06, =vector_col=. Nuevas, pensadas para toda la lección 7: =sistema= (un sistema, una ecuación o
+    el vector de productos, a partir de los coeficientes, con los glifos repartidos sin índices a mano),
+    =sustituida=, =anims_sustitucion=, =anims_reorden=, =coef=, =ecuacion=, =franja=, =vector_inc=, =ec_matricial=,
+    =combinacion=, =etiqueta= y =nombra= (indicación sostenida de varias cosas, cada una en su marca).
+
+En inglés (tabla =../CursoDeAlgebraLineal-SRC/vocabulario-es-en.org=): «system of linear equations», «linear
+equation», «coefficients», «unknowns», «coefficient matrix», «vector of unknowns», «right-hand side vector», «the
+brace», «solve», «homogeneous systems», «zero vector», «lecture seven», «the product of a matrix by a vector»,
+cabecera del resumen «Key Takeaways».
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                         | Pausas |
+|--------+-----------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                           |        |
+|      1 | Arranque                                                                          |        |
+|      2 | Ecuación lineal: ejemplo, coeficientes, forma general, solución                   |        |
+|      3 | Sistema: la llave, solución del sistema, no hay un orden                          |        |
+|      4 | Notación matricial: vector de incógnitas, matriz de coeficientes, lado derecho    |        |
+|      5 | Componente a componente: la igualdad es el sistema; $m$ ecuaciones, $n$ incógnitas |       |
+|      6 | El lado izquierdo es una combinación lineal de las columnas                       |        |
+|      7 | Soluciones del sistema; resolver                                                  |        |
+|      8 | Resumen, la advertencia del libro y anuncio                                       |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - Arranque
+1. «Con este vídeo empieza la lección siete. Veremos los sistemas de ecuaciones lineales, [$\SEL{A}{x}{b}$] y los
+   escribiremos con una matriz y dos vectores.»
+
+*** Escena 2 - Ecuaciones lineales
+1. «Empecemos con un ejemplo. [$x+y-2z=1$] En esta ecuación hay tres variables: [crecen] son letras que esperan ser
+   reemplazadas por números.»
+2. «Cada variable está multiplicada por un número, que es su coeficiente: [nace $1x+1y+(-2)z=1$; los coeficientes,
+   en amarillo] aquí son uno, uno y menos dos. Los productos se suman, [los dos unos de la derecha] y la suma es igual
+   al número de la derecha.»
+3. «Las ecuaciones [$a_1x_1+\cdots+a_nx_n=b$] que se pueden escribir de esta forma se llaman ecuaciones lineales.
+   [las $a$] Los coeficientes [la $b$] y el número de la derecha son números fijos, [las $x$] y las variables se
+   distinguen por su subíndice.»
+4. «Una solución de la ecuación es una lista de números que, puestos en el lugar de las variables, hace cierta la
+   igualdad. [$x=1,\ y=2,\ z=1$] Con estos tres números, por ejemplo, [nace $1+2-2\cdot1=1$] la igualdad se cumple.»
+
+*** Escena 3 - Sistemas de ecuaciones lineales
+1. «Un sistema de ecuaciones lineales [el sistema, con su llave] es una colección de ecuaciones lineales con las
+   mismas variables. [una franja por ecuación] Este tiene tres ecuaciones [crecen las variables] y tres variables,
+   que también se llaman incógnitas.»
+2. «La llave [en amarillo] indica que cada incógnita se reemplaza por el mismo número en todas las ecuaciones.»
+3. «Una solución del sistema es una lista de números [$x=1,\ y=2,\ z=1$] que hace ciertas todas las ecuaciones a la
+   vez. [las tres igualdades, cada una junto a su ecuación] Con esta lista se cumplen las tres.»
+4. «En esta escritura no hay un orden. [el sistema reordenado nace del primero] Podemos cambiar de sitio las
+   ecuaciones, y también los sumandos de cada una, [rótulo] y el sistema sigue siendo el mismo.»
+5. «Esa libertad no ayuda a trabajar con los sistemas. Por eso vamos a escribirlos de otra manera.»
+
+*** Escena 4 - Notación matricial
+1. «Volvamos al sistema del ejemplo, [crecen las incógnitas] y fijemos un orden para sus incógnitas. [nace el vector
+   columna; su rótulo] Con ellas, en ese orden, formamos el vector de incógnitas.»
+2. «Fijemos también el orden de las ecuaciones. Con los coeficientes de la primera [franjas; viajan a la matriz]
+   formamos la primera fila de una matriz; [ídem] con los de la segunda, la segunda fila; [ídem] y con los de la
+   tercera, la tercera.»
+3. «Esta matriz [rótulo] es la matriz de coeficientes. [franja en la primera fila y en la primera ecuación] Cada fila
+   corresponde a una ecuación, [franja en la primera columna y en la $x$ de las tres ecuaciones] y cada columna a una
+   incógnita.»
+4. «Y con los números de la derecha, [nacen el igual y el vector; su rótulo] en el orden de las ecuaciones, formamos
+   el vector del lado derecho.»
+5. «Con estas tres piezas, el sistema entero [$\SEL{A}{x}{b}$, cada letra desde su rótulo] se escribe con una sola
+   igualdad: [crecen $\Mat{A}$ y su rótulo] la matriz de coeficientes, por [$\Vect{x}$] el vector de incógnitas, es
+   igual [$\Vect{b}$] al vector del lado derecho.»
+
+*** Escena 5 - Componente a componente
+1. «Veamos que esta igualdad dice lo mismo que el sistema. Ya sabemos que cada componente del producto de una matriz
+   por un vector [franja en la primera fila y en el vector] es el producto punto de una fila de la matriz por el
+   vector.»
+2. «Con la primera fila [nace $x+y-2z$] obtenemos el lado izquierdo de la primera ecuación; [la franja baja; nace la
+   segunda] con la segunda, el de la segunda; [ídem] y con la tercera, el de la tercera.»
+3. «El producto [el igual y el vector de la derecha] es igual al vector del lado derecho, y dos vectores son iguales
+   si lo son [una franja por componente] componente a componente: [los paréntesis se van, entra la llave y cada fila
+   recibe su igual] son las tres ecuaciones del sistema.»
+4. «Así pues, [$\Mat{A}\in\R[m\times n]$] una matriz, [$\Vect{b}\in\R[m]$] y un vector con tantas componentes como
+   filas tiene la matriz, definen [$\SEL{A}{x}{b}$; «$m$ ecuaciones»] un sistema de ecuaciones lineales, con una
+   ecuación por cada fila, [«$n$ incógnitas»] y una incógnita por cada columna.»
+
+*** Escena 6 - Una combinación lineal de las columnas
+1. «Hay otra manera de leer la misma igualdad. Por la definición del producto de una matriz por un vector, [una franja
+   recorre las columnas, que bajan una a una] el lado izquierdo es una combinación lineal de las columnas de la
+   matriz: [las incógnitas bajan a su sitio] cada columna, multiplicada por una incógnita.»
+2. «El sistema pide que esa combinación [el igual y el vector] sea igual al vector del lado derecho.»
+3. «Lo mismo ocurre con cualquier sistema: [fórmula general; crecen las columnas] cada columna de la matriz de
+   coeficientes va multiplicada por [crecen las $x$] una componente del vector de incógnitas.»
+
+*** Escena 7 - Soluciones del sistema
+1. «Una solución del sistema es un vector que, puesto en el lugar del vector de incógnitas, hace cierta la igualdad.»
+2. «Este vector, [las incógnitas del vector se convierten en 1, 2, 1] por ejemplo, es una solución: [también en la
+   combinación] con sus componentes, la combinación lineal de las columnas da el vector del lado derecho.»
+3. «Este otro vector [0, 1, 0 en los dos sitios] también es una solución: [crecen la segunda columna y el lado
+   derecho; lo demás se atenúa] la segunda columna, sola, ya es el vector del lado derecho.»
+4. «Un sistema puede tener más de una solución. Resolver un sistema [rótulo] es encontrar el conjunto de todas sus
+   soluciones.»
+
+*** Escena 8 - Resumen y anuncio
+1. «Resumamos. Un sistema de ecuaciones lineales [$\SEL{A}{x}{b}$] se escribe con una matriz y dos vectores:
+   [primer nombre] la matriz de coeficientes, [segundo] el vector de incógnitas, [tercero] y el vector del lado
+   derecho.»
+2. «Su lado izquierdo [fórmula] es una combinación lineal de las columnas de la matriz. [rótulo] Y resolver el
+   sistema es encontrar el conjunto de todas sus soluciones.»
+3. «Para resolver los sistemas usaremos el método de eliminación de la lección cuatro. Si usted ya conoce otro
+   método, déjelo a un lado por el momento.»
+4. «En el próximo vídeo veremos los sistemas homogéneos: aquellos en los que el vector del lado derecho es un vector
+   nulo.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L07_V01_SistemasDeEcuaciones.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Utilidades de la lección 7>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L07_V01_SystemsOfEquations.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Utilidades de la lección 7>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L07_V01_SistemasDeEcuaciones(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Arranque>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Ecuaciones lineales>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Sistemas>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Notación matricial>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Componente a componente>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Por columnas>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Soluciones>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L07_V01_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L07_V01_E01_Arranque(MiEscenaConVoz):
+    def construct(self):
+        <<Arranque>>
+
+class L07_V01_E02_EcuacionLineal(MiEscenaConVoz):
+    def construct(self):
+        <<Ecuaciones lineales>>
+
+class L07_V01_E03_Sistema(MiEscenaConVoz):
+    def construct(self):
+        <<Sistemas>>
+
+class L07_V01_E04_NotacionMatricial(MiEscenaConVoz):
+    def construct(self):
+        <<Notación matricial>>
+
+class L07_V01_E05_ComponenteAComponente(MiEscenaConVoz):
+    def construct(self):
+        <<Componente a componente>>
+
+class L07_V01_E06_PorColumnas(MiEscenaConVoz):
+    def construct(self):
+        <<Por columnas>>
+
+class L07_V01_E07_Soluciones(MiEscenaConVoz):
+    def construct(self):
+        <<Soluciones>>
+
+class L07_V01_E08_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Sistemas de ecuaciones lineales", "Systems of linear equations")
+#+END_SRC
+
+** Utilidades de la lección 7
+
+Colores, el ejemplo del vídeo y las funciones auxiliares. Para copiar en los vídeos siguientes de la lección.
+
+- Copiadas: =por=, =matriz=, =tx=, =colorea=, =fila=, =destaca=, =resalta=, =suelta=, =franja_columna= y
+  =franja_fila= (de =L06-V05-FuncionesLineales.org=, que las trae de la lección 2) y =vector_col= (de
+  =L02-V06-ComponentesDeAb.org=).
+- =sistema(ecs, llave=True, vector=False)=: una sola =MathTex= con las ecuaciones en columnas (un =array=). Cada
+  ecuación es =(términos, lado derecho)= y cada término =(coeficiente, variable)=. Con =llave=False= y una ecuación,
+  es una ecuación suelta; con =vector=True=, el vector de los lados izquierdos igualado al vector de los lados
+  derechos (lo que da $\Mat{A}\Vect{x}$ componente a componente). Reparte los glifos sin índices a mano (la llave
+  son tres glifos y cada paréntesis grande dos; se cuentan por diferencia y se comprueba con =assert=): =.llave=,
+  =.sig[i][j]= (signo u operador del término $j$ de la ecuación $i$), =.dig[i][j]= (cifras del coeficiente; vacío si
+  es $\pm1$), =.var[i][j]=, =.izq[i]=, =.ig[i]= (un solo glifo si =vector=), =.ld[i]= y, si =vector=, =.par= (los
+  cuatro paréntesis). Las variables salen ya en azul.
+- =coef(S, i, j)=: los glifos del coeficiente (su signo menos, si lo tiene, y sus cifras); =ecuacion(S, i)=.
+- =sustituida(términos, b, valores)=: la igualdad numérica que queda al reemplazar las variables;
+  =anims_sustitucion(S, i, L)=: la igualdad =L= nace de la ecuación =i= de =S= (cada variable se convierte en su
+  valor); =anims_reorden(S, S2, reorden)=: el sistema reordenado nace del primero.
+- =vector_inc=, =ec_matricial= (la matriz, el vector de incógnitas, el igual y el lado derecho del ejemplo, en fila),
+  =combinacion= (las columnas, cada una con su coeficiente a la derecha, igualadas al lado derecho), =etiqueta= (la
+  letra de una pieza y su nombre en dos líneas) y =franja= (franja translúcida sobre cualquier objeto).
+- =nombra(escena, pasos)=: indicación sostenida de varias cosas dentro de una locución, cada una en su marca; cada
+  una dura hasta que se nombra la siguiente, y la última se suelta al acabar la frase (=suelta(self, *ultimo)=).
+
+#+name: Utilidades de la lección 7
+#+BEGIN_SRC python :eval no
+# --- Colores de la lección 7 (los del plan) ---
+VERDE_VIVO = ManimColor("#57E05A")
+COLOR_CONJ = ManimColor("#F48FB1")      # conjuntos: rosa claro (lección 6)
+COLOR_MA   = COLOR_B                    # matriz de coeficientes: naranja
+COLOR_X    = COLOR_A                    # incógnitas, vector de incógnitas y soluciones: azul
+COLOR_LD   = VERDE_VIVO                 # vector del lado derecho: verde vivo
+
+# --- El ejemplo: la matriz de coeficientes del libro (Sección 7.1) con otro lado derecho (decisión 3) ---
+VARS    = ["x", "y", "z"]
+A_FILAS = [[1, 1, -2], [1, -2, 1], [-2, 1, 1]]
+B_LD    = [1, -2, 1]
+A_COLS  = [list(c) for c in zip(*A_FILAS)]
+SOL1, SOL2 = [1, 2, 1], [0, 1, 0]       # dos soluciones
+ECS = [([(a, v) for a, v in zip(f, VARS)], b) for f, b in zip(A_FILAS, B_LD)]
+REORDEN = [(1, [0, 2, 1]), (0, [1, 0, 2]), (2, [2, 1, 0])]     # (ecuación de origen, orden de sus sumandos)
+ECS2 = [([ECS[i][0][j] for j in js], ECS[i][1]) for i, js in REORDEN]
+
+
+def por(A_cols, v):
+    """La matriz de columnas A_cols por el vector v: la combinación lineal de las columnas."""
+    return [sum(col[i]*k for col, k in zip(A_cols, v)) for i in range(len(A_cols[0]))]
+
+
+assert por(A_COLS, SOL1) == B_LD and por(A_COLS, SOL2) == B_LD and A_COLS[1] == B_LD
+
+
+def matriz(columnas, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    return m.scale(escala)
+
+
+def vector_col(valores, color=WHITE, escala=0.8, v_buff=0.62):
+    """Un vector numérico en columna, entre paréntesis (L02-V06)."""
+    v = IntegerMatrix([[x] for x in valores], v_buff=v_buff, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(color)
+    return v.scale(escala)
+
+
+def vector_inc(letras=VARS, escala=0.8, v_buff=0.62):
+    """El vector de incógnitas, en columna y en azul."""
+    v = Matrix([[x] for x in letras], v_buff=v_buff, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(COLOR_X)
+    return v.scale(escala)
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def colorea(m, colores, n):
+    """Colores de los glifos de una fórmula; n es el número de glifos que debe tener (contados con una lista numerada).
+    Una clave puede ser un índice o una pareja (desde, hasta) para varios glifos seguidos."""
+    assert len(m[0]) == n, (m.tex_string, len(m[0]), n)
+    for k, c in colores.items():
+        if isinstance(k, tuple):
+            m[0][k[0]:k[1]].set_color(c)
+        else:
+            m[0][k].set_color(c)
+    return m
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:   # alineadas en altura por el centro
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def resalta(escena, mobs, factor=1.3, run_time=0.25):
+    """La indicación habitual para lo que es blanco o gris: crece y se pone en amarillo. Se deshace con suelta."""
+    antes = [x.copy() for x in mobs]
+    escena.play(*[x.animate.scale(factor).set_color(COLOR_ESCALAR) for x in mobs], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    if mobs:
+        escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def nombra(escena, pasos, factor=1.25):
+    """Indicación sostenida de varias cosas dentro de una locución: pasos = [(marca, [objetos]), ...]. En cada marca
+    crecen (con su color) los objetos de ese paso y vuelven a su tamaño los del anterior. Devuelve (objetos, copias)
+    del último paso, para soltarlo al acabar la frase: suelta(escena, *ultimo)."""
+    mobs, antes = [], []
+    for marca, nuevos in pasos:
+        escena.wait_until_bookmark(marca)
+        vuelven = [Transform(x, a) for x, a in zip(mobs, antes)]
+        mobs = list(nuevos); antes = [x.copy() for x in mobs]
+        escena.play(*vuelven, *[x.animate.scale(factor) for x in mobs], run_time=0.25)
+    return mobs, antes
+
+
+def franja(mob, color=COLOR_ESCALAR, buff=0.12):
+    """Franja translúcida sobre un objeto cualquiera (una ecuación, un vector, una columna de incógnitas)."""
+    return Rectangle(width=mob.width + 2*buff, height=mob.height + 2*buff, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to(mob)
+
+
+def franja_columna(m, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la columna j (desde 0) de la matriz m (L02-V09; Marcos, 2026-12-19)."""
+    col = m.get_columns()[j]
+    return Rectangle(width=col.width + 0.3, height=m.get_brackets()[0].height, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([col.get_x(), m.get_y(), 0])
+
+
+def franja_fila(m, i, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la fila i (desde 0) de la matriz m (L02-V09)."""
+    f = m.get_rows()[i]
+    b = m.get_brackets()
+    return Rectangle(width=b[1].get_x() - b[0].get_x(), height=f.height + 0.2, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([m.get_x(), f.get_y(), 0])
+
+
+# --- Sistemas de ecuaciones escritos a partir de sus coeficientes ---
+def _termino(j, a):
+    """El signo (u operador) y las cifras del término j, de coeficiente a."""
+    assert a != 0
+    signo = ("-" if a < 0 else "") if j == 0 else ("-" if a < 0 else "+")
+    return signo, ("" if abs(a) == 1 else str(abs(a)))
+
+
+def _lado(terminos):
+    """Las celdas del lado izquierdo de una ecuación y, por término, (glifos del signo, glifos de las cifras)."""
+    celdas, info = [], []
+    for j, (a, v) in enumerate(terminos):
+        s, d = _termino(j, a)
+        celdas += [s + d + v] if j == 0 else [s, d + v]
+        info.append((len(s), len(d)))
+    return celdas, info
+
+
+def _izq(m, g, k, info):
+    """Reparte los glifos de un lado izquierdo, que empieza en el glifo k; devuelve el índice siguiente."""
+    k0, sig, dig, var = k, [], [], []
+    for s, d in info:
+        sig.append(g[k:k+s]); k += s
+        dig.append(g[k:k+d]); k += d
+        var.append(g[k]); k += 1
+    m.sig.append(sig); m.dig.append(dig); m.var.append(var); m.izq.append(g[k0:k])
+    return k
+
+
+def sistema(ecs, llave=True, vector=False, font_size=48):
+    """Un sistema de ecuaciones (o una ecuación suelta, con llave=False) en una sola MathTex, con las incógnitas en
+    columnas. ecs = [(términos, lado derecho), ...] y términos = [(coeficiente, variable), ...]. Con vector=True, el
+    vector de los lados izquierdos igualado al vector de los lados derechos. Reparte los glifos en .llave, .sig,
+    .dig, .var, .izq, .ig, .ld (y .par, los cuatro paréntesis, si vector)."""
+    lados = [_lado(t) for t, _ in ecs]
+    n, bs = len(ecs[0][0]), [str(b) for _, b in ecs]
+    cols = "rc"*(n - 1) + "r"
+    if vector:
+        cuerpo = (r"\left(\begin{array}{" + cols + "}" + r"\\ ".join("&".join(c) for c, _ in lados)
+                  + r"\end{array}\right)=\left(\begin{array}{r}" + r"\\ ".join(bs) + r"\end{array}\right)")
+    else:
+        filas = r"\\ ".join("&".join(c + ["=", b]) for (c, _), b in zip(lados, bs))
+        cuerpo = (r"\left\{" if llave else "") + r"\begin{array}{" + cols + "cr}" + filas + r"\end{array}" + (r"\right." if llave else "")
+    m = MathTex(r"{\arraycolsep=2pt " + cuerpo + "}", tex_template=myTemplate, font_size=font_size)
+    g = m[0]
+    contenido = sum(s + d + 1 for _, info in lados for s, d in info) + sum(len(b) for b in bs) + (1 if vector else len(ecs))
+    resto = len(g) - contenido              # glifos de la llave o de los cuatro paréntesis
+    m.coefs = [[a for a, _ in t] for t, _ in ecs]
+    m.sig, m.dig, m.var, m.izq, m.ld = [], [], [], [], []
+    if vector:
+        d = resto // 4
+        assert d >= 1 and resto == 4*d, (len(g), contenido)
+        m.par, k = [g[0:d]], d
+        for _, info in lados:
+            k = _izq(m, g, k, info)
+        m.par.append(g[k:k+d]); k += d
+        m.ig = g[k]; k += 1
+        m.par.append(g[k:k+d]); k += d
+        for b in bs:
+            m.ld.append(g[k:k+len(b)]); k += len(b)
+        m.par.append(g[k:k+d]); k += d
+    else:
+        assert (resto >= 1) if llave else (resto == 0), (len(g), contenido)
+        m.llave, m.ig, k = g[0:resto], [], resto
+        for (_, info), b in zip(lados, bs):
+            k = _izq(m, g, k, info)
+            m.ig.append(g[k]); k += 1
+            m.ld.append(g[k:k+len(b)]); k += len(b)
+    assert k == len(g)
+    for vs in m.var:
+        for v in vs:
+            v.set_color(COLOR_X)
+    return m
+
+
+def coef(S, i, j):
+    """Los glifos del coeficiente del término j de la ecuación i: su signo menos, si lo tiene, y sus cifras
+    (ninguno si el coeficiente es 1)."""
+    return VGroup(*(S.sig[i][j] if S.coefs[i][j] < 0 else []), *S.dig[i][j])
+
+
+def ecuacion(S, i):
+    """Todos los glifos de la ecuación i de un sistema."""
+    return VGroup(*S.izq[i], S.ig[i], *S.ld[i])
+
+
+def variables(S):
+    """Todas las incógnitas de un sistema, glifo a glifo."""
+    return [v for vs in S.var for v in vs]
+
+
+def sustituida(terminos, b, valores, font_size=44):
+    """La igualdad numérica que queda al reemplazar cada variable por su valor (valores: diccionario; los valores,
+    en azul): 1+2-2·1=1. Glifos en .sig, .dig, .pto, .val (por término), .ig y .ld."""
+    tex, plan = "", []
+    for j, (a, v) in enumerate(terminos):
+        s, d = _termino(j, a)
+        val = str(valores[v]); assert valores[v] >= 0
+        tex += s + d + (r"\cdot " if d else "") + val
+        plan.append((len(s), len(d), 1 if d else 0, len(val)))
+    m = tx(tex + "=" + str(b), font_size=font_size)
+    g, k = m[0], 0
+    m.sig, m.dig, m.pto, m.val = [], [], [], []
+    for s, d, p, w in plan:
+        m.sig.append(g[k:k+s]); k += s
+        m.dig.append(g[k:k+d]); k += d
+        m.pto.append(g[k:k+p]); k += p
+        m.val.append(g[k:k+w].set_color(COLOR_X)); k += w
+    m.ig, m.ld = g[k], g[k+1:]
+    assert len(m.ld) == len(str(b)), (tex, len(g))
+    return m
+
+
+def anims_sustitucion(S, i, L):
+    """La igualdad L (de sustituida) nace de la ecuación i de S: signos, cifras, igual y lado derecho se copian, y
+    cada variable se convierte en su valor."""
+    an = []
+    for j in range(len(L.val)):
+        for o, d in ((S.sig[i][j], L.sig[j]), (S.dig[i][j], L.dig[j])):
+            if len(d):
+                an.append(TransformFromCopy(o, d))
+        if len(L.pto[j]):
+            an.append(FadeIn(L.pto[j]))
+        an.append(TransformFromCopy(S.var[i][j], L.val[j]))
+    return an + [TransformFromCopy(S.ig[i], L.ig), TransformFromCopy(S.ld[i], L.ld)]
+
+
+def anims_reorden(S, S2, reorden):
+    """El sistema S2 nace de S: reorden[i2] = (ecuación de S de la que sale la ecuación i2, orden de sus sumandos)."""
+    an = [TransformFromCopy(S.llave, S2.llave)]
+    for i2, (i, js) in enumerate(reorden):
+        for j2, j in enumerate(js):
+            an.append(TransformFromCopy(S.var[i][j], S2.var[i2][j2]))
+            if len(S2.dig[i2][j2]):
+                an.append(TransformFromCopy(S.dig[i][j], S2.dig[i2][j2]))
+            if len(S2.sig[i2][j2]):   # un «+» que antes no se escribía, aparece
+                an.append(TransformFromCopy(S.sig[i][j], S2.sig[i2][j2]) if len(S.sig[i][j]) else FadeIn(S2.sig[i2][j2]))
+        an += [TransformFromCopy(S.ig[i], S2.ig[i2]), TransformFromCopy(S.ld[i], S2.ld[i2])]
+    return an
+
+
+def ec_matricial(centro, escala=0.8):
+    """La igualdad del ejemplo con números: la matriz de coeficientes, el vector de incógnitas, el igual y el vector
+    del lado derecho, en fila y centrados en `centro`."""
+    MA, VX, IG, VB = matriz(A_COLS, escala=escala), vector_inc(escala=escala), tx("=", font_size=60*escala), vector_col(B_LD, escala=escala)
+    fila([MA, VX, IG, VB], pegados=(0,)).move_to(centro)
+    return MA, VX, IG, VB
+
+
+def combinacion(y, escala=0.8):
+    """La combinación lineal de las columnas de la matriz del ejemplo, cada una con su incógnita a la derecha,
+    igualada al vector del lado derecho: (columnas, incógnitas, signos más, igual, vector)."""
+    cols = [vector_col(c, escala=escala) for c in A_COLS]
+    ks = [tx(v, COLOR_X) for v in VARS]
+    mas, ig, vb = [tx("+"), tx("+")], tx("="), vector_col(B_LD, escala=escala)
+    fila([cols[0], ks[0], mas[0], cols[1], ks[1], mas[1], cols[2], ks[2], ig, vb], pegados=(0, 3, 6)).move_to([0, y, 0])
+    return cols, ks, mas, ig, vb
+
+
+def etiqueta(letra, color, nombres, arriba=False, font_size=28):
+    """La letra de una pieza y, en dos líneas, su nombre, con su color. Se coloca bajo la pieza (o sobre ella, y
+    entonces la letra queda abajo, junto a la pieza). [0] es la letra y [1] el nombre."""
+    l = tx(letra, color, 44)
+    n = VGroup(*[Tex(t, font_size=font_size).set_color(color) for t in nombres]).arrange(DOWN, buff=0.08)
+    g = VGroup(l, n)
+    n.next_to(l, UP if arriba else DOWN, buff=0.14)
+    return g
+
+
+def sel_ab(font_size=72):
+    """La ecuación matricial A x = b, con los colores de la lección: [0][0] A, [0][1] x, [0][2] =, [0][3] b."""
+    return colorea(tx(r"\Mat{A}\Vect{x}=\Vect{b}", font_size=font_size), {0: COLOR_MA, 1: COLOR_X, 3: COLOR_LD}, 4)
+
+
+def comb_general(font_size=48):
+    """A|1 x_1 + ... + A|n x_n = b (17 glifos: A | 1 x 1 + · · · + A | n x n = b)."""
+    return colorea(tx(r"\VectC{A}{1}x_1+\cdots+\VectC{A}{n}x_n=\Vect{b}", font_size=font_size),
+                   {0: COLOR_MA, (3, 5): COLOR_X, 10: COLOR_MA, (13, 15): COLOR_X, 16: COLOR_LD}, 17)
+
+
+def rotulo_resolver(font_size=34):
+    """«Resolver el sistema: encontrar el conjunto de todas sus soluciones», con «conjunto» en el color de los conjuntos."""
+    r = Tex(tr(r"\textbf{Resolver} el sistema: encontrar el ", r"\textbf{Solving} the system: finding the "),
+            tr("conjunto", "set"), tr(" de todas sus soluciones", " of all its solutions"), font_size=font_size)
+    r[1].set_color(COLOR_CONJ)
+    return r
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - Arranque
+
+El título y, cuando la voz dice «con una matriz y dos vectores», la ecuación matricial $\SEL{A}{x}{b}$ con los
+colores de la lección.
+
+#+name: Arranque
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+SEL = sel_ab(font_size=96).move_to([0, -0.3, 0])
+
+with self.voiceover(text=tr("""Con este vídeo empieza la lección siete. Veremos los sistemas de ecuaciones lineales, <bookmark mark='m'/> y los escribiremos con una matriz y dos vectores.""",
+                            """This video begins lecture seven. We will look at systems of linear equations, <bookmark mark='m'/> and we will write them with a matrix and two vectors.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(SEL), run_time=0.8)
+self.wait(1.4)   # entre escenas
+#+END_SRC
+
+*** Escena 2 - Ecuaciones lineales
+
+Un ejemplo antes de la forma general: la primera ecuación del sistema del vídeo. Debajo nace la misma ecuación con
+los coeficientes a la vista, $1x+1y+(-2)z=1$ (de ahí saldrán los unos y el menos dos de la matriz); después, la forma
+general con las letras del libro y los colores de la lección ($a$ naranja, $x$ azul, $b$ verde vivo), y abajo una
+solución: la igualdad numérica nace de la ecuación, con cada variable convirtiéndose en su valor.
+
+#+name: Ecuaciones lineales
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Ecuaciones lineales", "Linear equations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+E1 = sistema([ECS[0]], llave=False, font_size=56).move_to([0, 2.1, 0])
+E1c = colorea(tx(r"1x+1y+(-2)z=1", font_size=56), {1: COLOR_X, 4: COLOR_X, 10: COLOR_X}, 13).move_to([0, 1.1, 0])
+# glifos de E1c: 0 1, 1 x, 2 +, 3 1, 4 y, 5 +, 6 (, 7 -, 8 2, 9 ), 10 z, 11 =, 12 1
+coefs1 = [E1c[0][0:1], E1c[0][3:4], E1c[0][6:10]]
+GEN = colorea(tx(r"a_1x_1+\cdots+a_nx_n=b", font_size=56),
+              {(0, 2): COLOR_MA, (2, 4): COLOR_X, (9, 11): COLOR_MA, (11, 13): COLOR_X, 14: COLOR_LD}, 15).move_to([0, -0.25, 0])
+ASG = colorea(tx(r"x=1,\quad y=2,\quad z=1", font_size=48), {k: COLOR_X for k in (0, 2, 4, 6, 8, 10)}, 11).move_to([0, -1.65, 0])
+S1 = sustituida(ECS[0][0], ECS[0][1], dict(zip(VARS, SOL1)), font_size=56).move_to([0, -2.7, 0])
+
+with self.voiceover(text=tr("""Empecemos con un ejemplo. <bookmark mark='e'/> En esta ecuación hay tres variables: <bookmark mark='v'/> son letras que esperan ser reemplazadas por números.""",
+                            """Let us start with an example. <bookmark mark='e'/> This equation has three variables: <bookmark mark='v'/> they are letters waiting to be replaced by numbers.""")) as tracker:
+    self.play(Write(cabecera), run_time=1.0)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(E1), run_time=0.6)
+    self.wait_until_bookmark("v")
+    antes = destaca(self, E1.var[0])
+suelta(self, E1.var[0], antes)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Cada variable está multiplicada por un número, que es su coeficiente: <bookmark mark='c'/> aquí son uno, uno y menos dos. Los productos se suman, <bookmark mark='b'/> y la suma es igual al número de la derecha.""",
+                            """Each variable is multiplied by a number, which is its coefficient: <bookmark mark='c'/> here they are one, one and minus two. The products are added, <bookmark mark='b'/> and the sum is equal to the number on the right.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(TransformFromCopy(E1.var[0][0], E1c[0][1]), TransformFromCopy(E1.sig[0][1], E1c[0][2:3]),
+              TransformFromCopy(E1.var[0][1], E1c[0][4]), TransformFromCopy(E1.sig[0][2], E1c[0][7:8]),
+              TransformFromCopy(E1.dig[0][2], E1c[0][8:9]), TransformFromCopy(E1.var[0][2], E1c[0][10]),
+              TransformFromCopy(E1.ig[0], E1c[0][11]), TransformFromCopy(E1.ld[0], E1c[0][12:13]),
+              *[FadeIn(E1c[0][k]) for k in (0, 3, 5, 6, 9)], run_time=0.9)
+    self.remove(*E1c[0]); self.add(E1c)
+    antes = resalta(self, coefs1, factor=1.2)
+    self.wait_until_bookmark("b")
+    suelta(self, coefs1, antes)
+    derecha = [E1.ld[0], E1c[0][12:13]]
+    antes = resalta(self, derecha)
+suelta(self, derecha, antes)
+self.wait(0.9)
+
+with self.voiceover(text=tr("""Las ecuaciones <bookmark mark='g'/> que se pueden escribir de esta forma se llaman ecuaciones lineales. <bookmark mark='a'/> Los coeficientes <bookmark mark='b'/> y el número de la derecha son números fijos, <bookmark mark='x'/> y las variables se distinguen por su subíndice.""",
+                            """The equations <bookmark mark='g'/> that can be written in this form are called linear equations. <bookmark mark='a'/> The coefficients <bookmark mark='b'/> and the number on the right are fixed numbers, <bookmark mark='x'/> and the variables are told apart by their subscript.""")) as tracker:
+    self.wait_until_bookmark("g")
+    self.play(FadeIn(GEN), run_time=0.6)
+    ultimo = nombra(self, [("a", [GEN[0][0:2], GEN[0][9:11]]), ("b", [GEN[0][14:15]]), ("x", [GEN[0][2:4], GEN[0][11:13]])])
+suelta(self, *ultimo)
+self.wait(0.9)
+
+with self.voiceover(text=tr("""Una solución de la ecuación es una lista de números que, puestos en el lugar de las variables, hace cierta la igualdad. <bookmark mark='s'/> Con estos tres números, por ejemplo, <bookmark mark='k'/> la igualdad se cumple.""",
+                            """A solution of the equation is a list of numbers that, put in the place of the variables, makes the equality true. <bookmark mark='s'/> With these three numbers, for example, <bookmark mark='k'/> the equality holds.""")) as tracker:
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(ASG), run_time=0.6)
+    self.wait_until_bookmark("k")
+    self.play(*anims_sustitucion(E1, 0, S1), run_time=1.2)
+    self.remove(*S1[0]); self.add(S1)
+self.wait(1.6)   # un respiro para comprobarlo, y entre escenas
+#+END_SRC
+
+*** Escena 3 - Sistemas de ecuaciones lineales
+
+El sistema del vídeo, a la izquierda, con su llave. La voz nombra las ecuaciones (una franja en cada una), las
+variables (crecen) y la llave (amarilla mientras se habla de ella). A la derecha, una solución: las tres igualdades
+numéricas nacen cada una de su ecuación, a su altura. Después se retiran y, en su lugar, nace del sistema el mismo
+sistema con las ecuaciones y los sumandos en otro orden (como la segunda versión del ejemplo del libro): cada glifo
+viaja desde su sitio en el primero.
+
+#+name: Sistemas
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Sistemas de ecuaciones lineales", "Systems of linear equations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+S = sistema(ECS, font_size=48).move_to([-3.5, 0.5, 0])
+ASG = colorea(tx(r"x=1,\quad y=2,\quad z=1", font_size=44), {k: COLOR_X for k in (0, 2, 4, 6, 8, 10)}, 11).move_to([3.3, 2.2, 0])
+Ls = [sustituida(t, b, dict(zip(VARS, SOL1)), font_size=44) for t, b in ECS]
+for i, L in enumerate(Ls):     # los iguales en columna, cada igualdad a la altura de su ecuación
+    L.shift(np.array([4.0, S.ig[i].get_y(), 0]) - L.ig.get_center())
+S2 = sistema(ECS2, font_size=48).move_to([3.5, 0.5, 0])
+mismo = Tex(tr("el mismo sistema", "the same system"), font_size=34).set_color(GRAY_A).next_to(S2, DOWN, buff=0.45)
+frs = [franja(ecuacion(S, i), buff=0.08) for i in range(3)]
+
+with self.voiceover(text=tr("""Un sistema de ecuaciones lineales <bookmark mark='s'/> es una colección de ecuaciones lineales con las mismas variables. <bookmark mark='e'/> Este tiene tres ecuaciones <bookmark mark='v'/> y tres variables, que también se llaman incógnitas.""",
+                            """A system of linear equations <bookmark mark='s'/> is a collection of linear equations with the same variables. <bookmark mark='e'/> This one has three equations <bookmark mark='v'/> and three variables, which are also called unknowns.""")) as tracker:
+    self.play(Write(cabecera), run_time=1.0)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(S), run_time=0.7)
+    self.wait_until_bookmark("e")
+    self.play(LaggedStart(*[FadeIn(f) for f in frs], lag_ratio=0.5), run_time=0.9)
+    self.wait_until_bookmark("v")
+    self.play(*[FadeOut(f) for f in frs], run_time=0.25)
+    antes = destaca(self, variables(S))
+suelta(self, variables(S), antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""La llave <bookmark mark='l'/> indica que cada incógnita se reemplaza por el mismo número en todas las ecuaciones.""",
+                            """The brace <bookmark mark='l'/> indicates that each unknown is replaced by the same number in all the equations.""")) as tracker:
+    self.wait_until_bookmark("l")
+    antes = resalta(self, [S.llave], factor=1.1)
+suelta(self, [S.llave], antes)
+self.wait(0.9)
+
+with self.voiceover(text=tr("""Una solución del sistema es una lista de números <bookmark mark='a'/> que hace ciertas todas las ecuaciones a la vez. <bookmark mark='c'/> Con esta lista se cumplen las tres.""",
+                            """A solution of the system is a list of numbers <bookmark mark='a'/> that makes all the equations true at once. <bookmark mark='c'/> With this list, all three hold.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(ASG), run_time=0.6)
+    self.wait_until_bookmark("c")
+    for i, L in enumerate(Ls):
+        self.play(*anims_sustitucion(S, i, L), run_time=0.7)
+        self.remove(*L[0]); self.add(L)
+self.wait(1.4)   # un respiro para comprobarlo
+
+with self.voiceover(text=tr("""En esta escritura no hay un orden. <bookmark mark='o'/> Podemos cambiar de sitio las ecuaciones, y también los sumandos de cada una, <bookmark mark='m'/> y el sistema sigue siendo el mismo.""",
+                            """This way of writing has no order. <bookmark mark='o'/> We can move the equations around, and also the terms of each one, <bookmark mark='m'/> and the system is still the same.""")) as tracker:
+    self.play(FadeOut(ASG), *[FadeOut(L) for L in Ls], run_time=0.6)
+    self.wait_until_bookmark("o")
+    self.play(*anims_reorden(S, S2, REORDEN), run_time=2.2)
+    self.remove(*S2[0]); self.add(S2)
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(mismo), run_time=0.5)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Esa libertad no ayuda a trabajar con los sistemas. Por eso vamos a escribirlos de otra manera.""",
+                            """That freedom does not help when working with systems. That is why we are going to write them in another way.""")) as tracker:
+    pass
+self.wait(1.4)   # entre escenas
+#+END_SRC
+
+*** Escena 4 - Notación matricial
+
+A la izquierda, el sistema; a la derecha se va formando la igualdad con números. Primero el vector de incógnitas (las
+letras viajan desde la primera ecuación); después la matriz, fila a fila: una franja señala los coeficientes de la
+ecuación y otra la fila de la matriz, y cada coeficiente viaja a su sitio (los unos que no están escritos aparecen
+junto a su incógnita y viajan desde ella). Luego el vector del lado derecho. Cada pieza recibe su letra y su nombre
+(el del vector de incógnitas, encima, para que los tres nombres no se pisen), y al final las tres letras bajan a
+formar $\SEL{A}{x}{b}$; cada una crece, con su rótulo, cuando la voz la nombra.
+
+#+name: Notación matricial
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Notación matricial", "Matrix notation"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+S = sistema(ECS, font_size=44).move_to([-4.1, 0.5, 0])
+MA, VX, IG, VB = ec_matricial([3.0, 0.5, 0])
+eA = etiqueta(r"\Mat{A}", COLOR_MA, tr(("matriz de", "coeficientes"), ("coefficient", "matrix")))
+eA.shift(MA.get_bottom() + 0.3*DOWN - eA.get_top())
+eX = etiqueta(r"\Vect{x}", COLOR_X, tr(("vector de", "incógnitas"), ("vector of", "unknowns")), arriba=True)
+eX.shift(VX.get_top() + 0.25*UP - eX.get_bottom())
+eB = etiqueta(r"\Vect{b}", COLOR_LD, tr(("vector del", "lado derecho"), ("right-hand", "side vector")))
+eB.shift(VB.get_bottom() + 0.3*DOWN - eB.get_top())
+SEL = sel_ab(font_size=80).move_to([3.0, -2.85, 0])
+
+with self.voiceover(text=tr("""Volvamos al sistema del ejemplo, <bookmark mark='o'/> y fijemos un orden para sus incógnitas. <bookmark mark='x'/> Con ellas, en ese orden, formamos el vector de incógnitas.""",
+                            """Let us go back to the system of the example, <bookmark mark='o'/> and fix an order for its unknowns. <bookmark mark='x'/> With them, in that order, we form the vector of unknowns.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(S), run_time=1.0)
+    self.wait_until_bookmark("o")
+    antes = destaca(self, variables(S))
+    self.wait_until_bookmark("x")
+    suelta(self, variables(S), antes)
+    self.play(FadeIn(VX.get_brackets()), *[TransformFromCopy(S.var[0][j], VX.get_entries()[j]) for j in range(3)],
+              FadeIn(eX), run_time=1.0)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Fijemos también el orden de las ecuaciones. Con los coeficientes de la primera <bookmark mark='f0'/> formamos la primera fila de una matriz; <bookmark mark='f1'/> con los de la segunda, la segunda fila; <bookmark mark='f2'/> y con los de la tercera, la tercera.""",
+                            """Let us also fix the order of the equations. With the coefficients of the first one <bookmark mark='f0'/> we form the first row of a matrix; <bookmark mark='f1'/> with those of the second one, the second row; <bookmark mark='f2'/> and with those of the third one, the third.""")) as tracker:
+    fe, fm = franja(S.izq[0], buff=0.08), franja_fila(MA, 0)
+    for i in range(3):
+        self.wait_until_bookmark(f"f{i}")
+        viajan = []
+        for j in range(3):
+            c, ent = coef(S, i, j), MA.get_rows()[i][j]
+            # un uno que no está escrito aparece junto a su incógnita y viaja desde ella
+            viajan.append(TransformFromCopy(c, ent) if len(c) else FadeIn(ent, target_position=S.var[i][j].get_center()))
+        if i == 0:
+            self.play(FadeIn(fe), FadeIn(fm), FadeIn(MA.get_brackets()), *viajan, run_time=1.1)
+        else:
+            self.play(fe.animate.become(franja(S.izq[i], buff=0.08)), fm.animate.become(franja_fila(MA, i)), *viajan, run_time=1.1)
+    self.wait(0.5)
+    self.play(FadeOut(fe), FadeOut(fm), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Esta matriz <bookmark mark='m'/> es la matriz de coeficientes. <bookmark mark='f'/> Cada fila corresponde a una ecuación, <bookmark mark='c'/> y cada columna a una incógnita.""",
+                            """This matrix <bookmark mark='m'/> is the coefficient matrix. <bookmark mark='f'/> Each row corresponds to an equation, <bookmark mark='c'/> and each column to an unknown.""")) as tracker:
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(eA), run_time=0.5)
+    self.wait_until_bookmark("f")
+    fe, fm = franja(ecuacion(S, 0), buff=0.08), franja_fila(MA, 0)
+    self.play(FadeIn(fe), FadeIn(fm), run_time=0.3)
+    self.wait_until_bookmark("c")
+    fx = franja(VGroup(*[S.var[i][0] for i in range(3)], *coef(S, 2, 0)), buff=0.08)
+    fc = franja_columna(MA, 0)
+    self.play(FadeOut(fe), FadeOut(fm), FadeIn(fx), FadeIn(fc), run_time=0.3)
+self.play(FadeOut(fx), FadeOut(fc), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Y con los números de la derecha, <bookmark mark='b'/> en el orden de las ecuaciones, formamos el vector del lado derecho.""",
+                            """And with the numbers on the right, <bookmark mark='b'/> in the order of the equations, we form the right-hand side vector.""")) as tracker:
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(IG), FadeIn(VB.get_brackets()), *[TransformFromCopy(S.ld[i], VB.get_entries()[i]) for i in range(3)],
+              FadeIn(eB), run_time=1.0)
+self.wait(0.9)
+
+with self.voiceover(text=tr("""Con estas tres piezas, el sistema entero <bookmark mark='e'/> se escribe con una sola igualdad: <bookmark mark='A'/> la matriz de coeficientes, por <bookmark mark='x'/> el vector de incógnitas, es igual <bookmark mark='b'/> al vector del lado derecho.""",
+                            """With these three pieces, the whole system <bookmark mark='e'/> is written as a single equality: <bookmark mark='A'/> the coefficient matrix, times <bookmark mark='x'/> the vector of unknowns, is equal <bookmark mark='b'/> to the right-hand side vector.""")) as tracker:
+    self.wait_until_bookmark("e")
+    self.play(TransformFromCopy(eA[0][0][0], SEL[0][0]), TransformFromCopy(eX[0][0][0], SEL[0][1]),
+              TransformFromCopy(eB[0][0][0], SEL[0][3]), FadeIn(SEL[0][2]), run_time=0.9)
+    self.remove(*SEL[0]); self.add(SEL)
+    ultimo = nombra(self, [("A", [SEL[0][0], eA]), ("x", [SEL[0][1], eX]), ("b", [SEL[0][3], eB])], factor=1.2)
+suelta(self, *ultimo)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 5 - Componente a componente
+
+Comprobación, en el ejemplo, de que la igualdad es el sistema (no es una demostración: la regla es la de L02-V06, y
+la voz la recuerda en una frase). Arriba, la igualdad con números. Una franja señala la fila de la matriz y otra el
+vector de incógnitas; debajo nace, componente a componente, el vector de los productos: los coeficientes bajan desde
+la fila de la matriz y las incógnitas desde el vector. Después, el igual y el vector del lado derecho. Cuando la voz
+dice «componente a componente», una franja por componente; y en «son las tres ecuaciones», los paréntesis se van,
+entra la llave y cada fila recibe su igual: el vector de productos se convierte en el sistema. Abajo, lo mismo con
+letras: los órdenes y el número de ecuaciones y de incógnitas.
+
+#+name: Componente a componente
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Componente a componente", "Component by component"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+MA, VX, IG, VB = ec_matricial([0, 1.8, 0], escala=0.68)
+PF = sistema(ECS, vector=True, font_size=44).move_to([0, -0.45, 0])
+S = sistema(ECS, font_size=44).move_to(PF)
+S.shift(PF.var[0][0].get_center() - S.var[0][0].get_center() + 0.3*RIGHT)
+G1 = colorea(tx(r"\Mat{A}\in\R[m\times n]", font_size=42), {0: COLOR_MA}, 6)
+G2 = colorea(tx(r"\Vect{b}\in\R[m]", font_size=42), {0: COLOR_LD}, 4)
+VGroup(G1, G2).arrange(RIGHT, buff=1.2).move_to([0, -2.2, 0])
+G3 = sel_ab(font_size=48)
+T = Tex(r"$m$", tr(" ecuaciones,", " equations,"), r" $n$", tr(" incógnitas", " unknowns"), font_size=42)
+VGroup(G3, T).arrange(RIGHT, buff=0.9).move_to([0, -3.05, 0])
+
+with self.voiceover(text=tr("""Veamos que esta igualdad dice lo mismo que el sistema. Ya sabemos que cada componente del producto de una matriz por un vector <bookmark mark='r'/> es el producto punto de una fila de la matriz por el vector.""",
+                            """Let us see that this equality says the same as the system. We already know that each component of the product of a matrix by a vector <bookmark mark='r'/> is the dot product of a row of the matrix and the vector.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(MA), FadeIn(VX), FadeIn(IG), FadeIn(VB), run_time=1.0)
+    self.wait_until_bookmark("r")
+    fm, fv = franja_fila(MA, 0), franja(VX.get_entries(), buff=0.1)
+    self.play(FadeIn(fm), FadeIn(fv), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Con la primera fila <bookmark mark='f0'/> obtenemos el lado izquierdo de la primera ecuación; <bookmark mark='f1'/> con la segunda, el de la segunda; <bookmark mark='f2'/> y con la tercera, el de la tercera.""",
+                            """With the first row <bookmark mark='f0'/> we get the left-hand side of the first equation; <bookmark mark='f1'/> with the second row, that of the second one; <bookmark mark='f2'/> and with the third row, that of the third.""")) as tracker:
+    for i in range(3):
+        self.wait_until_bookmark(f"f{i}")
+        nacen = []
+        for j in range(3):
+            c = coef(PF, i, j)
+            if len(c):     # el coeficiente baja desde la fila de la matriz (un uno no se escribe)
+                nacen.append(TransformFromCopy(MA.get_rows()[i][j], c))
+            if len(PF.sig[i][j]) and PF.coefs[i][j] > 0:
+                nacen.append(FadeIn(PF.sig[i][j]))
+            nacen.append(TransformFromCopy(VX.get_entries()[j], PF.var[i][j]))
+        extra = [FadeIn(PF.par[0]), FadeIn(PF.par[1])] if i == 0 else [fm.animate.become(franja_fila(MA, i))]
+        self.play(*extra, *nacen, run_time=1.0)
+    self.wait(0.4)
+    self.play(FadeOut(fm), FadeOut(fv), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""El producto <bookmark mark='b'/> es igual al vector del lado derecho, y dos vectores son iguales si lo son <bookmark mark='c'/> componente a componente: <bookmark mark='s'/> son las tres ecuaciones del sistema.""",
+                            """The product <bookmark mark='b'/> is equal to the right-hand side vector, and two vectors are equal if they are equal <bookmark mark='c'/> component by component: <bookmark mark='s'/> these are the three equations of the system.""")) as tracker:
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(PF.ig), FadeIn(PF.par[2]), FadeIn(PF.par[3]),
+              *[TransformFromCopy(VB.get_entries()[i], PF.ld[i]) for i in range(3)], run_time=0.9)
+    self.wait_until_bookmark("c")
+    frs = [franja(VGroup(*PF.izq[i], *PF.ld[i]), buff=0.06) for i in range(3)]
+    self.play(LaggedStart(*[FadeIn(f) for f in frs], lag_ratio=0.5), run_time=1.0)
+    self.wait_until_bookmark("s")
+    # el vector de productos se convierte en el sistema: se van los paréntesis, entra la llave y cada fila recibe su igual
+    self.play(*[FadeOut(f) for f in frs], *[FadeOut(p) for p in PF.par],
+              *[ReplacementTransform(PF.izq[i], S.izq[i]) for i in range(3)],
+              *[ReplacementTransform(PF.ld[i], S.ld[i]) for i in range(3)],
+              ReplacementTransform(PF.ig, S.ig[1]), FadeIn(S.ig[0]), FadeIn(S.ig[2]), FadeIn(S.llave), run_time=1.3)
+    self.remove(*PF[0], *S[0]); self.add(S)
+self.wait(1.2)
+
+with self.voiceover(text=tr("""Así pues, <bookmark mark='A'/> una matriz, <bookmark mark='b'/> y un vector con tantas componentes como filas tiene la matriz, definen <bookmark mark='e'/> un sistema de ecuaciones lineales, con una ecuación por cada fila, <bookmark mark='i'/> y una incógnita por cada columna.""",
+                            """So, <bookmark mark='A'/> a matrix, <bookmark mark='b'/> and a vector with as many components as the matrix has rows, define <bookmark mark='e'/> a system of linear equations, with one equation for each row, <bookmark mark='i'/> and one unknown for each column.""")) as tracker:
+    self.wait_until_bookmark("A")
+    self.play(FadeIn(G1), run_time=0.5)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(G2), run_time=0.5)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(G3), FadeIn(T[0:2]), run_time=0.5)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(T[2:]), run_time=0.5)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 6 - Una combinación lineal de las columnas
+
+La otra lectura de la misma igualdad: la definición del producto de una matriz por un vector (L02-V05). Arriba, la
+igualdad con números; una franja recorre las columnas de la matriz y cada una baja a su sitio en la combinación
+lineal; después bajan las incógnitas, cada una a la derecha de su columna (el coeficiente a la derecha, como el
+libro), y por último el igual y el vector del lado derecho. Abajo, la fórmula con letras,
+$\VectC{A}{1}x_1+\cdots+\VectC{A}{n}x_n=\Vect{b}$. La escena *ilustra*.
+
+#+name: Por columnas
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Una combinación lineal de las columnas", "A linear combination of the columns"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+MA, VX, IG, VB = ec_matricial([0, 1.7, 0], escala=0.68)
+cols, ks, mas, ig, vb = combinacion(-0.75)
+GENC = comb_general(font_size=50).move_to([0, -2.85, 0])
+
+with self.voiceover(text=tr("""Hay otra manera de leer la misma igualdad. Por la definición del producto de una matriz por un vector, <bookmark mark='c'/> el lado izquierdo es una combinación lineal de las columnas de la matriz: <bookmark mark='k'/> cada columna, multiplicada por una incógnita.""",
+                            """There is another way of reading the same equality. By the definition of the product of a matrix by a vector, <bookmark mark='c'/> the left-hand side is a linear combination of the columns of the matrix: <bookmark mark='k'/> each column, multiplied by one unknown.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(MA), FadeIn(VX), FadeIn(IG), FadeIn(VB), run_time=1.0)
+    self.wait_until_bookmark("c")
+    fc = franja_columna(MA, 0)
+    for j in range(3):
+        self.play(FadeIn(fc) if j == 0 else fc.animate.become(franja_columna(MA, j)), FadeIn(cols[j].get_brackets()),
+                  *[TransformFromCopy(MA.get_columns()[j][i], cols[j].get_entries()[i]) for i in range(3)], run_time=0.8)
+    self.play(FadeOut(fc), run_time=0.3)
+    self.wait_until_bookmark("k")
+    self.play(*[TransformFromCopy(VX.get_entries()[j], ks[j]) for j in range(3)], *[FadeIn(m) for m in mas], run_time=1.0)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El sistema pide que esa combinación <bookmark mark='b'/> sea igual al vector del lado derecho.""",
+                            """The system asks for that combination <bookmark mark='b'/> to be equal to the right-hand side vector.""")) as tracker:
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(ig), TransformFromCopy(VB, vb), run_time=0.9)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Lo mismo ocurre con cualquier sistema: <bookmark mark='g'/> cada columna de la matriz de coeficientes va multiplicada por <bookmark mark='x'/> una componente del vector de incógnitas.""",
+                            """The same happens with any system: <bookmark mark='g'/> each column of the coefficient matrix is multiplied by <bookmark mark='x'/> one component of the vector of unknowns.""")) as tracker:
+    self.wait_until_bookmark("g")
+    self.play(FadeIn(GENC), run_time=0.6)
+    antes = destaca(self, [GENC[0][0:3], GENC[0][10:13]], factor=1.2)
+    self.wait_until_bookmark("x")
+    suelta(self, [GENC[0][0:3], GENC[0][10:13]], antes)
+    equis = [GENC[0][3:5], GENC[0][13:15]]
+    antes = destaca(self, equis, factor=1.2)
+suelta(self, equis, antes)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 7 - Soluciones del sistema
+
+La misma pantalla con la que acaba la escena anterior (la igualdad con números y, debajo, la combinación lineal de
+las columnas). Las incógnitas se convierten en los números de una solución, primero en el vector y después en la
+combinación; los números de la solución van en azul, como las incógnitas a las que sustituyen. Con la segunda
+solución, $(0,1,0,)$, crecen la segunda columna y el vector del lado derecho, y lo demás se atenúa. Al final, el
+rótulo de «resolver».
+
+Cada transformación va hacia una copia nueva (los números de la primera solución no vuelven a ser destino).
+
+#+name: Soluciones
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Soluciones del sistema", "Solutions of the system"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+MA, VX, IG, VB = ec_matricial([0, 1.7, 0], escala=0.68)
+cols, ks, mas, ig, vb = combinacion(-0.75)
+ents = list(VX.get_entries())
+def numeros(sol):
+    """Los números de una solución, en azul, en el sitio de las incógnitas: en el vector y en la combinación."""
+    return ([tx(str(v), COLOR_X).scale(0.68).move_to(e) for v, e in zip(sol, ents)],
+            [tx(str(v), COLOR_X).move_to(k) for v, k in zip(sol, ks)])
+RES = rotulo_resolver().move_to([0, -2.9, 0])
+
+with self.voiceover(text=tr("""Una solución del sistema es un vector que, puesto en el lugar del vector de incógnitas, hace cierta la igualdad.""",
+                            """A solution of the system is a vector that, put in the place of the vector of unknowns, makes the equality true.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(MA), FadeIn(VX), FadeIn(IG), FadeIn(VB),
+              *[FadeIn(x) for x in (*cols, *ks, *mas, ig, vb)], run_time=1.0)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Este vector, <bookmark mark='s'/> por ejemplo, es una solución: <bookmark mark='k'/> con sus componentes, la combinación lineal de las columnas da el vector del lado derecho.""",
+                            """This vector, <bookmark mark='s'/> for example, is a solution: <bookmark mark='k'/> with its components, the linear combination of the columns gives the right-hand side vector.""")) as tracker:
+    arriba, abajo = numeros(SOL1)
+    self.wait_until_bookmark("s")
+    self.play(*[Transform(e, n) for e, n in zip(ents, arriba)], run_time=0.8)
+    self.wait_until_bookmark("k")
+    self.play(*[Transform(k, n) for k, n in zip(ks, abajo)], run_time=0.8)
+self.wait(1.6)   # un respiro para comprobarlo
+
+with self.voiceover(text=tr("""Este otro vector <bookmark mark='o'/> también es una solución: <bookmark mark='p'/> la segunda columna, sola, ya es el vector del lado derecho.""",
+                            """This other vector <bookmark mark='o'/> is also a solution: <bookmark mark='p'/> the second column, on its own, already is the right-hand side vector.""")) as tracker:
+    arriba, abajo = numeros(SOL2)
+    self.wait_until_bookmark("o")
+    self.play(*[Transform(e, n) for e, n in zip(ents, arriba)], *[Transform(k, n) for k, n in zip(ks, abajo)], run_time=0.8)
+    self.wait_until_bookmark("p")
+    crecen, apagados = [cols[1], vb], [cols[0], ks[0], mas[0], mas[1], cols[2], ks[2]]
+    antes = destaca(self, crecen, atenua=apagados, factor=1.12)
+self.wait(0.8)
+suelta(self, [*crecen, *apagados], antes)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Un sistema puede tener más de una solución. Resolver un sistema <bookmark mark='r'/> es encontrar el conjunto de todas sus soluciones.""",
+                            """A system can have more than one solution. Solving a system <bookmark mark='r'/> means finding the set of all its solutions.""")) as tracker:
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(RES), run_time=0.6)
+self.wait(1.5)   # entre escenas
+#+END_SRC
+
+*** Escena 8 - Resumen y anuncio
+
+La ecuación matricial con los nombres de sus tres piezas (cada uno en su palabra), la combinación lineal de las
+columnas y el rótulo de «resolver». Después, sin cambios en la pantalla, la advertencia del libro (decisión 9) y el
+anuncio de L07-V02.
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+SEL = sel_ab(font_size=80).move_to([0, 2.15, 0])
+def pieza(letra, color, nombre_):
+    t = Tex(letra, nombre_, tex_template=myTemplate, font_size=38)
+    t[0].set_color(color)
+    return t
+N = VGroup(pieza(r"$\Mat{A}$", COLOR_MA, tr(": matriz de coeficientes", ": coefficient matrix")),
+           pieza(r"$\Vect{x}$", COLOR_X, tr(": vector de incógnitas", ": vector of unknowns")),
+           pieza(r"$\Vect{b}$", COLOR_LD, tr(": vector del lado derecho", ": right-hand side vector")))
+N.arrange(DOWN, buff=0.22, aligned_edge=LEFT).move_to([0, 0.55, 0])
+GENC = comb_general(font_size=50).move_to([0, -1.3, 0])
+RES = rotulo_resolver().move_to([0, -2.6, 0])
+
+with self.voiceover(text=tr("""Resumamos. Un sistema de ecuaciones lineales <bookmark mark='e'/> se escribe con una matriz y dos vectores: <bookmark mark='A'/> la matriz de coeficientes, <bookmark mark='x'/> el vector de incógnitas, <bookmark mark='b'/> y el vector del lado derecho.""",
+                            """Let us sum up. A system of linear equations <bookmark mark='e'/> is written with a matrix and two vectors: <bookmark mark='A'/> the coefficient matrix, <bookmark mark='x'/> the vector of unknowns, <bookmark mark='b'/> and the right-hand side vector.""")) as tracker:
+    self.play(Write(cabecera), run_time=0.8)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(SEL), run_time=0.6)
+    for marca, n in zip("Axb", N):
+        self.wait_until_bookmark(marca)
+        self.play(FadeIn(n), run_time=0.4)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Su lado izquierdo <bookmark mark='c'/> es una combinación lineal de las columnas de la matriz. <bookmark mark='r'/> Y resolver el sistema es encontrar el conjunto de todas sus soluciones.""",
+                            """Its left-hand side <bookmark mark='c'/> is a linear combination of the columns of the matrix. <bookmark mark='r'/> And solving the system means finding the set of all its solutions.""")) as tracker:
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(GENC), run_time=0.6)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(RES), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Para resolver los sistemas usaremos el método de eliminación de la lección cuatro. Si usted ya conoce otro método, déjelo a un lado por el momento.""",
+                            """To solve systems we will use the elimination method of lecture four. If you already know another method, set it aside for the moment.""")) as tracker:
+    pass
+self.wait(0.8)
+
+with self.voiceover(text=tr("""En el próximo vídeo veremos los sistemas homogéneos: aquellos en los que el vector del lado derecho es un vector nulo.""",
+                            """In the next video we will look at homogeneous systems: those in which the right-hand side vector is a zero vector.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L07_V01_SistemasDeEcuaciones", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L07_V01_SystemsOfEquations", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L07_V01_SistemasDeEcuaciones", escenas="L07_V01_E00_Portada L07_V01_E01_Arranque L07_V01_E02_EcuacionLineal L07_V01_E03_Sistema L07_V01_E04_NotacionMatricial L07_V01_E05_ComponenteAComponente L07_V01_E06_PorColumnas L07_V01_E07_Soluciones L07_V01_E08_Resumen ZCreditosFinales", cierre="L07_V01_E08_Resumen", video="L07_V01_SistemasDeEcuaciones", idioma="es")
+# +call: montaje(fichero="L07_V01_SystemsOfEquations", escenas="L07_V01_E00_Portada L07_V01_E01_Arranque L07_V01_E02_EcuacionLineal L07_V01_E03_Sistema L07_V01_E04_NotacionMatricial L07_V01_E05_ComponenteAComponente L07_V01_E06_PorColumnas L07_V01_E07_Soluciones L07_V01_E08_Resumen ZCreditosFinales", cierre="L07_V01_E08_Resumen", video="L07_V01_SystemsOfEquations", idioma="en")
+
+# +call: guion(fichero="L07_V01_SistemasDeEcuaciones", idioma="es")
+# +call: guion(fichero="L07_V01_SistemasDeEcuaciones", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L07_V01_SistemasDeEcuaciones" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L07_V01_SistemasDeEcuaciones" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L07-V01-SistemasDeEcuaciones.org")'
+#+END_SRC

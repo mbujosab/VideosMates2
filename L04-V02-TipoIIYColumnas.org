@@ -1,0 +1,1842 @@
+#+TITLE: Lección 4 del curso - Vídeo 2: transformaciones elementales de Tipo II y transformación de las columnas de una matriz
+#+AUTHOR: Marcos Bujosa
+#+LANGUAGE: es
+#+STARTUP: show4levels
+
+#+LaTeX_HEADER: \usepackage{nacal}
+#+LATEX_HEADER: \usepackage[spanish]{babel}
+
+# Para que no ejecute todo el código al exportar
+#+PROPERTY: header-args :eval never-export
+#+PROPERTY: header-args:emacs-lisp :eval export :results silent
+
+* Transformaciones elementales de Tipo II - L04 V02
+
+Segundo vídeo de la lección 4. Cubre el resto de la Sección 4.1 del libro hasta las observaciones sobre la notación
+(=Cap04-TransfElementalesYEliminacion.tex=, líneas 219-375): las transformaciones elementales de Tipo II,
+$\OEpr{\alpha}{i}$, las matrices elementales de Tipo II, $\TEPC{\alpha}{i}{\Mat{I}}$, la demostración de que
+$\TEPC{\alpha}{i}{\Mat{A}}=\Mat{A}\TEPCPE{\alpha}{i}{\Mat{I}}$, la regla para cualquier transformación elemental,
+$\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$, la regla de reescritura
+$\TECp{\Mat{A}\Mat{B}}=\Mat{A}\big(\TrC[\OEg]{\Mat{B}}\big)$ (desde aquí, $\TrC[\OEg]{\Mat{A}\Mat{B}}$ sin paréntesis) y
+el recuadro de la línea 362 (multiplicar una columna por cero y restar una columna a sí misma no son transformaciones
+elementales). *No entran* las observaciones sobre las matrices elementales y su notación ni el recuadro «solo hay dos
+tipos» (líneas 376-634, L04-V03).
+
+Ficheros: =./lib/L04_V02_TipoIIYColumnas.py= (español) y =../videoMath2/lib/L04_V02_TypeIIAndColumns.py= (inglés).
+Títulos de YouTube: «Transformaciones elementales de Tipo II | Álgebra lineal 4.2» (60 caracteres, uno más de lo pedido; véase la decisión 16)
+y «Elementary operations of Type II | Linear algebra 4.2» (53 caracteres).
+
+Idea en una frase: /multiplicar una columna por un número distinto de cero es una transformación elemental de Tipo II;
+aplicar cualquier transformación elemental a las columnas de una matriz es multiplicarla por la derecha por la matriz
+elemental correspondiente, y por eso transformar las columnas de un producto es transformar las de su segunda matriz/.
+
+Estado (2026-12-24): primera versión, escrita sin renderizar y sin sintetizar voz (encargo de la tanda de las lecciones
+3 a 5, =tmp/ENCARGO_COMUN_L03-L05.md= y =tmp/PLAN_L03-L05.md=). Nada está aprobado. Informe: =tmp/informe_L04-V02.md=.
+Índices de glifos: =tmp/glifos_L04-V02/glifos.py=; ensayo del código sin imagen ni voz: =tmp/glifos_L04-V02/ensayo.py=.
+
+*Para los vídeos siguientes de la lección 4*: el apartado [[*Notación de las transformaciones elementales (para toda la lección 4)][Notación de las transformaciones elementales]] es copia del de
+L04-V01, y a continuación está lo que este vídeo añade (Tipo II y transformación genérica, sin detalles). Cópiense los
+dos bloques.
+
+** Decisiones por validar
+
+1. *Reparto en nueve escenas* (unos siete minutos y medio): el ejemplo y la notación; el Tipo II con letras; la matriz
+   elemental; el producto por la matriz elemental; el enunciado y la demostración; la regla para cualquier
+   transformación elemental; la regla de reescritura del producto; lo que no es una transformación elemental; el
+   resumen. Es más largo que L04-V01 (seis escenas) porque la fila del plan trae tres cosas además del Tipo II.
+2. *El mismo esquema que L04-V01 para el Tipo II, pero más breve*: un ejemplo numérico, la notación (que aquí se
+   recuerda en dos frases, no se presenta pieza a pieza), la matriz elemental y el producto. La matriz es la misma del
+   vídeo anterior (orden $2\times 3$, columnas $(1,2)$, $(0,1)$ y $(1,1)$), construida en pantalla como si fuera nueva,
+   y la transformación es $\OEpr{3}{1}$ (multiplicar por tres la primera columna). El libro trae $\OEpr{5}{1}$ en el
+   código y $\OEpr{\alpha}{2}$ con letras.
+3. *La demostración del Tipo II se propone con la tarjeta de pausa* (una sola, sin pista), justo después del enunciado:
+   la voz dice que los pasos son parecidos a los de las transformaciones de Tipo uno (así se remite a la cadena de
+   L04-V01 sin repetir su explicación; «parecidos» y no «los mismos», porque aquí solo se usa la propiedad asociativa
+   y no la distributiva). Después la cadena se enseña entera, una regla por paso, con rótulos a la derecha (sin panel
+   ni contadores, como L04-V01): la transformación; $\Mat{A}\VectCpE{I}{k}=\VectC{A}{k}$; el producto de una matriz
+   por un vector es asociativo respecto al producto por un escalar; las columnas de la matriz elemental; y, sin línea
+   nueva, la definición del producto de matrices. El libro junta el segundo y el tercer paso en una igualdad. Las
+   demás columnas, en una frase y una cadena de una línea, sin tarjeta.
+4. *La voz no dice «alfa»*: «el número entre paréntesis» y «la columna del índice»; en la demostración, «la columna
+   i-ésima». «Tipo dos» en la voz; en pantalla, «Tipo II».
+5. *«No hay más tipos de transformaciones elementales»* se dice en una frase en la escena 6, porque hace falta para
+   enunciar la regla con $\TrEl$ sin detalles. El recuadro del libro «solo hay dos tipos» (línea 445), con sus
+   comentarios, queda para L04-V03, como dice el plan.
+6. *La regla general se escribe $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$*, con paréntesis pequeños, como el recuadro de la
+   línea 347 del libro (en la línea 75 el libro la escribe con paréntesis grandes).
+7. *El Tipo I se recuerda en una frase* en la escena 6 («Las de Tipo uno suman a una columna un múltiplo de otra
+   columna, y con ellas ocurre lo mismo»), con su fórmula en pantalla; no se vuelve a demostrar.
+8. *Regla de reescritura con ejemplo numérico antes* (escena 7; el libro no trae ejemplo): dos matrices de orden 2,
+   $\Mat{A}$ de columnas $(1,0)$, $(2,1)$ y $\Mat{B}$ de columnas $(1,1)$, $(0,2)$; se multiplica por tres la primera
+   columna del producto y, aparte, la primera columna de $\Mat{B}$ antes de multiplicar, y sale la misma matriz.
+   Después, la cadena del libro en una línea, con un rótulo bajo cada paso (la regla, «asociativo», la regla).
+9. *Nombre de las reglas en la cadena de la escena 7*: la voz no dice «la regla anterior»; la describe:
+   «Transformar las columnas es multiplicar por la matriz elemental», «El producto de matrices es asociativo, así que
+   podemos desplazar los paréntesis», «multiplicar la segunda matriz por la matriz elemental es transformar sus
+   columnas».
+10. *Desde aquí, $\TrC[\OEg]{\Mat{A}\Mat{B}}$ sin paréntesis*: la voz lo dice al acabar la cadena («Por eso desde ahora
+    escribimos esta expresión sin paréntesis»), como pide el criterio de escritura.
+11. *Lo que no es una transformación elemental* (escena 8, recuadro de la línea 362): se ve sobre la matriz del
+    ejemplo (la primera columna por cero; la tercera menos ella misma), con un aspa roja sobre cada flecha. La voz da
+    la razón («la columna se pierde, y no hay manera de recuperarla») y la enlaza con las dos condiciones
+    ($\alpha\ne 0$ y $j\ne i$) y con la frase del libro: «Con estas dos condiciones, toda transformación elemental se
+    puede deshacer». No se anuncia en qué lección se deshacen.
+12. *Paréntesis*: los del libro en la demostración ($\Mat{A}\VectCpE{I}{k}$ con paréntesis; paréntesis grandes en
+    $\TEPCPE{\alpha}{i}{\Mat{I}}$ y en $\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}$). En la cadena de la escena 7, los que el
+    paso necesita (son lo que el paso mueve).
+13. *Colores*: los del plan y los de L04-V01. $\Mat{A}$ naranja, $\Mat{B}$ morado; $\TrEl$, sus detalles y la matriz
+    elemental, celeste; el número ($\alpha$, el 3), amarillo, también en los detalles y en la componente de la matriz
+    elemental. La franja de la columna que cambia, celeste (en el Tipo II es también la que se multiplica).
+14. *En la cuenta de la escena 1 el coeficiente va a la izquierda* ($3\,\Vect{v}$, como el libro escribe
+    $\alpha\VectC{A}{i}$); en la del producto de la escena 4, a la derecha de cada columna, como en la definición del
+    producto de una matriz por un vector.
+15. *Anuncio*: «En el próximo vídeo veremos con más detalle las matrices elementales y su notación.» (L04-V03).
+16. *Título de YouTube en español*: «Transformaciones elementales de Tipo II | Álgebra lineal 4.2» tiene 60
+    caracteres, uno más del límite pedido («menos de 60»). Alternativa: «Transformaciones elementales Tipo II |
+    Álgebra lineal 4.2» (57).
+17. *Lo que se parece a L04-V01*: las escenas 1 a 5 siguen a propósito el esquema del vídeo anterior con el otro tipo
+    (=revisa_guion.py= marca muchas frases como «ya contado»). Si resulta repetitivo, lo primero que se puede quitar es
+    la escena 4 (el ejemplo del producto), dejando su última igualdad como arranque de la escena 5.
+18. *En inglés*, «elementary operation», «Type II operation», «nonzero number», «undo», «the second matrix» (no
+    «factor»), «on the right».
+
+** Guion (escenas)
+
+| Escena | Contenido                                                                                      | Pausas |
+|--------+------------------------------------------------------------------------------------------------+--------|
+|      0 | Portada                                                                                        |        |
+|      1 | Arranque; el ejemplo (multiplicar por tres la primera columna) y su notación                   |        |
+|      2 | Transformaciones de Tipo II con letras: $\OEpr{\alpha}{i}$, $\alpha\ne 0$, columnas de la transformada |  |
+|      3 | La misma transformación sobre la identidad: matriz elemental de Tipo II                        |        |
+|      4 | El ejemplo: la matriz por la matriz elemental da la matriz transformada                        |        |
+|      5 | Enunciado $\TEPC{\alpha}{i}{\Mat{A}}=\Mat{A}\TEPCPE{\alpha}{i}{\Mat{I}}$ y demostración columna a columna | 1 |
+|      6 | Cualquier transformación elemental: $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$                      |        |
+|      7 | Las columnas de un producto: ejemplo y cadena; $\TrC[\OEg]{\Mat{A}\Mat{B}}$ sin paréntesis      |        |
+|      8 | Lo que no es una transformación elemental                                                      |        |
+|      9 | Resumen y anuncio                                                                              |        |
+
+** Narración, escena por escena
+
+La narración vive en los =tr()= del código (bloque =guion= para sacarla seguida). Entre corchetes, lo que pasa en
+pantalla en cada marca.
+
+*** Escena 1 - Una transformación elemental de Tipo II y su notación
+1. «En este vídeo veremos las transformaciones elementales de Tipo dos, y sus matrices elementales. Después veremos
+   que aplicar cualquier transformación elemental a las columnas de una matriz da lo mismo que multiplicarla por una
+   matriz elemental.» [título]
+2. «Tomemos esta matriz. Vamos a multiplicar [franja celeste en la primera columna, que baja a la cuenta] su primera
+   columna [el 3, amarillo] por tres.»
+3. «Cada componente de la primera columna [$=(3,6)$; flecha y matriz nueva] queda multiplicada por tres. [las otras
+   dos columnas pasan a la matriz nueva] Las otras dos columnas no cambian.»
+4. «Esta operación es una transformación elemental de Tipo dos: [rótulo] multiplica una columna por un número distinto
+   de cero.»
+5. [$\TrEl$] «La escribimos con la letra griega tau, [$\TrEl$ señalada; una franja recorre las columnas] como
+   subíndice a la derecha de la matriz, porque transforma sus columnas.»
+6. [corchetes] «Debajo de tau, entre corchetes, van los detalles: [$(3)$] el número tres, entre paréntesis, [el 1 y
+   la franja] y a su derecha el índice de la columna que cambia.»
+7. «Con esta notación, la matriz con su subíndice [la flecha se convierte en el igual] es igual a la matriz
+   transformada.»
+
+*** Escena 2 - Transformaciones elementales de Tipo II
+1. [$\OEpr{\alpha}{i}$, grande] «En una transformación elemental de Tipo dos, [$(\alpha)$] el número entre paréntesis
+   multiplica [$i$] a la columna del índice.»
+2. «El número [$\alpha\ne 0$] debe ser distinto de cero.»
+3. «Al aplicarla a una matriz, [$\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{i}$] solo cambia esa columna:
+   [$=\alpha\VectC{A}{i}$] queda multiplicada por el número.»
+4. [$\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}$] «Las demás columnas [$=\VectC{A}{k}$] no cambian.»
+
+*** Escena 3 - Matrices elementales de Tipo II
+1. [la identidad] «Apliquemos ahora la misma transformación [el subíndice, el igual y los corchetes del resultado] a
+   las columnas de la matriz identidad de orden tres.»
+2. [franja en la primera columna] «Su primera columna [la columna nueva] queda multiplicada por tres, [las otras dos]
+   y las otras dos no cambian.»
+3. «El resultado es como la matriz identidad, salvo por una componente de la diagonal: [el 3, amarillo] la primera,
+   que ahora es un tres.»
+4. «Los detalles de la transformación describen también esta matriz: [$(3)$ y la componente] el número entre
+   paréntesis es esa componente, [el 1; una franja en la fila y otra en la columna] y el índice dice su posición en
+   la diagonal.»
+5. [rótulo] «Esta es una matriz elemental de Tipo dos: [el resto de la definición] se obtiene al aplicar una sola
+   transformación elemental de Tipo dos a las columnas de una matriz identidad.»
+6. «La escribimos [su nombre bajo la matriz, y $\TEPC{\alpha}{i}{\Mat{I}}$] con la letra de la identidad y la
+   transformación como subíndice.»
+
+*** Escena 4 - Multiplicar por la matriz elemental
+1. [la matriz] «Multipliquemos ahora la matriz del principio [la matriz elemental, el igual y los corchetes] por esta
+   matriz elemental.»
+2. «Cada columna del producto [las franjas recorren las columnas] es la primera matriz por la columna correspondiente
+   de la segunda.»
+3. [franja en la primera columna de la elemental] «La primera columna de la matriz elemental [la cuenta] tiene un tres
+   y dos ceros. [el resultado, que viaja al producto] Así que la primera columna del producto es tres veces la
+   primera columna de la matriz.»
+4. [franjas en las otras dos] «Las otras dos columnas de la matriz elemental son columnas de la identidad, [la regla;
+   las columnas bajan al producto] y dan las columnas correspondientes de la matriz.»
+5. «Hemos obtenido la misma matriz que al transformar las columnas. [$\TEPC{3}{1}{\Mat{A}}$] Aplicar la transformación
+   a la matriz [$=\Mat{A}\TEPCPE{3}{1}{\Mat{I}}$] ha dado lo mismo que multiplicarla por la matriz elemental.»
+
+*** Escena 5 - Transformar las columnas es multiplicar por la derecha
+1. [$\TEPC{\alpha}{i}{\Mat{A}}$] «Aplicar una transformación elemental de Tipo dos a las columnas de una matriz
+   [$=\Mat{A}$] da lo mismo que multiplicar la matriz, por la derecha, [$\TEPCPE{\alpha}{i}{\Mat{I}}$] por la matriz
+   elemental correspondiente.» [órdenes]
+2. Tarjeta: «Los pasos de la demostración son parecidos a los de las transformaciones de Tipo uno. Pause el vídeo e
+   intente demostrarlo, columna a columna.»
+3. «Empezamos por [$\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{i}$] la columna que cambia. La transformación [rótulo; el número
+   y la columna bajan] la multiplica por el número entre paréntesis.»
+4. [rótulo: la regla] «Una matriz por una columna de la identidad da la columna correspondiente de la matriz. [la
+   línea] Así que podemos escribir la columna como uno de esos productos.»
+5. [rótulo: la propiedad] «El producto de una matriz por un vector es asociativo respecto al producto por un escalar,
+   [el número y los paréntesis se desplazan] así que el número puede multiplicar primero a la columna de la
+   identidad.»
+6. [rótulo: las columnas de la elemental] «Y ese múltiplo de una columna de la identidad [la línea] es la columna
+   i-ésima de la matriz elemental.»
+7. [rótulo] «Por la definición del producto de matrices, [$\Mat{A}$ y la matriz elemental, señaladas] una matriz por
+   una columna de otra matriz es la columna correspondiente de su producto.»
+8. «Así pues, [los extremos] la columna que cambia es la misma en las dos matrices.»
+9. [$\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}$] «Las demás columnas [$=\VectC{A}{k}$] no cambian.
+   [$=\Mat{A}\VectCpE{I}{k}$] Cada una es la matriz por una columna de la identidad,
+   [$=\Mat{A}\elemR{\TEPCPE{\alpha}{i}{\Mat{I}}}{k}$] que es también una columna de la matriz elemental.»
+10. «Así pues, [recuadro del enunciado] las dos matrices son iguales columna a columna.»
+
+*** Escena 6 - Cualquier transformación elemental
+1. [rótulo «Tipo II»] «Con las transformaciones elementales de Tipo dos, [su igualdad] transformar las columnas es
+   multiplicar por una matriz elemental.»
+2. «Las de Tipo uno [rótulo «Tipo I»] suman a una columna un múltiplo de otra columna, [su igualdad] y con ellas
+   ocurre lo mismo.»
+3. «No hay más tipos de transformaciones elementales. Así que podemos escribir una sola regla,
+   [$\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$; las dos $\TrEl$ crecen] con la letra tau sin detalles.»
+4. «Aplicar una transformación elemental [$\TEC{\Mat{A}}$] a las columnas de una matriz [$\Mat{A}$] da lo mismo que
+   multiplicar la matriz, por la derecha, [$\TECpE{\Mat{I}}$] por la matriz elemental correspondiente.» [recuadro]
+
+*** Escena 7 - Las columnas de un producto
+1. [$\Mat{A}$, $\Mat{B}$ y su producto] «Tomemos este producto de dos matrices.»
+2. «Si multiplicamos por tres [franja] la primera columna del producto, [flecha y matriz nueva] obtenemos esta
+   matriz.»
+3. «Ahora transformemos [$\Mat{A}$ baja; franja en $\Mat{B}$] la segunda matriz, antes de multiplicar: [la matriz
+   transformada] su primera columna queda multiplicada por tres.»
+4. «Al multiplicar, [el producto; recuadros] obtenemos la misma matriz.»
+5. «Veámoslo con letras. Partimos de [$\TECp{\Mat{A}\Mat{B}}$] un producto de dos matrices con sus columnas
+   transformadas.»
+6. [rótulo: la regla] «Transformar las columnas es multiplicar por la matriz elemental, [$\TrEl$ viaja] así que
+   podemos escribir este producto.»
+7. [rótulo] «El producto de matrices es asociativo, [los paréntesis viajan] así que podemos desplazar los
+   paréntesis.»
+8. [rótulo: la regla] «Y multiplicar la segunda matriz por la matriz elemental [$\TrEl$ viaja] es transformar sus
+   columnas.»
+9. «Así pues, [los extremos] transformar las columnas de un producto da lo mismo que transformar las columnas de la
+   segunda matriz.»
+10. «Por eso desde ahora [$\TrC[\OEg]{\Mat{A}\Mat{B}}$] escribimos esta expresión sin paréntesis.»
+
+*** Escena 8 - Lo que no es una transformación elemental
+1. [la matriz] «Hay dos operaciones parecidas que no son transformaciones elementales.»
+2. [franja] «Multiplicar una columna por cero [flecha, aspa, matriz con una columna nula y rótulo] no lo es: la
+   columna se pierde, [franja en la columna nula] y no hay manera de recuperarla.»
+3. [franja] «Restar una columna a sí misma [flecha, aspa, matriz y rótulo] tampoco lo es, por la misma razón.»
+4. «Por eso, en las transformaciones de Tipo dos [$\alpha\ne 0$] el número debe ser distinto de cero, [$j\ne i$] y en
+   las de Tipo uno los dos índices deben ser distintos.»
+5. «Con estas dos condiciones, [rótulo] toda transformación elemental se puede deshacer.»
+
+*** Escena 9 - Resumen y anuncio
+1. «Resumamos. Una transformación elemental de Tipo dos [$\OEpr{\alpha}{i}$ y rótulo] multiplica una columna por un
+   número distinto de cero.»
+2. «Al aplicarla a una matriz identidad [$\TEPC{\alpha}{i}{\Mat{I}}$ y rótulo] obtenemos una matriz elemental de Tipo
+   dos.»
+3. «Aplicar cualquier transformación elemental a las columnas de una matriz [la fórmula, recuadrada] da lo mismo que
+   multiplicarla, por la derecha, por la matriz elemental correspondiente.»
+4. «Y transformar las columnas de un producto [la igualdad] es transformar las columnas de la segunda matriz.
+   [$\TrC[\OEg]{\Mat{A}\Mat{B}}$] Lo escribimos sin paréntesis.»
+5. «En el próximo vídeo veremos con más detalle las matrices elementales y su notación.»
+
+* Código
+
+** Ensamblado de los ficheros de python (uno por idioma)
+
+#+caption: Fichero de python del vídeo en español
+#+name: Fichero en español
+#+BEGIN_SRC python :noweb tangle :tangle ./lib/L04_V02_TipoIIYColumnas.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "es")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+#+caption: Fichero de python del vídeo en inglés
+#+name: Fichero en inglés
+#+BEGIN_SRC python :noweb tangle :tangle ../videoMath2/lib/L04_V02_TypeIIAndColumns.py
+from vm2comun import *   # módulo común generado desde Comunes.org (LANG = "en")
+
+<<Título del vídeo>>
+
+<<Notación de las transformaciones elementales>>
+
+<<Notación de Tipo II y genérica>>
+
+<<Utilidades del vídeo>>
+
+<<Clases de las escenas>>
+#+END_SRC
+
+** Clases de las escenas
+
+#+caption: Vídeo completo y escenas separadas
+#+name: Clases de las escenas
+#+BEGIN_SRC python :noweb no-export :eval no
+class L04_V02_TipoIIYColumnas(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Ejemplo y notación>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Tipo II con letras>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Matriz elemental>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Ejemplo del producto>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Demostración>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Regla general>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Columnas de un producto>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<No son elementales>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        <<Resumen>>
+
+        self.play(*[FadeOut(mob) for mob in self.mobjects])  # borrado de todo
+
+        self.creditos_finales()
+
+
+class L04_V02_E00_Portada(MiEscenaConVoz):
+    def construct(self):
+        <<Portada>>
+
+class L04_V02_E01_Ejemplo(MiEscenaConVoz):
+    def construct(self):
+        <<Ejemplo y notación>>
+
+class L04_V02_E02_TipoII(MiEscenaConVoz):
+    def construct(self):
+        <<Tipo II con letras>>
+
+class L04_V02_E03_MatrizElemental(MiEscenaConVoz):
+    def construct(self):
+        <<Matriz elemental>>
+
+class L04_V02_E04_Producto(MiEscenaConVoz):
+    def construct(self):
+        <<Ejemplo del producto>>
+
+class L04_V02_E05_Demostracion(MiEscenaConVoz):
+    def construct(self):
+        <<Demostración>>
+
+class L04_V02_E06_ReglaGeneral(MiEscenaConVoz):
+    def construct(self):
+        <<Regla general>>
+
+class L04_V02_E07_Reescritura(MiEscenaConVoz):
+    def construct(self):
+        <<Columnas de un producto>>
+
+class L04_V02_E08_NoElementales(MiEscenaConVoz):
+    def construct(self):
+        <<No son elementales>>
+
+class L04_V02_E09_Resumen(MiEscenaConVoz):
+    def construct(self):
+        <<Resumen>>
+
+
+class ZCreditosFinales(CreditosFinales):   # manim solo renderiza clases definidas en este fichero
+    pass
+#+END_SRC
+
+** Título del vídeo
+
+#+name: Título del vídeo
+#+BEGIN_SRC python :eval no
+TITULO = tr("Transformaciones elementales de Tipo II", "Elementary operations of Type II")
+#+END_SRC
+
+** Notación de las transformaciones elementales (para toda la lección 4)
+
+Copia literal del apartado de L04-V01 (2026-12-24). Este apartado es el que deben copiar los vídeos siguientes de la lección 4 (y los de la 5 que usen $\TrEl$). La
+notación es la del libro (Sección 4.1) y las macros, las de =nacal.sty= (bloque «Operaciones elementales y
+permutaciones»); no se define ninguna macro nueva.
+
+*Macros de =nacal.sty=* (las de este vídeo, y las que vendrán):
+
+| Macro                                   | Resultado                                      | Qué es                                                     |
+|-----------------------------------------+------------------------------------------------+------------------------------------------------------------|
+| =\TrEl=                                 | $\TrEl$                                        | la letra de la transformación (tau en negrita)             |
+| =\OpE{detalles}=                        | $\OpE{\text{detalles}}$                        | $\TrEl$ con los detalles debajo, entre corchetes           |
+| =\su{\lambda}{i}{j}=                    | $\su{\lambda}{i}{j}$                           | detalles de Tipo I (índices en negrita, número entre paréntesis) |
+| =\OEsu{\lambda}{i}{j}=                  | $\OEsu{\lambda}{i}{j}$                         | transformación de Tipo I: suma $\lambda$ veces el vector $i$ al $j$ |
+| =\TESC{\lambda}{i}{j}{\Mat{A}}=         | $\TESC{\lambda}{i}{j}{\Mat{A}}$                | Tipo I sobre las columnas de $\Mat{A}$ (subíndice a la derecha) |
+| =\TESCpE{...}=, =\TESCPE{...}=          | $\TESCPE{\lambda}{i}{j}{\Mat{I}}$              | lo mismo entre paréntesis (=pE= pequeños, =PE= grandes); con =p= o =P=, los paréntesis rodean solo a la matriz |
+| =\elemR{\TESCPE{...}{\Mat{A}}}{k}=      | $\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}$   | columna $k$ de la matriz transformada                      |
+| =\pr{\alpha}{i}=, =\OEpr=, =\TEPC=      | $\TEPC{\alpha}{i}{\Mat{A}}$                    | Tipo II (L04-V02): multiplica por $\alpha$ el vector $i$   |
+| =\OEg=, =\TEC{\Mat{A}}=, =\TECpE=       | $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$         | transformación genérica, sin detalles (L04-V02 y V03)      |
+| =\pe{i}{j}=, =\OEin=, =\TEIC=           | $\TEIC{i}{j}{\Mat{A}}$                         | intercambio (L04-V05)                                      |
+| =\TESF=, =\TEPF=, =\TEIF=               | $\TESF{\lambda}{i}{j}{\Mat{A}}$                | sobre las filas: subíndice a la izquierda (Apéndice 4.A)   |
+
+*Cuenta de glifos* de =MathTex= (comprobada con =tmp/glifos_L04-V01/glifos.py=, 2026-12-24), con $\lambda$, $i$ y $j$ de
+un glifo cada uno. Ojo: $\TrEl$ va *antes* que sus detalles, aunque se dibuje centrada sobre ellos.
+
+- =\OEsu{\lambda}{i}{j}=, 9: $\TrEl$ 0, [ 1, ( 2, $\lambda$ 3, ) 4, $i$ 5, + 6, $j$ 7, ] 8.
+- =\TESC{\lambda}{i}{j}{\Mat{A}}=, 10: $\Mat{A}$ 0 y la transformación del 1 al 9.
+- =\TESCPE{\lambda}{i}{j}{\Mat{I}}= (y =\TESCpE=), 12: ( 0, $\Mat{I}$ 1, la transformación del 2 al 10, ) 11.
+- =\elemR{\TESCPE{\lambda}{i}{j}{\Mat{A}}}{k}=, 14: lo anterior, | 12, $k$ 13.
+- Si el número tiene más glifos ($-2$ son dos), los siguientes se desplazan: =k_tau= y =partes_tau= tienen el
+  parámetro =nl= (número de glifos del número).
+
+*Colores* (plan de la tanda): $\TrEl$ y sus detalles, celeste (=COLOR_TAU=, =#4FC3F7=); el número, amarillo
+(=COLOR_ESCALAR=), también dentro de los detalles; en una matriz elemental, la $\Mat{I}$ también celeste; en una matriz
+transformada, la letra conserva su color ($\Mat{A}$ naranja). Franjas de los ejemplos: amarilla en la columna que se
+multiplica y celeste en la que cambia.
+
+*Funciones*:
+- =t_su(l, i, j)= y =t_Msu(l, i, j, M, par)=: las cadenas de LaTeX (=\OEsu{...}= y =\TESC{...}{\Mat{M}}=, con =par= igual
+  a =""=, ="p"=, ="P"=, ="pE"= o ="PE"=).
+- =k_tau(k0, nl=1)=: los colores de los glifos de una transformación de Tipo I cuyo glifo $\TrEl$ es el =k0= (para
+  =colorea=).
+- =partes_tau(m, k0=0, nl=1)=: las piezas de la transformación dentro de una fórmula (=tau=, =corchetes=, =escalar= con
+  sus paréntesis, =i=, =mas=, =j=), para señalarlas o hacerlas aparecer una a una.
+- =tau_su(l, i, j, font_size)=: la transformación sola, ya coloreada.
+- =subindice(m, op)=: coloca una transformación como subíndice a la derecha de una matriz *numérica* (=IntegerMatrix=):
+  la letra $\TrEl$ a la altura del pie del corchete y los detalles colgando debajo, como en el libro. Colocar la
+  matriz antes de llamarla.
+- =suma_columna(cols, l, i, j)=: la cuenta (matriz dada por columnas; índices desde 1, como en el libro);
+  =identidad(n)=.
+
+#+name: Notación de las transformaciones elementales
+#+BEGIN_SRC python :eval no
+COLOR_TAU = ManimColor("#4FC3F7")   # transformaciones elementales y matrices elementales (lecciones 4 y 5): celeste
+
+
+def t_su(l, i, j):
+    r"""LaTeX de una transformación elemental de Tipo I, \OEsu{l}{i}{j}: suma l veces el vector i al vector j."""
+    return rf"\OEsu{{{l}}}{{{i}}}{{{j}}}"
+
+
+def t_Msu(l, i, j, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo I como subíndice a la derecha (sobre las columnas):
+    \TESC{l}{i}{j}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o
+    grandes (el libro usa los grandes al seleccionar una columna y al multiplicar)."""
+    return rf"\TESC{par}{{{l}}}{{{i}}}{{{j}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo I cuyo glifo tau es el k0 (tau [ ( l ) i + j ]: 8 + nl
+    glifos, con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(8 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo I dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 7 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl], "mas": g[k0 + 5 + nl], "j": g[k0 + 6 + nl]}
+
+
+def tau_su(l, i, j, font_size=44, nl=1):
+    """La transformación de Tipo I sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_su(l, i, j), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def subindice(m, op, k0=0, dx=0.06):
+    """Coloca la transformación op (una MathTex cuyo glifo tau es el k0) como subíndice a la derecha de la matriz
+    numérica m, que ya debe estar en su sitio: tau a la altura del pie del corchete, los detalles debajo."""
+    op.shift([m.get_right()[0] + dx - op.get_left()[0], m.get_bottom()[1] + 0.02 - op[0][k0].get_y(), 0])
+    return op
+
+
+def identidad(n):
+    """Las columnas de la matriz identidad de orden n."""
+    return [[1 if f == c else 0 for f in range(n)] for c in range(n)]
+
+
+def suma_columna(cols, l, i, j):
+    """Transformación elemental de Tipo I sobre una matriz dada por sus columnas: suma l veces la columna i a la
+    columna j (índices desde 1, como en el libro; j distinto de i). Devuelve las columnas nuevas."""
+    assert i != j, "en una transformación de Tipo I los dos índices son distintos"
+    nuevas = [list(c) for c in cols]
+    nuevas[j-1] = [l*a + b for a, b in zip(cols[i-1], cols[j-1])]
+    return nuevas
+#+END_SRC
+
+*** Añadido en L04-V02: Tipo II y transformación genérica
+
+Lo que sigue amplía el apartado anterior (que es copia literal del de L04-V01) con las transformaciones de Tipo II y
+con la transformación genérica, sin detalles. Mismas macros de =nacal.sty=; ninguna nueva.
+
+*Cuenta de glifos* (comprobada con =tmp/glifos_L04-V02/glifos.py=, 2026-12-24), con $\alpha$ e $i$ de un glifo:
+
+- =\OEpr{\alpha}{i}=, 7: $\TrEl$ 0, [ 1, ( 2, $\alpha$ 3, ) 4, $i$ 5, ] 6.
+- =\TEPC{\alpha}{i}{\Mat{A}}=, 8: $\Mat{A}$ 0 y la transformación del 1 al 7.
+- =\TEPCPE{\alpha}{i}{\Mat{I}}= (y =\TEPCpE=), 10: ( 0, $\Mat{I}$ 1, la transformación del 2 al 8, ) 9.
+- =\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}=, 12: lo anterior, | 10, $k$ 11.
+- =\TEPCp{3}{1}{\Mat{A}\Mat{B}}= (los paréntesis rodean solo a las matrices), 11: ( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3 y la
+  transformación del 4 al 10.
+- Genérica, sin detalles: =\OEg=, 1 ($\TrEl$); =\TEC{\Mat{A}}=, 2 ($\Mat{A}$ 0, $\TrEl$ 1, como subíndice corriente);
+  =\TECpE{\Mat{I}}=, 4 (( 0, $\Mat{I}$ 1, $\TrEl$ 2, ) 3); =\TECp{\Mat{A}\Mat{B}}=, 5 (( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3,
+  $\TrEl$ 4); =\TrC[\OEg]{\Mat{A}\Mat{B}}=, 3 ($\Mat{A}$ 0, $\Mat{B}$ 1, $\TrEl$ 2).
+
+*Funciones* (las de Tipo II llevan un 2 o =pr= en el nombre):
+- =t_pr(a, i)= y =t_Mpr(a, i, M, par)=: las cadenas de LaTeX (=\OEpr{...}= y =\TEPC{...}{\Mat{M}}=).
+- =k_tau2(k0, nl=1)=: colores de los glifos de una transformación de Tipo II cuyo glifo $\TrEl$ es el =k0=.
+- =partes_tau2(m, k0=0, nl=1)=: sus piezas (=tau=, =corchetes=, =escalar= con sus paréntesis, =i=).
+- =tau_pr(a, i, font_size)=: la transformación sola, ya coloreada (=subindice= sirve igual para ella).
+- =multiplica_columna(cols, a, i)=: la cuenta (matriz dada por columnas; índice desde 1).
+- =T_G= y =K_G=: la regla general $\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}$ (8 glifos: $\Mat{A}$ 0, $\TrEl$ 1, = 2,
+  $\Mat{A}$ 3, ( 4, $\Mat{I}$ 5, $\TrEl$ 6, ) 7) y sus colores; =regla_general(font_size)= la devuelve coloreada.
+
+#+name: Notación de Tipo II y genérica
+#+BEGIN_SRC python :eval no
+def t_pr(a, i):
+    r"""LaTeX de una transformación elemental de Tipo II, \OEpr{a}{i}: multiplica por a el vector i (a distinto de 0)."""
+    return rf"\OEpr{{{a}}}{{{i}}}"
+
+
+def t_Mpr(a, i, M="A", par=""):
+    r"""LaTeX de la matriz M con la transformación de Tipo II como subíndice a la derecha (sobre las columnas):
+    \TEPC{a}{i}{\Mat{M}}. `par`: "" sin paréntesis; "pE" o "PE", toda la expresión entre paréntesis pequeños o grandes."""
+    return rf"\TEPC{par}{{{a}}}{{{i}}}{{\Mat{{{M}}}}}"
+
+
+def k_tau2(k0, nl=1):
+    """Colores de los glifos de una transformación de Tipo II cuyo glifo tau es el k0 (tau [ ( a ) i ]: 6 + nl glifos,
+    con nl glifos para el número): todo celeste y el número amarillo."""
+    k = {k0 + d: COLOR_TAU for d in range(6 + nl)}
+    k.update({k0 + 3 + d: COLOR_ESCALAR for d in range(nl)})
+    return k
+
+
+def partes_tau2(m, k0=0, nl=1):
+    """Las piezas de una transformación de Tipo II dentro de la fórmula m (su glifo tau es el k0)."""
+    g = m[0]
+    return {"tau": g[k0], "corchetes": VGroup(g[k0 + 1], g[k0 + 5 + nl]),
+            "escalar": VGroup(*g[k0 + 2:k0 + 4 + nl]),   # el número, con sus paréntesis
+            "i": g[k0 + 4 + nl]}
+
+
+def tau_pr(a, i, font_size=44, nl=1):
+    """La transformación de Tipo II sola (tau con sus detalles debajo), con sus colores."""
+    m = MathTex(t_pr(a, i), tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 6 + nl, (m.tex_string, len(m[0]))
+    for k, c in k_tau2(0, nl).items():
+        m[0][k].set_color(c)
+    return m
+
+
+def multiplica_columna(cols, a, i):
+    """Transformación elemental de Tipo II sobre una matriz dada por sus columnas: multiplica por a la columna i
+    (índice desde 1, como en el libro; a distinto de cero). Devuelve las columnas nuevas."""
+    assert a != 0, "en una transformación de Tipo II el número es distinto de cero"
+    nuevas = [list(c) for c in cols]
+    nuevas[i-1] = [a*x for x in cols[i-1]]
+    return nuevas
+
+
+# la regla para cualquier transformación elemental (tau sin detalles): A_tau = A (I_tau)
+T_G = r"\TEC{\Mat{A}}=\Mat{A}\TECpE{\Mat{I}}"
+K_G = {0: COLOR_B, 1: COLOR_TAU, 3: COLOR_B, 5: COLOR_TAU, 6: COLOR_TAU}
+
+
+def regla_general(font_size=52):
+    """A_tau = A (I_tau), con tau sin detalles: 8 glifos; el lado izquierdo, 0-1; el igual, 2."""
+    m = MathTex(T_G, tex_template=myTemplate, font_size=font_size)
+    assert len(m[0]) == 8, (m.tex_string, len(m[0]))
+    for k, c in K_G.items():
+        m[0][k].set_color(c)
+    return m
+#+END_SRC
+
+** Utilidades del vídeo
+
+Copiadas de =L04-V01-MatricesElementalesTipoI.org= sin cambios (que a su vez vienen de L03-V01 y L03-V05; no hay nada
+nuevo en =Comunes.org=): =por=, =producto=, =vector_col=, =matriz=, =tx=, =colorea=, =coef=, =fila=, =marco=, =destaca=,
+=suelta=, =franja_fila=, =franja_columna=, =recorre=, =nace_vector=, =copia_columna=, =CuentaCol=, =apila_y=, =en_linea=,
+=baja=, =regla_AI= y =rotulo=. Nuevas: =col_T2= (columna de una matriz transformada con el Tipo II), =enunciado2=,
+=regla_asociativa= y =aspa=.
+
+Glifos (=tmp/glifos_L04-V02/glifos.py=, 2026-12-24), además de los del apartado anterior:
+- Enunciado $\TEPC{\alpha}{i}{\Mat{A}}=\Mat{A}\TEPCPE{\alpha}{i}{\Mat{I}}$, 20: $\Mat{A}$ 0, $\TrEl$ 1 (detalles hasta el
+  7), = 8, $\Mat{A}$ 9, ( 10, $\Mat{I}$ 11, $\TrEl$ 12 (hasta el 18), ) 19.
+- El de Tipo I, $\TESC{\lambda}{i}{j}{\Mat{A}}=\Mat{A}\TESCPE{\lambda}{i}{j}{\Mat{I}}$, 24 (como en L04-V01).
+- P0, $\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{i}$, 12: ( 0, $\Mat{A}$ 1, $\TrEl$ 2, [ 3, ( 4, $\alpha$ 5, ) 6, $i$ 7, ] 8, ) 9,
+  | 10, $i$ 11.
+- P1, $=\alpha\VectC{A}{i}$, 5: = 0, $\alpha$ 1, $\Mat{A}$ 2, | 3, $i$ 4.
+- P2, $=\alpha\Mat{A}\VectCpE{I}{i}$, 8: = 0, $\alpha$ 1, $\Mat{A}$ 2, ( 3, $\Mat{I}$ 4, | 5, $i$ 6, ) 7.
+- P3, $=\Mat{A}\big(\alpha\VectC{I}{i}\big)$, 8: = 0, $\Mat{A}$ 1, ( 2, $\alpha$ 3, $\Mat{I}$ 4, | 5, $i$ 6, ) 7.
+- P4, $=\Mat{A}\elemR{\TEPCPE{\alpha}{i}{\Mat{I}}}{i}$, 14: = 0, $\Mat{A}$ 1, ( 2, $\Mat{I}$ 3, $\TrEl$ 4, [ 5, ( 6, $\alpha$ 7,
+  ) 8, $i$ 9, ] 10, ) 11, | 12, $i$ 13.
+- D0 a D3 (las demás columnas): como P0 con $k$; $=\VectC{A}{k}$ (4); $=\Mat{A}\VectCpE{I}{k}$ (7: = 0, $\Mat{A}$ 1, ( 2,
+  $\Mat{I}$ 3, | 4, $k$ 5, ) 6); y como P4, con $k$.
+- Columnas de la transformada (escena 2): $\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{i}=\alpha\VectC{A}{i}$, 17 (= 12, $\alpha$ 13,
+  $\Mat{A}$ 14); $\elemR{\TEPCPE{\alpha}{i}{\Mat{A}}}{k}=\VectC{A}{k}\quad(k\ne i)$, 22 (= 12, $\Mat{A}$ 13).
+- Columnas de la elemental (rótulo): $\elemR{\TEPCPE{\alpha}{i}{\Mat{I}}}{i}=\alpha\VectC{I}{i}$, 17 ($\Mat{I}$ 1, $\alpha$ 13).
+- $\Mat{A}(\lambda\Vect{b})=\lambda(\Mat{A}\Vect{b})$, 11: $\Mat{A}$ 0 y 8, $\lambda$ 2 y 6, $\Vect{b}$ 3 y 9.
+- Cadena de la escena 7: G0, $\TECp{\Mat{A}\Mat{B}}$, 5 (( 0, $\Mat{A}$ 1, $\Mat{B}$ 2, ) 3, $\TrEl$ 4); G1,
+  $=\big(\Mat{A}\Mat{B}\big)\TECpE{\Mat{I}}$, 9 (= 0, ( 1, $\Mat{A}$ 2, $\Mat{B}$ 3, ) 4, ( 5, $\Mat{I}$ 6, $\TrEl$ 7, ) 8); G2,
+  $=\Mat{A}\big(\Mat{B}\TECpE{\Mat{I}}\big)$, 9 (= 0, $\Mat{A}$ 1, ( 2, $\Mat{B}$ 3, ( 4, $\Mat{I}$ 5, $\TrEl$ 6, ) 7, ) 8); G3,
+  $=\Mat{A}\big(\TrC[\OEg]{\Mat{B}}\big)$, 6 (= 0, $\Mat{A}$ 1, ( 2, $\Mat{B}$ 3, $\TrEl$ 4, ) 5); G4,
+  $\TrC[\OEg]{\Mat{A}\Mat{B}}$, 3.
+- Resumen: $\TECp{\Mat{A}\Mat{B}}=\Mat{A}\big(\TrC[\OEg]{\Mat{B}}\big)$, 11 (G0 del 0 al 4, = 5, G3 sin su igual del 6 al
+  10).
+- $\alpha\ne 0$ y $j\ne i$, 4 glifos cada una (el signo $\ne$ son dos).
+
+#+name: Utilidades del vídeo
+#+BEGIN_SRC python :eval no
+COLOR_MA = COLOR_B     # la matriz A, naranja (colores de la tanda de las lecciones 3 a 5)
+COLOR_MB = PURPLE_A    # la matriz B, morado
+
+
+def por(A_cols, v):
+    """La matriz de columnas A_cols por el vector v: la combinación lineal de las columnas."""
+    return [sum(col[i]*k for col, k in zip(A_cols, v)) for i in range(len(A_cols[0]))]
+
+
+def producto(A_cols, B_cols):
+    """Las columnas del producto: la primera matriz por cada columna de la segunda."""
+    return [por(A_cols, b) for b in B_cols]
+
+
+def vector_col(valores, color=WHITE, escala=0.8):
+    """Un vector numérico en vertical, entre paréntesis, con sus componentes accesibles (L02-V05)."""
+    v = IntegerMatrix([[x] for x in valores], v_buff=0.62, left_bracket="(", right_bracket=")")
+    v.get_entries().set_color(color)
+    return v.scale(escala)
+
+
+def matriz(columnas, escala=0.8, h_buff=0.95, v_buff=0.62):
+    """Una matriz numérica dada por sus columnas, entre corchetes (L02-V05)."""
+    m = IntegerMatrix([list(f) for f in zip(*columnas)], v_buff=v_buff, h_buff=h_buff, left_bracket="[", right_bracket="]")
+    return m.scale(escala)
+
+
+def tx(t, color=WHITE, font_size=48):
+    return MathTex(t, tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def colorea(m, colores, n):
+    """Colores de los glifos de una fórmula; n es el número de glifos que debe tener (contados con una lista numerada)."""
+    assert len(m[0]) == n, (m.tex_string, len(m[0]), n)
+    for k, c in colores.items():
+        m[0][k].set_color(c)
+    return m
+
+
+def coef(k, font_size=48, color=WHITE):
+    """Un coeficiente numérico; si es negativo, entre paréntesis (nunca «+ −2»)."""
+    return tx(str(k) if k >= 0 else rf"({k})", color, font_size)
+
+
+def fila(piezas, pegados=(), buff=0.22, buff_pegado=0.12):
+    """Las piezas en fila; entre la pieza k y la k+1 poco espacio si k está en pegados (un coeficiente y su vector)."""
+    g = VGroup(*piezas)
+    for k in range(1, len(piezas)):
+        piezas[k].next_to(piezas[k-1], RIGHT, buff=buff_pegado if k-1 in pegados else buff)
+    for p in piezas:   # alineadas en altura por el centro
+        p.set_y(piezas[0].get_y())
+    return g
+
+
+def marco(mob, color=COLOR_ESCALAR, buff=0.12):
+    return SurroundingRectangle(mob, color=color, buff=buff, corner_radius=0.08, stroke_width=3)
+
+
+def destaca(escena, mobs, atenua=(), factor=1.3, run_time=0.25):
+    """Indicación de algo que ya tiene color (L02-V09): crece con su color, y lo de `atenua` se apaga mientras tanto.
+    Se deshace con suelta(escena, [*mobs, *atenua], antes)."""
+    antes = [x.copy() for x in [*mobs, *atenua]]
+    escena.play(*[x.animate.scale(factor) for x in mobs], *[x.animate.set_opacity(0.3) for x in atenua], run_time=run_time)
+    return antes
+
+
+def suelta(escena, mobs, antes, run_time=0.25):
+    escena.play(*[Transform(x, a) for x, a in zip(mobs, antes)], run_time=run_time)
+
+
+def franja_fila(m, i, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la fila i (desde 0) de la matriz m (L02-V09; Marcos, 2026-12-19)."""
+    fila_i = m.get_rows()[i]
+    return Rectangle(width=m.width, height=fila_i.height + 0.22, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([m.get_x(), fila_i.get_y(), 0])
+
+
+def franja_columna(m, j, color=COLOR_ESCALAR):
+    """Franja translúcida sobre la columna j (desde 0) de la matriz m."""
+    col = m.get_columns()[j]
+    return Rectangle(width=col.width + 0.3, height=m.get_brackets()[0].height, stroke_width=0, fill_color=color,
+                     fill_opacity=0.25).move_to([col.get_x(), m.get_y(), 0])
+
+
+def recorre(escena, franjas, pausa=0.12):
+    """La franja recorre las columnas: aparece en la primera, pasa a las siguientes y se va. Cada elemento de
+    `franjas` puede ser un grupo de franjas (la misma columna en dos matrices)."""
+    actual = franjas[0]
+    escena.play(FadeIn(actual), run_time=0.25)
+    for nueva in franjas[1:]:
+        escena.wait(pausa)
+        escena.play(ReplacementTransform(actual, nueva), run_time=0.3)
+        actual = nueva
+    escena.wait(pausa)
+    escena.play(FadeOut(actual), run_time=0.25)
+
+
+def nace_vector(origenes, destino):
+    """Las componentes de destino nacen de copias de las de los origenes (una lista de mobjects por componente) y
+    sus paréntesis aparecen (L02-V05)."""
+    return [FadeIn(destino.get_brackets())] + [TransformFromCopy(VGroup(*o), d)
+                                               for o, d in zip(origenes, destino.get_entries())]
+
+
+def copia_columna(M, c, v):
+    """El vector v nace de la columna c (desde 0) de la matriz M."""
+    return [FadeIn(v.get_brackets())] + [TransformFromCopy(a, b) for a, b in zip(M.get_columns()[c], v.get_entries())]
+
+
+class CuentaCol:
+    """La cuenta de una columna de un producto, en una línea: columna·coeficiente + ... = vector. Las columnas son las
+    de la primera matriz y los coeficientes, las componentes de una columna de la segunda (a la derecha de cada
+    columna, como en la definición del producto de una matriz por un vector). `colores`: color de algún coeficiente."""
+    def __init__(self, A_cols, b, font_size=44, escala=0.8, colores=None):
+        self.cols = [vector_col(c, escala=escala) for c in A_cols]
+        self.coefs = [coef(x, font_size, (colores or {}).get(k, WHITE)) for k, x in enumerate(b)]
+        self.mas = [tx("+", font_size=font_size) for _ in A_cols[1:]]
+        self.ig = tx("=", font_size=font_size)
+        self.res = vector_col(por(A_cols, b), escala=escala)
+        piezas, pegados = [], []
+        for k, (c, x) in enumerate(zip(self.cols, self.coefs)):
+            if k:
+                piezas.append(self.mas[k-1])
+            pegados.append(len(piezas)); piezas += [c, x]
+        piezas += [self.ig, self.res]
+        self.g = fila(piezas, pegados=pegados)
+
+    def columnas(self, A):
+        """Las columnas nacen de las de la matriz A."""
+        return [x for c, v in enumerate(self.cols) for x in copia_columna(A, c, v)]
+
+    def coeficientes(self, B, j):
+        """Los coeficientes nacen de la columna j (desde 0) de la matriz B, y con ellos llegan los signos."""
+        return [TransformFromCopy(B.get_columns()[j][i], x) for i, x in enumerate(self.coefs)] + [
+            FadeIn(m) for m in self.mas]
+
+    def resultado(self):
+        """El vector nace de las columnas y de sus coeficientes."""
+        n = len(self.res.get_entries())
+        return [FadeIn(self.ig)] + nace_vector([[c.get_entries()[i] for c in self.cols] + list(self.coefs)
+                                                for i in range(n)], self.res)
+
+    def a_columna(self, P, j):
+        """El vector viaja a la columna j (desde 0) de la matriz P."""
+        return [TransformFromCopy(e, P.get_columns()[j][i]) for i, e in enumerate(self.res.get_entries())]
+
+
+def apila_y(lineas, x_ig, ys):
+    """Coloca una cadena: la primera expresión y «= segunda» en la misma fila (altura ys[0]) y las siguientes debajo, a
+    las alturas ys[1:], con los iguales (glifo 0 de cada línea desde la segunda) en la columna x_ig. La primera
+    expresión empieza por un paréntesis grande (glifo 0), que se pone a la altura del igual."""
+    for l, y in zip(lineas[1:], ys):
+        ig = l[0][0]
+        l.shift([x_ig - ig.get_x(), y - ig.get_y(), 0])
+    L0 = lineas[0]
+    L0.next_to(lineas[1], LEFT, buff=0.25)
+    L0.shift([0, ys[0] - L0[0][0].get_y(), 0])
+    return lineas
+
+
+def en_linea(lineas, y, buff=0.22):
+    """Una cadena en una sola línea, centrada: la primera expresión (que empieza por un paréntesis grande) y las
+    siguientes, que empiezan por el igual; los iguales y el paréntesis, a la altura y."""
+    for k, l in enumerate(lineas):
+        if k:
+            l.next_to(lineas[k-1], RIGHT, buff=buff)
+        l.shift([0, y - l[0][0].get_y(), 0])
+    VGroup(*lineas).set_x(0)
+    return lineas
+
+
+def baja(Lo, Ld, copias=(), viajan=(), aparecen=(), funden=(), arco=0):
+    """Un paso de una cadena, de la línea Lo a la línea Ld (L03-V05): el igual (glifo 0 de Ld) aparece con la línea; los
+    pares (a, b) de `copias` se copian del glifo a de Lo al b de Ld; los de `viajan`, también (son los que el paso
+    mueve: van con arco si se da); los glifos de `aparecen` nacen en Ld. Lo que no se nombra de Lo, no baja.
+    `funden`: pares (a, b) en los que el glifo b de Ld ya recibe otra copia (dos letras iguales que se juntan en una):
+    una copia del glifo a viaja hasta b y se desvanece allí. No se puede hacer con dos TransformFromCopy al mismo
+    destino: la segunda dejaría el glifo de destino en el sitio del origen."""
+    return ([FadeIn(Ld[0][0])] + [TransformFromCopy(Lo[0][a], Ld[0][b]) for a, b in copias] +
+            [TransformFromCopy(Lo[0][a], Ld[0][b], path_arc=arco) for a, b in viajan] +
+            [FadeOut(Lo[0][a].copy(), target_position=Ld[0][b].get_center()) for a, b in funden] +
+            [FadeIn(Ld[0][k]) for k in aparecen])
+
+
+def regla_AI(font_size=34):
+    """A(I|k) = A|k: una matriz por una columna de la identidad da la columna correspondiente de la matriz (L02-V05)."""
+    return colorea(tx(r"\Mat{A}\VectCpE{I}{k}=\VectC{A}{k}", font_size=font_size), {0: COLOR_MA, 7: COLOR_MA}, 10)
+
+
+def rotulo(es, en, font_size=34, color=GRAY_A):
+    return Tex(tr(es, en), tex_template=myTemplate, font_size=font_size).set_color(color)
+
+
+def col_T2(M, k, par="PE"):
+    r"""LaTeX de la columna k de la matriz M transformada con el Tipo II: \elemR{\TEPCPE{\alpha}{i}{\Mat{M}}}{k}."""
+    return rf"\elemR{{{t_Mpr(chr(92) + 'alpha', 'i', M, par)}}}{{{k}}}"
+
+
+A_COLS = [[1, 2], [0, 1], [1, 1]]               # la matriz del ejemplo, de orden 2 por 3 (la de L04-V01)
+OP = (3, 1)                                     # la transformación: multiplica por 3 la columna 1
+AT_COLS = multiplica_columna(A_COLS, *OP)       # columnas (3, 6), (0, 1) y (1, 1)
+E_COLS = multiplica_columna(identidad(3), *OP)  # la matriz elemental: la identidad con un 3 en la primera componente de la diagonal
+
+# el ejemplo de la escena 7: transformar las columnas de un producto
+A2_COLS, B2_COLS = [[1, 0], [2, 1]], [[1, 1], [0, 2]]
+P2_COLS = producto(A2_COLS, B2_COLS)                 # columnas (3, 1) y (4, 2)
+P2T_COLS = multiplica_columna(P2_COLS, *OP)          # columnas (9, 3) y (4, 2)
+B2T_COLS = multiplica_columna(B2_COLS, *OP)          # columnas (3, 3) y (0, 2)
+assert producto(A2_COLS, B2T_COLS) == P2T_COLS
+
+# colores de los glifos de las fórmulas (índices de las listas de arriba)
+T_E2 = t_Mpr(r"\alpha", "i") + r"=\Mat{A}" + t_Mpr(r"\alpha", "i", "I", "PE")
+K_E2 = {0: COLOR_MA, **k_tau2(1), 9: COLOR_MA, 11: COLOR_TAU, **k_tau2(12)}
+T_E1 = t_Msu(r"\lambda", "i", "j") + r"=\Mat{A}" + t_Msu(r"\lambda", "i", "j", "I", "PE")
+K_E1 = {0: COLOR_MA, **k_tau(1), 11: COLOR_MA, 13: COLOR_TAU, **k_tau(14)}
+K_P0 = {1: COLOR_MA, **k_tau2(2)}
+K_P1 = {1: COLOR_ESCALAR, 2: COLOR_MA}
+K_P2 = {1: COLOR_ESCALAR, 2: COLOR_MA}
+K_P3 = {1: COLOR_MA, 3: COLOR_ESCALAR}
+K_P4 = {1: COLOR_MA, 3: COLOR_TAU, **k_tau2(4)}
+K_G0 = {1: COLOR_MA, 2: COLOR_MB, 4: COLOR_TAU}
+K_G1 = {2: COLOR_MA, 3: COLOR_MB, 6: COLOR_TAU, 7: COLOR_TAU}
+K_G2 = {1: COLOR_MA, 3: COLOR_MB, 5: COLOR_TAU, 6: COLOR_TAU}
+K_G3 = {1: COLOR_MA, 3: COLOR_MB, 4: COLOR_TAU}
+K_G4 = {0: COLOR_MA, 1: COLOR_MB, 2: COLOR_TAU}
+
+
+def enunciado2(font_size=52):
+    """A_tau = A (I_tau), con la transformación de Tipo II: 20 glifos; el lado izquierdo, 0-7; el igual, 8."""
+    return colorea(tx(T_E2, font_size=font_size), K_E2, 20)
+
+
+def regla_asociativa(font_size=34):
+    """A(λb) = λ(Ab): el producto de una matriz por un vector es asociativo respecto al producto por un escalar
+    (L02-V07)."""
+    return colorea(tx(r"\Mat{A}(\lambda\Vect{b})=\lambda(\Mat{A}\Vect{b})", font_size=font_size),
+                   {0: COLOR_MA, 8: COLOR_MA, 2: COLOR_ESCALAR, 6: COLOR_ESCALAR, 3: COLOR_A, 9: COLOR_A}, 11)
+
+
+def aspa(punto, lado=0.42):
+    """Un aspa roja (lo que no vale) centrada en un punto."""
+    return Cross(Square(side_length=lado), stroke_color=RED, stroke_width=6).move_to(punto)
+#+END_SRC
+
+** Código de cada escena
+
+*** Portada (escena 0)
+
+#+name: Portada
+#+BEGIN_SRC python :eval no
+self.creditos()
+portada = Tex(TITULO, tex_template=myTemplate, font_size=60).set_color(COLOR_TITULO)
+portada.scale_to_fit_width(min(portada.width, config.frame_width*0.9))
+self.play(FadeIn(portada, shift=0.3*UP), run_time=1.5)
+self.wait(4.5)
+#+END_SRC
+
+*** Escena 1 - Una transformación elemental de Tipo II y su notación
+
+Arriba, la matriz del ejemplo y, a su derecha, la matriz transformada; entre las dos, una flecha. Debajo, la cuenta de
+la columna nueva (tres veces la primera columna), que nace de la columna señalada con una franja celeste. Después llega
+la notación, más deprisa que en L04-V01: $\TrEl$ como subíndice a la derecha de la matriz y los detalles, el número
+entre paréntesis y el índice, cada uno en su palabra. Cuando el subíndice está completo, la flecha se convierte en el
+signo igual.
+
+#+name: Ejemplo y notación
+#+BEGIN_SRC python :eval no
+self.creditos()
+titulo = Title(TITULO, tex_template=myTemplate, font_size=46).set_color(COLOR_TITULO)
+a, i = OP
+A, T = matriz(A_COLS), matriz(AT_COLS)
+op = tau_pr(*OP, font_size=44); p = partes_tau2(op)
+ig, flecha = tx("="), tx(r"\longrightarrow")
+A.move_to([0, 1.5, 0]); subindice(A, op)
+ig.next_to(op, RIGHT, buff=0.35).set_y(A.get_y())
+T.next_to(ig, RIGHT, buff=0.35).set_y(A.get_y())
+VGroup(A, op, ig, T).set_x(0)
+flecha.move_to(ig)
+lA = tx(r"\Mat{A}", COLOR_MA, 40).next_to(A, DOWN, buff=0.22)
+# la cuenta de la columna nueva: 3 (columna 1) = (columna nueva)
+k3, v1, ig2 = coef(a, color=COLOR_ESCALAR), vector_col(A_COLS[i-1]), tx("=")
+res = vector_col(AT_COLS[i-1])
+fila([k3, v1, ig2, res], pegados=(0,)).move_to([0, -1.1, 0])
+tipo = rotulo("Tipo II: multiplicar una columna por un número distinto de cero",
+              "Type II: multiply a column by a nonzero number", 38, COLOR_TAU).move_to([0, -2.9, 0])
+
+with self.voiceover(text=tr("""En este vídeo veremos las transformaciones elementales de Tipo dos, y sus matrices elementales. Después veremos que aplicar cualquier transformación elemental a las columnas de una matriz da lo mismo que multiplicarla por una matriz elemental.""",
+                            """In this video we will see the elementary operations of Type two, and their elementary matrices. Then we will see that applying any elementary operation to the columns of a matrix gives the same as multiplying it by an elementary matrix.""")) as tracker:
+    self.play(Write(titulo), run_time=1.2)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Tomemos esta matriz. Vamos a multiplicar <bookmark mark='p'/> su primera columna <bookmark mark='t'/> por tres.""",
+                            """Take this matrix. Let us multiply <bookmark mark='p'/> its first column <bookmark mark='t'/> by three.""")) as tracker:
+    self.play(FadeIn(A), FadeIn(lA), run_time=0.8)
+    self.wait_until_bookmark("p")
+    f1 = franja_columna(A, i-1, COLOR_TAU)
+    self.play(FadeIn(f1), *copia_columna(A, i-1, v1), run_time=0.8)
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(k3), run_time=0.5)
+self.wait(0.5)
+
+with self.voiceover(text=tr("""Cada componente de la primera columna <bookmark mark='r'/> queda multiplicada por tres. <bookmark mark='n'/> Las otras dos columnas no cambian.""",
+                            """Each component of the first column <bookmark mark='r'/> is multiplied by three. <bookmark mark='n'/> The other two columns do not change.""")) as tracker:
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(ig2), *nace_vector([[k3, v1.get_entries()[r]] for r in range(2)], res), run_time=0.8)
+    self.play(FadeIn(flecha), FadeIn(T.get_brackets()),
+              *[TransformFromCopy(e, T.get_columns()[i-1][r]) for r, e in enumerate(res.get_entries())], run_time=0.8)
+    self.wait_until_bookmark("n")
+    self.play(FadeOut(f1),
+              *[TransformFromCopy(A.get_columns()[c], T.get_columns()[c]) for c in range(3) if c != i-1], run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Esta operación es una transformación elemental de Tipo dos: <bookmark mark='d'/> multiplica una columna por un número distinto de cero.""",
+                            """This is an elementary operation of Type two: <bookmark mark='d'/> it multiplies a column by a nonzero number.""")) as tracker:
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(tipo), run_time=0.6)
+self.wait(1.0)
+
+# la notación: tau, subíndice a la derecha de la matriz
+with self.voiceover(text=tr("""La escribimos con la letra griega tau, <bookmark mark='s'/> como subíndice a la derecha de la matriz, porque transforma sus columnas.""",
+                            """We write it with the Greek letter tau, <bookmark mark='s'/> as a subscript on the right of the matrix, because it operates on its columns.""")) as tracker:
+    self.play(FadeIn(p["tau"]), run_time=0.6)
+    self.wait_until_bookmark("s")
+    antes = destaca(self, [p["tau"]], factor=1.6)
+    self.wait(0.8)
+    recorre(self, [franja_columna(A, c, COLOR_TAU) for c in range(3)])
+    suelta(self, [p["tau"]], antes)
+self.wait(0.6)
+
+# los detalles, debajo de tau y entre corchetes: cada pieza, en su palabra
+with self.voiceover(text=tr("""Debajo de tau, entre corchetes, van los detalles: <bookmark mark='c'/> el número tres, entre paréntesis, <bookmark mark='u'/> y a su derecha el índice de la columna que cambia.""",
+                            """Below tau, in square brackets, go the details: <bookmark mark='c'/> the number three, in parentheses, <bookmark mark='u'/> and on its right the index of the column that changes.""")) as tracker:
+    self.play(FadeIn(p["corchetes"]), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(p["escalar"]), run_time=0.4)
+    self.wait_until_bookmark("u")
+    f1 = franja_columna(A, i-1, COLOR_TAU)
+    self.play(FadeIn(p["i"]), FadeIn(f1), run_time=0.4)
+self.play(FadeOut(f1), run_time=0.3)
+self.wait(0.5)
+
+with self.voiceover(text=tr("""Con esta notación, la matriz con su subíndice <bookmark mark='e'/> es igual a la matriz transformada.""",
+                            """With this notation, the matrix with its subscript <bookmark mark='e'/> is equal to the transformed matrix.""")) as tracker:
+    self.wait_until_bookmark("e")
+    self.play(FadeOut(flecha), FadeIn(ig), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 2 - Transformaciones elementales de Tipo II
+
+La transformación con letras, sola y grande, para que los detalles se lean: la voz los recorre (el número entre
+paréntesis y el índice) y cada pieza crece en su palabra. A su derecha, la condición $\alpha\ne 0$. Debajo, las
+columnas de la matriz transformada: la del índice y las demás.
+
+#+name: Tipo II con letras
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Transformaciones elementales de Tipo II", "Type II elementary operations"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+OPG = tau_pr(r"\alpha", "i", font_size=110).move_to([-0.9, 1.7, 0]); p = partes_tau2(OPG)
+cond = colorea(tx(r"\alpha\ne 0", font_size=56), {0: COLOR_ESCALAR}, 4).next_to(OPG, RIGHT, buff=1.1)
+J = colorea(tx(col_T2("A", "i") + r"=\alpha\VectC{A}{i}", font_size=50), {**K_P0, 13: COLOR_ESCALAR, 14: COLOR_MA}, 17)
+K = colorea(tx(col_T2("A", "k") + r"=\VectC{A}{k}\quad (k\ne i)", font_size=50), {**K_P0, 13: COLOR_MA}, 22)
+for m, y in ((J, -0.75), (K, -2.4)):   # los dos iguales (glifo 12), en columna
+    m.shift([-0.6 - m[0][12].get_x(), y - m[0][12].get_y(), 0])
+
+with self.voiceover(text=tr("""En una transformación elemental de Tipo dos, <bookmark mark='n'/> el número entre paréntesis multiplica <bookmark mark='i'/> a la columna del índice.""",
+                            """In an elementary operation of Type two, <bookmark mark='n'/> the number in parentheses multiplies <bookmark mark='i'/> the column of the index.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(OPG), run_time=1.0)
+    self.wait_until_bookmark("n")
+    antes = destaca(self, [p["escalar"]], factor=1.25)
+    self.wait_until_bookmark("i")
+    suelta(self, [p["escalar"]], antes, run_time=0.2)
+    antes = destaca(self, [p["i"]], factor=1.4)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, [p["i"]], antes)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El número <bookmark mark='d'/> debe ser distinto de cero.""",
+                            """The number <bookmark mark='d'/> must be different from zero.""")) as tracker:
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(cond), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Al aplicarla a una matriz, <bookmark mark='a'/> solo cambia esa columna: <bookmark mark='c'/> queda multiplicada por el número.""",
+                            """When we apply it to a matrix, <bookmark mark='a'/> only that column changes: <bookmark mark='c'/> it is multiplied by the number.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(J[0][:12]), run_time=0.6)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(J[0][12:]), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Las demás columnas <bookmark mark='k'/> no cambian.""",
+                            """The other columns <bookmark mark='k'/> do not change.""")) as tracker:
+    self.play(FadeIn(K[0][:12]), run_time=0.5)
+    self.wait_until_bookmark("k")
+    self.play(FadeIn(K[0][12:]), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 3 - Matrices elementales de Tipo II
+
+La misma transformación, sobre la identidad de orden tres. El resultado es la identidad con un tres en la primera
+componente de la diagonal, que pasa a amarillo. Después la voz relee los detalles de la transformación sobre la matriz
+(el número es la componente; el índice, su posición en la diagonal: una franja en la fila y otra en la columna se
+cruzan en ella). Abajo, la definición de matriz elemental de Tipo II y cómo se escribe.
+
+#+name: Matriz elemental
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Matrices elementales de Tipo II", "Type II elementary matrices"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+a, i = OP
+I3, E = matriz(identidad(3)), matriz(E_COLS)
+op = tau_pr(*OP, font_size=44); p = partes_tau2(op)
+ig = tx("=")
+I3.move_to([0, 1.35, 0]); subindice(I3, op)
+ig.next_to(op, RIGHT, buff=0.35).set_y(I3.get_y())
+E.next_to(ig, RIGHT, buff=0.35).set_y(I3.get_y())
+VGroup(I3, op, ig, E).set_x(0)
+lI = tx(r"\Mat{I}", WHITE, 40).next_to(I3, DOWN, buff=0.22)
+lE = colorea(tx(t_Mpr(*OP, "I"), font_size=40), {0: COLOR_TAU, **k_tau2(1)}, 8).next_to(E, DOWN, buff=0.2)
+e_ii = E.get_rows()[i-1][i-1]   # la componente que cambia
+defi = rotulo("Matriz elemental de Tipo II:", "Type II elementary matrix:", 40, COLOR_TAU)
+sim = colorea(tx(t_Mpr(r"\alpha", "i", "I"), font_size=56), {0: COLOR_TAU, **k_tau2(1)}, 8)
+fila([defi, sim], buff=0.5).move_to([0, -1.75, 0])
+defi2 = rotulo("una sola transformación elemental de Tipo II de las columnas de una matriz identidad",
+               "a single Type II elementary operation on the columns of an identity matrix", 34).move_to([0, -3.0, 0])
+
+with self.voiceover(text=tr("""Apliquemos ahora la misma transformación <bookmark mark='t'/> a las columnas de la matriz identidad de orden tres.""",
+                            """Now let us apply the same operation <bookmark mark='t'/> to the columns of the identity matrix of order three.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(I3), FadeIn(lI), run_time=1.0)
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(op), run_time=0.6)
+    self.play(FadeIn(ig), FadeIn(E.get_brackets()), run_time=0.5)
+self.wait(0.5)
+
+with self.voiceover(text=tr("""Su primera columna <bookmark mark='c'/> queda multiplicada por tres, <bookmark mark='n'/> y las otras dos no cambian.""",
+                            """Its first column <bookmark mark='c'/> is multiplied by three, <bookmark mark='n'/> and the other two do not change.""")) as tracker:
+    f1 = franja_columna(I3, i-1, COLOR_TAU)
+    self.play(FadeIn(f1), run_time=0.4)
+    self.wait_until_bookmark("c")
+    self.play(*[TransformFromCopy(I3.get_columns()[i-1][r], E.get_columns()[i-1][r]) for r in range(3)], run_time=0.9)
+    self.wait_until_bookmark("n")
+    self.play(FadeOut(f1),
+              *[TransformFromCopy(I3.get_columns()[c], E.get_columns()[c]) for c in range(3) if c != i-1], run_time=0.9)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""El resultado es como la matriz identidad, salvo por una componente de la diagonal: <bookmark mark='d'/> la primera, que ahora es un tres.""",
+                            """The result is like the identity matrix, except for one component of the diagonal: <bookmark mark='d'/> the first one, which is now a three.""")) as tracker:
+    self.wait_until_bookmark("d")
+    self.play(e_ii.animate.set_color(COLOR_ESCALAR).scale(1.4), run_time=0.3)
+    self.wait(max(0.6, tracker.get_remaining_duration()))
+    self.play(e_ii.animate.scale(1/1.4), run_time=0.3)
+self.wait(0.8)
+
+# los detalles de la transformación describen la matriz elemental
+with self.voiceover(text=tr("""Los detalles de la transformación describen también esta matriz: <bookmark mark='n'/> el número entre paréntesis es esa componente, <bookmark mark='f'/> y el índice dice su posición en la diagonal.""",
+                            """The details of the operation also describe this matrix: <bookmark mark='n'/> the number in parentheses is that component, <bookmark mark='f'/> and the index tells its position on the diagonal.""")) as tracker:
+    self.wait_until_bookmark("n")
+    antes = destaca(self, [p["escalar"], e_ii], factor=1.5)
+    self.wait_until_bookmark("f")
+    suelta(self, [p["escalar"], e_ii], antes, run_time=0.2)
+    ff, fc = franja_fila(E, i-1, COLOR_TAU), franja_columna(E, i-1, COLOR_TAU)
+    antes = destaca(self, [p["i"]], factor=1.6)
+    self.play(FadeIn(ff), FadeIn(fc), run_time=0.25)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, [p["i"]], antes)
+    self.play(FadeOut(ff), FadeOut(fc), run_time=0.3)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Esta es una matriz elemental de Tipo dos: <bookmark mark='u'/> se obtiene al aplicar una sola transformación elemental de Tipo dos a las columnas de una matriz identidad.""",
+                            """This is an elementary matrix of Type two: <bookmark mark='u'/> it is obtained by applying a single elementary operation of Type two to the columns of an identity matrix.""")) as tracker:
+    self.play(FadeIn(defi), run_time=0.6)
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(defi2), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""La escribimos <bookmark mark='g'/> con la letra de la identidad y la transformación como subíndice.""",
+                            """We write it <bookmark mark='g'/> with the letter of the identity and the operation as a subscript.""")) as tracker:
+    self.wait_until_bookmark("g")
+    self.play(FadeIn(lE), run_time=0.5)
+    self.play(FadeIn(sim), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 4 - Multiplicar por la matriz elemental
+
+Arriba, el producto de la matriz del ejemplo por la matriz elemental, con el resultado vacío. La primera columna del
+producto se calcula a la vista, como combinación lineal de las columnas de la matriz (un tres y dos ceros). Las otras
+dos bajan de la matriz (una matriz por una columna de la identidad: la regla aparece debajo). Al final, abajo, la
+igualdad del ejemplo con la notación: transformar ha dado lo mismo que multiplicar.
+
+#+name: Ejemplo del producto
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Multiplicar por una matriz elemental", "Multiplying by an elementary matrix"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+a, i = OP
+A, E, P = matriz(A_COLS), matriz(E_COLS), matriz(producto(A_COLS, E_COLS))
+E.get_rows()[i-1][i-1].set_color(COLOR_ESCALAR)
+ig = tx("=")
+fila([A, E, ig, P], pegados=(0,)).move_to([0, 1.35, 0])
+lE = colorea(tx(t_Mpr(*OP, "I"), font_size=40), {0: COLOR_TAU, **k_tau2(1)}, 8).next_to(E, DOWN, buff=0.2)
+lA = tx(r"\Mat{A}", COLOR_MA, 40).move_to([A.get_x(), lE[0][0].get_y(), 0])
+regla = regla_AI(44).move_to([0, -1.6, 0])
+C = CuentaCol(A_COLS, E_COLS[i-1], colores={i-1: COLOR_ESCALAR}); C.g.move_to([0, -1.6, 0])
+EN = colorea(tx(t_Mpr(*OP) + r"=\Mat{A}" + t_Mpr(*OP, "I", "PE"), font_size=50), K_E2, 20).move_to([0, -3.0, 0])
+otras = [c for c in range(3) if c != i-1]
+
+with self.voiceover(text=tr("""Multipliquemos ahora la matriz del principio <bookmark mark='e'/> por esta matriz elemental.""",
+                            """Now let us multiply the matrix from the beginning <bookmark mark='e'/> by this elementary matrix.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(A), FadeIn(lA), run_time=1.0)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(E), FadeIn(lE), run_time=0.6)
+    self.play(FadeIn(ig), FadeIn(P.get_brackets()), run_time=0.5)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Cada columna del producto <bookmark mark='p'/> es la primera matriz por la columna correspondiente de la segunda.""",
+                            """Each column of the product <bookmark mark='p'/> is the first matrix times the corresponding column of the second.""")) as tracker:
+    self.wait_until_bookmark("p")
+    recorre(self, [VGroup(franja_columna(E, c), franja_columna(P, c)) for c in range(3)], pausa=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""La primera columna de la matriz elemental <bookmark mark='t'/> tiene un tres y dos ceros. <bookmark mark='r'/> Así que la primera columna del producto es tres veces la primera columna de la matriz.""",
+                            """The first column of the elementary matrix <bookmark mark='t'/> has a three and two zeros. <bookmark mark='r'/> So the first column of the product is three times the first column of the matrix.""")) as tracker:
+    fE1 = franja_columna(E, i-1)
+    self.play(FadeIn(fE1), run_time=0.4)
+    self.wait_until_bookmark("t")
+    self.play(*C.columnas(A), run_time=0.7)
+    self.play(*C.coeficientes(E, i-1), run_time=0.7)
+    self.wait_until_bookmark("r")
+    self.play(*C.resultado(), run_time=0.8)
+    self.play(*C.a_columna(P, i-1), run_time=0.8)
+self.wait(0.8)
+self.play(FadeOut(C.g), FadeOut(fE1), run_time=0.4)
+
+with self.voiceover(text=tr("""Las otras dos columnas de la matriz elemental son columnas de la identidad, <bookmark mark='c'/> y dan las columnas correspondientes de la matriz.""",
+                            """The other two columns of the elementary matrix are columns of the identity, <bookmark mark='c'/> and they give the corresponding columns of the matrix.""")) as tracker:
+    fE = VGroup(*[franja_columna(E, c) for c in otras])
+    self.play(FadeIn(fE), run_time=0.4)
+    self.wait_until_bookmark("c")
+    fA = VGroup(*[franja_columna(A, c) for c in otras])
+    self.play(FadeIn(regla), FadeIn(fA), run_time=0.5)
+    self.play(*[TransformFromCopy(A.get_columns()[c], P.get_columns()[c]) for c in otras], run_time=0.9)
+self.wait(0.6)
+self.play(FadeOut(fE), FadeOut(fA), FadeOut(regla), run_time=0.4)
+
+with self.voiceover(text=tr("""Hemos obtenido la misma matriz que al transformar las columnas. <bookmark mark='m'/> Aplicar la transformación a la matriz <bookmark mark='e'/> ha dado lo mismo que multiplicarla por la matriz elemental.""",
+                            """We got the same matrix as when we transformed the columns. <bookmark mark='m'/> Applying the operation to the matrix <bookmark mark='e'/> has given the same as multiplying it by the elementary matrix.""")) as tracker:
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(EN[0][:8]), run_time=0.6)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(EN[0][8:]), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 5 - Transformar las columnas es multiplicar por la derecha
+
+Arriba, el enunciado, que nace pieza a pieza con la voz, y los órdenes a su derecha. La demostración se propone con la
+tarjeta de pausa (una sola, sin pista: la voz dice que los pasos son parecidos a los del Tipo I). Después, en el
+centro, la cadena de la columna que cambia, con los iguales en columna y un rótulo a la derecha de cada paso. En el
+primer paso, el número sale de los detalles de la transformación y baja delante de la columna; en el tercero, el número
+y los paréntesis se desplazan; en el cuarto, el número vuelve bajo $\TrEl$. El quinto paso (la definición del producto)
+no añade línea: se señalan a la vez $\Mat{A}$ y la matriz elemental de la última. Después la cadena se va y las demás
+columnas se resuelven en una línea, con un rótulo bajo cada paso. Al final se recuadra el enunciado.
+
+#+name: Demostración
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Transformar las columnas es multiplicar", "Transforming the columns is multiplying"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+EE = enunciado2(52).move_to([-0.6, 2.25, 0])
+cond = colorea(tx(r"\Mat{A}\in\R[m\times n],\quad \Mat{I}\in\R[n\times n]", GRAY_A, 32), {0: COLOR_MA}, 13)
+cond.next_to(EE, RIGHT, buff=0.7)
+fs = 50
+P0 = colorea(tx(col_T2("A", "i"), font_size=fs), K_P0, 12)
+P1 = colorea(tx(r"=\alpha\VectC{A}{i}", font_size=fs), K_P1, 5)
+P2 = colorea(tx(r"=\alpha\Mat{A}\VectCpE{I}{i}", font_size=fs), K_P2, 8)
+P3 = colorea(tx(r"=\Mat{A}\big(\alpha\VectC{I}{i}\big)", font_size=fs), K_P3, 8)
+P4 = colorea(tx(r"=\Mat{A}" + col_T2("I", "i"), font_size=fs), K_P4, 14)
+ys = [0.7, -0.35, -1.3, -2.45]
+apila_y([P0, P1, P2, P3, P4], x_ig=-2.6, ys=ys)
+x_rot = 1.3
+R1 = rotulo("transformación de Tipo II", "Type II operation")
+R2 = regla_AI(34)
+R3 = regla_asociativa(34)
+R4 = colorea(tx(col_T2("I", "i") + r"=\alpha\VectC{I}{i}", font_size=30), {1: COLOR_TAU, **k_tau2(2), 13: COLOR_ESCALAR}, 17)
+for R, y in zip((R1, R2, R3, R4), ys):
+    R.move_to([x_rot, y, 0], aligned_edge=LEFT)
+R5 = rotulo("definición del producto de matrices", "definition of the product of matrices")
+R5.move_to([P4[0][1].get_left()[0], -3.6, 0], aligned_edge=LEFT)
+# las demás columnas, en una línea
+D0 = colorea(tx(col_T2("A", "k"), font_size=fs), K_P0, 12)
+D1 = colorea(tx(r"=\VectC{A}{k}", font_size=fs), {1: COLOR_MA}, 4)
+D2 = colorea(tx(r"=\Mat{A}\VectCpE{I}{k}", font_size=fs), {1: COLOR_MA}, 7)
+D3 = colorea(tx(r"=\Mat{A}" + col_T2("I", "k"), font_size=fs), K_P4, 14)
+en_linea([D0, D1, D2, D3], y=0.1)
+S1 = rotulo("no cambia", "unchanged", 30).move_to([D1.get_x() + 0.2, -1.2, 0])
+S2 = regla_AI(30).move_to([D2.get_x() + 0.2, -1.2, 0])
+S3 = rotulo("no cambia", "unchanged", 30).move_to([D3.get_x() + 0.2, -1.2, 0])
+
+with self.voiceover(text=tr("""Aplicar una transformación elemental de Tipo dos a las columnas de una matriz <bookmark mark='i'/> da lo mismo que multiplicar la matriz, por la derecha, <bookmark mark='e'/> por la matriz elemental correspondiente.""",
+                            """Applying an elementary operation of Type two to the columns of a matrix <bookmark mark='i'/> gives the same as multiplying the matrix, on the right, <bookmark mark='e'/> by the corresponding elementary matrix.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(EE[0][:8]), run_time=1.0)
+    self.wait_until_bookmark("i")
+    self.play(FadeIn(EE[0][8:10]), run_time=0.5)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(EE[0][10:]), run_time=0.6)
+self.play(FadeIn(cond), run_time=0.5)
+self.wait(1.0)
+
+# la demostración, como ejercicio: los pasos son parecidos a los del Tipo I (L04-V01)
+self.pausa_para_pensar(invitacion=tr("Demuéstrelo, columna a columna.", "Prove it, column by column."),
+                       invitacion_voz=tr("Los pasos de la demostración son parecidos a los de las transformaciones de Tipo uno. Pause el vídeo e intente demostrarlo, columna a columna.",
+                                         "The steps of the proof are similar to those for the operations of Type one. Pause the video and try to prove it, column by column."))
+
+# primer paso: el número sale de los detalles de la transformación y baja delante de la columna
+with self.voiceover(text=tr("""Empezamos por <bookmark mark='a'/> la columna que cambia. La transformación <bookmark mark='b'/> la multiplica por el número entre paréntesis.""",
+                            """We start with <bookmark mark='a'/> the column that changes. The operation <bookmark mark='b'/> multiplies it by the number in parentheses.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(P0), run_time=0.6)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(R1), run_time=0.4)
+    self.play(*baja(P0, P1, viajan=((5, 1), (1, 2), (10, 3), (11, 4))), run_time=1.2)
+self.wait(0.6)
+
+# segundo paso: la columna de A es A por una columna de la identidad
+with self.voiceover(text=tr("""Una matriz por una columna de la identidad da la columna correspondiente de la matriz. <bookmark mark='c'/> Así que podemos escribir la columna como uno de esos productos.""",
+                            """A matrix times a column of the identity gives the corresponding column of the matrix. <bookmark mark='c'/> So we can write the column as one of those products.""")) as tracker:
+    self.play(FadeIn(R2), run_time=0.5)
+    self.wait_until_bookmark("c")
+    self.play(*baja(P1, P2, copias=((1, 1), (2, 2), (3, 5), (4, 6)), aparecen=(3, 4, 7)), run_time=1.0)
+self.wait(0.6)
+
+# tercer paso: el número y los paréntesis se desplazan
+with self.voiceover(text=tr("""El producto de una matriz por un vector es asociativo respecto al producto por un escalar, <bookmark mark='d'/> así que el número puede multiplicar primero a la columna de la identidad.""",
+                            """The product of a matrix by a vector is associative with respect to the product by a scalar, <bookmark mark='d'/> so the number can multiply the column of the identity first.""")) as tracker:
+    self.play(FadeIn(R3), run_time=0.5)
+    self.wait_until_bookmark("d")
+    self.play(*baja(P2, P3, copias=((4, 4), (5, 5), (6, 6), (7, 7)), viajan=((2, 1), (1, 3), (3, 2)), arco=-PI/3), run_time=1.2)
+self.wait(0.6)
+
+# cuarto paso: el múltiplo de la columna de la identidad es la columna i de la matriz elemental
+with self.voiceover(text=tr("""Y ese múltiplo de una columna de la identidad <bookmark mark='f'/> es la columna i-ésima de la matriz elemental.""",
+                            """And that multiple of a column of the identity <bookmark mark='f'/> is the i-th column of the elementary matrix.""")) as tracker:
+    self.play(FadeIn(R4), run_time=0.5)
+    self.wait_until_bookmark("f")
+    self.play(*baja(P3, P4, copias=((1, 1), (2, 2), (7, 11)),
+                    viajan=((4, 3), (3, 7), (6, 9), (5, 12), (6, 13)), aparecen=(4, 5, 6, 8, 10)), run_time=1.3)
+self.wait(0.6)
+
+# quinto paso, sin línea nueva: A por una columna de la matriz elemental es una columna del producto
+with self.voiceover(text=tr("""Por la definición del producto de matrices, <bookmark mark='g'/> una matriz por una columna de otra matriz es la columna correspondiente de su producto.""",
+                            """By the definition of the product of matrices, <bookmark mark='g'/> a matrix times a column of another matrix is the corresponding column of their product.""")) as tracker:
+    self.play(FadeIn(R5), run_time=0.5)
+    self.wait_until_bookmark("g")
+    prod, sel = VGroup(*P4[0][1:12]), VGroup(*P4[0][12:])
+    antes = destaca(self, [prod], atenua=[sel], factor=1.12)
+    self.wait(max(1.0, tracker.get_remaining_duration()))
+    suelta(self, [prod, sel], antes)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Así pues, <bookmark mark='x'/> la columna que cambia es la misma en las dos matrices.""",
+                            """So <bookmark mark='x'/> the column that changes is the same in both matrices.""")) as tracker:
+    self.wait_until_bookmark("x")
+    extremos = [P0, VGroup(*P4[0][1:])]; antes = destaca(self, extremos, factor=1.15)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, extremos, antes)
+self.wait(0.8)
+
+# la cadena se va; las demás columnas, en una línea
+self.play(*[FadeOut(x) for x in (P0, P1, P2, P3, P4, R1, R2, R3, R4, R5)], run_time=0.6)
+
+with self.voiceover(text=tr("""Las demás columnas <bookmark mark='a'/> no cambian. <bookmark mark='b'/> Cada una es la matriz por una columna de la identidad, <bookmark mark='c'/> que es también una columna de la matriz elemental.""",
+                            """The other columns <bookmark mark='a'/> do not change. <bookmark mark='b'/> Each one is the matrix times a column of the identity, <bookmark mark='c'/> which is also a column of the elementary matrix.""")) as tracker:
+    self.play(FadeIn(D0), run_time=0.6)
+    self.wait_until_bookmark("a")
+    self.play(*baja(D0, D1, copias=((1, 1), (10, 2), (11, 3))), FadeIn(S1), run_time=0.8)
+    self.wait_until_bookmark("b")
+    self.play(*baja(D1, D2, copias=((1, 1), (2, 4), (3, 5)), aparecen=(2, 3, 6)), FadeIn(S2), run_time=0.8)
+    self.wait_until_bookmark("c")
+    self.play(*baja(D2, D3, copias=((1, 1), (2, 2), (3, 3), (6, 11), (4, 12), (5, 13)), aparecen=(4, 5, 6, 7, 8, 9, 10)),
+              FadeIn(S3), run_time=1.0)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Así pues, <bookmark mark='x'/> las dos matrices son iguales columna a columna.""",
+                            """So <bookmark mark='x'/> the two matrices are equal column by column.""")) as tracker:
+    self.wait_until_bookmark("x")
+    self.play(Create(marco(EE)), run_time=0.8)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 6 - Cualquier transformación elemental
+
+Arriba, a la izquierda, la igualdad del Tipo II (la que se acaba de demostrar) y, a la derecha, la del Tipo I, cada
+una con su rótulo: se nombran en ese orden. Debajo, grande, la regla con $\TrEl$ sin detalles; sus dos $\TrEl$ crecen
+cuando la voz dice «sin detalles». La última frase la relee pieza a pieza y la recuadra.
+
+#+name: Regla general
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Cualquier transformación elemental", "Any elementary operation"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+t2 = rotulo("Tipo II", "Type II", 40, COLOR_TAU).move_to([-3.5, 2.4, 0])
+E2 = enunciado2(46).move_to([-3.5, 1.35, 0])
+t1 = rotulo("Tipo I", "Type I", 40, COLOR_TAU).move_to([3.5, 2.4, 0])
+E1 = colorea(tx(T_E1, font_size=46), K_E1, 24).move_to([3.5, 1.35, 0])
+EG = regla_general(84).move_to([0, -1.2, 0])
+pie = rotulo("transformar las columnas es multiplicar, por la derecha, por la matriz elemental",
+             "transforming the columns is multiplying, on the right, by the elementary matrix", 34).move_to([0, -3.0, 0])
+
+with self.voiceover(text=tr("""Con las transformaciones elementales de Tipo dos, <bookmark mark='d'/> transformar las columnas es multiplicar por una matriz elemental.""",
+                            """With the elementary operations of Type two, <bookmark mark='d'/> transforming the columns is multiplying by an elementary matrix.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(t2), run_time=1.0)
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(E2), run_time=0.6)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Las de Tipo uno <bookmark mark='u'/> suman a una columna un múltiplo de otra columna, <bookmark mark='e'/> y con ellas ocurre lo mismo.""",
+                            """The operations of Type one <bookmark mark='u'/> add a multiple of one column to another column, <bookmark mark='e'/> and with them the same thing happens.""")) as tracker:
+    self.wait_until_bookmark("u")
+    self.play(FadeIn(t1), run_time=0.5)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(E1), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""No hay más tipos de transformaciones elementales. Así que podemos escribir una sola regla, <bookmark mark='t'/> con la letra tau sin detalles.""",
+                            """There are no other types of elementary operations. So we can write a single rule, <bookmark mark='t'/> with the letter tau without details.""")) as tracker:
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(EG), run_time=0.7)
+    taus = [EG[0][1], EG[0][6]]; antes = destaca(self, taus, factor=1.5)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, taus, antes)
+self.wait(0.8)
+
+# la regla, releída pieza a pieza
+with self.voiceover(text=tr("""Aplicar una transformación elemental <bookmark mark='a'/> a las columnas de una matriz <bookmark mark='i'/> da lo mismo que multiplicar la matriz, por la derecha, <bookmark mark='e'/> por la matriz elemental correspondiente.""",
+                            """Applying an elementary operation <bookmark mark='a'/> to the columns of a matrix <bookmark mark='i'/> gives the same as multiplying the matrix, on the right, <bookmark mark='e'/> by the corresponding elementary matrix.""")) as tracker:
+    self.wait_until_bookmark("a")
+    izq = VGroup(*EG[0][:2]); antes = destaca(self, [izq], factor=1.15)
+    self.wait_until_bookmark("i")
+    suelta(self, [izq], antes, run_time=0.2)
+    mA = EG[0][3]; antes = destaca(self, [mA], factor=1.25)
+    self.wait_until_bookmark("e")
+    suelta(self, [mA], antes, run_time=0.2)
+    el = VGroup(*EG[0][4:]); antes = destaca(self, [el], factor=1.15)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, [el], antes)
+self.play(Create(marco(EG, buff=0.2)), FadeIn(pie), run_time=0.7)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 7 - Las columnas de un producto
+
+Primero un ejemplo con números. Arriba, el producto de dos matrices de orden 2 y, a su derecha, tras una flecha, el
+producto con su primera columna multiplicada por tres. Debajo, el mismo producto con la segunda matriz transformada
+antes de multiplicar: $\Mat{A}$ baja tal cual y la primera columna de $\Mat{B}$ queda multiplicada por tres; el
+resultado es la misma matriz (las dos, recuadradas). Después el ejemplo se va y llega la cadena del libro, en una
+línea, con un rótulo bajo cada paso: en el primero, $\TrEl$ viaja junto a la identidad; en el segundo, los paréntesis
+se desplazan; en el tercero, $\TrEl$ vuelve junto a $\Mat{B}$. Al final, debajo, la expresión sin paréntesis.
+
+#+name: Columnas de un producto
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Las columnas de un producto", "The columns of a product"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+a, i = OP
+# fila de arriba: A B = AB  ->  (AB) transformada
+A, B, P, PT = matriz(A2_COLS), matriz(B2_COLS), matriz(P2_COLS), matriz(P2T_COLS)
+ig1, flecha = tx("="), tx(r"\longrightarrow")
+fila([A, B, ig1, P, flecha, PT], pegados=(0,), buff=0.3).move_to([0, 1.55, 0])
+lA = tx(r"\Mat{A}", COLOR_MA, 36).next_to(A, DOWN, buff=0.2)
+lB = tx(r"\Mat{B}", COLOR_MB, 36).next_to(B, DOWN, buff=0.2)
+lP = colorea(tx(r"\Mat{A}\Mat{B}", font_size=36), {0: COLOR_MA, 1: COLOR_MB}, 2).next_to(P, DOWN, buff=0.2)
+lPT = colorea(tx(rf"\TEPCp{{{a}}}{{{i}}}{{\Mat{{A}}\Mat{{B}}}}", font_size=36), {1: COLOR_MA, 2: COLOR_MB, **k_tau2(4)}, 11)
+lPT.next_to(PT, DOWN, buff=0.12)
+# fila de abajo: A (B transformada) = lo mismo
+A_, BT, ig2, Q = matriz(A2_COLS), matriz(B2T_COLS), tx("="), matriz(P2T_COLS)
+for m, ref in ((A_, A), (BT, B), (ig2, ig1), (Q, PT)):
+    m.move_to([ref.get_x(), -1.45, 0])
+lA_ = tx(r"\Mat{A}", COLOR_MA, 36).next_to(A_, DOWN, buff=0.2)
+lBT = colorea(tx(t_Mpr(a, i, "B"), font_size=36), {0: COLOR_MB, **k_tau2(1)}, 8).next_to(BT, DOWN, buff=0.12)
+# la cadena, en una línea
+fs = 56
+G0 = colorea(tx(r"\TECp{\Mat{A}\Mat{B}}", font_size=fs), K_G0, 5)
+G1 = colorea(tx(r"=\big(\Mat{A}\Mat{B}\big)\TECpE{\Mat{I}}", font_size=fs), K_G1, 9)
+G2 = colorea(tx(r"=\Mat{A}\big(\Mat{B}\TECpE{\Mat{I}}\big)", font_size=fs), K_G2, 9)
+G3 = colorea(tx(r"=\Mat{A}\big(\TrC[\OEg]{\Mat{B}}\big)", font_size=fs), K_G3, 6)
+en_linea([G0, G1, G2, G3], y=1.2, buff=0.3)
+S1 = regla_general(30).move_to([G1.get_x() + 0.2, 0.2, 0])
+S2 = rotulo("producto asociativo", "associative product", 30).move_to([G2.get_x() + 0.2, 0.2, 0])
+S3 = regla_general(30).move_to([G3.get_x() + 0.2, 0.2, 0])
+G4 = colorea(tx(r"\TrC[\OEg]{\Mat{A}\Mat{B}}", font_size=96), K_G4, 3)
+sinp = rotulo("sin paréntesis", "without parentheses", 38)
+fila([G4, sinp], buff=0.6).move_to([0, -1.9, 0])
+
+with self.voiceover(text=tr("""Tomemos este producto de dos matrices.""",
+                            """Take this product of two matrices.""")) as tracker:
+    self.play(Write(cabecera), *[FadeIn(x) for x in (A, B, ig1, P, lA, lB, lP)], run_time=1.0)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Si multiplicamos por tres <bookmark mark='p'/> la primera columna del producto, <bookmark mark='r'/> obtenemos esta matriz.""",
+                            """If we multiply by three <bookmark mark='p'/> the first column of the product, <bookmark mark='r'/> we get this matrix.""")) as tracker:
+    self.wait_until_bookmark("p")
+    fP = franja_columna(P, i-1, COLOR_TAU)
+    self.play(FadeIn(fP), run_time=0.4)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(flecha), FadeIn(PT.get_brackets()), FadeIn(lPT),
+              *[TransformFromCopy(P.get_columns()[c], PT.get_columns()[c]) for c in range(2)], run_time=0.9)
+self.play(FadeOut(fP), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Ahora transformemos <bookmark mark='b'/> la segunda matriz, antes de multiplicar: <bookmark mark='c'/> su primera columna queda multiplicada por tres.""",
+                            """Now let us transform <bookmark mark='b'/> the second matrix, before multiplying: <bookmark mark='c'/> its first column is multiplied by three.""")) as tracker:
+    self.wait_until_bookmark("b")
+    fB = franja_columna(B, i-1, COLOR_TAU)
+    self.play(FadeIn(fB), TransformFromCopy(A, A_), FadeIn(lA_), run_time=0.8)
+    self.wait_until_bookmark("c")
+    self.play(FadeIn(BT.get_brackets()), FadeIn(lBT),
+              *[TransformFromCopy(B.get_columns()[c], BT.get_columns()[c]) for c in range(2)], run_time=0.9)
+self.play(FadeOut(fB), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Al multiplicar, <bookmark mark='m'/> obtenemos la misma matriz.""",
+                            """When we multiply, <bookmark mark='m'/> we get the same matrix.""")) as tracker:
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(ig2), FadeIn(Q), run_time=0.7)
+    self.play(Create(marco(PT)), Create(marco(Q)), run_time=0.7)
+self.wait(1.5)
+
+# el ejemplo se va; la cadena con letras
+self.play(*[FadeOut(mob) for mob in self.mobjects if mob is not cabecera], run_time=0.6)
+
+with self.voiceover(text=tr("""Veámoslo con letras. Partimos de <bookmark mark='g'/> un producto de dos matrices con sus columnas transformadas.""",
+                            """Let us see it with letters. We start from <bookmark mark='g'/> a product of two matrices with its columns transformed.""")) as tracker:
+    self.wait_until_bookmark("g")
+    self.play(FadeIn(G0), run_time=0.6)
+self.wait(0.6)
+
+# primer paso: la regla, aplicada al producto (tau viaja junto a la identidad)
+with self.voiceover(text=tr("""Transformar las columnas es multiplicar por la matriz elemental, <bookmark mark='h'/> así que podemos escribir este producto.""",
+                            """Transforming the columns is multiplying by the elementary matrix, <bookmark mark='h'/> so we can write this product.""")) as tracker:
+    self.play(FadeIn(S1), run_time=0.5)
+    self.wait_until_bookmark("h")
+    self.play(*baja(G0, G1, copias=((0, 1), (1, 2), (2, 3), (3, 4)), viajan=((4, 7),), aparecen=(5, 6, 8)), run_time=1.1)
+self.wait(0.6)
+
+# segundo paso: los paréntesis se desplazan
+with self.voiceover(text=tr("""El producto de matrices es asociativo, <bookmark mark='k'/> así que podemos desplazar los paréntesis.""",
+                            """The product of matrices is associative, <bookmark mark='k'/> so we can move the parentheses.""")) as tracker:
+    self.play(FadeIn(S2), run_time=0.5)
+    self.wait_until_bookmark("k")
+    self.play(*baja(G1, G2, copias=((2, 1), (3, 3), (5, 4), (6, 5), (7, 6), (8, 7)), viajan=((1, 2), (4, 8)), arco=-PI/3), run_time=1.2)
+self.wait(0.6)
+
+# tercer paso: la regla, leída de derecha a izquierda, aplicada a B (tau vuelve junto a B)
+with self.voiceover(text=tr("""Y multiplicar la segunda matriz por la matriz elemental <bookmark mark='q'/> es transformar sus columnas.""",
+                            """And multiplying the second matrix by the elementary matrix <bookmark mark='q'/> is transforming its columns.""")) as tracker:
+    self.play(FadeIn(S3), run_time=0.5)
+    self.wait_until_bookmark("q")
+    self.play(*baja(G2, G3, copias=((1, 1), (2, 2), (3, 3), (8, 5)), viajan=((6, 4),)), run_time=1.1)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Así pues, <bookmark mark='x'/> transformar las columnas de un producto da lo mismo que transformar las columnas de la segunda matriz.""",
+                            """So <bookmark mark='x'/> transforming the columns of a product gives the same as transforming the columns of the second matrix.""")) as tracker:
+    self.wait_until_bookmark("x")
+    extremos = [G0, VGroup(*G3[0][1:])]; antes = destaca(self, extremos, factor=1.15)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    suelta(self, extremos, antes)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Por eso desde ahora <bookmark mark='s'/> escribimos esta expresión sin paréntesis.""",
+                            """That is why from now on <bookmark mark='s'/> we write this expression without parentheses.""")) as tracker:
+    self.wait_until_bookmark("s")
+    self.play(*[TransformFromCopy(G3[0][o], G4[0][d]) for o, d in ((1, 0), (3, 1), (4, 2))], run_time=1.0)
+    self.play(FadeIn(sinp), run_time=0.5)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 8 - Lo que no es una transformación elemental
+
+A la izquierda, la matriz del ejemplo. De ella salen dos flechas, cada una con un aspa roja: arriba, hacia la matriz
+con la primera columna multiplicada por cero; abajo, hacia la matriz con la tercera columna restada de sí misma. A la
+derecha de cada una, su rótulo y, cuando la voz la nombra, la condición que la excluye ($\alpha\ne 0$ en el Tipo II,
+$j\ne i$ en el Tipo I). Abajo, la frase final.
+
+#+name: No son elementales
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Lo que no es una transformación elemental", "What is not an elementary operation"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+A = matriz(A_COLS).move_to([-5.2, 0.35, 0])
+lA = tx(r"\Mat{A}", COLOR_MA, 40).next_to(A, DOWN, buff=0.22)
+Z1 = matriz([[0, 0], A_COLS[1], A_COLS[2]]).move_to([-0.9, 1.7, 0])
+Z2 = matriz([A_COLS[0], A_COLS[1], [0, 0]]).move_to([-0.9, -1.0, 0])
+fl1 = Arrow(A.get_right() + 0.25*UP, Z1.get_left(), buff=0.2, stroke_width=4, color=GRAY_B)
+fl2 = Arrow(A.get_right() + 0.25*DOWN, Z2.get_left(), buff=0.2, stroke_width=4, color=GRAY_B)
+x1, x2 = aspa(fl1.get_center()), aspa(fl2.get_center())
+n1 = rotulo("multiplicar una columna por cero", "multiplying a column by zero", 34, WHITE)
+n2 = rotulo("restar una columna a sí misma", "subtracting a column from itself", 34, WHITE)
+n1.move_to([0.9, 2.1, 0], aligned_edge=LEFT); n2.move_to([0.9, -0.6, 0], aligned_edge=LEFT)
+c1 = fila([tau_pr(r"\alpha", "i", font_size=56), colorea(tx(r"\alpha\ne 0", font_size=44), {0: COLOR_ESCALAR}, 4)], buff=0.5)
+c2 = fila([tau_su(r"\lambda", "i", "j", font_size=56), tx(r"j\ne i", font_size=44)], buff=0.5)
+c1.move_to([0.9, 1.25, 0], aligned_edge=LEFT); c2.move_to([0.9, -1.45, 0], aligned_edge=LEFT)
+fin = rotulo("Con estas dos condiciones, toda transformación elemental se puede deshacer",
+             "With these two conditions, every elementary operation can be undone", 36, COLOR_TAU).move_to([0, -3.2, 0])
+
+with self.voiceover(text=tr("""Hay dos operaciones parecidas que no son transformaciones elementales.""",
+                            """There are two similar operations that are not elementary operations.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(A), FadeIn(lA), run_time=1.0)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Multiplicar una columna por cero <bookmark mark='z'/> no lo es: la columna se pierde, <bookmark mark='p'/> y no hay manera de recuperarla.""",
+                            """Multiplying a column by zero <bookmark mark='z'/> is not one: the column is lost, <bookmark mark='p'/> and there is no way to get it back.""")) as tracker:
+    fA = franja_columna(A, 0, COLOR_TAU)
+    self.play(FadeIn(fA), FadeIn(n1), run_time=0.5)
+    self.wait_until_bookmark("z")
+    self.play(GrowArrow(fl1), FadeIn(Z1), run_time=0.7)
+    self.play(Create(x1), run_time=0.4)
+    self.wait_until_bookmark("p")
+    fZ = franja_columna(Z1, 0, COLOR_TAU)
+    self.play(FadeIn(fZ), run_time=0.3)
+    self.wait(max(0.8, tracker.get_remaining_duration()))
+    self.play(FadeOut(fA), FadeOut(fZ), run_time=0.3)
+self.wait(0.6)
+
+with self.voiceover(text=tr("""Restar una columna a sí misma <bookmark mark='z'/> tampoco lo es, por la misma razón.""",
+                            """Subtracting a column from itself <bookmark mark='z'/> is not one either, for the same reason.""")) as tracker:
+    fA = franja_columna(A, 2, COLOR_TAU)
+    self.play(FadeIn(fA), FadeIn(n2), run_time=0.5)
+    self.wait_until_bookmark("z")
+    self.play(GrowArrow(fl2), FadeIn(Z2), run_time=0.7)
+    self.play(Create(x2), run_time=0.4)
+    fZ = franja_columna(Z2, 2, COLOR_TAU)
+    self.play(FadeIn(fZ), run_time=0.3)
+    self.wait(max(0.6, tracker.get_remaining_duration()))
+    self.play(FadeOut(fA), FadeOut(fZ), run_time=0.3)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Por eso, en las transformaciones de Tipo dos <bookmark mark='a'/> el número debe ser distinto de cero, <bookmark mark='b'/> y en las de Tipo uno los dos índices deben ser distintos.""",
+                            """That is why, in the operations of Type two, <bookmark mark='a'/> the number must be different from zero, <bookmark mark='b'/> and in those of Type one the two indices must be different.""")) as tracker:
+    self.wait_until_bookmark("a")
+    self.play(FadeIn(c1), run_time=0.6)
+    self.wait_until_bookmark("b")
+    self.play(FadeIn(c2), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Con estas dos condiciones, <bookmark mark='d'/> toda transformación elemental se puede deshacer.""",
+                            """With these two conditions, <bookmark mark='d'/> every elementary operation can be undone.""")) as tracker:
+    self.wait_until_bookmark("d")
+    self.play(FadeIn(fin), run_time=0.6)
+self.wait(1.3)   # entre escenas, 1,3 s
+#+END_SRC
+
+*** Escena 9 - Resumen y anuncio
+
+Cuatro filas, cada una en su frase: la transformación de Tipo II con su descripción, la matriz elemental de Tipo II,
+la regla para cualquier transformación elemental, recuadrada, y la regla del producto con la expresión sin paréntesis.
+
+#+name: Resumen
+#+BEGIN_SRC python :eval no
+self.creditos()
+cabecera = Tex(tr("Resumen", "Key Takeaways"), font_size=44).set_color(COLOR_TITULO).to_edge(UP)
+OPG = tau_pr(r"\alpha", "i", font_size=72)
+t1 = rotulo("Tipo II: multiplica una columna por un número distinto de cero", "Type II: multiplies a column by a nonzero number", 34)
+fila([OPG, t1], buff=0.6).move_to([0, 2.25, 0])
+SIM = colorea(tx(t_Mpr(r"\alpha", "i", "I"), font_size=60), {0: COLOR_TAU, **k_tau2(1)}, 8)
+t2 = rotulo("matriz elemental de Tipo II", "Type II elementary matrix", 34)
+fila([SIM, t2], buff=0.6).move_to([0, 0.85, 0])
+EG = regla_general(64)
+t3 = rotulo("cualquier transformación elemental", "any elementary operation", 34)
+fila([EG, t3], buff=0.8).move_to([0, -0.75, 0])
+RR = colorea(tx(r"\TECp{\Mat{A}\Mat{B}}=\Mat{A}\big(\TrC[\OEg]{\Mat{B}}\big)", font_size=56),
+             {1: COLOR_MA, 2: COLOR_MB, 4: COLOR_TAU, 6: COLOR_MA, 8: COLOR_MB, 9: COLOR_TAU}, 11)
+G4 = colorea(tx(r"\TrC[\OEg]{\Mat{A}\Mat{B}}", font_size=64), K_G4, 3)
+sinp = rotulo("sin paréntesis:", "without parentheses:", 34)
+fila([RR, sinp, G4], buff=0.7).move_to([0, -2.55, 0])
+
+with self.voiceover(text=tr("""Resumamos. Una transformación elemental de Tipo dos <bookmark mark='t'/> multiplica una columna por un número distinto de cero.""",
+                            """Let us sum up. An elementary operation of Type two <bookmark mark='t'/> multiplies a column by a nonzero number.""")) as tracker:
+    self.play(Write(cabecera), FadeIn(OPG), run_time=1.0)
+    self.wait_until_bookmark("t")
+    self.play(FadeIn(t1), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Al aplicarla a una matriz identidad <bookmark mark='m'/> obtenemos una matriz elemental de Tipo dos.""",
+                            """When we apply it to an identity matrix <bookmark mark='m'/> we get an elementary matrix of Type two.""")) as tracker:
+    self.wait_until_bookmark("m")
+    self.play(FadeIn(SIM), FadeIn(t2), run_time=0.6)
+self.wait(0.8)
+
+with self.voiceover(text=tr("""Aplicar cualquier transformación elemental a las columnas de una matriz <bookmark mark='e'/> da lo mismo que multiplicarla, por la derecha, por la matriz elemental correspondiente.""",
+                            """Applying any elementary operation to the columns of a matrix <bookmark mark='e'/> gives the same as multiplying it, on the right, by the corresponding elementary matrix.""")) as tracker:
+    self.play(FadeIn(EG[0][:2]), FadeIn(t3), run_time=0.6)
+    self.wait_until_bookmark("e")
+    self.play(FadeIn(EG[0][2:]), run_time=0.6)
+    self.play(Create(marco(EG, buff=0.15)), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""Y transformar las columnas de un producto <bookmark mark='r'/> es transformar las columnas de la segunda matriz. <bookmark mark='s'/> Lo escribimos sin paréntesis.""",
+                            """And transforming the columns of a product <bookmark mark='r'/> is transforming the columns of the second matrix. <bookmark mark='s'/> We write it without parentheses.""")) as tracker:
+    self.play(FadeIn(RR[0][:5]), run_time=0.5)
+    self.wait_until_bookmark("r")
+    self.play(FadeIn(RR[0][5:]), run_time=0.6)
+    self.wait_until_bookmark("s")
+    self.play(FadeIn(sinp), FadeIn(G4), run_time=0.6)
+self.wait(1.0)
+
+with self.voiceover(text=tr("""En el próximo vídeo veremos con más detalle las matrices elementales y su notación.""",
+                            """In the next video we will look more closely at the elementary matrices and their notation.""")) as tracker:
+    pass
+
+self.pausa_media()
+#+END_SRC
+
+
+* Trozos comunes de código
+
+Viven en =Comunes.org=, que se tangle a =lib/vm2comun.py= (y a =../videoMath2/lib/vm2comun.py=). Si =vm2comun.py= no
+existe o está anticuado, tangle primero =Comunes.org=.
+
+* Rodando: 1,2,3\dots ¡acción!
+
+# +call: rodando(fichero="L04_V02_TipoIIYColumnas", escena="1", idioma="es", voz="azure")
+# +call: rodando(fichero="L04_V02_TypeIIAndColumns", escena="1", idioma="en", voz="azure")
+
+# +call: montaje(fichero="L04_V02_TipoIIYColumnas", escenas="L04_V02_E00_Portada L04_V02_E01_Ejemplo L04_V02_E02_TipoII L04_V02_E03_MatrizElemental L04_V02_E04_Producto L04_V02_E05_Demostracion L04_V02_E06_ReglaGeneral L04_V02_E07_Reescritura L04_V02_E08_NoElementales L04_V02_E09_Resumen ZCreditosFinales", cierre="L04_V02_E09_Resumen", video="L04_V02_TipoIIYColumnas", idioma="es")
+# +call: montaje(fichero="L04_V02_TypeIIAndColumns", escenas="L04_V02_E00_Portada L04_V02_E01_Ejemplo L04_V02_E02_TipoII L04_V02_E03_MatrizElemental L04_V02_E04_Producto L04_V02_E05_Demostracion L04_V02_E06_ReglaGeneral L04_V02_E07_Reescritura L04_V02_E08_NoElementales L04_V02_E09_Resumen ZCreditosFinales", cierre="L04_V02_E09_Resumen", video="L04_V02_TypeIIAndColumns", idioma="en")
+
+# +call: guion(fichero="L04_V02_TipoIIYColumnas", idioma="es")
+# +call: guion(fichero="L04_V02_TipoIIYColumnas", idioma="en")
+
+Los bloques =rodando=, =rodandoHD=, =montaje=, =fotogramas= y =guion= son copia de los de
+=L02-V07-LinealidadMatrizPorVector.org=.
+
+** Generamos un fichero ~mpeg~ por cada escena
+
+#+name: rodando
+#+BEGIN_SRC bash :var fichero="L04_V02_TipoIIYColumnas" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -pql $fichero.py --disable_caching
+#+END_SRC
+
+#+name: rodandoHD
+#+BEGIN_SRC bash :var fichero="L04_V02_TipoIIYColumnas" :var escena="1" :var idioma="es" :var voz="azure" :results silent
+[ "$idioma" = "en" ] && cd ../videoMath2/lib || cd lib
+echo "$escena" | VOZ=$voz ~/.venvs/manim/bin/manim -qh $fichero.py --disable_caching
+#+END_SRC
+
+** Montaje: concatenar las escenas, música de entrada y salida, subtítulos
+
+El vídeo final se monta a partir de los mp4 de las escenas (no de la
+clase del vídeo completo): corregir una escena no obliga a renderizarlo
+todo ni a pagar otra vez la voz, y los límites entre escenas quedan
+exactos. Cada segmento se recodifica igualando la duración del audio y
+del vídeo (concatenar sin recodificar deja un parón en cada unión, pues
+manim genera el audio unas décimas más largo que la imagen). La música
+suena en la portada (volumen =volumen=) y se funde cuando empieza la
+primera escena; vuelve al empezar la escena =cierre= (bajo la voz, con
+=volumen_voz=), sube en la última escena (los créditos) y se funde a
+negro con la imagen. La voz se mide entera y se lleva a -16 LUFS con
+una ganancia fija y un limitador (no con =loudnorm= en una pasada, que
+subía el volumen poco a poco al empezar). Los =.srt= de las escenas se desplazan y se
+funden en un único =video.srt= junto al mp4 (para subirlo a YouTube).
+
+=escenas= es la lista ordenada de clases; =cierre= la escena en la que
+vuelve la música (el resumen). El mp4 y el srt finales quedan en la raíz del repositorio del
+idioma.
+
+#+name: montaje
+#+BEGIN_SRC bash :var fichero="LXX_VYY_FileName" :var escenas="LXX_VYY_E00_Portada LXX_VYY_E01_Introduccion LXX_VYY_E02_TemaEscena LXX_VYY_E03_TemaEscena LXX_VYY_E04_TemaEscena LXX_VYY_E05_Resumen ZCreditosFinales" :var cierre="LXX_VYY_E05_Resumen" :var video="LXX_VYY_NombreVideo" :var idioma="es" :var calidad="1080p60" :var musica="music/3Blue1Brown-Zeta-X3.mp3" :var volumen="0.25" :var volumen_voz="0.04" :results output
+export LC_ALL=C   # decimales con punto para bc y printf
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+dir=$raiz/lib/media/videos/$fichero/$calidad
+tmp=$raiz/tmp/$video; mkdir -p $tmp; rm -f $tmp/seg_*.mp4
+
+# 1. Un segmento por escena, con audio y vídeo de la misma duración exacta
+i=0; lista=""; offsets=""; T=0; T0=""; Tc=""
+for esc in $escenas; do
+  seg=$(printf "%s/seg_%02d.mp4" $tmp $i)
+  dur=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=duration -of default=nk=1:nw=1 $dir/$esc.mp4)
+  fps=$(ffprobe -loglevel error -select_streams v:0 -show_entries stream=r_frame_rate -of default=nk=1:nw=1 $dir/$esc.mp4)
+  if ffprobe -loglevel error -select_streams a -show_entries stream=codec_type -of csv=p=0 $dir/$esc.mp4 | grep -q audio; then
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -af "aresample=48000,apad" -ac 2 -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  else
+    ffmpeg -loglevel error -y -i $dir/$esc.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t $dur -r $fps -fps_mode cfr -pix_fmt yuv420p -c:v libx264 -crf 18 -preset fast -c:a aac -b:a 192k $seg
+  fi
+  d=$(ffprobe -loglevel error -show_entries format=duration -of default=nk=1:nw=1 $seg)
+  offsets="$offsets $T"; [ "$esc" = "$cierre" ] && Tc=$T
+  printf "%2d  %-55s %8.3f s  (empieza en %8.3f)\n" $i $esc $d $T
+  T=$(bc -l <<< "$T+$d"); [ -z "$T0" ] && T0=$d; dl=$d
+  lista="$lista $seg"; i=$((i+1))
+done
+n=$i; Tl=$(bc -l <<< "$T-$dl"); [ -z "$Tc" ] && Tc=$Tl
+printf "Duración total %.3f s; música hasta %.3f s, desde %.3f s (bajo la voz) y desde %.3f s (créditos)\n" $T $T0 $Tc $Tl
+
+# 2. Concatenación recodificada, voz normalizada, música de entrada y salida, fundido final
+inputs=""; fc=""; k=0
+for seg in $lista; do inputs="$inputs -i $seg"; fc="$fc[$k:v][$k:a]"; k=$((k+1)); done
+# La voz se mide entera y recibe una ganancia fija hasta -16 LUFS, con un limitador para los picos.
+# (loudnorm en una pasada ajusta la ganancia sobre la marcha: la primera frase quedaba 5 dB más baja.)
+ia=""; for k in $(seq 0 $((n-1))); do ia="$ia[$k:a]"; done
+I=$(ffmpeg -hide_banner -nostats $inputs -filter_complex "${ia}concat=n=$n:v=0:a=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '$1=="I:"{v=$2} END{print v}')
+ganancia=$(bc -l <<< "-16 - ($I)"); printf "Voz: %s LUFS; ganancia %.2f dB\n" $I $ganancia
+fin_m1=$(bc -l <<< "$T0+5"); tfade=$(bc -l <<< "$T-6")
+dur_m2=$(bc -l <<< "$Tl-$Tc"); ms_m2=$(printf "%.0f" $(bc -l <<< "$Tc*1000")); fade_m2=$(bc -l <<< "$dur_m2-1")
+fin_m3=$(bc -l <<< "$T-$Tc"); ms_m3=$(printf "%.0f" $(bc -l <<< "$Tl*1000"))
+ffmpeg -loglevel error -y $inputs -i $musica -i $musica -i $musica -filter_complex "
+  ${fc}concat=n=$n:v=1:a=1[v0][a0];
+  [a0]volume=${ganancia}dB,alimiter=limit=0.84:level=false[voz];
+  [$n:a]atrim=0:$fin_m1,volume=$volumen,afade=t=in:st=0:d=1,afade=t=out:st=$T0:d=5[m1];
+  [$((n+1)):a]atrim=0:$dur_m2,volume=$volumen_voz,afade=t=in:st=0:d=3,afade=t=out:st=$fade_m2:d=1,adelay=delays=${ms_m2}:all=1[m2];
+  [$((n+2)):a]atrim=$dur_m2:$fin_m3,asetpts=PTS-STARTPTS,volume=$volumen,afade=t=in:st=0:d=1,adelay=delays=${ms_m3}:all=1[m3];
+  [voz][m1][m2][m3]amix=inputs=4:duration=first:normalize=0[mix];
+  [mix]afade=t=out:st=$tfade:d=6[a];
+  [v0]fade=t=out:st=$tfade:d=6[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k $raiz/$video.mp4
+echo "Vídeo: $raiz/$video.mp4"
+
+# 3. Subtítulos: desplazar el srt de cada escena y fundirlos en uno
+ESCENAS="$escenas" OFFSETS="$offsets" python3 - "$dir" "$raiz/$video.srt" <<'EOF'
+import sys, os, re
+dir, salida = sys.argv[1], sys.argv[2]
+escenas = os.environ["ESCENAS"].split(); offsets = [float(x) for x in os.environ["OFFSETS"].split()]
+def t2s(t):
+    h, m, s = t.strip().split(":"); s, ms = s.split(",")
+    return int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000
+def s2t(x):
+    ms = round(x*1000); h, r = divmod(ms, 3600000); m, r = divmod(r, 60000); s, ms = divmod(r, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+k, out = 1, []
+for esc, off in zip(escenas, offsets):
+    ruta = f"{dir}/{esc}.srt"
+    if not os.path.exists(ruta): continue
+    for bloque in re.split(r"\n\s*\n", open(ruta, encoding="utf-8").read().strip()):
+        lineas = bloque.strip().splitlines()
+        if len(lineas) < 3 or "-->" not in lineas[1]: continue
+        a, _, b = lineas[1].partition("-->")
+        out.append(f"{k}\n{s2t(t2s(a)+off)} --> {s2t(t2s(b)+off)}\n" + "\n".join(lineas[2:])); k += 1
+open(salida, "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+print(f"Subtítulos: {salida} ({k-1} entradas)")
+EOF
+#+END_SRC
+
+** Comprobar las uniones y los subtítulos
+
+Extrae un fotograma justo antes y justo después de cada instante dado
+(en segundos, separados por espacios; por ejemplo los "empieza en" que
+imprime [[montaje]]) para mirar que no haya parones ni desfases.
+
+#+name: fotogramas
+#+BEGIN_SRC bash :var video="LXX_VYY_NombreVideo" :var idioma="es" :var tiempos="0 10 20" :results output
+[ "$idioma" = "en" ] && raiz=../videoMath2 || raiz=.
+mkdir -p $raiz/tmp/fotogramas
+for t in $tiempos; do
+  for dt in -0.1 0.1; do
+    ti=$(bc -l <<< "$t+$dt"); [ $(bc -l <<< "$ti < 0") = 1 ] && ti=0
+    ffmpeg -loglevel error -y -ss $ti -i $raiz/$video.mp4 -frames:v 1 $raiz/tmp/fotogramas/$(printf "%08.2f" $ti).png
+  done
+done
+ls $raiz/tmp/fotogramas
+#+END_SRC
+
+** Extraer el guion (la narración) para revisarlo
+
+Recorre el fichero de python y saca, escena por escena, los textos
+~tr(...)~ del idioma pedido: en prosa la narración (los que están dentro
+de ~self.voiceover~) y entre corchetes los textos que aparecen en
+pantalla. Sirve para revisar el guion sin leer código y para la
+descripción o los subtítulos del vídeo. Como los dos py solo difieren
+en =LANG=, lee siempre el fichero español (=./lib/=).
+
+#+name: guion
+#+BEGIN_SRC python :python python3 :var fichero="LXX_VYY_FileName" :var idioma="es" :results output
+import ast, textwrap
+
+arbol = ast.parse(open(f"lib/{fichero}.py", encoding="utf-8").read())
+idx   = 0 if idioma == "es" else 1
+
+def texto(nodo):
+    try:
+        return ast.literal_eval(nodo)
+    except Exception:
+        return ast.unparse(nodo)
+
+def es_tr(n):
+    return (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == "tr" and len(n.args) >= 2)
+
+def es_borrado(stmt):
+    return ast.unparse(stmt).startswith("self.play(*[FadeOut(mob) for mob in self.mobjects])")
+
+# Primera clase con construct(): la del vídeo completo.
+construct = next(f for c in arbol.body if isinstance(c, ast.ClassDef)
+                 for f in c.body if isinstance(f, ast.FunctionDef) and f.name == "construct")
+
+escena, items = 0, []   # la portada es la escena 0
+def volcar():
+    global items
+    if items:
+        print(f"==== {'Escena' if idioma == 'es' else 'Scene'} {escena} ====\n")
+        for tipo, t in items:
+            if tipo == "voz":
+                print(textwrap.fill(t, 72), "\n")
+            else:
+                print(f"    [{t}]\n")
+    items = []
+
+for stmt in construct.body:
+    if es_borrado(stmt):
+        volcar(); escena += 1; continue
+    en_voz = set()
+    for n in ast.walk(stmt):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "voiceover":
+            en_voz |= {id(s) for s in ast.walk(n) if es_tr(s)}
+    for n in sorted((n for n in ast.walk(stmt) if es_tr(n)), key=lambda n: (n.lineno, n.col_offset)):
+        items.append(("voz" if id(n) in en_voz else "pantalla", texto(n.args[idx])))
+volcar()
+#+END_SRC
+
+** Tangle desde la terminal (sin abrir Emacs)
+
+#+BEGIN_SRC bash :results silent
+emacs --batch -l org --eval '(org-babel-tangle-file "Comunes.org")'   # solo si cambió el código común
+emacs --batch -l org --eval '(org-babel-tangle-file "L04-V02-TipoIIYColumnas.org")'
+#+END_SRC
