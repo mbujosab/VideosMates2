@@ -1114,15 +1114,20 @@ class P00_E06_Transformaciones(EscenaP00):
             ida, vuelta = (dict(path_arc=-PI/2), dict(path_arc=PI/2)) if filas else ({}, {})
             n1, n2 = [g[k] for k in una], [g[k] for k in otra]
             antes = [m.copy() for m in (uno_a, dos_a, *n1, *n2)]
+            # los colores de cada pareja se mantienen en la operación, para seguir de dónde sale cada número y adónde va (Marcos, 2026-12-28)
+            con_color = [m.copy().set_color(c) for m, c in zip((uno_a, dos_a, *n1, *n2), (COLOR_ESCALAR, PINK, *[COLOR_ESCALAR]*len(n1), *[PINK]*len(n2)))]
+            v1.set_color(COLOR_ESCALAR); v2.set_color(PINK)
             self.play(*[m.animate.set_color(c).scale(e) for ms, c in (((uno_a, n1), COLOR_ESCALAR), ((dos_a, n2), PINK)) for m, e in ((ms[0], 1.6), *[(x, 1.25) for x in ms[1]])], run_time=0.3)
             self.wait(0.7)
             self.play(*[TransformFromCopy(m, v[0][q], **ida) for ms, v in ((n1, v1), (n2, v2)) for m, q in zip(ms, (1, 2))], *[FadeIn(v[0][q]) for v in (v1, v2) for q in (0, 3)],
-                      *[TransformFromCopy(m, q) for m, q in zip(lam, por[0])], TransformFromCopy(mas_a, mas[0][0]), *[Transform(m, c) for m, c in zip((uno_a, dos_a, *n1, *n2), antes)],
+                      *[TransformFromCopy(m, q) for m, q in zip(lam, por[0])], TransformFromCopy(mas_a, mas[0][0]), *[Transform(m, c) for m, c in zip((uno_a, dos_a, *n1, *n2), con_color)],
                       FadeIn(g[16]), FadeIn(g[17]), FadeIn(g[-1]), run_time=0.9)
             self.play(FadeIn(igual), FadeIn(vs), run_time=0.4)
             self.wait(0.7)
             self.play(*[ReplacementTransform(vs[0][q + 1], g[k], **vuelta) for q, k in enumerate(res2)], FadeOut(vs[0][0]), FadeOut(vs[0][-1]),
-                      *[TransformFromCopy(g[k], g[q]) for k, q in zip(una, res1)], *[FadeOut(x) for x in (por, v1, mas, v2, igual)], run_time=0.9)
+                      *[TransformFromCopy(g[k], g[q].set_color(COLOR_ESCALAR)) for k, q in zip(una, res1)], *[FadeOut(x) for x in (por, v1, mas, v2, igual)], run_time=0.9)
+            self.wait(0.5)
+            self.play(*[Transform(m, c) for m, c in zip((uno_a, dos_a, *n1, *n2), antes)], *[g[q].animate.set_color(COLOR_C) for q in res1], run_time=0.4)
         # las dos abreviaturas de las transformaciones elementales: se quitan al llegar las matrices elementales y vuelven con el coste (Marcos, 2026-12-27)
         abr = VGroup(*[VGroup(M(f, 46), T(e, i, 26, GRAY_B), M(c, 30, GRAY_B)).arrange(DOWN, buff=0.2) for f, e, i, c in
                        [(r"\OEsu{\lambda}{i}{j}", r"al vector $j$ se le suma $\lambda$ veces el vector $i$", r"$\lambda$ times vector $i$ is added to vector $j$", r"i\neq j"),
@@ -1223,12 +1228,16 @@ class P00_E06_Transformaciones(EscenaP00):
         # expresión algebraica, como la matriz elemental. Orden (Marcos, 2026-12-28): la primera ventaja se liga con las tres abreviaturas, que es
         # como se lee; la segunda, con la izquierda y la derecha, que ya enlaza con su papel de factor de un producto. Y una sola indicación por
         # cosa: con cuatro ampliaciones seguidas de la abreviatura y del operador, la indicación perdía efecto
-        with self.voiceover(pausa=0.5, text=tr("""El libro usa <bookmark mark='o'/> un operador que reúne las dos ventajas. Indica la transformación de un vistazo y no depende del orden de la matriz, como la anotación junto a la flecha: <bookmark mark='a'/> bajo el operador se escribe una abreviatura.<bookmark mark='v3'/>""",
-                                    """The book uses <bookmark mark='o'/> an operator that brings the two advantages together. It indicates the operation at a glance and does not depend on the order of the matrix, like the annotation next to the arrow: <bookmark mark='a'/> under the operator we write an abbreviation.""")) as tracker:
+        # Frases cortas, cada una en su locución y con pausa detrás: las tomas largas salían tan deprisa que no se entendían (Marcos, 2026-12-28)
+        with self.voiceover(pausa=0.7, text=tr("""El libro usa <bookmark mark='o'/> un operador que reúne las dos ventajas. Indica la transformación de un vistazo y no depende del orden de la matriz, como la anotación junto a la flecha.""",
+                                    """The book uses <bookmark mark='o'/> an operator that brings the two advantages together. It indicates the operation at a glance and does not depend on the order of the matrix, like the annotation next to the arrow.""")) as tracker:
             limpia(self, gran, og_E, og_A, misma)
             en_marca(self, "o", VGroup(*op[0][0:16]))
-            ab = VGroup(*op[0][1:10])
-            senala(self, ab, marca="a", color=None, escala=1.3, t=1.4)
+        # qué es el operador y qué la abreviatura, cada cosa señalada en su palabra («bajo el operador» sonaba todo seguido; Marcos, 2026-12-28)
+        with self.voiceover(pausa=0.6, text=tr("""El operador es <bookmark mark='t'/> la letra griega tau. Y debajo <bookmark mark='a'/> se escribe una abreviatura de la transformación.""",
+                                    """The operator is <bookmark mark='t'/> the Greek letter tau. And under it <bookmark mark='a'/> we write an abbreviation of the operation.""")) as tracker:
+            senala(self, op[0][0], marca="t", escala=1.8, t=1.2)
+            senala(self, VGroup(*op[0][1:10]), marca="a", escala=1.3, t=1.6)
         
         # Dos abreviaturas, con su lectura explícita y sus condiciones (Marcos, 2026-12-28, tras la auditoría 7). El intercambio tiene abreviatura en el
         # libro, pero no es una transformación elemental sino una secuencia de ellas: como el vídeo no lo usa, no se enseña
@@ -1267,34 +1276,40 @@ class P00_E06_Transformaciones(EscenaP00):
             self.play(LaggedStart(*[FadeIn(VGroup(*sec[0][i:j])) for i, j in TROZOS], lag_ratio=0.8), run_time=2.4)
             self.wait_until_bookmark("l")
             self.play(LaggedStart(*[FadeIn(l) for l in lecs], lag_ratio=0.6), run_time=1.6)
-        with self.voiceover(pausa=2.0, text=tr("""Con matrices elementales, <bookmark mark='e'/> esta misma secuencia es un producto por cuatro matrices <bookmark mark='u'/> de orden 'n'. <bookmark mark='x'/> Cada transformación hace en la expresión el mismo papel que su matriz elemental. Conviene leer <bookmark mark='s'/> estos símbolos como matrices en un producto.<bookmark mark='v2'/>""",
-                                    """With elementary matrices, <bookmark mark='e'/> this same sequence is a product by four matrices <bookmark mark='u'/> of order 'n'. <bookmark mark='x'/> Each operation plays the same role in the expression as its elementary matrix. It helps to read <bookmark mark='s'/> these symbols as matrices in a product.""")) as tracker:
+        with self.voiceover(pausa=0.9, text=tr("""Con matrices elementales, <bookmark mark='e'/> esta misma secuencia es un producto por cuatro matrices <bookmark mark='u'/> de orden 'n'.<bookmark mark='v3'/>""",
+                                    """With elementary matrices, <bookmark mark='e'/> this same sequence is a product by four matrices <bookmark mark='u'/> of order 'n'.""")) as tracker:
             self.wait_until_bookmark("e")
             self.play(TransformFromCopy(sec[0][0], sec_e[0][0]), *[TransformFromCopy(VGroup(*sec[0][i:j]), VGroup(*sec_e[0][2*k+1:2*k+3])) for k, (i, j) in enumerate(TROZOS)], FadeIn(ord_A), run_time=1.0)
             self.wait_until_bookmark("u")
             self.play(FadeIn(ord_e), run_time=0.3)
             senala(self, ord_e, t=0.7, escala=1.08)
-            self.wait_until_bookmark("x")
+        with self.voiceover(pausa=0.9, text=tr("""A cada transformación le corresponde una matriz elemental.""",
+                                    """Each operation corresponds to one elementary matrix.""")) as tracker:
             for k, (i, j) in enumerate(TROZOS):       # cada transformación con su matriz elemental, por parejas
-                senala(self, VGroup(*sec[0][i:j]), VGroup(*sec_e[0][2*k+1:2*k+3]), t=0.3, color=None, escala=1.25)
-            senala(self, VGroup(*sec[0][1:]), marca="s", t=1.6, color=None, escala=1.2)      # «estos símbolos»: las cuatro transformaciones (Marcos, 2026-12-28)
+                senala(self, VGroup(*sec[0][i:j]), VGroup(*sec_e[0][2*k+1:2*k+3]), t=0.35, color=None, escala=1.25)
+        with self.voiceover(pausa=2.0, text=tr("""Conviene leer <bookmark mark='s'/> estos símbolos como si fueran matrices en un producto.<bookmark mark='v2'/>""",
+                                    """It helps to read <bookmark mark='s'/> these symbols as if they were matrices in a product.""")) as tracker:
+            senala(self, VGroup(*sec[0][1:]), marca="s", t=1.8, color=None, escala=1.2)      # «estos símbolos»: las cuatro transformaciones (Marcos, 2026-12-28)
         
         # el mismo gesto que en la notación habitual y en el selector: los paréntesis se van a la vista
         # «como matrices en un producto» ya liga con esto: aquí no se repite, y la frase de entrada dice que ahora hay transformaciones a los
         # dos lados (Marcos, 2026-12-28)
-        with self.voiceover(pausa=2.0, text=tr("""Cuando hay transformaciones a los dos lados de la matriz, da igual el orden: transformar <bookmark mark='f'/> primero las filas <bookmark mark='c'/> y después las columnas <bookmark mark='d'/> da lo mismo <bookmark mark='o'/> que hacerlo en el orden contrario. Así que <bookmark mark='p'/> tampoco hacen falta paréntesis.<bookmark mark='w'/><bookmark mark='v2'/>""",
-                                    """When there are operations on both sides of the matrix, the order does not matter: operating <bookmark mark='f'/> on the rows first <bookmark mark='c'/> and on the columns afterwards <bookmark mark='d'/> gives the same result <bookmark mark='o'/> as doing it in reverse order. So <bookmark mark='p'/> no parentheses are needed here either.""")) as tracker:
+        with self.voiceover(pausa=0.7, text=tr("""Puede haber transformaciones a los dos lados de la matriz.""",
+                                    """There can be operations on both sides of the matrix.""")) as tracker:
             d = dos[0]
             # la matriz con una transformación a cada lado, desde que la voz lo dice; los paréntesis llegan con «primero las filas»
-            self.play(*[FadeOut(m) for m in (sec, sec_e, ord_e, ord_A, lecs)], run_time=0.5)
+            self.play(*[FadeOut(x) for x in (sec, sec_e, ord_e, ord_A, lecs)], run_time=0.5)
             self.play(*[FadeIn(d[k]) for k in (1, 2, 4, 5)], run_time=0.5)
+        with self.voiceover(pausa=0.9, text=tr("""En ese caso da igual el orden. Transformar <bookmark mark='f'/> primero las filas <bookmark mark='c'/> y después las columnas <bookmark mark='d'/> da lo mismo <bookmark mark='o'/> que hacerlo al revés.""",
+                                    """In that case the order does not matter. Operating <bookmark mark='f'/> on the rows first <bookmark mark='c'/> and on the columns afterwards <bookmark mark='d'/> gives the same result <bookmark mark='o'/> as doing it the other way round.""")) as tracker:
             self.wait_until_bookmark("f")
             self.play(FadeIn(d[0]), FadeIn(d[3]), run_time=0.4)
-            self.wait_until_bookmark("c")
             self.wait_until_bookmark("d")
             self.play(FadeIn(d[6]), FadeIn(d[8]), FadeIn(d[12]), *[TransformFromCopy(d[i], d[j]) for i, j in ((2, 9), (4, 10), (5, 11))], run_time=0.8)
             self.wait_until_bookmark("o")
             self.play(TransformFromCopy(d[1], d[7], path_arc=-0.8), run_time=0.7)
+        with self.voiceover(pausa=2.0, text=tr("""Así que <bookmark mark='p'/> tampoco hacen falta paréntesis.<bookmark mark='v3'/>""",
+                                    """So <bookmark mark='p'/> no parentheses are needed here either.""")) as tracker:
             self.wait_until_bookmark("p")
             u = uno[0]; u2 = u.copy()
             self.play(*[FadeOut(d[k]) for k in (0, 3, 6, 8, 12)], *[ReplacementTransform(d[i], u[j]) for i, j in ((1, 0), (2, 1), (4, 2), (5, 3))],
@@ -1303,11 +1318,13 @@ class P00_E06_Transformaciones(EscenaP00):
         
         # El cierre dice que la transposición cambia de lado los operadores, y de este no se había dicho (auditoría 7 y Marcos, 2026-12-28):
         # la misma idea que con el selector, con la fórmula de la introducción del libro
-        with self.voiceover(pausa=1.5, text=tr("""Y, como ocurre con el selector, la transposición <bookmark mark='t'/> cambia de lado el operador: transformar las filas y después transponer <bookmark mark='d'/> da lo mismo que transponer primero y transformar después las columnas.<bookmark mark='v2'/>""",
-                                    """And, as with the selector, transposition <bookmark mark='t'/> moves the operator to the other side: operating on the rows and then transposing <bookmark mark='d'/> gives the same result as transposing first and then operating on the columns.""")) as tracker:
+        with self.voiceover(pausa=1.0, text=tr("""Como ocurre con el selector, la transposición <bookmark mark='t'/> cambia de lado el operador.""",
+                                    """As with the selector, transposition <bookmark mark='t'/> moves the operator to the other side.""")) as tracker:
             self.play(*[FadeOut(x) for x in uno[0]], run_time=0.4)
             self.wait_until_bookmark("t")
             self.play(FadeIn(VGroup(*tra[0][:N_TRA])), run_time=0.5)
+        with self.voiceover(pausa=1.8, text=tr("""Transformar las filas y después transponer <bookmark mark='d'/> da lo mismo que transponer primero y transformar después las columnas.""",
+                                    """Operating on the rows and then transposing <bookmark mark='d'/> gives the same result as transposing first and then operating on the columns.""")) as tracker:
             self.wait_until_bookmark("d")
             self.play(FadeIn(VGroup(*tra[0][N_TRA:])), run_time=0.6)
         self.play(FadeOut(tra), run_time=0.4)
@@ -1332,10 +1349,11 @@ class P00_E06_Transformaciones(EscenaP00):
             self.play(*[FadeIn(ie[0][k]) for k in (3, 4, 5)], FadeIn(ie_n), run_time=0.5)
         
         # de ahí sale que se opere con él como con una matriz en un producto (Marcos, 2026-12-28)
-        with self.voiceover(pausa=2.0, text=tr("""Por eso, quien lea <bookmark mark='o'/> el operador como <bookmark mark='p'/> el producto por una matriz elemental no se equivocará.<bookmark mark='v3'/>""",
-                                    """That is why anyone who reads <bookmark mark='o'/> the operator as <bookmark mark='p'/> the product by an elementary matrix will not go wrong.""")) as tracker:
-            senala(self, VGroup(*g[0:3]), marca="o", t=0.6, color=None, escala=1.2)
-            senala(self, VGroup(*g[11:17]), marca="p", t=1.2, color=None, escala=1.2)
+        # solo el operador y la matriz elemental, en amarillo (Marcos, 2026-12-28); el verbo delante, para que la frase no quede colgando
+        with self.voiceover(pausa=2.0, text=tr("""Por eso, en una expresión algebraica no se equivocará quien lea <bookmark mark='o'/> el operador como <bookmark mark='p'/> una matriz elemental.""",
+                                    """That is why, in an algebraic expression, anyone who reads <bookmark mark='o'/> the operator as <bookmark mark='p'/> an elementary matrix will not go wrong.""")) as tracker:
+            senala(self, g[1], g[2], marca="o", t=0.9, escala=1.6)
+            senala(self, ie[0][4], ie[0][5], marca="p", t=1.4, escala=1.4)
         
         with self.voiceover(text=tr("""El coste <bookmark mark='c'/> es un símbolo nuevo <bookmark mark='t'/> y dos abreviaturas.""",
                                     """The cost <bookmark mark='c'/> is one new symbol <bookmark mark='t'/> and two abbreviations.""")) as tracker:

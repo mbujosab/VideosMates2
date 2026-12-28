@@ -1336,6 +1336,20 @@ L02-V08 se quitó `L02_V08_E01_Raciones`, escena que ya no existe. Falta que Mar
   No aplicado, de acuerdo con Marcos: el inciso «salvo que su nombre lo indique» en 10:25 (Opus) y llevar la identidad transformada antes de
   la secuencia (Fable). La escena dura 175,5 s; lo posterior a 12:33 se retrasa 17 s (cuarta decisión en 12:50, quinta en 13:12). Inglés, solo
   los `tr()`.
+  **Repaso de Marcos tras escucharla (mismo día): ritmo más pausado.** Las tomas largas salían tan deprisa que no se entendían: las frases se
+  partieron en locuciones cortas, cada una con su pausa (copias `tmp/p00_herramientas/P00-antes-ritmo.org`; tiradas en `tmp/escucha_P00_ritmo/`;
+  vídeo 24:57). 10:43, «El libro usa un operador que reúne las dos ventajas. Indica ..., como la anotación junto a la flecha.» (t1 `cb262afd`);
+  10:54, «El operador es la letra griega tau. Y debajo se escribe una abreviatura de la transformación.» (t1 `5517cf69`; «bajo el operador» sonaba
+  todo seguido), con τ señalada en «la letra griega tau» y la abreviatura en «debajo»; 11:44, «Con matrices elementales, ... de orden 'n'.» (v3
+  `03da3e37`); 11:52, «A cada transformación le corresponde una matriz elemental.» (t1 `f869e55e`; «hace en la expresión el mismo papel que» no se
+  entendía); 11:56, «Conviene leer estos símbolos como si fueran matrices en un producto.» (v2 `bda28cca`); 12:02, «Puede haber transformaciones a
+  los dos lados de la matriz.» (t1 `2fc567ca`); 12:05, «En ese caso da igual el orden. Transformar primero las filas y después las columnas da lo
+  mismo que hacerlo al revés.» (t1 `052d4ebc`); 12:13, «Así que tampoco hacen falta paréntesis.» (v3 `deb24775`); 12:17, «Como ocurre con el
+  selector, la transposición cambia de lado el operador.» (t1 `918ea73b`) y, tras 1 s, 12:22, «Transformar las filas y después transponer da lo
+  mismo que ...» (t1 `639440e2`); 12:46, «Por eso, en una expresión algebraica no se equivocará quien lea el operador como una matriz elemental.»
+  (t1 `7133312e`; el verbo delante, para que el final no quede colgando), señalando en amarillo solo τ₁ y E₁. En la cuenta de 11:20 (filas) y 11:27
+  (columnas), cada pareja conserva su color (amarillo, rosa) en la operación y el vector que no cambia llega amarillo a la matriz transformada.
+  Cuarta decisión en 13:00, quinta en 13:22.
 
 **L02-V07, el mismo día (Marcos)**: en el arranque, «...se distribuye en las sumas, y es asociativo respecto al producto por un
 escalar» / «...and it is associative with respect to scalar multiplication» (antes «podemos sacar el escalar»; fórmula de
