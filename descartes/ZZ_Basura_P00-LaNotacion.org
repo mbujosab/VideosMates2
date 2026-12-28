@@ -1,0 +1,61 @@
+
+* Primera versión de la cuarta decisión, el escalar a la derecha (descartada el 2026-12-27)
+
+Ojo: es falso que con los coeficientes a la izquierda hagan falta paréntesis.
+*** Escena 6b - Cuarta decisión: el escalar, también a la derecha
+
+#+BEGIN_SRC python :eval no
+self.creditos()
+cab = cabecera("Cuarta decisión: el escalar, también a la derecha", "Fourth decision: the scalar, also on the right")
+# Antes de la definición de Ab, que ya lleva los coeficientes a la derecha (Andrés y Marcos, 2026-12-27); estaba en «Una notación
+# que se puede programar», porque el convenio salió de programar el curso. No hay que distinguir el lado: el producto de números reales es conmutativo.
+conv = VGroup(M(r"\lambda\Vect{b}=\Vect{b}\lambda", 52), M(r"\lambda\Mat{A}=\Mat{A}\lambda", 52)).arrange(RIGHT, buff=1.8).move_to([0, 2.1, 0])
+for c in conv: VGroup(c[0][0], c[0][4]).set_color(COLOR_ESCALAR)
+conv[1][0][1].set_color(COLOR_A); conv[1][0][3].set_color(COLOR_A)
+conm = VGroup(M(r"\lambda\mu=\mu\lambda", 44, COLOR_ESCALAR),
+              T("el producto de números reales es conmutativo", "the product of real numbers is commutative", 30, GRAY_B)).arrange(DOWN, buff=0.35).move_to([0, 0.1, 0])
+# la misma combinación lineal, con los coeficientes a cada lado
+izq = M(r"b_1\big(\VectC{A}{1}\big)+\cdots+b_n\big(\VectC{A}{n}\big)", 44).move_to([-3.4, 0.0, 0])
+der = M(r"\VectC{A}{1}b_1+\cdots+\VectC{A}{n}b_n", 44).move_to([3.4, 0.0, 0])
+for g, As, bs in ((izq[0], (3, 15), (0, 1, 12, 13)), (der[0], (0, 10), (3, 4, 13, 14))):
+    for k in As: g[k].set_color(COLOR_A)
+    for k in bs: g[k].set_color(COLOR_ESCALAR)
+r_izq = T("coeficientes a la izquierda", "coefficients on the left", 28, GRAY_B).next_to(izq, UP, buff=0.3)
+r_der = T("coeficientes a la derecha", "coefficients on the right", 28, GRAY_B).next_to(der, UP, buff=0.3); r_der.match_y(r_izq)
+saca = M(r"\Mat{A}(\Vect{b}\lambda)=(\MV{A}{b})\lambda", 52).move_to([0, -1.8, 0]); x = saca[0]
+VGroup(x[0], x[7]).set_color(COLOR_A); VGroup(x[3], x[10]).set_color(COLOR_ESCALAR)
+cst = coste("ver el escalar a la derecha", "seeing the scalar on the right")
+
+with self.voiceover(text=tr("""La cuarta decisión afecta a los escalares. <bookmark mark='f'/> El escalar de un producto se suele escribir a la izquierda. <bookmark mark='d'/> Con esta notación se puede escribir también a la derecha.""",
+                            """The fourth decision affects the scalars. <bookmark mark='f'/> The scalar of a product is usually written on the left. <bookmark mark='d'/> With this notation it can also be written on the right.""")) as tracker:
+    self.play(Write(cab), run_time=1)
+    self.wait_until_bookmark("f")
+    self.play(*[FadeIn(VGroup(*c[0][0:2])) for c in conv], run_time=0.5)
+    self.wait_until_bookmark("d")
+    self.play(*[FadeIn(c[0][2]) for c in conv], *[TransformFromCopy(c[0][1], c[0][3]) for c in conv], *[TransformFromCopy(c[0][0], c[0][4], path_arc=-1.2) for c in conv], run_time=1.0)
+
+with self.voiceover(pausa=2.5, text=tr("""En general, escribir los escalares <bookmark mark='i'/> a la izquierda <bookmark mark='d'/> o a la derecha da estructuras distintas. <bookmark mark='c'/> Aquí no, porque el producto de números reales es conmutativo.""",
+                                       """In general, writing scalars <bookmark mark='i'/> on the left <bookmark mark='d'/> or on the right gives different structures. <bookmark mark='c'/> Not here, because the product of real numbers is commutative.<bookmark mark='v3'/>""")) as tracker:
+    senala(self, *[x[0][0] for x in conv], marca="i", t=0.4, escala=1.2)
+    senala(self, *[x[0][4] for x in conv], marca="d", t=0.7, escala=1.2)
+    en_marca(self, "c", conm)
+
+with self.voiceover(pausa=2.0, text=tr("""Una combinación lineal de las columnas de una matriz, <bookmark mark='i'/> con los coeficientes a la izquierda, lleva paréntesis. <bookmark mark='c'/> Con los coeficientes a la derecha, no los necesita. <bookmark mark='p'/> Y para sacar un escalar de un producto, <bookmark mark='q'/> basta desplazar los paréntesis.""",
+                            """A linear combination of the columns of a matrix, <bookmark mark='i'/> with the coefficients on the left, has parentheses. <bookmark mark='c'/> With the coefficients on the right, it does not need them. <bookmark mark='p'/> And to take a scalar out of a product, <bookmark mark='q'/> it is enough to move the parentheses.""")) as tracker:
+    self.play(FadeOut(conm), run_time=0.4)
+    en_marca(self, "i", izq, r_izq, run_time=0.5)
+    senala(self, *[izq[0][k] for k in (2, 6, 14, 18)], t=0.7, escala=1.3)
+    en_marca(self, "c", der, r_der, run_time=0.5)
+    en_marca(self, "p", VGroup(*x[0:5]), run_time=0.5)
+    self.wait_until_bookmark("q")
+    # nace del lado izquierdo: solo se mueven los paréntesis
+    par = VGroup(x[1], x[4], x[6], x[9]); par.set_color(COLOR_ESCALAR)
+    self.play(FadeIn(x[5]), *[TransformFromCopy(x[i], x[j]) for i, j in ((0, 7), (2, 8), (3, 10))], *[TransformFromCopy(x[i], x[j], path_arc=-1.0) for i, j in ((1, 6), (4, 9))], run_time=1.2)
+    self.wait(0.6)
+    self.play(par.animate.set_color(WHITE), run_time=0.3)
+
+with self.voiceover(text=tr("""El coste <bookmark mark='c'/> es acostumbrarse a ver el escalar a la derecha.""",
+                            """The cost <bookmark mark='c'/> is getting used to seeing the scalar on the right.""")) as tracker:
+    en_marca(self, "c", cst, run_time=0.4)
+#+END_SRC
+

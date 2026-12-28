@@ -27,6 +27,10 @@ Para un vídeo nuevo:
   3. Generarla; `subir_youtube.py subir|actualizar` la envía porque la ficha la tiene, y
      `subir_youtube.py miniatura ID FICHERO.png` pone solo la miniatura (vídeos sin ficha, V01-V04).
 El número sale de la clave (L01_V10 -> 1.10).
+
+Vídeos fuera del curso (desde P00, muestra A elegida por Marcos el 2026-12-27): misma letra, fondo y franja, sin disco
+numerado y en ámbar, con el rótulo «Para profesores» (clase MiniaturaSuelta; textos y dibujo en SUELTOS):
+    ~/.venvs/manim/bin/python miniatura.py P00
 """
 import os
 import re
@@ -389,6 +393,35 @@ class Miniatura(Scene):
         self.add(franja, sello, titulo, rotulo, dibujo)
 
 
+AMBAR = "#FFB000"
+
+
+def motivo_p00(idioma):          # el mismo símbolo, ¿número o matriz?
+    m = MathTex(r"\boldsymbol{a}", r"^{T}", r"\boldsymbol{b}", font_size=250)
+    m[0].set_color(BLUE); m[2].set_color(ORANGE)
+    izq, der = ("¿número?", "¿matriz?") if idioma == "es" else ("number?", "matrix?")
+    lados = [Text(s, font=FUENTE, weight=BOLD, font_size=66) for s in (izq, der)]
+    m.move_to([0, -0.9, 0]); lados[0].move_to([-4.85, -1.1, 0]); lados[1].move_to([4.85, -1.1, 0])
+    return VGroup(m, *lados)
+
+
+# clave: (título es, título en, rótulo es, rótulo en, dibujo)
+SUELTOS = {"P00": ("Una notación asociativa", "An associative notation", "Para profesores · Álgebra lineal ",
+                   "For teachers · Linear algebra ", motivo_p00)}
+
+
+class MiniaturaSuelta(Scene):
+    def construct(self):
+        idioma = os.environ.get("MINI_IDIOMA", "es")
+        t_es, t_en, r_es, r_en, motivo = SUELTOS[os.environ.get("MINI_CLAVE", "P00")]
+        self.camera.background_color = BLACK
+        franja = Rectangle(width=config.frame_width, height=0.18, stroke_width=0, fill_color=AMBAR, fill_opacity=1).to_edge(DOWN, buff=0)
+        titulo = Text(t_es if idioma == "es" else t_en, font=FUENTE, weight=BOLD, font_size=74, color=AMBAR).to_corner(UL, buff=0.5)
+        rotulo = Text((r_es if idioma == "es" else r_en) + ETIQUETA_IDIOMA[idioma], font=FUENTE, font_size=38, color=GREY_B)
+        rotulo.next_to(titulo, DOWN, buff=0.28).align_to(titulo, LEFT)
+        self.add(franja, titulo, rotulo, motivo(idioma))
+
+
 def genera(claves):
     destino = os.path.join(RAIZ, "miniaturas")
     os.makedirs(destino, exist_ok=True)
@@ -397,7 +430,7 @@ def genera(claves):
             nombre = f"{clave}_{idioma}"
             env = {**os.environ, "MINI_CLAVE": clave, "MINI_IDIOMA": idioma}
             r = subprocess.run([os.path.join(os.path.dirname(sys.executable), "manim"), "-s", "-r", "1280,720",
-                                "--disable_caching", "-v", "WARNING", "miniatura.py", "Miniatura", "-o", nombre],
+                                "--disable_caching", "-v", "WARNING", "miniatura.py", "MiniaturaSuelta" if clave in SUELTOS else "Miniatura", "-o", nombre],
                                cwd=AQUI, env=env, capture_output=True, text=True)
             for linea in (r.stdout + r.stderr).splitlines():
                 if "AVISO" in linea:

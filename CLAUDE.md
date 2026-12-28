@@ -891,13 +891,16 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Personajes**: Omega y sus dos amigos Delta (Δ, `DELTA_COLOR`) y Theta (Θ, `THETA_COLOR`), en `Comunes.org`; la
   voz no los nombra.
 - **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.
-- **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): cuatro auditorías externas aplicadas (la cuarta,
-  doble, con Opus y Fable, el 2026-12-27) y 23 repasos de Marcos (detalle en `Historial.md`); Azure 480p es, 23:01, sin
-  aprobar. Encargos de la quinta, doble y última, escritos el 2026-12-27: `tmp/HANDOFF_P00_auditoria_externa_5_{opus,fable}.md`,
-  que lanza Marcos. Falta también que hable con Andrés de dos frases (6:33, la justificación de la coma final; 18:41, los
-  escalares a la izquierda o a la derecha). Después, inglés (solo en los `tr()`, sin sintetizar), HD, ficha y miniatura. Criterio para
+- **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): cinco auditorías externas aplicadas (la cuarta y la quinta,
+  dobles, con Opus y Fable, el 2026-12-27) y 31 repasos de Marcos (detalle en `Historial.md`); Azure 480p es y HD de prueba
+  (`P00_LaNotacion.mp4`, 2026-12-27, para comprobar que se lee bien), 23:21, sin aprobar. Encargo al libro sobre su introducción enviado ese día. Quinta auditoría, doble y última, aplicada el 2026-12-27 (los dos: se puede aprobar). Guion inglés revisado y auditado ese día (`tmp/auditoria_P00_en_1.md`, aplicada) y sintetizado con Ollie: 480p en `../videoMath2/P00_Notation_azure480p.mp4` (23:47), sin escuchar por Marcos. **Comentarios de Andrés, en curso (2026-12-27)**: linealidad de Ab y A(Bc) = (AB)c antes de la asociatividad, que queda en cuatro igualdades; el escalar a la derecha es ahora la cuarta decisión, antes de definir Ab; sexta auditoría aplicada el 2026-12-28 (se puede aprobar); hecho en el 480p español; faltan el inglés (escrito, sin sintetizar) y el HD, que Marcos no quiere hasta acabar todos los cambios.
+  Falta que Marcos escuche los últimos cambios y hable con Andrés de dos frases (6:33, la justificación de la coma final; 19:01, los
+  escalares a la izquierda o a la derecha). Marcos dio por buenas las tomas españolas nuevas ese día. Después, HD de los dos idiomas (repetir en español las escenas que cambien), ficha y miniatura. Criterio para
   este vídeo: tras cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo. A
   Marcos, las escenas se le nombran por su título y el minuto del vídeo montado, no por su número.
+- **Vídeos fuera del curso** (P00 y los que vengan; Marcos, 2026-12-27): miniatura sin disco y en ámbar (`MiniaturaSuelta` de `lib/miniatura.py`), título de
+  YouTube con gancho («¿Número o matriz? Una notación asociativa para el álgebra lineal», elegido por Marcos) y música propia: Variación Goldberg 18 de Bach por Kimiko
+  Ishizaka (CC0), con `musica = ...` en `ZCreditosFinales`. El curso sigue con «Zeta»; propuesta sin decidir: cambiarla al empezar la lección 3.
 - **Serie X** (ampliación): X01 = el apéndice de ℝ⁰; X02, ℝ^(m×n) como ℝ^(mn); X03, la notación como programa (no
   hasta que Marcos decida sobre los nombres de NAcAL). Plan en `NotacionNacal.org`.
 - **Libro, más adelante**: mantener al día el glosario inglés de `NotacionNacal.org`; centralizar el pie común de las

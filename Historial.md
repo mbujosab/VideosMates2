@@ -1199,6 +1199,143 @@ En «A cada lado del igual hay un vector...», una llave amarilla con el rótulo
 locución, en vez de los dos lados creciendo en amarillo a la vez (no se distinguían). Solo imagen, sin tomas nuevas ni cambio de
 duración; los cuatro 480p vueltos a montar (L02-V07 es 0:36, en 0:37; L02-V08 es 0:38, en 0:42). En las líneas de montaje de
 L02-V08 se quitó `L02_V08_E01_Raciones`, escena que ya no existe. Falta que Marcos lo vea.
+  **P00, quinta auditoría externa, doble (`tmp/auditoria_P00_5_opus.md`: aprobar tras un arreglo; `tmp/auditoria_P00_5_fable.md`: aprobar), 2026-12-27**.
+  Repaso 24: en el inciso de econometría la voz decía «la ecuación del modelo» y la pantalla enseña la del ajuste (β̂, ê); ahora dice «la ecuación del ajuste»
+  (Marcos: hablar del modelo obligaría a hablar de variables aleatorias), con una toma sin la subida de «No obstante, en econometría» que Marcos oyó
+  (v2 `a60a21a4`, elegida por el tono del arranque entre ocho tiradas, sin escuchar). Copia: `cache.json.antes_P00_repaso24_20261227`.
+  Repaso 25 (2026-12-27; las dos propuestas de Fable, solo imagen, aceptadas por Marcos): en «Primera decisión», la cadena transformar-**A**-seleccionar entra
+  antes y su último factor pasa de corchetes a paréntesis, con el rótulo «vector», en «ya no forman una sola cadena» (marca injertada); en «Cuarta decisión», la
+  referencia a Strang (pp. 71-72) dice «Tres maneras de multiplicar matrices» y va bajo las tres lecturas, no bajo el recuadro.
+  **P00, inglés, revisión del guion antes de sintetizar (2026-12-27)**: comparado frase a frase con la introducción inglesa del libro
+  (`partes/en/Cap00B-IntroduccionAlLibro.tex`) y con `vocabulario-es-en.org`; 41 de las 112 locuciones retocadas y una docena de rótulos. Lo principal:
+  *elementary operations*, *operate on the columns* e *interchange* (decía *transformations*, *transform*, *swap*, *exchange*); *three types of objects*;
+  el título inglés del libro (*A Course in Linear Algebra*) y, al final, «The first ten lectures of the book are available in English» en lugar de avisar de
+  que el libro está en español; *in the fitted equation*; «pregnant» con «in Polya's sense» en el balance. Sin sintetizar ni renderizar.
+  Repaso 26 (2026-12-27): en «Tercera decisión», «como la anotación junto a la flecha» (decía «notación»; v4 `41c12e1d`, por medida, sin escuchar).
+  Repaso 27 (2026-12-27): final de «Primera decisión». Se deshace el cambio del repaso 25 (el último factor pasaba a vector: metía una matriz por vector
+  sin definir) y la cadena vuelve a ser de tres matrices. La voz dice ahora que, sin las identificaciones, el resultado es una matriz y no un vector; en
+  «uno selecciona» y «el otro transforma» (idea de Marcos) la columna de la identidad se convierte en |2 y la matriz elemental en su transformación, el
+  resultado pasa de corchetes a paréntesis y la voz cierra con «Veamos cada operador con detalle». Toma t1 `2a1dea0d`, por medida, sin escuchar. En
+  inglés, lo mismo en los `tr()`, sin sintetizar.
+  Repaso 28 (2026-12-27): «esa comodidad» había quedado sin referente; ahora «Pero falta lo principal: conservar la comodidad de la notación habitual.
+  Con un producto...» (v6 `7b3504e4`, por medida, sin escuchar; sustituye a la toma del repaso 27). Lo mismo en el guion inglés.
+  Repaso 29 (2026-12-27, solo imagen): al final de «Primera decisión», el resultado pasa a vector a la vez que la columna pasa a |2 (antes la igualdad era
+  falsa un momento) y se señala en amarillo en «el resultado es un vector». En «Tercera decisión», la función `cuenta` enseña lo que hace el operador: copia
+  la fila 1, la multiplica por -2, le suma la fila 2, el resultado viaja a la fila 2 de la matriz transformada y después una copia de la fila 1 a la suya;
+  a la derecha, lo mismo con las columnas.
+  Repaso 30 (2026-12-27, solo imagen): en esa cuenta, cada pieza de la abreviatura se señala y de ella sale lo que hace: el 1 y la fila 1, que baja como
+  vector (1,3,); el (-2) vuela a su lado; el 2 y la fila 2, que baja como (2,4,); el + vuela a su sitio; la suma sube a la fila 2 del resultado, y la fila 1
+  a la suya. Con las columnas, vectores en vertical y la suma de izquierda a derecha,
+  y todo a la vez, para no alargar (Marcos).
+  Revisión de la lectura en HD (2026-12-27): fotogramas de todas las escenas a un tercio de su tamaño. En «El precio», los órdenes 1×n y n×1 bajan para que
+  el recuadro no los corte; en «Tercera decisión», la fórmula AE₁E₂E₃E₄ y sus órdenes, mayores; en «Una notación que se puede programar», «matriz|j» sin hueco.
+  Encargo al libro con cuatro retoques de su introducción (`../coordinacion/para-el-libro/encargo-introduccion-al-libro-desde-los-videos.md`).
+  **P00, inglés, auditoría externa del guion (`tmp/auditoria_P00_en_1.md`, Fable, 2026-12-27: se puede sintetizar tras unos cambios)**, aplicada
+  entera en los `tr()` y en el guion: *component-wise proof*, *one lecture*, *associative with respect to scalar multiplication* (rótulo), «That way»
+  por «Now», «with its own selector»..., 'A' entrecomillada junto a un verbo, título inglés del libro en la primera pantalla y «Pregnant (Polya)» en el
+  rótulo del balance. Sin sintetizar.
+  Título de YouTube, elegido por Marcos (pidió pensarlo: el vídeo promociona el libro entre colegas): «¿Número o matriz? Una notación asociativa para el
+  álgebra lineal» / «Number or matrix? An associative notation for linear algebra». Muestras de miniatura para vídeos fuera del curso (ámbar, sin disco)
+  en `tmp/P00_miniatura/` y de música libre en `tmp/P00_musica/`. Marcos eligió ese día la miniatura A (`lib/miniatura.py P00`,
+  `MiniaturaSuelta`) y la Variación Goldberg 1 de Bach por Kimiko Ishizaka (CC0, archive.org, `The_Open_Goldberg_Variations-11823`;
+  `music/Bach-Goldberg-Var01-Ishizaka-CC0.mp3`). Como le daba pena cortarla, en el cierre suena entera la segunda mitad con su repetición (de 57,0 s al
+  final) y acaba con el vídeo, sin fundido (`tmp/montaje_p00_{es,en}.sh`). `CreditosFinales` admite `musica = ...` (`Comunes.org`).
+  Repaso 31 (2026-12-27): «Curso de Álgebra Lineal» solo no identificaba el libro (Marcos); la primera locución dice «..., de Marcos Bujosa» (v3 `6ff157a9`
+  de seis tiradas, por medida, sin escuchar) y la pantalla enseña el título completo y el autor. Lo mismo en inglés, sin sintetizar.
+  Copia: `cache.json.antes_P00_autor_20261227`.
+  **P00, inglés, primera síntesis (2026-12-27)**: 112 locuciones con Ollie, tres tiradas de cada una y tres más de las dudosas, elegidas por
+  medida (tono final, pausas, letras, tomas cortadas) y ninguna de oído; las tiradas, en `tmp/pruebas_azure/p00_en/`. Las pausas de 1 s que daban las
+  marcas en palabras largas («components», «identification») no existen: Azure devuelve ahí una duración casi nula. La cita de Godement del
+  cierre pasa a «*Algebra*, preface» en inglés. 480p: `../videoMath2/P00_Notation_azure480p.mp4`, 23:47. Copia: `cache.json.antes_P00_en_20261227`.
+  **P00, primera tanda de comentarios de Andrés (2026-12-27)**: el vídeo es para profesores, así que no sigue el orden de las lecciones. «Las demostraciones»
+  empieza por la linealidad de Ab (las dos cadenas del libro, en paralelo) y sigue con A(Bc) = (AB)c, que ya usa la definición de AB (en el libro, el
+  corolario 2.2.3 no puede). La asociatividad pasa de cinco igualdades a cuatro, también al principio, donde se avisa de que la tercera se demuestra
+  aparte para que no parezca circular; en el balance desaparece «no se basan en el modo de calcular los productos» (la linealidad usa la fila por el
+  vector). Quince frases nuevas, elegidas por medida entre tres tomas, sin escuchar. El inglés, escrito y sin sintetizar. Los dos HD y el 480p
+  inglés quedan anticuados. Copia: `cache.json.antes_P00_andres_20261227`.
+  Segundo comentario (mismo día): la definición de Ab ya lleva los coeficientes a la derecha, así que el convenio se explica antes. Nueva «Cuarta
+  decisión: el escalar, también a la derecha» (clase `P00_E12_Escalar`, chunk «Escena escalar», montada entre las transformaciones y el producto), con lo
+  que estaba en «Una notación que se puede programar» y una frase nueva sobre los paréntesis; ese mismo día Marcos la simplificó: se hace por conveniencia para la exposición y la programación, y solo se aparta de la tradición
+  (fuera las estructuras distintas y A(bλ); versión anterior en `descartes/`); definir el producto pasa a ser la quinta. Quitado
+  un (AB) que se quedaba en la parte baja de «Las demostraciones» (`self.remove(dup)` no quitaba los glifos sueltos).
+  Tercer comentario: de la coma final se dice que es la escritura de Python para una tupla de un elemento, y ya no cómo la justifica el libro.
+  Repaso de Marcos (mismo día): al principio ya no se anuncia que la tercera igualdad se demuestra aparte; «...que usa Strang.» cierra su locución; «Por otra
+  parte, un vector por una matriz...»; «Las demostraciones» arranca con la definición de Ab en vez de la demostración a la que se volverá; las dos
+  propiedades, más separadas; en el último paso de A(b+c) el selector y los paréntesis bajan una vez; «el tercer paso de la demostración anterior».
+  **P00, sexta auditoría externa (2026-12-28, Fable, `tmp/auditoria_P00_6.md`: se puede aprobar)**, tras los comentarios de Andrés. Aplicado: fuera «Aquí solo aparecen las
+  matrices, los vectores y el selector» (ya no era cierto; toma cortada, `p00_r7_nunca.mp3`); sin «=» mientras la matriz elemental y la ampliada no
+  encajan; toma nueva de «...y la linealidad». Encargo al libro ampliado a seis puntos (el escalar a la derecha antes de Ab, la proyección con la notación
+  del libro, y la cadena del corolario rotulada); dice expresamente que la última palabra es del repositorio del libro.
+  **Repaso de Marcos (2026-12-28)**: música del vídeo, la Variación Goldberg 18 en vez de la 1 (`music/Bach-Goldberg-Var18-Ishizaka-CC0.mp3`, mismo álbum): en el
+  cierre, la segunda mitad con su repetición (53,37 a 108,0 s), que acaba con el vídeo; volúmenes 0,69 y 0,109 porque está grabada 8,3 LU más baja. La
+  columna 2 se señala cuando aparece la de la identidad; toma de «orden uno» sin pausa; los casos del subíndice, con un recuadro que pasa de uno a otro; y el
+  motivo del subíndice en las componentes: aligerar de operadores la notación, sin confusión porque el tipo de letra es otro.
+  **Por la tarde (Marcos)**: esa frase no convencía, porque la anterior acababa de criticar que en la notación habitual «solo cambia el tipo de letra». Ahora
+  la crítica se queda en las dos escrituras idénticas, «...y la tercera se distingue por el tipo de letra» (8:52; t1 `e347edc6`), y el motivo es «Las
+  componentes también se escriben con un subíndice cuando eso aligera la expresión. No se pierde precisión, porque el tipo de letra no es el de un vector.»
+  (9:11; t1 `898f0c9a`; otra redacción con tres tiradas, «En algunas expresiones, quitar el selector aligera la notación, y...», sin usar). Tres tiradas de
+  cada una, elegidas por medida; inglés, solo los `tr()`. 480p 24:10; copias `cache.json.antes_p00_tipo_de_letra_20261228`,
+  `tmp/p00_herramientas/P00-antes-tipo-de-letra.org` y `tmp/P00_LaNotacion_azure480p.antes_tipo_de_letra.mp4`.
+  **Las transformaciones elementales (Marcos, mismo día)**: la escena daba a entender que el operador es operativo porque su abreviatura se traduce en
+  cuentas, y eso también lo tiene la anotación junto a la flecha. Lo que vale de cada manera: la anotación dice de un vistazo la operación y no depende
+  del orden de la matriz; la matriz elemental es un factor de un producto asociativo, pero su transformación hay que buscarla en sus componentes y su
+  orden cambia con la matriz; el operador del libro reúne las dos cosas y se opera con él como con una matriz en un producto. Siete tomas nuevas
+  (tres tiradas, elegidas por medida): «...Indica de un vistazo la operación realizada, y no depende del orden de la matriz. Pero esta anotación no forma
+  parte de ninguna expresión algebraica.» (10:01, v3 `a4fe6b0a`); «...La matriz elemental sí forma parte de la expresión: es un factor de un producto de
+  matrices, y ese producto es asociativo.» (10:14, v3 `5227bc80`); «Pero la transformación que realiza hay que buscarla en sus componentes, y su orden
+  depende de la matriz que se transforma.» (10:25, t1 `6efc7319`; se señala el −2 y el rótulo pasa a «la transformación está en sus componentes»); «El
+  libro usa un operador que reúne las dos ventajas. Indica la transformación de un vistazo, como la anotación junto a la flecha, y forma parte de la
+  expresión algebraica, como la matriz elemental.» (10:43, t1 `dcd4365c`); «Bajo el operador... A la izquierda de la matriz transforma sus filas.»
+  (10:55, v3 `5654a4fa`) e «Y a la derecha transforma sus columnas.» (11:09, t1 `6e6a7ff5`), que es donde va ahora la cuenta de lo que hace la
+  abreviatura (antes, en «se puede operar con él»); y, tras la identidad transformada, «Por eso, quien lea el operador como el producto por una matriz
+  elemental no se equivocará.» (12:17, v3 `240a899a`). Fuera «no se puede operar con ella» y «Con el producto sí se puede operar». La escena pasa de 139
+  a 154 s; 480p 24:25 (lo posterior a 9:54 se retrasa 15 s). Inglés, solo los `tr()`. Tomas en `tmp/escucha_P00_transformaciones/`; copias
+  `cache.json.antes_p00_transformaciones_20261228`, `tmp/p00_herramientas/P00-antes-transformaciones.org` y
+  `tmp/P00_LaNotacion_azure480p.antes_transformaciones.mp4`.
+  **Segundo repaso de esa escena (Marcos, mismo día)**: con las filas ya no se desarrolla la cuenta (es lo que hace la anotación tradicional): se copia la
+  fila que no cambia, se destaca la lectura «a la fila 2 se le suma −2 veces la fila 1» y se rellena la fila que cambia (10:55); la de las columnas se
+  queda, con su lectura al acabar (11:04). La secuencia, en dos locuciones: «...una detrás de otra, y cada una se lee de un vistazo.» (11:28, t1
+  `f8be67ff`) y «Con matrices elementales, esta misma secuencia es un producto por cuatro matrices de orden 'n'. Cada transformación hace en la expresión
+  el mismo papel que su matriz elemental. Conviene leer estos símbolos como si fueran matrices.» (11:37, v2 `884cb74c`; cada abreviatura crece con su
+  matriz, por parejas; fuera «sus nombres no indican nada»). Enlace con los paréntesis: «Con el operador ocurre lo mismo que en un producto de
+  matrices. Transformar primero las filas...» (11:53, t1 `843167d6`; fuera «también se comporta como un factor, igual que el selector»). La igualdad
+  lleva τ₁, del color de la primera transformación, y bajo ella `I τ₁ = E₁`, «matriz elemental»: «...por la identidad transformada, que es la matriz
+  elemental de esa transformación.» (12:06, t1 `aa5f92ec`). En el coste (12:29), la τ sale en grande y en amarillo al decir «un símbolo nuevo». La escena
+  dura 159 s; 480p 24:30 (lo posterior a 9:54, 20 s más tarde que por la mañana). Tomas en `tmp/escucha_P00_transformaciones2/`; copia del org,
+  `tmp/p00_herramientas/P00-antes-transformaciones2.org`. Inglés, solo los `tr()`.
+  **Tercer repaso (Marcos, mismo día)**: orden nuevo del centro de la escena: la primera ventaja se liga con las tres abreviaturas y la segunda con la
+  izquierda y la derecha. «El libro usa un operador que reúne las dos ventajas. Indica la transformación de un vistazo, como la anotación junto a la
+  flecha: bajo el operador se escribe una abreviatura.» (10:43, v2 `625fb1ce`), «Hay tres abreviaturas...» (10:54, la toma que había), «Y el operador
+  forma parte de la expresión algebraica, como la matriz elemental. A la izquierda de la matriz transforma sus filas.» (11:07, t1 `6cffefd5`) e «Y a la
+  derecha transforma sus columnas.» (11:17). Una sola indicación por cosa (había cuatro ampliaciones seguidas de la abreviatura y del operador y la
+  indicación perdía efecto). La cuenta de las filas es ya como la de las columnas (`cuenta`, una sola rama): las dos filas salen girando a la operación,
+  escrita en vertical, y el resultado vuelve a la segunda fila deshaciendo el giro. Las tres abreviaturas se quitan antes de las filas y vuelven con el
+  coste. Escena de 157 s; 480p 24:28. Tomas en `tmp/escucha_P00_transformaciones3/`; copia del org, `tmp/p00_herramientas/P00-antes-transformaciones3.org`.
+  **Cuarto repaso (Marcos, mismo día)**: «Conviene leer estos símbolos como matrices en un producto.» (11:43, dentro de la locución de 11:35, v2
+  `e95cd5d4`), con las cuatro transformaciones de la secuencia creciendo en «estos símbolos»; y, como eso ya liga con lo siguiente, la entrada a los
+  paréntesis no repite lo del producto: «Cuando hay transformaciones a los dos lados de la matriz, da igual el orden: transformar primero las filas y
+  después las columnas da lo mismo que hacerlo en el orden contrario. Así que tampoco hacen falta paréntesis.» (11:52, v2 `fe3dcbe8`), con la matriz y
+  una transformación a cada lado desde el principio de la frase. Escena de 159 s; 480p 24:30. Tomas en `tmp/escucha_P00_transformaciones4/`; copia
+  del org, `tmp/p00_herramientas/P00-antes-transformaciones4.org`.
+  **Séptima auditoría externa, doble (Opus y Fable, mismo día)**, solo del tramo 8:01 a 12:55 (`tmp/auditoria_P00_7_opus.md`,
+  `tmp/auditoria_P00_7_fable.md`; encargos `tmp/HANDOFF_P00_auditoria_externa_7_{opus,fable}.md`): los dos, «está bien tras un arreglo», y
+  coinciden en que faltaba decir que la abreviatura no depende del orden de la matriz. Aplicado con las indicaciones de Marcos (copias
+  `tmp/p00_herramientas/P00-antes-aud7.org`, `cache.json.antes_p00_aud7_20261228`, `tmp/P00_LaNotacion_azure480p.antes_aud7.mp4`; tiradas en
+  `tmp/escucha_P00_aud7/`; minutos del 480p montado, 24:46):
+  10:43, «Indica la transformación de un vistazo y no depende del orden de la matriz, como la anotación junto a la flecha: ...» (v3 `bcb30e98`);
+  10:56, **dos abreviaturas, con su lectura explícita** («al vector jota-ésimo se le suma lambda veces el vector i-ésimo, donde los dos índices
+  son distintos»; «el vector jota-ésimo se multiplica por lambda, donde lambda es distinto de cero»; v2 `0d87be94`), con la lectura y la
+  condición bajo cada una; **el intercambio ya no se enseña** (Marcos: no es una transformación elemental sino una secuencia, decirlo distrae,
+  y el vídeo no lo usa), y en la secuencia de 11:30 la tercera transformación es «columna 4: multiplicar por −1»;
+  11:39, `A E₁ E₂ E₃ E₄` al tamaño de la secuencia (66, antes 86) y los órdenes a 32 puntos, señalados en «de orden n» (11:44);
+  11:56, otra tirada de «...tampoco hacen falta paréntesis» (marca `w` + v2, `a31a0179`; «paréntesis» no cerraba);
+  12:10, frase nueva: «Y, como ocurre con el selector, la transposición cambia de lado el operador: transformar las filas y después transponer
+  da lo mismo que transponer primero y transformar después las columnas.» (v2 `f617256e`), con la fórmula de la introducción del libro (el
+  balance dice «la transposición cambia de lado los operadores» y de este no se había dicho);
+  12:45, «El coste es un símbolo nuevo y dos abreviaturas.» (t1 `53ddf23e`), con τ menor (130) a la izquierda de las dos abreviaturas.
+  No aplicado, de acuerdo con Marcos: el inciso «salvo que su nombre lo indique» en 10:25 (Opus) y llevar la identidad transformada antes de
+  la secuencia (Fable). La escena dura 175,5 s; lo posterior a 12:33 se retrasa 17 s (cuarta decisión en 12:50, quinta en 13:12). Inglés, solo
+  los `tr()`.
 
 **L02-V07, el mismo día (Marcos)**: en el arranque, «...se distribuye en las sumas, y es asociativo respecto al producto por un
 escalar» / «...and it is associative with respect to scalar multiplication» (antes «podemos sacar el escalar»; fórmula de
