@@ -605,6 +605,17 @@ Escribir las frases nuevas ya en la forma buena.
     que un paso usa queda señalada (amarilla y algo mayor) desde que la voz la nombra hasta que acaba la frase, no un
     parpadeo al empezar; y no se señala antes de usarla. Modelo: `paso(..., nombra=marca)` y `Panel.sostiene`/`suelta` de
     `L02-V06-ComponentesDeAb.org`; aplicarlo a L02-V07, V08 y V10 cuando se toquen, y comprobarlo en cada auditoría.
+  - **En una demostración, primero se oye y después se ve** (Andrés y Marcos, 2026-12-29, P00): cada paso es una locución
+    propia; mientras la voz lo dice, solo se enciende el nombre del paso o la pieza del panel (lo que ya está en pantalla);
+    la línea nueva nace cuando la frase ha acabado, y hay medio segundo de respiro antes del paso siguiente. Ver nacer la
+    línea mientras la voz la explica bloquea la atención de quien ve el vídeo por primera vez (quien lo ha hecho no lo nota:
+    ya sabe lo que viene). Sustituye, para las líneas de una cadena, a «la transformación arranca en el verbo». Señalar algo
+    que ya está en pantalla sigue yendo en su palabra. Modelo: `paso_oido` de `P00-LaNotacion.org`. Aplicarlo a los vídeos
+    del curso que no estén publicados cuando se toquen, y a todos los nuevos.
+  - **En una demostración, cada paso copia la expresión anterior y el cambio ocurre sobre la copia** (Marcos, 2026-12-29,
+    P00): la línea anterior baja tal cual, con lo que va a moverse en amarillo, y sobre esa copia se desplazan, se duplican
+    o desaparecen los símbolos. Lo que se desplaza viaja en arco, por encima de la línea, para no pisar a los demás símbolos
+    (arco calculado según la distancia: `_arco`). Modelo: `baja_y_transforma` y `baja_y_desplaza` de `P00-LaNotacion.org`.
   - Al acabar una cadena, se señalan sus dos extremos (no un lado del enunciado) y la voz concluye sin pausa; el
     enunciado se destaca en la palabra que lo nombra.
   - En toda cadena las letras llevan color desde la primera versión, el mismo en todas las fórmulas del vídeo.
@@ -891,13 +902,15 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **Personajes**: Omega y sus dos amigos Delta (Δ, `DELTA_COLOR`) y Theta (Θ, `THETA_COLOR`), en `Comunes.org`; la
   voz no los nombra.
 - **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.
-- **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): cinco auditorías externas aplicadas (la cuarta y la quinta,
-  dobles, con Opus y Fable, el 2026-12-27) y 31 repasos de Marcos (detalle en `Historial.md`); Azure 480p es y HD de prueba
-  (`P00_LaNotacion.mp4`, 2026-12-27, para comprobar que se lee bien), 23:21, sin aprobar. Encargo al libro sobre su introducción enviado ese día. Quinta auditoría, doble y última, aplicada el 2026-12-27 (los dos: se puede aprobar). Guion inglés revisado y auditado ese día (`tmp/auditoria_P00_en_1.md`, aplicada) y sintetizado con Ollie: 480p en `../videoMath2/P00_Notation_azure480p.mp4` (23:47), sin escuchar por Marcos. **Comentarios de Andrés, en curso (2026-12-27)**: linealidad de Ab y A(Bc) = (AB)c antes de la asociatividad, que queda en cuatro igualdades; el escalar a la derecha es ahora la cuarta decisión, antes de definir Ab; sexta auditoría aplicada el 2026-12-28 (se puede aprobar); hecho en el 480p español; faltan el inglés (escrito, sin sintetizar) y el HD, que Marcos no quiere hasta acabar todos los cambios.
-  Falta que Marcos escuche los últimos cambios y hable con Andrés de dos frases (6:33, la justificación de la coma final; 19:01, los
-  escalares a la izquierda o a la derecha). Marcos dio por buenas las tomas españolas nuevas ese día. Después, HD de los dos idiomas (repetir en español las escenas que cambien), ficha y miniatura. Criterio para
-  este vídeo: tras cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo. A
-  Marcos, las escenas se le nombran por su título y el minuto del vídeo montado, no por su número.
+- **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): siete auditorías externas, dos del inglés, comentarios de Andrés y
+  más de cuarenta repasos de Marcos aplicados (detalle en `Historial.md`). **Estado a 2026-12-29**: los cuatro vídeos están al día con todos
+  los cambios: español `P00_LaNotacion_azure480p.mp4` (26:13) y HD `P00_LaNotacion.mp4` (26:16); inglés `../videoMath2/P00_Notation_azure480p.mp4`
+  (26:22) y HD `../videoMath2/P00_Notation.mp4` (26:25). Marcos da el español por prácticamente acabado. Falta: que escuche las tomas nuevas
+  de las demostraciones (16:28 a 21:00 en español; todas las del inglés están elegidas por medida, sin escuchar), ficha `fichas/P00.toml`
+  (título elegido, capítulos, música) y miniatura, y publicar. Si cambia algo, repetir la escena en 480p y HD de los dos idiomas
+  (`tmp/p00_herramientas/rend.py`, `rend_en.py`, `rend_hd.py`, `rend_hd_en.py`; montaje `tmp/montaje_p00_{es,en}.sh`). Criterio para este
+  vídeo: tras cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo. A Marcos, las escenas se le
+  nombran por su título y el minuto del vídeo montado, no por su número.
 - **Vídeos fuera del curso** (P00 y los que vengan; Marcos, 2026-12-27): miniatura sin disco y en ámbar (`MiniaturaSuelta` de `lib/miniatura.py`), título de
   YouTube con gancho («¿Número o matriz? Una notación asociativa para el álgebra lineal», elegido por Marcos) y música propia: Variación Goldberg 18 de Bach por Kimiko
   Ishizaka (CC0), con `musica = ...` en `ZCreditosFinales`. El curso sigue con «Zeta»; propuesta sin decidir: cambiarla al empezar la lección 3.

@@ -7,6 +7,7 @@ apuntar aquí el detalle (en el apartado del vídeo) y en `CLAUDE.md` solo el es
 
 ## Avisos del libro para las lecciones siguientes
 
+- **NAcAL 0.5.55, lección 19 (aviso del 2026-12-29, `encargo-version-0.5.55-desde-nacal.md`)**: `DiagonalizaC(A)` escribe por defecto una flecha por paso (columnas encima, filas debajo; `flechas='separadas'` da lo anterior). No está en PyPI (sigue la 0.5.19, la del entorno de los vídeos): tenerlo en cuenta al escribir el vídeo de la diagonalización por congruencia.
 - **Libro revisado y publicado, lecciones 3 a 5 (avisos del 22 y 23 de noviembre de 2026, `respuesta-desde-el-libro.md`)**, para
   cuando se escriban esos vídeos; la numeración y las anclas de las lecciones 1 a 3 no cambian. Introducción: apartado «El escalar a
   la derecha» (página xxv), con las ideas de la escena 9 de P00. Lección 3: la Sección 3.2 no omite el punto del producto punto;
@@ -1350,6 +1351,40 @@ L02-V08 se quitó `L02_V08_E01_Raciones`, escena que ya no existe. Falta que Mar
   (t1 `7133312e`; el verbo delante, para que el final no quede colgando), señalando en amarillo solo τ₁ y E₁. En la cuenta de 11:20 (filas) y 11:27
   (columnas), cada pareja conserva su color (amarillo, rosa) en la operación y el vector que no cambia llega amarillo a la matriz transformada.
   Cuarta decisión en 13:00, quinta en 13:22.
+  **Pausas tras punto en todo el vídeo (mismo día).** Marcos: con las frases cortas el ritmo ha mejorado mucho; revisar las largas. Medido: la
+  velocidad dentro de las frases es la misma en todo el vídeo; lo que cambia es la pausa tras cada punto, de 0,25 a 0,5 s en la mitad de las
+  tomas de varias frases. `tmp/alarga_pausas.py` (cabecera documentada) alarga hasta 0,8 s las pausas tras punto de menos de 0,7 s **sin
+  sintetizar**: inserta silencio en mitad de la pausa, guarda el audio como `pau-<nombre>.mp3` y sustituye en `cache.json` la primera entrada
+  de ese texto por otra con las marcas de palabra desplazadas (las tomas originales no se tocan; copia `cache.json.antes_p00_pausas_20261228`;
+  vídeo anterior en `tmp/P00_LaNotacion_azure480p.antes_pausas.mp4`). 61 tomas, 95 pausas, 30,9 s añadidos; comprobado que ninguna pausa
+  alargada tiene voz dentro; todas las escenas renderizadas sin mp3 nuevos; vídeo 25:30. Cuatro pausas con marcas dudosas (0 ms) no se tocaron.
+  Las frases que siguen siendo largas de por sí (6 a 8 s de voz seguida), en `tmp/p00_frases_largas.txt`, a falta de que Marcos diga si se
+  parten. Solo español: en inglés no se ha aplicado.
+  **Noche del 28 y día 29 (Marcos, ya en su ordenador)**: diez indicaciones de imagen (columnas en vertical, ejemplo numérico del selector de
+  un vector, matriz elemental ampliada...), 23 pausas entre ideas acortadas (sin fórmula 1,0-1,5 s; con fórmula 1,8-2,0 s), inglés sintetizado
+  con Ollie (49 locuciones), auditoría externa 2 del inglés (`tmp/auditoria_P00_en_2.md`, Fable) aplicada con sus siete frases y tres de rebote
+  en español, y cinco cambios de imagen (ejemplo `1|(3,4,)`, indicaciones en amarillo, τ y T en su palabra). En «Tercera decisión: las
+  transformaciones elementales»: «La segunda es el producto por una matriz elemental» sin «y ese producto es asociativo»; «El libro usa un
+  operador que reúne las dos ventajas. Como la anotación... Y como la matriz elemental, forma parte de la expresión algebraica»; «Veamos ahora
+  el operador dentro de una expresión»; la transposición en tres afirmaciones («Podemos transformar las filas y después transponer. O podemos
+  transponer primero y transformar después las columnas. El resultado es el mismo»: la frase única subía de tono en todas las tiradas, y la
+  toma baja tenía un salto que Marcos oyó como un corte); «Por eso, en una expresión algebraica no se equivocará quien lea la transformación
+  como si fuera un factor en un producto de matrices», señalando la matriz a la derecha de **A**.
+  **Comentarios de Andrés (2026-12-29)**: (1) la anotación sobre la flecha, `F_2-2F_1` en español (`R` en inglés). (2) En las demostraciones
+  la animación adelantaba a la voz y eso impedía seguirlas (ni Marcos ni siete auditorías lo vieron: quien conoce el vídeo sabe lo que
+  viene). Piloto en la linealidad con un escalar (`tmp/P00_piloto_demostracion_escalar.mp4`), confirmado por Andrés, y aplicado a las cinco
+  demostraciones: cada paso es una locución propia, mientras suena solo se enciende su rótulo, la línea nace al acabar la frase y hay 0,5 s
+  de respiro (`paso_oido`; 24 frases nuevas por idioma, tres tiradas, elegidas por medida). Regla en `CLAUDE.md`.
+  **Marcos, ese día**: (3) en todas las demostraciones cada paso copia la expresión anterior y el cambio ocurre sobre la copia, con los
+  símbolos que se desplazan en arco (`baja_y_transforma`, `_arco`; `baja_y_desplaza` con arco calculado). (4) «...podemos desplazar los
+  paréntesis exteriores» (es v2, en t1). (5) «...y después se usa sin emplear ningún sumatorio: basta desplazar los paréntesis» (es v3, en
+  v3), con los paréntesis que cambian de sitio en amarillo. (6) En la transpuesta de un producto se transpone primero **B** y después **A**:
+  `(j|A)B = Bᵀ(j|A) = Bᵀ((Aᵀ)|j)`; menos paréntesis y el vector que cruza es más corto; mismas tomas, en otro orden.
+  **Vídeos del 2026-12-29 con todo ello**: español `P00_LaNotacion_azure480p.mp4` (26:13) y HD `P00_LaNotacion.mp4` (26:16); inglés
+  `../videoMath2/P00_Notation_azure480p.mp4` (26:22) y HD `../videoMath2/P00_Notation.mp4` (26:25, el primero; `tmp/p00_herramientas/rend_hd_en.py`).
+  Minutos del 480p español: tercera decisión 9:58, demostraciones 16:28 (suma 16:52, escalar 17:21, **A**(**B**c) 17:56, cuatro igualdades
+  18:53, transpuesta 20:22). Sin escuchar por Marcos: las tomas nuevas de las demostraciones en los dos idiomas. Copias del org antes de cada
+  repaso en `tmp/p00_herramientas/P00-antes-repaso33.org` a `-repaso43.org`.
 
 **L02-V07, el mismo día (Marcos)**: en el arranque, «...se distribuye en las sumas, y es asociativo respecto al producto por un
 escalar» / «...and it is associative with respect to scalar multiplication» (antes «podemos sacar el escalar»; fórmula de

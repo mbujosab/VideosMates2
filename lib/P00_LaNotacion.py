@@ -80,6 +80,15 @@ def limpia(escena, *mobs, run_time=0.6):
     escena.play(*[FadeOut(m) for m in mobs], run_time=run_time)
 
 
+def cambia_de_lado(escena, origen, destino, traspuesta=None, t=1.2, arco=-1.6):
+    """La transposición cambia de lado algo: una copia amarilla de `origen` describe un arco hasta `destino`, que espera atenuado; el símbolo de la transposición crece mientras tanto (Marcos, 2026-12-28)."""
+    viajero = origen.copy().set_color(COLOR_ESCALAR)
+    c_t = traspuesta.get_color() if traspuesta is not None else None
+    escena.play(destino.animate.set_opacity(0.25), *([traspuesta.animate.set_color(COLOR_ESCALAR).scale(1.4)] if traspuesta is not None else []), run_time=0.3)
+    escena.play(viajero.animate(path_arc=arco).move_to(destino).match_height(destino), run_time=t)
+    escena.play(destino.animate.set_opacity(1), FadeOut(viajero), *([traspuesta.animate.set_color(c_t).scale(1/1.4)] if traspuesta is not None else []), run_time=0.4)
+
+
 def senala(escena, *mobs, marca=None, t=0.8, color=COLOR_ESCALAR, escala=1.2):
     """Lo que la voz nombra crece y cambia de color en su palabra, dura t segundos y vuelve a como estaba (color=None: conserva el suyo)."""
     if marca:
@@ -147,6 +156,68 @@ def nace(escena, origen, destino, fijos, moviles=(), aparecen=(), extra=(), marc
         escena.play(*[TransformFromCopy(origen[i], destino[j]) for i, j in moviles], *[FadeIn(destino[j]) for j in aparecen], run_time=t_moviles)
 
 
+def _arco(a, b, h=0.35):
+    """Ángulo del arco con que un glifo va de a hasta b levantándose h sobre la línea, para no pisar lo que cruza."""
+    d = np.linalg.norm(b.get_center() - a.get_center())
+    return 0 if d < 0.05 else -min(PI, 4*np.arctan(2*h/d))
+
+
+def baja_y_transforma(escena, origen, destino, fijos, moviles=(), aparecen=(), t_baja=0.45, t_mueve=1.0):
+    """Como baja_y_desplaza, para cualquier paso (Marcos, 2026-12-29): la expresión anterior baja tal cual, con lo que el paso
+    va a mover en amarillo, y es en esa copia donde ocurre el cambio; lo que se mueve viaja en arco para no pisar a lo que
+    cruza. fijos y moviles: pares (glifo de origen, glifo de destino); un glifo de origen puede ir a varios de destino (se
+    duplica) y varios al mismo; los de origen sin pareja se desvanecen (salvo el igual, que no baja); aparecen: glifos nuevos."""
+    cubiertos = sorted({j for _, j in fijos} | {j for _, j in moviles} | set(aparecen) | {0})
+    assert cubiertos == list(range(len(destino))), (cubiertos, len(destino))
+    pares = [*fijos, *moviles]
+    con_pareja = {i for i, _ in pares}
+    i0, j0 = min(fijos or moviles, key=lambda par: par[1])
+    desplaza = destino[j0].get_center() - origen[i0].get_center()
+    bajan = [i for i in range(len(origen)) if i in con_pareja or i > 0]
+    copia = {i: origen[i].copy().shift(desplaza) for i in bajan}
+    for i in {i for i, _ in moviles}:
+        copia[i].set_color(COLOR_ESCALAR)
+    igual = [] if 0 in {j for _, j in pares} else [FadeIn(destino[0])]
+    escena.play(*[TransformFromCopy(origen[i], copia[i]) for i in bajan], *igual, run_time=t_baja)
+    escena.wait(0.15)
+    en_arco = set(moviles)
+    colores = {j: destino[j].get_color() for j in ({j for _, j in moviles} | set(aparecen))}
+    for j in colores:
+        destino[j].set_color(COLOR_ESCALAR)
+    anims, usados, sobran = [], set(), []
+    for i, j in pares:
+        m = copia[i]
+        if i in usados:
+            m = copia[i].copy(); escena.add(m)
+        usados.add(i); sobran.append(m)
+        anims.append(Transform(m, destino[j].copy(), path_arc=_arco(m, destino[j]) if (i, j) in en_arco else 0))
+    escena.play(*anims, *[FadeOut(copia[i]) for i in bajan if i not in con_pareja], *[FadeIn(destino[j]) for j in aparecen], run_time=t_mueve)
+    escena.remove(*sobran)
+    escena.add(*[destino[j] for j in range(len(destino))])
+    if colores:
+        escena.play(*[destino[j].animate.set_color(c) for j, c in colores.items()], run_time=0.2)
+
+
+def paso_oido(escena, frase, despues, durante=None, rotulo=None, pausa=0.2, respiro=0.5):
+    """Primero se oye y después se ve (Andrés y Marcos, 2026-12-29): la voz dice el paso mientras su rótulo está en amarillo
+    (y durante() señala lo que ya está en pantalla); la línea nueva nace con despues() cuando la frase ha acabado, y hay un
+    respiro antes del paso siguiente. Ver y oír a la vez algo nuevo bloquea la atención de quien ve el vídeo por primera vez."""
+    with escena.voiceover(pausa=pausa, text=frase) as tracker:
+        if rotulo is not None:
+            col = rotulo.get_color()
+            if rotulo in escena.mobjects:
+                escena.play(rotulo.animate.set_color(COLOR_ESCALAR), run_time=0.3)
+            else:
+                rotulo.set_color(COLOR_ESCALAR)
+                escena.play(FadeIn(rotulo), run_time=0.3)
+        if durante is not None:
+            durante()
+    despues()
+    if rotulo is not None:
+        escena.play(rotulo.animate.set_color(col), run_time=0.3)
+    escena.wait(respiro)
+
+
 def baja_y_desplaza(escena, origen, destino, fijos, moviles, ancla=(0, 0), t_baja=0.45, t_mueve=0.95, extra=(), idos=(), nuevos=()):
     """La definición del producto como desplazamiento de paréntesis: la expresión anterior baja tal cual, con los
     paréntesis que se van a mover en amarillo; se desplazan a su sitio y vuelven a su color. idos: glifos de origen que
@@ -164,7 +235,7 @@ def baja_y_desplaza(escena, origen, destino, fijos, moviles, ancla=(0, 0), t_baj
     for j in colores:
         destino[j].set_color(COLOR_ESCALAR)
     escena.play(*[ReplacementTransform(copia[i], destino[j]) for i, j in fijos],
-                *[ReplacementTransform(copia[i], destino[j], path_arc=-1.0) for i, j in moviles],
+                *[ReplacementTransform(copia[i], destino[j], path_arc=_arco(copia[i], destino[j])) for i, j in moviles],
                 *[FadeOut(copia[i]) for i in idos], *[FadeIn(destino[j]) for j in nuevos],
                 *([] if ancla == (0, 0) else [FadeIn(destino[0])]), run_time=t_mueve)   # el igual, cuando el paréntesis le deja sitio
     escena.play(*[destino[j].animate.set_color(c) for j, c in colores.items()], run_time=0.2)
@@ -334,7 +405,7 @@ class P00_E01_Resultado(EscenaP00):
                 self.play(FadeIn(l), run_time=0.5)
         
         with self.voiceover(pausa=1.5, text=tr("""Ninguna necesita <bookmark mark='s'/> sumatorios. Más adelante las recorreremos paso a paso.<bookmark mark='v14'/>""",
-                                    """None of them needs <bookmark mark='s'/> summations. Later on we will go through them step by step.""")) as tracker:
+                                    """None of them needs <bookmark mark='s'/> summations. Later on we will go through them step by step.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("s")      # los sumatorios de la otra demostración, encendidos: con ellos se compara
             sg = VGroup(*[g[k] for k in (10, 11, 16, 17, 26, 27, 28, 29, 40, 41, 43, 44)]); sg_0 = sg.copy()
             self.play(sg.animate.set_opacity(1).set_color(COLOR_ESCALAR), run_time=0.25)
@@ -436,7 +507,7 @@ class P00_E02_Comodidad(EscenaP00):
         for e in g_ejs.target:
             e.scale(0.62)
         g_ejs.target.arrange(RIGHT, buff=0.75).move_to([0, 2.35, 0])
-        with self.voiceover(pausa=2.5, text=tr("""El producto de matrices es asociativo, <bookmark mark='z'/> así que en estas expresiones sobran los paréntesis. <bookmark mark='e'/> Con una columna de la identidad a la derecha, esta igualdad dice que <bookmark mark='l'/> cada columna de un producto <bookmark mark='a'/> es la primera matriz por <bookmark mark='c'/> la columna correspondiente de la segunda. No hace falta demostrarlo aparte: <bookmark mark='f'/> basta la asociatividad.""",
+        with self.voiceover(pausa=1.5, text=tr("""El producto de matrices es asociativo, <bookmark mark='z'/> así que en estas expresiones sobran los paréntesis. <bookmark mark='e'/> Con una columna de la identidad a la derecha, esta igualdad dice que <bookmark mark='l'/> cada columna de un producto <bookmark mark='a'/> es la primera matriz por <bookmark mark='c'/> la columna correspondiente de la segunda. No hace falta demostrarlo aparte: <bookmark mark='f'/> basta la asociatividad.""",
                                     """Matrix multiplication is associative, <bookmark mark='z'/> so in these expressions the parentheses are unnecessary. <bookmark mark='e'/> With a column of the identity on the right, this equality says that <bookmark mark='l'/> each column of a product <bookmark mark='a'/> is the first matrix times <bookmark mark='c'/> the corresponding column of the second. It needs no separate proof: <bookmark mark='f'/> associativity is enough.<bookmark mark='v2'/>""")) as tracker:
             self.play(MoveToTarget(g_ejs), *[FadeOut(n) for n in notas], run_time=0.8)
             self.play(FadeIn(asoc), run_time=0.5)
@@ -558,7 +629,7 @@ class P00_E03_Precio(EscenaP00):
             self.play(FadeIn(mxm[0:3]), run_time=0.5)
             self.play(FadeIn(mxm[3:]), run_time=0.5)
         
-        with self.voiceover(pausa=2.0, text=tr("""Por tanto, estos resultados son matrices: <bookmark mark='a'/> una matriz con una sola columna <bookmark mark='b'/> y una matriz de orden uno. <bookmark mark='n'/> La primera no es un vector, <bookmark mark='q'/> y la segunda no es un número.""",
+        with self.voiceover(pausa=1.5, text=tr("""Por tanto, estos resultados son matrices: <bookmark mark='a'/> una matriz con una sola columna <bookmark mark='b'/> y una matriz de orden uno. <bookmark mark='n'/> La primera no es un vector, <bookmark mark='q'/> y la segunda no es un número.""",
                                     """So these results are matrices: <bookmark mark='a'/> a matrix with a single column <bookmark mark='b'/> and a matrix of order one. <bookmark mark='n'/> The first is not a vector, <bookmark mark='q'/> and the second is not a number.<bookmark mark='v2'/>""")) as tracker:
             for m, r, o in (("a", r1, ords[0]), ("b", r2, ords[1])):
                 self.wait_until_bookmark(m)
@@ -580,7 +651,7 @@ class P00_E03_Precio(EscenaP00):
                 self.wait(0.7)
                 self.play(FadeIn(x[3:]), run_time=0.4)
         
-        with self.voiceover(pausa=2.5, text=tr("""La notación habitual salva la diferencia con dos identificaciones. <bookmark mark='a'/> Una matriz con una sola fila o una sola columna <bookmark mark='x'/> se trata como un vector. <bookmark mark='b'/> Y una matriz de orden uno <bookmark mark='y'/> se trata como un número.""",
+        with self.voiceover(pausa=1.5, text=tr("""La notación habitual salva la diferencia con dos identificaciones. <bookmark mark='a'/> Una matriz con una sola fila o una sola columna <bookmark mark='x'/> se trata como un vector. <bookmark mark='b'/> Y una matriz de orden uno <bookmark mark='y'/> se trata como un número.""",
                                     """The usual notation bridges the gap with two identifications. <bookmark mark='a'/> A matrix with a single row or a single column <bookmark mark='x'/> is treated as a vector. <bookmark mark='b'/> And a matrix of order one <bookmark mark='y'/> is treated as a number.<bookmark mark='v4'/>""")) as tracker:
             self.play(*[FadeOut(x) for x in (tipos, *ops)], run_time=0.6)
             for m, m2, i, r, no, si in (("a", "x", ident[0], r1, no1, si1), ("b", "y", ident[1], r2, no2, si2)):
@@ -594,7 +665,7 @@ class P00_E03_Precio(EscenaP00):
             senala(self, *ident, t=1.0, color=None, escala=1.1)    # solo mientras se nombran (Marcos, 2026-12-26: «las encontramos» no decía qué)
         limpia(self, res, ords, si1, si2, *ident)
         
-        with self.voiceover(pausa=2.0, text=tr("""<bookmark mark='s'/> Strang escribe que <bookmark mark='f'/> el vector fila es absolutamente diferente <bookmark mark='c'/> del vector columna, aunque tiene las mismas <bookmark mark='t'/> tres componentes. <bookmark mark='w'/> Y más adelante dice que un vector columna se puede considerar <bookmark mark='x'/> una matriz con una sola columna. <bookmark mark='p'/> Poole advierte en una nota al pie que, técnicamente, una matriz columna y un vector son cosas distintas, y añade que no entrará en esa distinción.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=1.2, text=tr("""<bookmark mark='s'/> Strang escribe que <bookmark mark='f'/> el vector fila es absolutamente diferente <bookmark mark='c'/> del vector columna, aunque tiene las mismas <bookmark mark='t'/> tres componentes. <bookmark mark='w'/> Y más adelante dice que un vector columna se puede considerar <bookmark mark='x'/> una matriz con una sola columna. <bookmark mark='p'/> Poole advierte en una nota al pie que, técnicamente, una matriz columna y un vector son cosas distintas, y añade que no entrará en esa distinción.<bookmark mark='v3'/>""",
                                     """<bookmark mark='s'/> Strang writes that <bookmark mark='f'/> the row vector is absolutely different <bookmark mark='c'/> from the column vector, even though it has the same <bookmark mark='t'/> three components. <bookmark mark='w'/> And later on, Strang says that a column vector can be regarded as <bookmark mark='x'/> a matrix with only one column. <bookmark mark='p'/> Poole warns in a footnote that, technically, a column matrix and a vector are different things, and chooses not to dwell on that distinction.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeIn(strang), FadeIn(filacol), run_time=0.8)
             senala(self, filacol[0], marca="f", t=0.7, color=None, escala=1.2)
@@ -611,7 +682,7 @@ class P00_E03_Precio(EscenaP00):
             self.play(FadeIn(f1), FadeIn(fuente), run_time=0.7)
         
         with self.voiceover(pausa=0.15, text=tr("""Veamos los órdenes de los factores <bookmark mark='z'/> del numerador. <bookmark mark='t'/> El primero es una matriz con una sola fila, <bookmark mark='b'/> y el segundo, una matriz con una sola columna, <bookmark mark='p'/> así que su producto es una matriz de orden uno.""",
-                                    """Let us look at the order of each factor <bookmark mark='z'/> in the numerator. <bookmark mark='t'/> The first is a matrix with a single row, <bookmark mark='b'/> and the second is a matrix with a single column, <bookmark mark='p'/> so their product is a matrix of order one.<bookmark mark='v2'/>""")) as tracker:
+                                    """Let us look at the orders of the two factors <bookmark mark='z'/> in the numerator. <bookmark mark='t'/> The first is a matrix with a single row, <bookmark mark='b'/> and the second is a matrix with a single column, <bookmark mark='p'/> so their product is a matrix of order one.<bookmark mark='v3'/>""")) as tracker:
             self.play(TransformFromCopy(f1[1][0:3], VGroup(s1[1], s1[2])), TransformFromCopy(f1[2], s1[4]), FadeIn(s1[0]), FadeIn(s1[3]), run_time=1.0)
             senala(self, f1[1][0:3], marca="z", t=0.6, color=None, escala=1.4)
             self.wait_until_bookmark("t")
@@ -659,7 +730,7 @@ class P00_E03_Precio(EscenaP00):
             self.wait_until_bookmark("m")
             self.play(Create(caja2), FadeIn(matz), run_time=0.8)
         
-        with self.voiceover(pausa=3.0, text=tr("""El mismo símbolo es <bookmark mark='a'/> un número en una fórmula <bookmark mark='b'/> y una matriz en la siguiente, y la notación no lo indica.""",
+        with self.voiceover(pausa=2.0, text=tr("""El mismo símbolo es <bookmark mark='a'/> un número en una fórmula <bookmark mark='b'/> y una matriz en la siguiente, y la notación no lo indica.""",
                                     """The same symbol is <bookmark mark='a'/> a number in one formula <bookmark mark='b'/> and a matrix in the next, and the notation does not show it.<bookmark mark='v2'/>""")) as tracker:
             senala(self, VGroup(*s1[0:4], caja1), num, marca="a", t=1.0, color=None, escala=1.12)
             senala(self, VGroup(*s2[1:5], caja2), matz, marca="b", t=1.0, color=None, escala=1.12)
@@ -698,7 +769,13 @@ class P00_E04_TresObjetos(EscenaP00):
         # las filas y las columnas de una matriz, y los vectores que son
         ej = mat([[1, 3], [2, 4]], 40).set_color(COLOR_MAT).move_to([2.9, 1.0, 0])
         v_f = VGroup(*[tipo(M(f"({a},{b},)", 40), (1, 3), (0, 2, 4, 5)).move_to([4.9, ej.get_rows()[k].get_y(), 0]) for k, (a, b) in enumerate([(1, 3), (2, 4)])])
-        v_c = VGroup(*[tipo(M(f"({a},{b},)", 34), (1, 3), (0, 2, 4, 5)).move_to([2.9 + 1.5*(k - 0.5), -0.2, 0]) for k, (a, b) in enumerate([(1, 2), (3, 4)])])
+        # las columnas, escritas en vertical: así se reconocen en la matriz (Marcos, 2026-12-28)
+        def v_vertical(a, b, fs=36):
+            m = M(rf"\begin{{pmatrix}}{a}\\{b}\end{{pmatrix}}", fs).set_color(COLOR_VEC)
+            for g in m[0]:
+                if abs(g.get_x() - m.get_x()) < 0.25*m.width: g.set_color(COLOR_NUM)
+            return m
+        v_c = VGroup(*[v_vertical(a, b).move_to([2.9 + 1.5*(k - 0.5), -0.45, 0]) for k, (a, b) in enumerate([(1, 2), (3, 4)])])
         fr_f = VGroup(*[banda(r, COLOR_FILA) for r in ej.get_rows()]); fr_c = VGroup(*[banda(c, COLOR_COLUMNA) for c in ej.get_columns()])
         # una matriz fila y una matriz columna (Marcos, 2026-12-24)
         m_f = VGroup(mat([[1, 2]], 40).set_color(COLOR_MAT), T("matriz fila", "row matrix", 28, COLOR_MAT)).arrange(DOWN, buff=0.3).move_to([2.6, 1.0, 0])
@@ -750,7 +827,7 @@ class P00_E04_TresObjetos(EscenaP00):
             senala(self, *[mat_l[0][k] for k in (4, 6, 8)], marca="u", t=0.9, color=WHITE, escala=2)
         mapa = [(0, 0), (1, 1), (2, 4), (3, 5), (4, 6), (5, 10), (6, 11), *[(k, k + 5) for k in range(7, 16)]]
         dist2 = dist.copy()     # tras verla como sistema, vuelve a su escritura habitual (Marcos, 2026-12-25)
-        with self.voiceover(pausa=1.8, text=tr("""Una matriz con una sola columna <bookmark mark='z'/> no es un vector: <bookmark mark='l'/> es una lista que contiene <bookmark mark='u'/> un solo vector.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=0.6, text=tr("""Una matriz con una sola columna <bookmark mark='z'/> no es un vector: <bookmark mark='l'/> es una lista que contiene <bookmark mark='u'/> un solo vector.<bookmark mark='v3'/>""",
                                     """A matrix with a single column <bookmark mark='z'/> is not a vector: <bookmark mark='l'/> it is a list that contains <bookmark mark='u'/> a single vector.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeIn(VGroup(*dist[0][0:7])), run_time=0.5)
             en_marca(self, "z", VGroup(*dist[0][7:16]), run_time=0.4)
@@ -782,8 +859,8 @@ class P00_E04_TresObjetos(EscenaP00):
             self.wait_until_bookmark("x")
             self.play(coma.animate.set_color(WHITE).scale(1.7), run_time=0.25)
             en_marca(self, "y", tres_par, run_time=0.5)
-        with self.voiceover(pausa=2.5, text=tr("""Es la escritura de Python para una tupla con un solo elemento.""",
-                                    """This is how Python writes a tuple with a single element.""")) as tracker:
+        with self.voiceover(pausa=1.2, text=tr("""Es la escritura de Python para una tupla con un solo elemento.""",
+                                    """This is how Python writes a tuple with a single element.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(python), run_time=0.6)
         
         # el final, más corto y tajante (Marcos, 2026-11-23): «…, jamás sobre un vector» (tirada v3, con pausa antes de «jamás»);
@@ -801,7 +878,7 @@ class P00_E04_TresObjetos(EscenaP00):
             self.play(FadeIn(filas[1]), *[FadeOut(x) for x in (ej, fr_c, v_f, v_c)], run_time=0.4)
             en_marca(self, "r", m_f, run_time=0.4)
             en_marca(self, "s", m_c, run_time=0.4)
-        with self.voiceover(pausa=2.5, text=tr("""Y la transposición es una operación <bookmark mark='m'/> sobre matrices, jamás sobre un vector.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=1.5, text=tr("""Y la transposición es una operación <bookmark mark='m'/> sobre matrices, jamás sobre un vector.<bookmark mark='v3'/>""",
                                     """And transposition is an operation <bookmark mark='m'/> on matrices, never on a vector.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeIn(filas[2]), run_time=0.6)
             senala(self, m_f[0], m_c[0], marca="m", t=0.8, color=None, escala=1.2)
@@ -814,7 +891,7 @@ class P00_E04_TresObjetos(EscenaP00):
             en_marca(self, "n", pp[9], pp[10], p_n, run_time=0.4)
         
         # la fórmula que motivó la decisión, sin su defecto (Marcos, 2026-12-27)
-        with self.voiceover(pausa=3.0, text=tr("""Volvamos a la proyección. <bookmark mark='c'/> Ahora el cociente es siempre un número, porque es <bookmark mark='d'/> un cociente de productos punto. <bookmark mark='m'/> Y la matriz de proyección se escribe <bookmark mark='x'/> con una matriz columna, no con el vector.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=2.0, text=tr("""Volvamos a la proyección. <bookmark mark='c'/> Ahora el cociente es siempre un número, porque es <bookmark mark='d'/> un cociente de productos punto. <bookmark mark='m'/> Y la matriz de proyección se escribe <bookmark mark='x'/> con una matriz columna, no con el vector.<bookmark mark='v3'/>""",
                                     """Let us go back to the projection. <bookmark mark='c'/> Now the quotient is always a number, because it is <bookmark mark='d'/> a quotient of dot products. <bookmark mark='m'/> And the projection matrix is written <bookmark mark='x'/> with a column matrix, not with the vector.<bookmark mark='v2'/>""")) as tracker:
             self.play(*[FadeOut(x) for x in (*filas, m_f, m_c, *pp, p_n)], run_time=0.4)
             self.play(FadeIn(pr_s), FadeIn(pr_n), run_time=0.5)
@@ -888,7 +965,10 @@ class P00_E05_Selector(EscenaP00):
         bR, bL = banda([selR[0][2], selR[0][4]], COLOR_COLUMNA), banda([selL[0][3], selL[0][4]], COLOR_FILA)
         rotR = T("columna", "column", 28, COLOR_COLUMNA).next_to(selR, DOWN, buff=0.25)
         rotL = T("fila", "row", 28, COLOR_FILA).next_to(selL, DOWN, buff=0.25)
-        selV = M(r"\eleVL{a}{i}\;=\;\eleVR{a}{i}\;=\;a_i", 44).move_to([0, -0.2, 0])
+        # ejemplo numérico también para el vector, como los de la matriz (Marcos, 2026-12-28)
+        # la columna que acaba de salir de la matriz (Marcos, 2026-12-29); glifos: 0 1, 1 |, 2-7 (3,4,), 8 =, 9-14 (3,4,), 15 |, 16 1, 17 =, 18 3
+        selV = M(r"\elemL{(3,4,)}{1}\;=\;\elemR{(3,4,)}{1}\;=\;3", 44).move_to([0, -0.2, 0])
+        for k in (*range(2, 8), *range(9, 15)): selV[0][k].set_color(COLOR_COLUMNA)
         regla = tinta(M(r"\elemRp{\VectF{A}{i}}{j}=\elemLp{\VectC{A}{j}}{i}", 48)).move_to([0, -1.4, 0])
         aij = tinta(M(r"\elemLR{\Mat{A}}{i}{j}\;=\;a_{ij}", 48)).move_to([0, -2.6, 0]); aij[0][6].set_color(COLOR_A)
         C_SIG = [COLOR_B, COLOR_C, PINK]     # un color por significado del subíndice
@@ -937,17 +1017,17 @@ class P00_E05_Selector(EscenaP00):
         with self.voiceover(text=tr("""<bookmark mark='i'/> A la izquierda <bookmark mark='d'/> o a la derecha de un vector selecciona la misma componente, <bookmark mark='n'/> y el resultado es un número.<bookmark mark='v4'/>""",
                                     """<bookmark mark='i'/> On the left <bookmark mark='d'/> or on the right of a vector it selects the same component, <bookmark mark='n'/> and the result is a number.<bookmark mark='v3'/>""")) as tracker:
             sv = selV[0]
-            self.play(FadeIn(VGroup(*sv[0:3])), run_time=0.25)
+            self.play(FadeIn(VGroup(*sv[0:8])), run_time=0.25)
             senala(self, sv[0], sv[1], t=0.25)
             self.wait_until_bookmark("d")
-            self.play(FadeIn(VGroup(*sv[3:7])), run_time=0.25)
-            senala(self, sv[5], sv[6], t=0.6)
+            self.play(FadeIn(VGroup(*sv[8:17])), run_time=0.25)
+            senala(self, sv[15], sv[16], t=0.6)
             self.wait_until_bookmark("n")
-            self.play(FadeIn(VGroup(*sv[7:10])), run_time=0.25)
-            senala(self, VGroup(*sv[8:10]), t=0.9, escala=1.35)
+            self.play(FadeIn(VGroup(*sv[17:19])), run_time=0.25)
+            senala(self, sv[18], sv[3], sv[10], t=0.9, escala=1.35)
         
         # una sola expresión: los paréntesis pasan de la fila a la columna; después se duplica y queda la igualdad (Marcos, 2026-12-24)
-        with self.voiceover(pausa=2.5, text=tr("""Para seleccionar una componente de una matriz, <bookmark mark='r'/> da igual seleccionar primero <bookmark mark='f'/> la fila <bookmark mark='c'/> o la columna. <bookmark mark='g'/> Esta regla hace el papel de la asociatividad: <bookmark mark='p'/> permite escribir la expresión sin paréntesis.""",
+        with self.voiceover(pausa=1.8, text=tr("""Para seleccionar una componente de una matriz, <bookmark mark='r'/> da igual seleccionar primero <bookmark mark='f'/> la fila <bookmark mark='c'/> o la columna. <bookmark mark='g'/> Esta regla hace el papel de la asociatividad: <bookmark mark='p'/> permite escribir la expresión sin paréntesis.""",
                                     """To select a component of a matrix, <bookmark mark='r'/> it does not matter whether we select <bookmark mark='f'/> the row <bookmark mark='c'/> or the column first. <bookmark mark='g'/> This rule plays the role of associativity: <bookmark mark='p'/> it lets us write the expression without parentheses.""")) as tracker:
             g = regla[0]
             VGroup(g[1], g[2], g[8], g[9]).set_color(COLOR_FILA); VGroup(g[5], g[6], g[12], g[13]).set_color(COLOR_COLUMNA)
@@ -990,7 +1070,7 @@ class P00_E05_Selector(EscenaP00):
             self.play(FadeOut(rec_h), FadeIn(lib[0]), run_time=0.5)
         
         with self.voiceover(pausa=0.8, text=tr("""El subíndice sin selector distingue los vectores de una lista. <bookmark mark='c'/> La barra a la derecha de una matriz selecciona sus columnas, <bookmark mark='k'/> y junto a un vector, sus componentes.""",
-                                    """The subscript without a selector distinguishes the vectors of a list. <bookmark mark='c'/> The bar on the right of a matrix selects its columns, <bookmark mark='k'/> and next to a vector, its components.""")) as tracker:
+                                    """The subscript without a selector distinguishes the vectors of a list. <bookmark mark='c'/> The bar on the right of a matrix selects its columns, <bookmark mark='k'/> and next to a vector, its components.<bookmark mark='v2'/>""")) as tracker:
             for k in range(3): lib[k+1].set_color(C_SIG[k])
             rec_l = marco(lib[1])
             for k, m in enumerate([None, "c", "k"]):
@@ -1001,8 +1081,8 @@ class P00_E05_Selector(EscenaP00):
         
         # el motivo del subíndice en las componentes: en algunas expresiones quitar el selector las aligera, sin perder precisión, porque la fuente no es la de
         # un vector. Por eso la frase anterior ya no critica el tipo de letra («solo cambia»): la ambigüedad son las dos escrituras idénticas (Marcos, 2026-12-28)
-        with self.voiceover(pausa=2.5, text=tr("""Las componentes también se escriben <bookmark mark='s'/> con un subíndice cuando eso aligera la expresión. <bookmark mark='t'/> No se pierde precisión, porque el tipo de letra no es el de un vector.""",
-                                    """Components are also written <bookmark mark='s'/> with a subscript when that makes the expression lighter. <bookmark mark='t'/> No precision is lost, because the typeface is not that of a vector.""")) as tracker:
+        with self.voiceover(pausa=1.5, text=tr("""Las componentes también se escriben <bookmark mark='s'/> con un subíndice cuando eso aligera la expresión. <bookmark mark='t'/> No se pierde precisión, porque el tipo de letra no es el de un vector.""",
+                                    """Components are also written <bookmark mark='s'/> with a subscript when that makes the expression lighter. <bookmark mark='t'/> No precision is lost, because the typeface is not that of a vector.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("s")
             self.play(FadeIn(con_sub), Transform(rec_l, marco(con_sub[0][1:])), run_time=0.4)
             self.wait_until_bookmark("t")
@@ -1015,7 +1095,7 @@ class P00_E05_Selector(EscenaP00):
         def reparte(m, n_izq, copias, arcos=()):
             x = m[0]
             return [FadeIn(x[n_izq]), *[TransformFromCopy(x[i], x[j]) for i, j in copias], *[TransformFromCopy(x[i], x[j], path_arc=-1.0) for i, j in arcos]]
-        with self.voiceover(pausa=2.5, text=tr("""El selector cumple <bookmark mark='l'/> las mismas reglas que <bookmark mark='r'/> un factor de un producto. <bookmark mark='a'/> Se distribuye en una suma, <bookmark mark='b'/> deja fuera a los escalares, <bookmark mark='c'/> y la transposición lo cambia de lado. Quien lo trate como un factor no se equivocará.""",
+        with self.voiceover(pausa=1.5, text=tr("""El selector cumple <bookmark mark='l'/> las mismas reglas que <bookmark mark='r'/> un factor de un producto. <bookmark mark='a'/> Se distribuye en una suma, <bookmark mark='b'/> deja fuera a los escalares, <bookmark mark='c'/> y la transposición lo cambia de lado. Quien lo trate como un factor no se equivocará.""",
                                     """The selector obeys <bookmark mark='l'/> the same rules as <bookmark mark='r'/> a factor of a product. <bookmark mark='a'/> It distributes over a sum, <bookmark mark='b'/> scalars can be taken outside it, <bookmark mark='c'/> and transposition moves it to the other side. Anyone who treats it as a factor will not go wrong.<bookmark mark='v2'/>""")) as tracker:
             self.play(*[FadeOut(x) for x in (hab, que, lib, otro_lado, con_sub)], run_time=0.5)
             en_marca(self, "l", rot_s, run_time=0.4)
@@ -1058,7 +1138,7 @@ class P00_E06_Transformaciones(EscenaP00):
         self.creditos()
         cab = cabecera("Tercera decisión: las transformaciones elementales", "Third decision: elementary operations")
         R_EJ = r"\begin{bmatrix}1&3\\0&-2\end{bmatrix}"
-        anot = M(A_EJ + r"\xrightarrow{\;R_2-2R_1\;}" + R_EJ, 36).move_to([-3.4, 1.7, 0])
+        anot = M(A_EJ + r"\xrightarrow{\;" + tr("F_2-2F_1", "R_2-2R_1") + r"\;}" + R_EJ, 36).move_to([-3.4, 1.7, 0])
         anot_n = T("la anotación no forma parte de ninguna expresión algebraica", "the annotation is not part of any algebraic expression", 24, COLOR_ESCALAR).next_to(anot, DOWN, buff=0.3).to_edge(LEFT, buff=0.45)
         # la anotación R₂−2R₁: los glifos entre las dos matrices que quedan por encima de la flecha (la flecha tiene varios glifos)
         _n_a, _n_r = len(M(A_EJ, 36)[0]), len(M(R_EJ, 36)[0])
@@ -1084,7 +1164,7 @@ class P00_E06_Transformaciones(EscenaP00):
         for x, y in zip(chica, gran): x.move_to(y)
         og_E, og_A = orden(E_g, r"5\times 5", 32, COLOR_ELEM), orden(A_g, r"5\times 7", 32, COLOR_A)
         og_E0, og_A0 = MathTex(r"2\times 2", font_size=32).set_color(COLOR_ELEM).move_to(og_E), MathTex(r"2\times 2", font_size=32).set_color(COLOR_A).move_to(og_A)
-        misma = VGroup(M("R_2-2R_1", 40, COLOR_ELEM), T("la misma transformación", "the same operation", 30, COLOR_ELEM)).arrange(RIGHT, buff=0.4).move_to([0, -2.4, 0])
+        misma = VGroup(M(tr("F_2-2F_1", "R_2-2R_1"), 40, COLOR_ELEM), T("la misma transformación", "the same operation", 30, COLOR_ELEM)).arrange(RIGHT, buff=0.4).move_to([0, -2.4, 0])
         elem_n = T("la transformación está en sus componentes", "the operation is in its components", 26, COLOR_ELEM).next_to(elem, DOWN, buff=0.75)
         # El operador: el mismo ejemplo a la izquierda (filas) y a la derecha (columnas)
         op = M(r"\TESF{-2}{1}{2}{" + A_EJ + "}=" + R_EJ, 50).move_to([-3.5, 1.6, 0])
@@ -1188,33 +1268,33 @@ class P00_E06_Transformaciones(EscenaP00):
                                     """The first is <bookmark mark='a'/> an annotation next to the arrow or next to the matrix. It indicates at a glance which operation was carried out, and it does not depend on the order of the matrix. But <bookmark mark='e'/> this annotation <bookmark mark='n'/> is not part of any algebraic expression.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(anot.animate.set_opacity(1), run_time=0.3)
-            senala(self, etiqueta, t=1.0, color=None, escala=1.3)
+            senala(self, etiqueta, t=1.0, escala=1.3)     # en amarillo, como después la matriz elemental (Marcos, 2026-12-29)
             self.wait_until_bookmark("e")
-            self.play(etiqueta.animate.scale(1.3), run_time=0.3)
+            self.play(etiqueta.animate.scale(1.3).set_color(COLOR_ESCALAR), run_time=0.3)
             en_marca(self, "n", anot_n)
             self.wait(0.6)
-            self.play(etiqueta.animate.scale(1/1.3), run_time=0.3)
+            self.play(etiqueta.animate.scale(1/1.3).set_color(COLOR_ELEM), run_time=0.3)
         
-        with self.voiceover(pausa=0.4, text=tr("""La segunda es <bookmark mark='a'/> el producto por <bookmark mark='x'/> una matriz elemental. La matriz elemental sí forma parte de la expresión: <bookmark mark='f'/> es un factor de un producto de matrices, y ese producto es asociativo.<bookmark mark='v3'/>""",
-                                    """The second is <bookmark mark='a'/> the product by <bookmark mark='x'/> an elementary matrix. The elementary matrix is part of the expression: <bookmark mark='f'/> it is a factor in a product of matrices, and that product is associative.""")) as tracker:
+        with self.voiceover(pausa=0.4, text=tr("""La segunda es <bookmark mark='a'/> el producto por <bookmark mark='x'/> una matriz elemental. La matriz elemental sí forma parte de la expresión: <bookmark mark='f'/> es un factor de un producto de matrices.""",
+                                    """The second is <bookmark mark='a'/> the product by <bookmark mark='x'/> an elementary matrix. The elementary matrix is part of the expression: <bookmark mark='f'/> it is a factor in a product of matrices.""")) as tracker:
             self.wait_until_bookmark("a")
             self.play(elem.animate.set_opacity(1), run_time=0.4)
-            senala(self, E_m, etiqueta, marca="x", t=1.1, color=None, escala=1.25)    # la matriz y la anotación hacen lo mismo
-            senala(self, E_m, marca="f", t=1.2, color=None, escala=1.25)              # la matriz elemental, un factor
-        with self.voiceover(pausa=1.0, text=tr("""Pero la transformación que realiza hay que buscarla <bookmark mark='y'/> en sus componentes, <bookmark mark='o'/> y su orden depende <bookmark mark='z'/> de la matriz que se transforma.""",
-                                    """But the operation it carries out has to be found <bookmark mark='y'/> among its components, <bookmark mark='o'/> and its order depends <bookmark mark='z'/> on the matrix being transformed.""")) as tracker:
+            # solo la matriz elemental (no la anotación, de la que ya no se habla), una sola vez y sin pisar a la matriz de al lado (Marcos, 2026-12-28)
+            senala(self, E_m, marca="x", t=1.6, escala=1.1)     # en amarillo: sin color se veía poco (Marcos, 2026-12-29)
+        with self.voiceover(pausa=1.0, text=tr("""Pero la transformación que realiza hay que buscarla <bookmark mark='y'/> en sus componentes, <bookmark mark='o'/> y el orden de la matriz elemental depende <bookmark mark='z'/> de la matriz que se transforma.""",
+                                    """But the operation it carries out has to be found <bookmark mark='y'/> among its components, <bookmark mark='o'/> and the order of the elementary matrix depends <bookmark mark='z'/> on the matrix it operates on.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("y")
             self.play(FadeIn(elem_n), run_time=0.3)
             senala(self, E_m.get_entries()[2], t=0.9, escala=1.6)     # el -2, que es donde está la transformación
             en_marca(self, "o", o_E, run_time=0.3)
             self.wait_until_bookmark("z")
             self.play(FadeIn(o_A), run_time=0.2)
-            senala(self, A_m, t=1.0, color=None, escala=1.25)
+            senala(self, o_A[0][0], t=1.2, escala=1.9)     # el número de filas de la matriz que se transforma: sus columnas no cuentan (Marcos, 2026-12-29)
         
         # la matriz crece y la elemental crece con ella (Marcos, 2026-12-24)
         self.play(*[FadeOut(x) for x in (anot, anot_n, elem_n)], *[ReplacementTransform(a, b) for a, b in zip((E_m, A_m, ig_m, R_m), chica)],
                   ReplacementTransform(o_E, og_E0), ReplacementTransform(o_A, og_A0), run_time=1.2)
-        with self.voiceover(pausa=2.5, text=tr("""Si la matriz tiene más filas, <bookmark mark='c'/> la matriz elemental crece, <bookmark mark='t'/> aunque la transformación sea la misma.""",
+        with self.voiceover(pausa=1.5, text=tr("""Si la matriz tiene más filas, <bookmark mark='c'/> la matriz elemental crece, <bookmark mark='t'/> aunque la transformación sea la misma.""",
                                     """If the matrix has more rows, <bookmark mark='c'/> the elementary matrix grows, <bookmark mark='t'/> even though the operation is the same.<bookmark mark='v3'/>""")) as tracker:
             # sin el igual mientras los órdenes no encajan (auditoría 6)
             self.play(*crece(chica[1], A_g, 2, 2), FadeOut(chica[2]), FadeOut(og_A0), FadeIn(og_A), run_time=1.3)
@@ -1222,6 +1302,7 @@ class P00_E06_Transformaciones(EscenaP00):
             self.play(*crece(chica[0], E_g, 2, 2), FadeOut(og_E0), FadeIn(og_E), run_time=1.2)
             self.play(*crece(chica[3], R_g, 2, 2), FadeIn(ig_g), run_time=0.8)
             en_marca(self, "t", misma, run_time=0.5)
+            senala(self, misma[0], t=1.0, color=None, escala=1.35)     # la anotación, que no ha cambiado (Marcos, 2026-12-28)
         self.remove(*chica, ig_g); self.add(gran)
         
         # qué dos cosas reúne (Marcos, 2026-12-27 y 2026-12-28): dice la transformación de un vistazo, como la anotación, y forma parte de la
@@ -1229,20 +1310,20 @@ class P00_E06_Transformaciones(EscenaP00):
         # como se lee; la segunda, con la izquierda y la derecha, que ya enlaza con su papel de factor de un producto. Y una sola indicación por
         # cosa: con cuatro ampliaciones seguidas de la abreviatura y del operador, la indicación perdía efecto
         # Frases cortas, cada una en su locución y con pausa detrás: las tomas largas salían tan deprisa que no se entendían (Marcos, 2026-12-28)
-        with self.voiceover(pausa=0.7, text=tr("""El libro usa <bookmark mark='o'/> un operador que reúne las dos ventajas. Indica la transformación de un vistazo y no depende del orden de la matriz, como la anotación junto a la flecha.""",
-                                    """The book uses <bookmark mark='o'/> an operator that brings the two advantages together. It indicates the operation at a glance and does not depend on the order of the matrix, like the annotation next to the arrow.""")) as tracker:
+        with self.voiceover(pausa=0.7, text=tr("""El libro usa <bookmark mark='o'/> un operador que reúne las dos ventajas. Como la anotación, indica la transformación de un vistazo y no depende del orden de la matriz. Y como la matriz elemental, forma parte de la expresión algebraica.""",
+                                    """The book uses <bookmark mark='o'/> an operator that brings the two advantages together. Like the annotation, it indicates the operation at a glance and does not depend on the order of the matrix. And like the elementary matrix, it is part of the algebraic expression.<bookmark mark='v2'/>""")) as tracker:
             limpia(self, gran, og_E, og_A, misma)
             en_marca(self, "o", VGroup(*op[0][0:16]))
         # qué es el operador y qué la abreviatura, cada cosa señalada en su palabra («bajo el operador» sonaba todo seguido; Marcos, 2026-12-28)
         with self.voiceover(pausa=0.6, text=tr("""El operador es <bookmark mark='t'/> la letra griega tau. Y debajo <bookmark mark='a'/> se escribe una abreviatura de la transformación.""",
-                                    """The operator is <bookmark mark='t'/> the Greek letter tau. And under it <bookmark mark='a'/> we write an abbreviation of the operation.""")) as tracker:
+                                    """The operator is <bookmark mark='t'/> the Greek letter tau. And under it <bookmark mark='a'/> we write an abbreviation of the operation.<bookmark mark='v2'/>""")) as tracker:
             senala(self, op[0][0], marca="t", escala=1.8, t=1.2)
             senala(self, VGroup(*op[0][1:10]), marca="a", escala=1.3, t=1.6)
         
         # Dos abreviaturas, con su lectura explícita y sus condiciones (Marcos, 2026-12-28, tras la auditoría 7). El intercambio tiene abreviatura en el
         # libro, pero no es una transformación elemental sino una secuencia de ellas: como el vídeo no lo usa, no se enseña
         with self.voiceover(pausa=1.2, text=tr("""Hay dos abreviaturas. <bookmark mark='a'/> La primera indica que al vector jota-ésimo se le suma lambda veces el vector i-ésimo, <bookmark mark='i'/> donde los dos índices son distintos. <bookmark mark='b'/> La segunda indica que el vector jota-ésimo se multiplica por lambda, <bookmark mark='l'/> donde lambda es distinto de cero.<bookmark mark='v2'/>""",
-                                    """There are two abbreviations. <bookmark mark='a'/> The first indicates that lambda times the i-th vector is added to the j-th vector, <bookmark mark='i'/> where the two indices are different. <bookmark mark='b'/> The second indicates that the j-th vector is multiplied by lambda, <bookmark mark='l'/> where lambda is nonzero."""),
+                                    """There are two abbreviations. <bookmark mark='a'/> The first indicates that lambda times the i-th vector is added to the j-th vector, <bookmark mark='i'/> where the two indices are different. <bookmark mark='b'/> The second indicates that the j-th vector is multiplied by lambda, <bookmark mark='l'/> where lambda is nonzero.<bookmark mark='v3'/>"""),
                             subcaption=tr("Hay dos abreviaturas. La primera indica que al vector j-ésimo se le suma lambda veces el vector i-ésimo, donde los dos índices son distintos. La segunda indica que el vector j-ésimo se multiplica por lambda, donde lambda es distinto de cero.",
                                           "There are two abbreviations. The first indicates that lambda times the i-th vector is added to the j-th vector, where the two indices are different. The second indicates that the j-th vector is multiplied by lambda, where lambda is nonzero.")) as tracker:
             for m, c, x in zip("ab", "il", abr):
@@ -1250,8 +1331,8 @@ class P00_E06_Transformaciones(EscenaP00):
                 en_marca(self, c, x[2], run_time=0.3)
                 senala(self, x[2], t=0.8, escala=1.25)
         
-        with self.voiceover(pausa=0.4, text=tr("""Y el operador <bookmark mark='p'/> forma parte de la expresión algebraica, como la matriz elemental. <bookmark mark='n'/> A la izquierda de la matriz transforma sus filas.""",
-                                    """And the operator <bookmark mark='p'/> is part of the algebraic expression, like the elementary matrix. <bookmark mark='n'/> On the left of the matrix it operates on its rows.""")) as tracker:
+        with self.voiceover(pausa=0.4, text=tr("""Veamos ahora <bookmark mark='p'/> el operador dentro de una expresión. <bookmark mark='n'/> A la izquierda de la matriz transforma sus filas.<bookmark mark='v3'/>""",
+                                    """Let us now see <bookmark mark='p'/> the operator inside an expression. <bookmark mark='n'/> On the left of the matrix it operates on its rows.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeOut(abr), run_time=0.4)
             senala(self, VGroup(*op[0][0:16]), marca="p", color=None, escala=1.15, t=1.2)     # la expresión entera: el operador y la matriz
             self.wait_until_bookmark("n")
@@ -1284,18 +1365,18 @@ class P00_E06_Transformaciones(EscenaP00):
             self.play(FadeIn(ord_e), run_time=0.3)
             senala(self, ord_e, t=0.7, escala=1.08)
         with self.voiceover(pausa=0.9, text=tr("""A cada transformación le corresponde una matriz elemental.""",
-                                    """Each operation corresponds to one elementary matrix.""")) as tracker:
+                                    """Each operation corresponds to one elementary matrix.<bookmark mark='v2'/>""")) as tracker:
             for k, (i, j) in enumerate(TROZOS):       # cada transformación con su matriz elemental, por parejas
                 senala(self, VGroup(*sec[0][i:j]), VGroup(*sec_e[0][2*k+1:2*k+3]), t=0.35, color=None, escala=1.25)
         with self.voiceover(pausa=2.0, text=tr("""Conviene leer <bookmark mark='s'/> estos símbolos como si fueran matrices en un producto.<bookmark mark='v2'/>""",
-                                    """It helps to read <bookmark mark='s'/> these symbols as if they were matrices in a product.""")) as tracker:
+                                    """It helps to read <bookmark mark='s'/> these symbols as if they were matrices in a product.<bookmark mark='v3'/>""")) as tracker:
             senala(self, VGroup(*sec[0][1:]), marca="s", t=1.8, color=None, escala=1.2)      # «estos símbolos»: las cuatro transformaciones (Marcos, 2026-12-28)
         
         # el mismo gesto que en la notación habitual y en el selector: los paréntesis se van a la vista
         # «como matrices en un producto» ya liga con esto: aquí no se repite, y la frase de entrada dice que ahora hay transformaciones a los
         # dos lados (Marcos, 2026-12-28)
         with self.voiceover(pausa=0.7, text=tr("""Puede haber transformaciones a los dos lados de la matriz.""",
-                                    """There can be operations on both sides of the matrix.""")) as tracker:
+                                    """There can be operations on both sides of the matrix.<bookmark mark='v2'/>""")) as tracker:
             d = dos[0]
             # la matriz con una transformación a cada lado, desde que la voz lo dice; los paréntesis llegan con «primero las filas»
             self.play(*[FadeOut(x) for x in (sec, sec_e, ord_e, ord_A, lecs)], run_time=0.5)
@@ -1319,18 +1400,24 @@ class P00_E06_Transformaciones(EscenaP00):
         # El cierre dice que la transposición cambia de lado los operadores, y de este no se había dicho (auditoría 7 y Marcos, 2026-12-28):
         # la misma idea que con el selector, con la fórmula de la introducción del libro
         with self.voiceover(pausa=1.0, text=tr("""Como ocurre con el selector, la transposición <bookmark mark='t'/> cambia de lado el operador.""",
-                                    """As with the selector, transposition <bookmark mark='t'/> moves the operator to the other side.""")) as tracker:
+                                    """As with the selector, transposition <bookmark mark='t'/> moves the operator to the other side.<bookmark mark='v2'/>""")) as tracker:
             self.play(*[FadeOut(x) for x in uno[0]], run_time=0.4)
-            self.wait_until_bookmark("t")
             self.play(FadeIn(VGroup(*tra[0][:N_TRA])), run_time=0.5)
-        with self.voiceover(pausa=1.8, text=tr("""Transformar las filas y después transponer <bookmark mark='d'/> da lo mismo que transponer primero y transformar después las columnas.""",
-                                    """Operating on the rows and then transposing <bookmark mark='d'/> gives the same result as transposing first and then operating on the columns.""")) as tracker:
-            self.wait_until_bookmark("d")
-            self.play(FadeIn(VGroup(*tra[0][N_TRA:])), run_time=0.6)
+            # «cambia de lado»: el operador describe un arco hasta el otro lado de la transpuesta (Marcos, 2026-12-28)
+            self.wait_until_bookmark("t")
+            self.play(FadeIn(VGroup(*tra[0][N_TRA:])), run_time=0.4)
+            cambia_de_lado(self, tra[0][1], tra[0][-1], tra[0][N_TRA + 3])
+        with self.voiceover(pausa=1.8, text=tr("""Podemos transformar las filas <bookmark mark='b'/> y después transponer. <bookmark mark='e'/> O podemos transponer primero <bookmark mark='f'/> y transformar después las columnas. El resultado es el mismo.""",
+                                    """We can operate on the rows <bookmark mark='b'/> and then transpose. <bookmark mark='e'/> Or we can transpose first <bookmark mark='f'/> and then operate on the columns. The result is the same.""")) as tracker:
+            # el operador y la transposición, cada uno en su palabra y en el orden en que se aplican en cada lado (Marcos, 2026-12-29)
+            senala(self, tra[0][1], t=0.9, escala=1.5)                           # transformar las filas
+            senala(self, tra[0][4], marca="b", t=0.9, escala=1.7)                # y después transponer
+            senala(self, tra[0][N_TRA + 3], marca="e", t=0.8, escala=1.7)        # transponer primero
+            senala(self, tra[0][-1], marca="f", t=1.3, escala=1.5)               # y transformar después las columnas
         self.play(FadeOut(tra), run_time=0.4)
         
         with self.voiceover(pausa=0.8, text=tr("""Las matrices elementales no desaparecen: se obtienen cuando hacen falta. <bookmark mark='e'/> Transformar las columnas de una matriz <bookmark mark='i'/> da lo mismo que multiplicar esa matriz <bookmark mark='j'/> por la identidad transformada, <bookmark mark='m'/> que es la matriz elemental de esa transformación.""",
-                                    """Elementary matrices do not disappear: we get them when they are needed. <bookmark mark='e'/> Operating on the columns of a matrix <bookmark mark='i'/> gives the same result as multiplying that matrix <bookmark mark='j'/> by the identity matrix with the same operation applied to it, <bookmark mark='m'/> which is the elementary matrix of that operation.""")) as tracker:
+                                    """Elementary matrices do not disappear: we get them when they are needed. <bookmark mark='e'/> Operating on the columns of a matrix <bookmark mark='i'/> gives the same result as multiplying that matrix <bookmark mark='j'/> by the identity matrix after the same operation. <bookmark mark='m'/> That matrix is the elementary matrix of the operation.<bookmark mark='v2'/>""")) as tracker:
             g = el[0]
             # las matrices elementales de la secuencia, a la vista mientras se habla de ellas (auditoría 2); la primera conserva su color
             elem = VGroup(*[x.copy() for x in sec_e[0][1:9]]).set_color(GRAY_B).move_to([0, 1.2, 0])
@@ -1350,13 +1437,13 @@ class P00_E06_Transformaciones(EscenaP00):
         
         # de ahí sale que se opere con él como con una matriz en un producto (Marcos, 2026-12-28)
         # solo el operador y la matriz elemental, en amarillo (Marcos, 2026-12-28); el verbo delante, para que la frase no quede colgando
-        with self.voiceover(pausa=2.0, text=tr("""Por eso, en una expresión algebraica no se equivocará quien lea <bookmark mark='o'/> el operador como <bookmark mark='p'/> una matriz elemental.""",
-                                    """That is why, in an algebraic expression, anyone who reads <bookmark mark='o'/> the operator as <bookmark mark='p'/> an elementary matrix will not go wrong.""")) as tracker:
+        with self.voiceover(pausa=1.5, text=tr("""Por eso, en una expresión algebraica no se equivocará quien lea <bookmark mark='o'/> la transformación como <bookmark mark='p'/> si fuera un factor en un producto de matrices.""",
+                                    """That is why, in an algebraic expression, anyone who reads <bookmark mark='o'/> the operation as <bookmark mark='p'/> a factor in a product of matrices will not go wrong.<bookmark mark='v3'/>""")) as tracker:
             senala(self, g[1], g[2], marca="o", t=0.9, escala=1.6)
-            senala(self, ie[0][4], ie[0][5], marca="p", t=1.4, escala=1.4)
+            senala(self, VGroup(*g[12:17]), marca="p", t=2.2, escala=1.2)      # el factor a la derecha de A, donde se ve el producto (Marcos, 2026-12-29)
         
         with self.voiceover(text=tr("""El coste <bookmark mark='c'/> es un símbolo nuevo <bookmark mark='t'/> y dos abreviaturas.""",
-                                    """The cost <bookmark mark='c'/> is one new symbol <bookmark mark='t'/> and two abbreviations.""")) as tracker:
+                                    """The cost <bookmark mark='c'/> is one new symbol <bookmark mark='t'/> and two abbreviations.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("c")
             self.play(FadeIn(cst), FadeOut(ie_n), *[g[k].animate.set_color(COLOR_ESCALAR) for k in TAUS[::2]], ie[0][1].animate.set_color(COLOR_ESCALAR), run_time=0.4)
             self.play(TransformFromCopy(g[1], tau_g[0][0]), run_time=0.6)      # el símbolo nuevo, en grande (Marcos, 2026-12-28)
@@ -1389,12 +1476,12 @@ class P00_E12_Escalar(EscenaP00):
             self.play(*[FadeIn(c[0][2]) for c in conv], *[TransformFromCopy(c[0][1], c[0][3]) for c in conv], *[TransformFromCopy(c[0][0], c[0][4], path_arc=-1.2) for c in conv], run_time=1.0)
         
         with self.voiceover(pausa=1.5, text=tr("""Se hace solo por conveniencia: <bookmark mark='e'/> facilita la exposición <bookmark mark='p'/> y la programación de la notación.""",
-                                    """It is done only for convenience: <bookmark mark='e'/> it makes the exposition easier, <bookmark mark='p'/> and also the programming of the notation.""")) as tracker:
+                                    """This is only for convenience: <bookmark mark='e'/> it makes the exposition easier, <bookmark mark='p'/> and the notation easier to program.<bookmark mark='v2'/>""")) as tracker:
             en_marca(self, "e", conv_e, run_time=0.5)
             en_marca(self, "p", conv_p, run_time=0.5)
         
         with self.voiceover(text=tr("""El coste <bookmark mark='c'/> es acostumbrarse a ver el escalar a la derecha.""",
-                                    """The cost <bookmark mark='c'/> is getting used to seeing the scalar on the right.""")) as tracker:
+                                    """The cost <bookmark mark='c'/> is getting used to seeing the scalar on the right.<bookmark mark='v2'/>""")) as tracker:
             en_marca(self, "c", cst, run_time=0.4)
 
 
@@ -1463,13 +1550,13 @@ class P00_E07_Producto(EscenaP00):
             senala(self, VGroup(*mv[0][3:6]), VGroup(*mv[0][13:16]), marca="w", t=1.0, color=None, escala=1.14)
         
         # aparte, para que «Strang» cierre su frase (Marcos, 2026-12-27)
-        with self.voiceover(text=tr("""No describe un cálculo: dice lo que es el resultado.<bookmark mark='v2'/>""",
-                                    """It does not describe a computation: it says what the result is.""")) as tracker:
+        with self.voiceover(text=tr("""No describe un cálculo: dice lo que es el resultado.<bookmark mark='w'/>""",
+                                    """It does not describe a computation: it says what the result is.<bookmark mark='v3'/>""")) as tracker:
             pass
         
         # un vector por una matriz, antes de definir AB: la segunda lectura y la transpuesta de un producto lo usan (Marcos, 2026-12-27)
         with self.voiceover(pausa=1.8, text=tr("""Por otra parte, un vector por una matriz <bookmark mark='r'/> es una combinación lineal <bookmark mark='f'/> de las filas de la matriz. <bookmark mark='t'/> Y como esas filas son las columnas de la transpuesta, <bookmark mark='d'/> da lo mismo que la transpuesta por el vector: <bookmark mark='l'/> la transposición cambia de lado el vector.<bookmark mark='v4'/>""",
-                                    """Likewise, a vector times a matrix <bookmark mark='r'/> is a linear combination <bookmark mark='f'/> of the rows of the matrix. <bookmark mark='t'/> And since those rows are the columns of the transpose, <bookmark mark='d'/> it gives the same result as the transpose times the vector: <bookmark mark='l'/> transposition moves the vector to the other side.""")) as tracker:
+                                    """Likewise, a vector times a matrix <bookmark mark='r'/> is a linear combination <bookmark mark='f'/> of the rows of the matrix. <bookmark mark='t'/> And since those rows are the columns of the transpose, <bookmark mark='d'/> it gives the same result as the transpose times the vector: <bookmark mark='l'/> transposition moves the vector to the other side.<bookmark mark='v2'/>""")) as tracker:
             v, w = vm[0], vt[0]
             self.play(FadeIn(VGroup(*v[0:2])), run_time=0.4)
             self.wait_until_bookmark("r")
@@ -1479,10 +1566,12 @@ class P00_E07_Producto(EscenaP00):
             senala(self, *fil, marca="t", t=1.4, color=None, escala=1.14)
             self.wait_until_bookmark("d")
             self.play(*[TransformFromCopy(v[k], w[k]) for k in (0, 1)], FadeIn(w[2]), run_time=0.5)
-            self.play(TransformFromCopy(w[1], w[3]), FadeIn(w[4]), TransformFromCopy(w[0], w[5], path_arc=-1.0), run_time=0.9)
-            senala(self, w[0], w[4], w[5], marca="l", t=1.4, escala=1.3)
+            self.play(TransformFromCopy(w[1], w[3]), FadeIn(w[4]), FadeIn(w[5]), run_time=0.7)
+            # «cambia de lado»: el vector describe un arco hasta el otro lado de la transpuesta (Marcos, 2026-12-28)
+            self.wait_until_bookmark("l")
+            cambia_de_lado(self, w[0], w[5], w[4])
         
-        with self.voiceover(pausa=2.5, text=tr("""El producto de dos matrices <bookmark mark='d'/> se define columna a columna: <bookmark mark='h'/> cada columna del producto es <bookmark mark='i'/> la primera matriz por <bookmark mark='j'/> la columna correspondiente de la segunda. <bookmark mark='a'/> Es la igualdad que antes salía de la asociatividad. <bookmark mark='g'/> Ahora es la definición, y la asociatividad se demuestra a partir de ella.""",
+        with self.voiceover(pausa=1.8, text=tr("""El producto de dos matrices <bookmark mark='d'/> se define columna a columna: <bookmark mark='h'/> cada columna del producto es <bookmark mark='i'/> la primera matriz por <bookmark mark='j'/> la columna correspondiente de la segunda. <bookmark mark='a'/> Es la igualdad que antes salía de la asociatividad. <bookmark mark='g'/> Ahora es la definición, y la asociatividad se demuestra a partir de ella.""",
                                     """The product of two matrices <bookmark mark='d'/> is defined column by column: <bookmark mark='h'/> each column of the product is <bookmark mark='i'/> the first matrix times <bookmark mark='j'/> the corresponding column of the second. <bookmark mark='a'/> This is the equality that earlier followed from associativity. <bookmark mark='g'/> Now it is the definition, and associativity is proved from it.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeOut(vm), FadeOut(vt), run_time=0.4)
             en_marca(self, "d", defAB, run_time=0.5)
@@ -1541,8 +1630,8 @@ class P00_E07_Producto(EscenaP00):
             self.play(VGroup(*lect[1][0][6:8]).animate.set_opacity(1), FadeIn(casilla), run_time=0.4)
         
         # La componente: vuelven los dos selectores
-        with self.voiceover(pausa=2.0, text=tr("""Con los dos selectores <bookmark mark='a'/> queda una componente. Si agrupamos <bookmark mark='b'/> cada matriz con el suyo, quedan juntos dos vectores, <bookmark mark='c'/> una fila y una columna. El producto de dos vectores es el producto punto, y por eso <bookmark mark='d'/> aparece el punto. <bookmark mark='e'/> Es la regla de cálculo de la definición habitual.<bookmark mark='v3'/>""",
-                                    """With both selectors, <bookmark mark='a'/> what remains is a component. If we group <bookmark mark='b'/> each matrix with its own selector, two vectors end up side by side, <bookmark mark='c'/> a row and a column. The product of two vectors is the dot product, and that is why <bookmark mark='d'/> the dot appears. <bookmark mark='e'/> It is the computation rule of the usual definition.<bookmark mark='v2'/>""")) as tracker:
+        with self.voiceover(pausa=2.0, text=tr("""Con los dos selectores <bookmark mark='a'/> queda una componente. Si agrupamos <bookmark mark='b'/> cada matriz con su selector, quedan juntos dos vectores, <bookmark mark='c'/> una fila y una columna. El producto de dos vectores es el producto punto, y por eso <bookmark mark='d'/> aparece el punto. <bookmark mark='e'/> Es la regla de cálculo de la definición habitual.<bookmark mark='v2'/>""",
+                                    """With both selectors, <bookmark mark='a'/> we have a component. If we group <bookmark mark='b'/> each matrix with its own selector, two vectors end up side by side, <bookmark mark='c'/> a row and a column. The product of two vectors is the dot product, and that is why <bookmark mark='d'/> the dot appears. <bookmark mark='e'/> This is the row-times-column rule of the usual definition.<bookmark mark='v3'/>""")) as tracker:
             pasa(self, lect[1][0], e0_c[0], [(1, 0), (2, 1), (3, 2), (5, 3), (6, 4), (7, 5)], run_time=0.5,
                  extra=(FadeOut(fsB), FadeOut(fA), FadeIn(cP), frases[1].animate.set_opacity(0.4)))
             senala(self, casilla, marca="a", t=0.6, color=None, escala=1.25)
@@ -1566,7 +1655,7 @@ class P00_E07_Producto(EscenaP00):
             e1 = M(r"\eleM{AB}{i}{j}", 72).move_to([0, 2.15, 0]); VGroup(*e1[0][0:2]).set_color(COLOR_FILA); VGroup(*e1[0][4:6]).set_color(COLOR_COLUMNA); tinta(e1)
             self.play(*[FadeOut(l3[k]) for k in (0, 4, 5, 6, 10)], *[ReplacementTransform(l3[i], e1[0][j]) for i, j in ((1, 0), (2, 1), (3, 2), (7, 3), (8, 4), (9, 5))], frases[0].animate.set_opacity(1), run_time=0.9)
         
-        with self.voiceover(pausa=2.5, text=tr("""<bookmark mark='c'/> Una expresión sin paréntesis admite varias lecturas, y todas son correctas. <bookmark mark='s'/> Strang presenta estas tres como maneras distintas de multiplicar matrices. Aquí las tres salen de una sola expresión: basta colocar los paréntesis y poner o quitar un selector.<bookmark mark='v2'/>""",
+        with self.voiceover(pausa=1.5, text=tr("""<bookmark mark='c'/> Una expresión sin paréntesis admite varias lecturas, y todas son correctas. <bookmark mark='s'/> Strang presenta estas tres como maneras distintas de multiplicar matrices. Aquí las tres salen de una sola expresión: basta colocar los paréntesis y poner o quitar un selector.<bookmark mark='v2'/>""",
                                     """<bookmark mark='c'/> An expression without parentheses admits several readings, and all of them are correct. <bookmark mark='s'/> Strang presents these three as different ways to multiply matrices. Here the three come from a single expression: it is enough to place the parentheses and to add or remove a selector.<bookmark mark='v3'/>""")) as tracker:
             self.play(*[FadeOut(m) for m in (esq, nom, fP, cP, casilla, fA, cB)], FadeIn(caja), run_time=0.6)
             en_marca(self, "s", strang)
@@ -1610,14 +1699,14 @@ class P00_E08_Demostraciones(EscenaP00):
         tit_t = M(r"\Transp{\Mat{AB}}=\MatT{B}\MatT{A}", 40).move_to([0, 2.65, 0])
         sumas_t = VGroup(M(r"\big((AB)^T\big)_{ij} = (AB)_{ji} = \sum_{k=1}^n a_{jk}b_{ki}", 28),
                          M(r"({B}^T{A}^T)_{ij}=\sum_{k=1}^n{(B^T)}_{ik}{(A^T)}_{kj}=\sum_{k=1}^nb_{ki}a_{jk}", 28)).arrange(RIGHT, buff=1.0).move_to([0, 1.8, 0])
-        cad_t = [M(f, 38) for f in (r"\elemR{\Transp{\Mat{AB}}}{j}", r"=\elemLp{\Mat{AB}}{j}", r"=\VectFpE{A}{j}\Mat{B}", r"=\Big(\VectTC{A}{j}\Big)\Mat{B}",
+        cad_t = [M(f, 38) for f in (r"\elemR{\Transp{\Mat{AB}}}{j}", r"=\elemLp{\Mat{AB}}{j}", r"=\VectFpE{A}{j}\Mat{B}", r"=\MatT{B}\VectFpE{A}{j}",
                                      r"=\MatT{B}\Big(\VectTC{A}{j}\Big)", r"=\elemRP{\MatT{B}\MatT{A}}{j}")]
         for k, l in enumerate(cad_t):
             l.move_to([0, 0.8 - 0.7*k, 0]).align_to([-4.6 + (0.5 if k else 0), 0, 0], LEFT)
         reg_t = [T(e, i, 28, COLOR_REGLA).move_to([0, l.get_y(), 0]).align_to([0.2, 0, 0], LEFT) for (e, i), l in zip(
             [("la transposición cambia de lado el selector", "transposition moves the selector to the other side"), ("la fila de un producto", "the row of a product"),
-             ("la transposición cambia de lado el selector", "transposition moves the selector to the other side"),
-             ("la transposición cambia de lado el vector", "transposition moves the vector to the other side"), ("definición del producto de matrices", "definition of the matrix product")], cad_t[1:])]
+             ("la transposición cambia de lado el vector", "transposition moves the vector to the other side"),
+             ("la transposición cambia de lado el selector", "transposition moves the selector to the other side"), ("definición del producto de matrices", "definition of the matrix product")], cad_t[1:])]
         balance = columna([T("No son más cortas", "They are not shorter", 34), T("Algunas tienen algún paso más", "Some have an extra step", 34),
                            T("Sin descender a las componentes de las matrices", "Without going down to the components of the matrices", 34, COLOR_ESCALAR),
                            T("Cada paso aplica una regla con nombre", "Every step applies a rule with a name", 34, COLOR_ESCALAR)], -4.2, 0.9, 0.95)
@@ -1693,7 +1782,11 @@ class P00_E08_Demostraciones(EscenaP00):
                                     """We start from two facts: <bookmark mark='r'/> each component of that product is the dot product of a row of the matrix and the vector, <bookmark mark='q'/> and the dot product is linear.""")) as tracker:
             self.play(FadeOut(dfAb), run_time=0.4)
             en_marca(self, "r", her_m, her[0], run_time=0.6)
+            # cada lado de la igualdad, mientras la voz lo dice (Marcos, 2026-12-28)
+            senala(self, VGroup(*her[0][0][:6]), t=1.0, color=None, escala=1.1)      # cada componente del producto
+            senala(self, VGroup(*her[0][0][7:]), t=1.7, color=None, escala=1.1)      # el producto punto de una fila por el vector
             en_marca(self, "q", her[1], run_time=0.5)
+            senala(self, her[1], t=1.0, escala=1.1)
         
         P1 = [([(3, 4), (4, 7), (5, 8), (6, 9), (7, 10), (8, 11)], [(0, 2), (1, 3), (2, 1), (9, 5)], (6,)),
               ([*[(k, k) for k in range(1, 7)], (8, 7), (9, 8), (10, 15)], [*[(k, k + 8) for k in range(1, 7)]], ()),
@@ -1703,19 +1796,30 @@ class P00_E08_Demostraciones(EscenaP00):
               ([*[(k, k + 1) for k in range(1, 6)], (6, 7), (8, 8), (9, 10)], [(7, 1), (10, 9)], ()),
               ([(1, 1), (5, 5), (8, 6), (9, 8), (10, 9)], [(3, 2), (4, 3), (2, 4), (6, 7)], ()),
               ([(2, 1), (3, 2), (4, 4), (5, 5), (6, 6), (7, 7), (9, 8)], [(1, 3), (8, 9)], ())]
-        with self.voiceover(pausa=1.5, text=tr("""Seleccionamos una componente del lado izquierdo. <bookmark mark='a'/> Es el producto punto de una fila de 'A' por la suma. <bookmark mark='b'/> El producto punto se distribuye en ella, y quedan dos productos punto. <bookmark mark='c'/> Cada uno es una componente del producto de la matriz por un vector, <bookmark mark='d'/> y el selector sale como factor común.<bookmark mark='v3'/>""",
-                                    """We select a component of the left-hand side. <bookmark mark='a'/> It is the dot product of a row of 'A' and the sum. <bookmark mark='b'/> The dot product distributes over it, and we get two dot products. <bookmark mark='c'/> Each one is a component of the product of the matrix by a vector, <bookmark mark='d'/> and the selector factors out.""")) as tracker:
+        # Primero se oye y después se ve (Andrés y Marcos, 2026-12-29): cada paso es una locución; mientras la voz lo dice, su nombre queda en
+        # amarillo; la línea nace cuando la frase ha acabado, y hay un respiro antes del paso siguiente.
+        with self.voiceover(pausa=0.6, text=tr("""Seleccionamos una componente del lado izquierdo.<bookmark mark='v2'/>""",
+                                    """We select a component of the left-hand side.<bookmark mark='v2'/>""")) as tracker:
             self.play(en_s.animate.set_opacity(0.35), FadeIn(cad_d[0]), run_time=0.6)
-            for k, (m, (f, v, n)) in enumerate(zip("abcd", P1)):
-                self.wait_until_bookmark(m)
-                nace(self, cad_d[k][0], cad_d[k + 1][0], f, v, n, extra=[FadeIn(reg_l[k])])
+        PASOS_D = [tr("""Es el producto punto de una fila de 'A' por la suma.<bookmark mark='v2'/>""", """It is the dot product of a row of 'A' and the sum."""),
+                   tr("""El producto punto se distribuye en ella, y quedan dos productos punto.<bookmark mark='v3'/>""", """The dot product distributes over it, and we get two dot products.<bookmark mark='v2'/>"""),
+                   tr("""Cada uno es una componente del producto de la matriz por un vector.""", """Each one is a component of the product of the matrix by a vector."""),
+                   tr("""Y el selector sale como factor común.""", """And the selector factors out.<bookmark mark='v2'/>""")]
+        for k, (frase, (f, v, n)) in enumerate(zip(PASOS_D, P1)):
+            paso_oido(self, frase, lambda k=k, f=f, v=v, n=n: baja_y_transforma(self, cad_d[k][0], cad_d[k + 1][0], f, v, n), rotulo=reg_l[k])
+        self.wait(1.0)
         
-        with self.voiceover(pausa=2.0, text=tr("""Con un escalar, los pasos son parecidos. <bookmark mark='a'/> La componente es un producto punto, <bookmark mark='b'/> del que podemos sacar el escalar. <bookmark mark='c'/> Lo que queda dentro es una componente del producto de la matriz por el vector, <bookmark mark='d'/> y el selector vuelve a salir.<bookmark mark='v2'/>""",
-                                    """With a scalar, the steps are similar. <bookmark mark='a'/> The component is a dot product, <bookmark mark='b'/> and we can take the scalar out of it. <bookmark mark='c'/> What remains inside is a component of the product of the matrix by the vector, <bookmark mark='d'/> and the selector comes back out.""")) as tracker:
-            self.play(en_s.animate.set_opacity(1), FadeIn(cad_s[0]), run_time=0.6)
-            for k, (m, (f, v, n)) in enumerate(zip("abcd", P2)):
-                self.wait_until_bookmark(m)
-                nace(self, cad_s[k][0], cad_s[k + 1][0], f, v, n, extra=[reg_l[k].animate(rate_func=there_and_back).set_color(COLOR_ESCALAR)])
+        with self.voiceover(pausa=0.6, text=tr("""Con un escalar, los pasos son parecidos.""",
+                                    """With a scalar, the steps are similar.<bookmark mark='v3'/>""")) as tracker:
+            # la primera demostración se atenúa: se ven la segunda y los nombres de los pasos, que se repiten
+            self.play(en_s.animate.set_opacity(1), en_d.animate.set_opacity(0.35), *[g.animate.set_opacity(0.35) for l in cad_d for g in l[0]], FadeIn(cad_s[0]), run_time=0.6)
+        PASOS_S = [tr("""La componente es un producto punto.<bookmark mark='v2'/>""", """The component is a dot product.<bookmark mark='v3'/>"""),
+                   tr("""Podemos sacar el escalar del producto punto.""", """We can take the scalar out of the dot product."""),
+                   tr("""Lo que queda dentro es una componente del producto de la matriz por el vector.""", """What remains inside is a component of the product of the matrix by the vector.<bookmark mark='v3'/>"""),
+                   tr("""Y el selector vuelve a salir.""", """And the selector comes back out.""")]
+        for k, (frase, (f, v, n)) in enumerate(zip(PASOS_S, P2)):
+            paso_oido(self, frase, lambda k=k, f=f, v=v, n=n: baja_y_transforma(self, cad_s[k][0], cad_s[k + 1][0], f, v, n), rotulo=reg_l[k])
+        self.wait(1.2)
         
         with self.voiceover(pausa=1.2, text=tr("""Con esa linealidad se demuestra <bookmark mark='r'/> un primer caso de la propiedad asociativa: aquel en que <bookmark mark='c'/> el último factor es un vector.""",
                                     """With that linearity we can prove <bookmark mark='r'/> a first case of the associative property: the case in which <bookmark mark='c'/> the last factor is a vector.""")) as tracker:
@@ -1723,41 +1827,40 @@ class P00_E08_Demostraciones(EscenaP00):
             en_marca(self, "r", en_r)
             senala(self, en_r[0][3], en_r[0][10], marca="c", t=0.9, color=None, escala=1.5)
         
-        with self.voiceover(pausa=0.8, text=tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='a'/> el producto de B por 'c' es una combinación lineal de las columnas de B. <bookmark mark='b'/> La matriz 'A' se distribuye en la suma, <bookmark mark='c'/> y los paréntesis se desplazan para dejar fuera los escalares.<bookmark mark='v2'/>""",
-                                    """By the definition of the product of a matrix by a vector, <bookmark mark='a'/> the product of B by 'c' is a linear combination of the columns of B. <bookmark mark='b'/> The matrix 'A' distributes over the sum, <bookmark mark='c'/> and the parentheses move to leave the scalars outside.""")) as tracker:
-            Z = [l[0] for l in cad_r]
+        Z = [l[0] for l in cad_r]
+        def _d_r0():
             self.play(FadeIn(recV), *[TransformFromCopy(en_r[0][k], Z[0][k]) for k in range(5)], run_time=0.6)
             nombra_def(1.6)
             self.wait_until_bookmark("a")
             senala(self, VGroup(*Z[0][2:4]), t=0.8, color=None, escala=1.25)
-            nace(self, Z[0], Z[1], [(0, 1), (1, 2), (4, 18)], [(2, 3), (2, 13), (3, 6), (3, 16)], (4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 17), extra=[FadeIn(reg_r[0])])
-            self.wait_until_bookmark("b")
-            # todo a la vez: con los sumandos primero se leía una igualdad falsa, sin las A (auditoría 4)
-            self.play(FadeIn(reg_r[1]), FadeIn(Z[2][0]), *[TransformFromCopy(Z[1][i], Z[2][j]) for i, j in [*[(k, k) for k in range(3, 8)], (8, 9), (9, 10), (10, 11), (11, 12), (12, 13),
-                      *[(k, k + 3) for k in range(13, 18)], (1, 1), (1, 14), (2, 2), (2, 15), (18, 8), (18, 21)]], run_time=1.1)
-            self.wait_until_bookmark("c")
-            nace(self, Z[2], Z[3], [(1, 2), (3, 4), (4, 5), (5, 6), (6, 9), (7, 10), (9, 11), (10, 12), (11, 13), (12, 14), (13, 15), (14, 17), (16, 19), (17, 20), (18, 21), (19, 24), (20, 25)],
-                 [(2, 1), (8, 8), (15, 16), (21, 23)], (3, 7, 18, 22), extra=[FadeIn(reg_r[2])])
-        
-        with self.voiceover(pausa=0.8, text=tr("""Por la definición del producto de matrices, <bookmark mark='d'/> aparecen las columnas de 'A' por B. Y de nuevo por la definición del producto de una matriz por un vector, <bookmark mark='m'/> esa combinación lineal es la matriz 'A' por B, <bookmark mark='k'/> por el vector 'c'.""",
-                                    """By the definition of the matrix product, <bookmark mark='d'/> the columns of 'A' times B appear. And again by the definition of the product of a matrix by a vector, <bookmark mark='m'/> that linear combination is the matrix 'A' times B, <bookmark mark='k'/> times the vector 'c'.""")) as tracker:
+        paso_oido(self, tr("""Por la definición del producto de una matriz por un vector, <bookmark mark='a'/> el producto de B por 'c' es una combinación lineal de las columnas de B.<bookmark mark='v3'/>""",
+                           """By the definition of the product of a matrix by a vector, <bookmark mark='a'/> the product of B by 'c' is a linear combination of the columns of B.<bookmark mark='v2'/>"""),
+                  lambda: baja_y_transforma(self, Z[0], Z[1], [(0, 1), (1, 2), (4, 18)], [(2, 3), (2, 13), (3, 6), (3, 16)], (4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 17)),
+                  durante=_d_r0, rotulo=reg_r[0])
+        # todo a la vez: con los sumandos primero se leía una igualdad falsa, sin las A (auditoría 4)
+        paso_oido(self, tr("""La matriz 'A' se distribuye en la suma.""", """The matrix 'A' distributes over the sum."""),
+                  lambda: baja_y_transforma(self, Z[1], Z[2], [(1, 1), (2, 2), *[(k, k) for k in range(3, 8)], (8, 9), (9, 10), (10, 11), (11, 12), (12, 13), *[(k, k + 3) for k in range(13, 18)], (18, 21)],
+                                            [(1, 14), (2, 15), (18, 8)]),
+                  rotulo=reg_r[1])
+        paso_oido(self, tr("""Y los paréntesis se desplazan para dejar fuera los escalares.""", """And the parentheses move to leave the scalars outside."""),
+                  lambda: baja_y_transforma(self, Z[2], Z[3], [(1, 2), (3, 4), (4, 5), (5, 6), (6, 9), (7, 10), (9, 11), (10, 12), (11, 13), (12, 14), (13, 15), (14, 17), (16, 19), (17, 20), (18, 21), (19, 24), (20, 25)],
+                               [(2, 1), (8, 8), (15, 16), (21, 23)], (3, 7, 18, 22)),
+                  rotulo=reg_r[2])
+        def _d_r3():
             self.play(FadeIn(rec), run_time=0.3)
             enciende(); self.wait(0.9); apaga()
-            self.wait_until_bookmark("d")
-            nace(self, Z[3], Z[4], [(2, 2), (4, 3), (5, 5), (6, 6), (9, 7), (10, 8), (11, 9), (12, 10), (13, 11), (14, 12), (15, 13), (17, 15), (19, 16), (20, 18), (21, 19), (24, 20), (25, 21)],
-                 [(3, 1), (7, 4), (18, 14), (22, 17)], extra=[FadeIn(reg_r[3])])
-            nombra_def(1.3)
-            self.wait_until_bookmark("m")
-            dup = VGroup(*Z[4][14:18]).copy()
-            self.play(FadeIn(reg_r[4]), FadeIn(Z[5][0]), *[TransformFromCopy(Z[4][k], Z[5][k]) for k in range(1, 5)],
-                      *[Transform(g, Z[5][k].copy()) for k, g in enumerate(dup, 1)], run_time=0.9)
-            self.remove(dup, *dup)     # las dos columnas (AB)|1 y (AB)|q van a la misma matriz: la segunda, con una copia
-            self.wait_until_bookmark("k")
-            otro = VGroup(*Z[4][20:22]).copy()
-            self.play(TransformFromCopy(VGroup(*Z[4][7:9]), Z[5][5]), Transform(otro, Z[5][5].copy()), run_time=0.8)
-            self.remove(otro)
+        paso_oido(self, tr("""Por la definición del producto de matrices, aparecen las columnas de 'A' por B.""", """By the definition of the matrix product, the columns of 'A' times B appear."""),
+                  lambda: baja_y_transforma(self, Z[3], Z[4], [(2, 2), (4, 3), (5, 5), (6, 6), (9, 7), (10, 8), (11, 9), (12, 10), (13, 11), (14, 12), (15, 13), (17, 15), (19, 16), (20, 18), (21, 19), (24, 20), (25, 21)],
+                               [(3, 1), (7, 4), (18, 14), (22, 17)]),
+                  durante=_d_r3, rotulo=reg_r[3])
+        # las dos columnas (AB)|1 y (AB)|q van a la misma matriz, y los dos coeficientes al mismo vector
+        def _f_r4():
+            baja_y_transforma(self, Z[4], Z[5], [(1, 1), (2, 2), (3, 3), (4, 4), (7, 5), (8, 5)], [(14, 1), (15, 2), (16, 3), (17, 4), (20, 5), (21, 5)])
+        paso_oido(self, tr("""Y de nuevo por la definición del producto de una matriz por un vector, esa combinación lineal es la matriz 'A' por B por el vector 'c'.<bookmark mark='v2'/>""",
+                           """And again by the definition of the product of a matrix by a vector, that linear combination is the matrix 'A' times B, times the vector 'c'.<bookmark mark='v2'/>"""),
+                  _f_r4, durante=lambda: nombra_def(1.3), rotulo=reg_r[4], respiro=0.8)
         
-        with self.voiceover(pausa=2.0, text=tr("""La demostración usa solo <bookmark mark='a'/> las dos definiciones <bookmark mark='b'/> y la linealidad.<bookmark mark='v16'/>""",
+        with self.voiceover(pausa=1.5, text=tr("""La demostración usa solo <bookmark mark='a'/> las dos definiciones <bookmark mark='b'/> y la linealidad.<bookmark mark='v16'/>""",
                                     """The proof uses only <bookmark mark='a'/> the two definitions <bookmark mark='b'/> and linearity.""")) as tracker:
             senala(self, reg_r[0], reg_r[3], reg_r[4], marca="a", t=0.7, escala=1.08)
             senala(self, reg_r[1], reg_r[2], marca="b", t=1.0, escala=1.05)
@@ -1767,29 +1870,27 @@ class P00_E08_Demostraciones(EscenaP00):
             self.play(FadeIn(enun), run_time=0.6)
             en_marca(self, "c", lineas[0])
         
-        with self.voiceover(pausa=0.4, text=tr("""Por la definición del producto de matrices, <bookmark mark='a'/> el selector pasa al segundo factor. <bookmark mark='m'/> Por la misma definición, <bookmark mark='b'/> pasa a la tercera matriz. Ahora <bookmark mark='u'/> el último factor es un vector.<bookmark mark='v3'/>""",
-                                    """By the definition of the matrix product, <bookmark mark='a'/> the selector moves to the second factor. <bookmark mark='m'/> By the same definition, <bookmark mark='b'/> it moves to the third matrix. Now <bookmark mark='u'/> the last factor is a vector.""")) as tracker:
-            L = [l[0] for l in lineas]
-            # en los pasos que aplican la definición, la expresión anterior baja tal cual y sus paréntesis, en amarillo, se desplazan
-            enciende(); self.wait(1.3); apaga()
-            self.wait_until_bookmark("a")
-            baja_y_desplaza(self, L[0], L[1], [(1, 1), (2, 3), (3, 4), (4, 5), (5, 6), (7, 7), (8, 8)], [(0, 2), (6, 9)], ancla=(1, 1), extra=[FadeIn(reglas[0])])
-            self.wait_until_bookmark("m")
-            enciende(); self.wait(0.7); apaga()
-            self.wait_until_bookmark("b")
-            baja_y_desplaza(self, L[1], L[2], [(0, 0), (1, 1), (2, 2), (4, 3), (5, 5), (7, 6), (8, 7), (9, 9)], [(3, 4), (6, 8)], extra=[FadeIn(reglas[1])])
+        L = [l[0] for l in lineas]
+        # en los pasos que aplican la definición, la expresión anterior baja tal cual y sus paréntesis, en amarillo, se desplazan
+        def _enc(t):
+            enciende(); self.wait(t); apaga()
+        paso_oido(self, tr("""Por la definición del producto de matrices, el selector pasa al segundo factor.""", """By the definition of the matrix product, the selector moves to the second factor.<bookmark mark='v3'/>"""),
+                  lambda: baja_y_desplaza(self, L[0], L[1], [(1, 1), (2, 3), (3, 4), (4, 5), (5, 6), (7, 7), (8, 8)], [(0, 2), (6, 9)], ancla=(1, 1)),
+                  durante=lambda: _enc(1.3), rotulo=reglas[0])
+        paso_oido(self, tr("""Por la misma definición, pasa a la tercera matriz.<bookmark mark='v2'/>""", """By the same definition, it moves to the third matrix."""),
+                  lambda: baja_y_desplaza(self, L[1], L[2], [(0, 0), (1, 1), (2, 2), (4, 3), (5, 5), (7, 6), (8, 7), (9, 9)], [(3, 4), (6, 8)]),
+                  durante=lambda: _enc(0.7), rotulo=reglas[1])
+        with self.voiceover(pausa=0.6, text=tr("""Ahora <bookmark mark='u'/> el último factor es un vector.""",
+                                    """Now <bookmark mark='u'/> the last factor is a vector.""")) as tracker:
             senala(self, VGroup(*L[2][4:9]), marca="u", t=1.2, color=None, escala=1.2)
-        with self.voiceover(pausa=0.4, text=tr("""Por el caso que acabamos de demostrar, <bookmark mark='k'/> podemos desplazar los paréntesis.<bookmark mark='v2'/>""",
-                                    """By the case we have just proved, <bookmark mark='k'/> we can move the parentheses.""")) as tracker:
-            self.play(FadeIn(reglas[2]), run_time=0.3)
-            senala(self, reglas[2], t=0.7, escala=1.12)
-            self.wait_until_bookmark("k")
-            baja_y_desplaza(self, L[2], L[3], [(0, 0), (1, 2), (3, 3), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], [(2, 1), (9, 4)])
-        with self.voiceover(pausa=2.5, text=tr("""Y por la definición del producto de matrices, <bookmark mark='e'/> el selector vuelve a salir.<bookmark mark='v3'/>""",
-                                    """And by the definition of the matrix product, <bookmark mark='e'/> the selector comes back out.""")) as tracker:
-            enciende(); self.wait(1.0); apaga()
-            self.wait_until_bookmark("e")
-            baja_y_desplaza(self, L[3], L[4], [(0, 0), (1, 2), (2, 3), (3, 4), (4, 5), (6, 6), (7, 8), (8, 9)], [(5, 1), (9, 7)], extra=[FadeIn(reglas[3])])
+        paso_oido(self, tr("""Por el caso que acabamos de demostrar, <bookmark mark='k'/> podemos desplazar los paréntesis exteriores.<bookmark mark='v2'/>""",
+                           """By the case we have just proved, <bookmark mark='k'/> we can move the outer parentheses."""),
+                  lambda: baja_y_desplaza(self, L[2], L[3], [(0, 0), (1, 2), (3, 3), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)], [(2, 1), (9, 4)]),
+                  rotulo=reglas[2])
+        paso_oido(self, tr("""Y por la definición del producto de matrices, <bookmark mark='e'/> el selector vuelve a salir.<bookmark mark='v3'/>""",
+                           """And by the definition of the matrix product, <bookmark mark='e'/> the selector comes back out."""),
+                  lambda: baja_y_desplaza(self, L[3], L[4], [(0, 0), (1, 2), (2, 3), (3, 4), (4, 5), (6, 6), (7, 8), (8, 9)], [(5, 1), (9, 7)]),
+                  durante=lambda: _enc(1.0), rotulo=reglas[3], respiro=2.0)
         
         with self.voiceover(pausa=1.0, text=tr("""No ha aparecido ningún índice de suma. Las sumas están <bookmark mark='p'/> dentro de los productos de una matriz por un vector.""",
                                     """No summation index has appeared. The sums are <bookmark mark='p'/> inside the products of a matrix by a vector.<bookmark mark='v2'/>""")) as tracker:
@@ -1819,12 +1920,13 @@ class P00_E08_Demostraciones(EscenaP00):
                       *[TransformFromCopy(it[k], it[j], path_arc=arco) for k, j, arco in ((0, 16, -1.0), (1, 17, -1.0), (2, 14, 1.0), (3, 15, 1.0))], run_time=1.6)
             self.play(*[it[k].animate.set_color(COLOR_ESCALAR) for k in (0, 1, 2, 3, 14, 15, 16, 17)], run_time=0.3)
         
-        with self.voiceover(pausa=1.5, text=tr("""Ese intercambio <bookmark mark='l'/> se demuestra una sola vez, con la linealidad, y después se usa sin emplear ningún sumatorio.<bookmark mark='v2'/>""",
-                                    """That interchange <bookmark mark='l'/> is proved just once, using linearity, and afterwards it is used without writing any summation.<bookmark mark='v2'/>""")) as tracker:
+        with self.voiceover(pausa=1.5, text=tr("""Ese intercambio <bookmark mark='l'/> se demuestra una sola vez, con la linealidad, y después se usa sin emplear ningún sumatorio: <bookmark mark='d'/> basta desplazar los paréntesis.<bookmark mark='v3'/>""",
+                                    """That interchange <bookmark mark='l'/> is proved just once, using linearity, and afterwards it is used without writing any summation: <bookmark mark='d'/> moving the parentheses is enough.<bookmark mark='v3'/>""")) as tracker:
             senala(self, reg3, marca="l", t=1.6, color=None, escala=1.12)
+            senala(self, *[terc[0][k] for k in (1, 8, 10, 13)], marca="d", t=1.4, escala=1.25)   # los paréntesis que cambian de sitio
         
-        with self.voiceover(pausa=2.5, text=tr("""El argumento no es nuevo: Strang lo propone en un problema. <bookmark mark='c'/> Lo que cambia es la escritura: demostrado el caso de un vector, bastan cuatro igualdades para demostrar la propiedad asociativa del producto de matrices.<bookmark mark='v2'/>""",
-                                    """The argument is not new: Strang suggests it in a problem. <bookmark mark='c'/> What changes is the writing: once the case of a vector is proved, four equalities are enough to prove that the product of matrices is associative.""")) as tracker:
+        with self.voiceover(pausa=1.8, text=tr("""El argumento no es nuevo: Strang lo propone en un problema. <bookmark mark='c'/> Lo que cambia es la escritura: demostrado el caso de un vector, bastan cuatro igualdades para demostrar la propiedad asociativa del producto de matrices.<bookmark mark='v2'/>""",
+                                    """The argument is not new: Strang suggests it in a problem. <bookmark mark='c'/> What changes is the writing: once the case of a vector is proved, four equalities are enough to prove that the product of matrices is associative.<bookmark mark='v3'/>""")) as tracker:
             self.play(*[FadeOut(m) for m in (sumas_c, *it, c3, c4, *terc[0], reg3)], run_time=0.4)
             self.play(FadeIn(resto), FadeIn(lineas[2]), FadeIn(lineas[3]), FadeIn(reglas[2]), FadeIn(strang), run_time=0.8)
         
@@ -1835,26 +1937,34 @@ class P00_E08_Demostraciones(EscenaP00):
             en_marca(self, "s", sumas_t)
         
         # cada paso con su movimiento: lo que cambia de lado y los paréntesis, en amarillo (Marcos, 2026-12-26)
-        with self.voiceover(pausa=4.5, text=tr("""Con el selector, cada paso aplica una regla de reescritura. <bookmark mark='a'/> Al quitar la transposición, el selector cambia de lado. <bookmark mark='b'/> Después se desplazan los paréntesis. <bookmark mark='c'/> Al transponer la matriz 'A', el selector vuelve a cambiar de lado. <bookmark mark='d'/> Al transponer la matriz B, <bookmark mark='v'/> el vector cambia de lado. <bookmark mark='e'/> Y la definición del producto permite desplazar otra vez los paréntesis.<bookmark mark='v2'/>""",
-                                    """With the selector, each step applies a rewriting rule. <bookmark mark='a'/> When the transposition is removed, the selector changes sides. <bookmark mark='b'/> Then the parentheses move. <bookmark mark='c'/> When the matrix 'A' is transposed, the selector changes sides again. <bookmark mark='d'/> When the matrix B is transposed, <bookmark mark='v'/> the vector changes sides. <bookmark mark='e'/> And the definition of the product lets us move the parentheses once more.<bookmark mark='v2'/>""")) as tracker:
-            G = [l[0] for l in cad_t]
+        G = [l[0] for l in cad_t]
+        with self.voiceover(pausa=0.6, text=tr("""Con el selector, cada paso aplica una regla de reescritura.""",
+                                    """With the selector, each step applies a rewriting rule.""")) as tracker:
             self.play(sumas_t.animate.set_opacity(0.4), FadeIn(cad_t[0]), run_time=0.4)
-            pasos = [("a", [(0, 3), (1, 4), (2, 5), (3, 6)], [(5, 2), (6, 1)], dict(ancla=(1, 4), idos=(4,))),
-                     ("b", [(0, 0), (1, 2), (2, 3), (4, 4), (5, 6)], [(3, 1), (6, 5)], {}),
-                     ("c", [(0, 0), (1, 1), (4, 3), (5, 8), (6, 9)], [(2, 7), (3, 6)], dict(nuevos=(2, 4, 5))),
-                     ("d", [(0, 0), (9, 1)], [(k, k + 2) for k in range(1, 9)], dict(nuevos=(2,))),
-                     ("e", [(0, 0), (1, 2), (2, 3), (5, 4), (6, 5), (8, 7), (9, 8)], [(3, 1), (10, 6)], dict(idos=(4, 7)))]
-            for k, (m, fijos, moviles, mas) in enumerate(pasos):
-                self.wait_until_bookmark(m)
-                if m == "d":     # el vector que cambia de lado es la columna de la transpuesta de A: se enciende al nombrarlo
-                    self.play(FadeIn(reg_t[k]), run_time=0.3)
+        pasos = [(tr("""Al quitar la transposición, el selector cambia de lado.<bookmark mark='v2'/>""", """When the transposition is removed, the selector changes sides."""),
+                  [(0, 3), (1, 4), (2, 5), (3, 6)], [(5, 2), (6, 1)], dict(ancla=(1, 4), idos=(4,))),
+                 (tr("""Después se desplazan los paréntesis.<bookmark mark='v3'/>""", """Then the parentheses move."""),
+                  [(0, 0), (1, 2), (2, 3), (4, 4), (5, 6)], [(3, 1), (6, 5)], {}),
+                 # primero se transpone B y después A (Marcos, 2026-12-29): menos paréntesis, y el vector que cruza es más corto
+                 (tr("""Al transponer la matriz B, <bookmark mark='v'/> el vector cambia de lado.<bookmark mark='v3'/>""", """When the matrix B is transposed, <bookmark mark='v'/> the vector changes sides."""),
+                  [(0, 0), (6, 1)], [(k, k + 2) for k in range(1, 6)], dict(nuevos=(2,))),
+                 (tr("""Al transponer la matriz 'A', el selector vuelve a cambiar de lado.""", """When the matrix 'A' is transposed, the selector changes sides again."""),
+                  [(0, 0), (1, 1), (2, 2), (3, 3), (6, 5), (7, 10)], [(4, 9), (5, 8)], dict(nuevos=(4, 6, 7))),
+                 (tr("""Y la definición del producto permite desplazar otra vez los paréntesis.""", """And the definition of the product lets us move the parentheses once more."""),
+                  [(0, 0), (1, 2), (2, 3), (5, 4), (6, 5), (8, 7), (9, 8)], [(3, 1), (10, 6)], dict(idos=(4, 7)))]
+        for k, (frase, fijos, moviles, mas) in enumerate(pasos):
+            if k == 2:     # el vector que cambia de lado es la fila de A: se enciende al nombrarlo
+                v3 = VGroup(*G[2][1:6]); v3_0 = v3.copy()
+                def _d_v():
                     self.wait_until_bookmark("v")
-                    v3 = VGroup(*G[3][1:9]); v3_0 = v3.copy()
                     self.play(v3.animate.set_color(COLOR_ESCALAR), run_time=0.2)
-                    baja_y_desplaza(self, G[k], G[k + 1], fijos, moviles, t_mueve=0.9, extra=[], **mas)
+                def _f_v(k=k, fijos=fijos, moviles=moviles, mas=mas):
+                    baja_y_desplaza(self, G[k], G[k + 1], fijos, moviles, t_mueve=0.9, **mas)
                     self.play(Transform(v3, v3_0), run_time=0.15)
-                    continue
-                baja_y_desplaza(self, G[k], G[k + 1], fijos, moviles, t_mueve=1.1, extra=[FadeIn(reg_t[k])], **mas)
+                paso_oido(self, frase, _f_v, durante=_d_v, rotulo=reg_t[k])
+                continue
+            paso_oido(self, frase, lambda k=k, fijos=fijos, moviles=moviles, mas=mas: baja_y_desplaza(self, G[k], G[k + 1], fijos, moviles, t_mueve=1.1, **mas), rotulo=reg_t[k])
+        self.wait(2.5)
         
         with self.voiceover(pausa=0.4, text=tr("""Estas demostraciones no son más cortas. <bookmark mark='b'/> Y algunas tienen algún paso más que con la notación habitual. <bookmark mark='c'/> La diferencia es otra.<bookmark mark='v2'/>""",
                                     """These proofs are not shorter. <bookmark mark='b'/> And some have an extra step compared with the usual notation. <bookmark mark='c'/> The difference lies elsewhere.""")) as tracker:
@@ -1911,7 +2021,7 @@ class P00_E09_Programa(EscenaP00):
             self.play(Write(cab), run_time=1)
             en_marca(self, "n", nacal)
         
-        with self.voiceover(pausa=2.5, text=tr("""<bookmark mark='a'/> Esta es la definición de la suma de vectores, <bookmark mark='b'/> y esta es su implementación. <bookmark mark='c'/> Esta es la definición del producto de matrices, <bookmark mark='d'/> y esta es la suya. El código usa <bookmark mark='e'/> la misma barra vertical, y es tan breve como la definición.""",
+        with self.voiceover(pausa=1.5, text=tr("""<bookmark mark='a'/> Esta es la definición de la suma de vectores, <bookmark mark='b'/> y esta es su implementación. <bookmark mark='c'/> Esta es la definición del producto de matrices, <bookmark mark='d'/> y esta es la suya. El código usa <bookmark mark='e'/> la misma barra vertical, y es tan breve como la definición.""",
                                     """<bookmark mark='a'/> This is the definition of vector addition, <bookmark mark='b'/> and this is its implementation. <bookmark mark='c'/> This is the definition of the product of matrices, <bookmark mark='d'/> and this is its code. The code uses <bookmark mark='e'/> the same vertical bar, and it is as short as the definition.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeIn(d1), run_time=0.6)
             for m, x in zip("bcd", (VGroup(c1, ley1), d2, VGroup(c2, ley2))):
@@ -1925,14 +2035,14 @@ class P00_E09_Programa(EscenaP00):
             self.play(FadeIn(tipos), run_time=0.8)
         
         with self.voiceover(text=tr("""La distinción entre un vector y una matriz columna no es exclusiva del libro. <bookmark mark='n'/> La biblioteca NumPy distingue <bookmark mark='u'/> una lista de números <bookmark mark='v'/> de una tabla con una sola columna, <bookmark mark='w'/> y multiplica dos listas sin transponer nada.""",
-                                    """The distinction between a vector and a column matrix is not exclusive to the book. <bookmark mark='n'/> The NumPy library tells <bookmark mark='u'/> a list of numbers apart <bookmark mark='v'/> from a table with a single column, <bookmark mark='w'/> and it multiplies two lists without transposing anything.""")) as tracker:
+                                    """The distinction between a vector and a column matrix is not exclusive to the book. <bookmark mark='n'/> The NumPy library tells <bookmark mark='u'/> a list of numbers apart <bookmark mark='v'/> from a table with a single column, <bookmark mark='w'/> and it multiplies two lists without transposing anything.<bookmark mark='v2'/>""")) as tracker:
             self.wait_until_bookmark("n")
             limpia(self, tipos, run_time=0.4)
             en_marca(self, "n", numpy[0], run_time=0.4)
             for m, l in zip("uvw", numpy[1:]):
                 en_marca(self, m, l, run_time=0.4)
         
-        with self.voiceover(pausa=2.5, text=tr("""<bookmark mark='m'/> En Matlab, en cambio, una matriz de orden uno actúa además como un número. Con esa regla, <bookmark mark='p'/> el primero de estos productos está definido <bookmark mark='q'/> y el segundo no. Esa identificación rompe la asociatividad que se quería aprovechar.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=1.5, text=tr("""<bookmark mark='m'/> En Matlab, en cambio, las matrices de orden uno actúan además como números. Con esa regla, <bookmark mark='p'/> el primero de estos productos está definido <bookmark mark='q'/> y el segundo no. Esa identificación rompe la asociatividad que se quería aprovechar.<bookmark mark='v3'/>""",
                                     """<bookmark mark='m'/> In Matlab, by contrast, a matrix of order one also acts as a number. With that rule, <bookmark mark='p'/> the first of these products is defined <bookmark mark='q'/> and the second is not. That identification breaks the very associativity it was meant to exploit.<bookmark mark='v3'/>""")) as tracker:
             self.play(FadeIn(matlab[0:2]), run_time=0.6)
             en_marca(self, "p", matlab[2:4], run_time=0.5)
@@ -1958,7 +2068,7 @@ class P00_E10_Coste(EscenaP00):
         cab = cabecera("El coste", "The cost")
         polya = cita([r"``To learn a new notation is a burden for the memory.", r"The intelligent student refuses to assume the burden", r"if he does not see any compensation for it.''"],
                      r"Polya, \emph{How to Solve It}, p. 141", 30).move_to([0, 1.2, 0])
-        costes = columna([T("1. Pasar de una notación a otra", "1. Moving between notations", 30), T(r"2. La coma final, el selector a la izquierda y $\TrEl$", r"2. The final comma, the left selector and $\TrEl$", 30),
+        costes = columna([T("1. Pasar de una notación a otra", "1. Moving between notations", 30), T(r"2. La coma final, el selector y $\TrEl$", r"2. The final comma, the selector and $\TrEl$", 30),
                           T("3. Las asignaturas siguientes usan la habitual", "3. Later courses use the usual notation", 30), T("4. Sin manuales de apoyo para el profesor", "4. No supporting textbooks for the teacher", 30)], -6.6, 2.0, 0.75)
         filas_t = [("componente de un vector", "component of a vector", r"\eleVR{a}{i}", r"a_i"), ("columna de una matriz", "column of a matrix", r"\VectC{A}{j}", r"\mathbf{a}_j,\ A_{*j}"),
                    ("fila de una matriz", "row of a matrix", r"\VectF{A}{i}", r"\mathbf{a}_i^T,\ A_{i*}"), ("componente de una matriz", "component of a matrix", r"\eleM{A}{i}{j}", r"a_{ij}"),
@@ -1997,10 +2107,10 @@ class P00_E10_Coste(EscenaP00):
             en_marca(self, "a", costes[0], run_time=0.6)
             en_marca(self, "t", tabla)
         # la coma final solo hace falta en los vectores escritos en una línea (Marcos, 2026-12-25)
-        with self.voiceover(pausa=0.5, text=tr("""La coma final de los vectores escritos en una sola línea, <bookmark mark='s'/> el selector a la izquierda <bookmark mark='o'/> y el operador de las transformaciones son escrituras nuevas.<bookmark mark='v2'/>""",
-                                    """The final comma of vectors written on a single line, <bookmark mark='s'/> the selector on the left <bookmark mark='o'/> and the operator for elementary operations are new ways of writing.""")) as tracker:
+        with self.voiceover(pausa=0.5, text=tr("""La coma final de los vectores escritos en una sola línea, <bookmark mark='s'/> el operador selector <bookmark mark='o'/> y el símbolo de las transformaciones elementales son escrituras nuevas.<bookmark mark='v2'/>""",
+                                    """The final comma of vectors written on a single line, <bookmark mark='s'/> the selector operator <bookmark mark='o'/> and the symbol for elementary operations are new ways of writing.""")) as tracker:
             self.play(FadeIn(costes[1]), run_time=0.6)
-            senala(self, tabla[0][7], marca="s", t=0.6, color=None, escala=1.4)    # la fila de una matriz
+            senala(self, tabla[0][4], tabla[0][7], marca="s", t=0.8, color=None, escala=1.4)    # el selector, a la derecha (columna) y a la izquierda (fila)
             senala(self, tabla[0][19], marca="o", t=1.0, color=None, escala=1.4)    # el operador
         with self.voiceover(pausa=0.8, text=tr("""El estudiante que siga con otras asignaturas tendrá que aprender la notación habitual.""",
                                     """A student who goes on to other courses will have to learn the usual notation.<bookmark mark='v3'/>""")) as tracker:
@@ -2016,20 +2126,20 @@ class P00_E10_Coste(EscenaP00):
         modelo_i = M(r"\eleVL{y}{i}=\VectF{X}{i}\Vect{\widehat{\beta}}+\eleVL{\widehat{e}}{i}", 44).move_to([-3.6, -3.25, 0])
         modelo_i.shift((modelo[0][1].get_y()-modelo_i[0][3].get_y())*UP)
         sel_i = VGroup(*[modelo_i[0][k] for k in (0, 1, 4, 5, 10, 11)]).set_color(COLOR_FILA)
-        with self.voiceover(pausa=1.2, text=tr("""No obstante, en econometría esta notación tiene una interpretación natural. <bookmark mark='x'/> En la matriz de regresores, <bookmark mark='c'/> seleccionar por la derecha da un regresor, <bookmark mark='f'/> y seleccionar por la izquierda da los datos de un individuo. <bookmark mark='m'/> Y si en la ecuación del ajuste <bookmark mark='s'/> seleccionamos por la izquierda, obtenemos la ecuación de ese individuo.<bookmark mark='v2'/>""",
-                                    """Nevertheless, in econometrics this notation has a natural interpretation. <bookmark mark='x'/> In the matrix of regressors, <bookmark mark='c'/> selecting on the right gives a regressor, <bookmark mark='f'/> and selecting on the left gives the data for one individual. <bookmark mark='m'/> And if in the fitted equation <bookmark mark='s'/> we select on the left, we get the equation for that individual.<bookmark mark='v3'/>""")) as tracker:
+        with self.voiceover(pausa=1.2, text=tr("""Aun así, la notación le seguirá sirviendo: en econometría tiene una interpretación natural. <bookmark mark='x'/> En la matriz de regresores, <bookmark mark='c'/> seleccionar por la derecha da un regresor, <bookmark mark='f'/> y seleccionar por la izquierda da los datos de un individuo. <bookmark mark='m'/> Y si en la ecuación del ajuste <bookmark mark='s'/> seleccionamos por la izquierda, obtenemos la ecuación de ese individuo.<bookmark mark='v2'/>""",
+                                    """Even so, the notation stays useful in later courses: in econometrics it has a natural interpretation. <bookmark mark='x'/> In the matrix of regressors, <bookmark mark='c'/> selecting on the right gives a regressor, <bookmark mark='f'/> and selecting on the left gives the data for one individual. <bookmark mark='m'/> And if in the fitted equation <bookmark mark='s'/> we select on the left, we get the equation for that individual.<bookmark mark='v3'/>""")) as tracker:
             en_marca(self, "x", datos[0], run_time=0.5)
             en_marca(self, "c", datos[1], run_time=0.5)
             en_marca(self, "f", datos[2], run_time=0.5)
             en_marca(self, "m", modelo, run_time=0.5)
             self.wait_until_bookmark("s")
             self.play(*[ReplacementTransform(modelo[0][a], modelo_i[0][b]) for a, b in zip(range(8), (2, 3, 6, 7, 8, 9, 12, 13))], FadeIn(sel_i), run_time=0.8)
-        with self.voiceover(pausa=2.5, text=tr("""El cuarto coste es que el profesor no puede apoyar sus clases en los manuales de siempre.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=1.0, text=tr("""El cuarto coste es que el profesor no puede apoyar sus clases en los manuales de siempre.<bookmark mark='v3'/>""",
                                     """The fourth cost is that the teacher cannot rely on the usual textbooks in class.<bookmark mark='v2'/>""")) as tracker:
             self.play(FadeOut(datos), FadeOut(modelo_i), FadeIn(costes[3]), run_time=0.6)
         
         with self.voiceover(text=tr("""Para este último coste hay ayuda. <bookmark mark='r'/> El libro es libre, y lo acompañan <bookmark mark='p'/> un paquete de LaTeX con las macros de la notación, <bookmark mark='t'/> las transparencias de clase y los vídeos del curso. <bookmark mark='j'/> También lo acompaña una colección de notebooks de Jupyter, para jugar con la notación y con los algoritmos del curso.<bookmark mark='v4'/>""",
-                                    """For this last cost there is help. <bookmark mark='r'/> The book is free, and it comes with <bookmark mark='p'/> a LaTeX package with the macros of the notation, <bookmark mark='t'/> with the class slides and with the videos of the course. <bookmark mark='j'/> It also comes with a collection of Jupyter notebooks, to play with the notation and with the algorithms of the course.""")) as tracker:
+                                    """For this last cost there is help. <bookmark mark='r'/> The book is free, and it comes with <bookmark mark='p'/> a LaTeX package of macros for the notation, <bookmark mark='t'/> the class slides, and the videos of the course. <bookmark mark='j'/> It also comes with a collection of Jupyter notebooks, to play with the notation and with the algorithms of the course.<bookmark mark='v3'/>""")) as tracker:
             self.wait_until_bookmark("r")
             self.play(FadeOut(tabla), FadeIn(recursos[0]), run_time=0.6)
             en_marca(self, "p", recursos[1], run_time=0.5)
@@ -2054,7 +2164,7 @@ class P00_E10_Coste(EscenaP00):
             en_marca(self, "x", pot[1], run_time=0.4)
             senala(self, pot[1], t=0.8, color=None, escala=1.25)
         # la experiencia de aula no es un coste: pasa al final del balance y sin la valoración del autor (Marcos, 2026-12-26)
-        with self.voiceover(pausa=2.5, text=tr("""Y no es solo una propuesta: <bookmark mark='y'/> el autor del libro lleva unos diez años enseñando con ella.<bookmark mark='v3'/>""",
+        with self.voiceover(pausa=1.5, text=tr("""Y no es solo una propuesta: <bookmark mark='y'/> el autor del libro lleva unos diez años enseñando con ella.<bookmark mark='v3'/>""",
                                     """And it is not just a proposal: <bookmark mark='y'/> the author of the book has been teaching with it for about ten years.""")) as tracker:
             en_marca(self, "y", aula, run_time=0.5)
 
@@ -2078,7 +2188,7 @@ class P00_E11_Cierre(EscenaP00):
             self.play(FadeIn(rigor), run_time=0.8)
             en_marca(self, "g", godement)
         
-        with self.voiceover(pausa=2.5, text=tr("""Van Loan lo dijo con menos palabras: <bookmark mark='v'/> la notación lo es todo.""",
+        with self.voiceover(pausa=1.5, text=tr("""Van Loan lo dijo con menos palabras: <bookmark mark='v'/> la notación lo es todo.""",
                                     """Van Loan said it in fewer words: <bookmark mark='v'/> notation is everything.""")) as tracker:
             self.play(FadeOut(godement), FadeOut(rigor), run_time=0.5)
             en_marca(self, "v", vanloan)
