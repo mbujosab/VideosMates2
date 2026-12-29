@@ -1,0 +1,92 @@
+# Ficha de YouTube del vídeo de la notación para profesores, P00 (una sección por idioma). Vídeo fuera del curso.
+# Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
+#   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/P00.toml es
+# NO SUBIR hasta que la última versión de NAcAL esté en PyPI (Marcos, 2026-12-30): el vídeo enlaza a la web de NAcAL, y lo que
+# instale quien lo vea debe coincidir con la guía. Entonces, comprobar que las dos líneas de código del vídeo dan la misma salida.
+# Capítulos: inicios de escena de los HD del 2026-12-30 (es 26:16, en 26:25). Si se vuelve a montar, recalcularlos.
+# Sin `lista`: por decidir con Marcos en qué lista va (no en la del curso). Descripción sin revisar por Marcos.
+
+[comun]
+erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
+categoria = "27"        # Educación
+privacidad = "public"   # public | unlisted | private
+
+[es]
+video = "P00_LaNotacion.mp4"
+subtitulos = "P00_LaNotacion.srt"
+idioma = "es"
+titulo = "¿Número o matriz? Una notación asociativa para el álgebra lineal"   # elegido por Marcos el 2026-12-27
+titulo_miniatura = "Una notación asociativa"
+miniatura = "miniaturas/P00_es.png"
+etiquetas = ["álgebra lineal", "notación", "notación asociativa", "matrices", "vectores", "operador selector", "producto de matrices",
+             "propiedad asociativa", "transformaciones elementales", "docencia", "profesores", "NAcAL", "Python", "matemáticas", "UCM"]
+descripcion = """
+En la notación habitual del álgebra lineal, un vector acaba siendo una matriz con una sola columna y un número, una matriz de orden uno. Este vídeo, pensado para quienes enseñan álgebra lineal, explica las cinco decisiones de notación del libro «Curso de Álgebra Lineal con notación asociativa y un módulo de Python», las razones de cada una y lo que cuestan.
+
+00:00 Título
+00:06 El resultado
+01:33 La comodidad de la notación habitual
+02:44 El precio: todo acaba siendo una matriz
+05:37 Primera decisión: tres tipos de objetos
+08:02 Segunda decisión: el operador selector
+09:56 Tercera decisión: las transformaciones elementales
+13:09 Cuarta decisión: el escalar, también a la derecha
+13:32 Quinta decisión: definir por lo que es
+16:31 Las demostraciones
+21:24 Una notación que se puede programar
+22:44 El coste y el balance
+25:15 Cierre: la notación lo es todo
+26:01 Créditos finales
+
+Números, vectores y matrices son tres tipos de objetos distintos. Un operador selector extrae componentes, filas y columnas, y otro operador escribe las transformaciones elementales dentro de las expresiones. El escalar se puede escribir también a la derecha, y el producto de matrices se define por lo que es: cada columna de AB es A por una columna de B. Con esas decisiones, la propiedad asociativa del producto de matrices se demuestra en cuatro igualdades, sin sumatorios, y cada paso aplica una regla con nombre. La notación es lo bastante precisa para programarla: está implementada en NAcAL, un módulo de Python.
+
+Libro (Introducción): https://mbujosab.github.io/CursoDeAlgebraLineal/
+NAcAL, módulo de Python: https://mbujosab.github.io/nacallib/
+Macros de LaTeX: https://mbujosab.github.io/nacal-latex-package/
+Notebooks de Jupyter: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+Vídeos del curso: https://mbujosab.github.io/VideosMates2/
+Lista completa del curso: https://www.youtube.com/playlist?list=PLA94O6zqDj0VREglVLepuCd0d8F0d-rnL
+
+Música: Variaciones Goldberg de J. S. Bach, variación 18, por Kimiko Ishizaka (Open Goldberg Variations, CC0).
+Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+"""
+
+[en]
+video = "../videoMath2/P00_Notation.mp4"
+subtitulos = "../videoMath2/P00_Notation.srt"
+idioma = "en"
+titulo = "Number or matrix? An associative notation for linear algebra"
+titulo_miniatura = "An associative notation"
+miniatura = "miniaturas/P00_en.png"
+etiquetas = ["linear algebra", "notation", "associative notation", "matrices", "vectors", "selector operator", "matrix product",
+             "associative property", "elementary operations", "teaching", "teachers", "NAcAL", "Python", "mathematics", "UCM"]
+descripcion = """
+In the usual notation of linear algebra, a vector ends up being a matrix with a single column, and a number, a matrix of order one. This video, meant for those who teach linear algebra, explains the five notational decisions of the book “A Course in Linear Algebra with associative notation and its implementation in Python”, the reasons for each one and what they cost.
+
+00:00 Title
+00:06 The result
+01:35 Why the usual notation is convenient
+02:47 The price: everything ends up being a matrix
+05:33 First decision: three types of objects
+08:01 Second decision: the selector operator
+09:55 Third decision: elementary operations
+13:15 Fourth decision: the scalar, also on the right
+13:38 Fifth decision: defining by what it is
+16:37 The proofs
+21:27 A notation that can be programmed
+22:48 The cost and the balance
+25:21 Closing: notation is everything
+26:09 Closing credits
+
+Numbers, vectors and matrices are three different types of objects. A selector operator extracts components, rows and columns, and another operator writes elementary operations inside expressions. The scalar can also be written on the right, and the matrix product is defined by what it is: each column of AB is A times a column of B. With these decisions, the associative property of the matrix product is proved in four equalities, with no summations, and each step applies a rule with a name. The notation is precise enough to be programmed: it is implemented in NAcAL, a Python module.
+
+Book (the first ten lectures are available in English): https://mbujosab.github.io/CursoDeAlgebraLineal/
+NAcAL, a Python module: https://mbujosab.github.io/nacallib/
+LaTeX macros: https://mbujosab.github.io/nacal-latex-package/
+Jupyter notebooks: https://mbujosab.github.io/nacal-Jupyter-Notebooks/
+Videos of the course: https://mbujosab.github.io/VideosMates2/
+Full course playlist: https://www.youtube.com/playlist?list=PLA94O6zqDj0UbMOTqUOucVNpy3BGCgZ0Y
+
+Music: J. S. Bach, Goldberg Variations, variation 18, played by Kimiko Ishizaka (Open Goldberg Variations, CC0).
+License: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+"""

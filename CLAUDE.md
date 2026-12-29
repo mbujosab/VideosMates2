@@ -903,11 +903,12 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
   voz no los nombra.
 - **Iconos** (`aviso(tipo)`, `icono(tipo)` en `Comunes.org`): L02-V04 usa «ilustra» y «pregunta»; los demás, sin usar.
 - **P00, vídeo de la notación para profesores** (`P00-LaNotacion.org`): siete auditorías externas, dos del inglés, comentarios de Andrés y
-  más de cuarenta repasos de Marcos aplicados (detalle en `Historial.md`). **Estado a 2026-12-29**: los cuatro vídeos están al día con todos
+  más de cuarenta repasos de Marcos aplicados (detalle en `Historial.md`). **Estado a 2026-12-30**: los cuatro vídeos están al día con todos
   los cambios: español `P00_LaNotacion_azure480p.mp4` (26:13) y HD `P00_LaNotacion.mp4` (26:16); inglés `../videoMath2/P00_Notation_azure480p.mp4`
-  (26:22) y HD `../videoMath2/P00_Notation.mp4` (26:25). Marcos da el español por prácticamente acabado. Falta: que escuche las tomas nuevas
-  de las demostraciones (16:28 a 21:00 en español; todas las del inglés están elegidas por medida, sin escuchar), ficha `fichas/P00.toml`
-  (título elegido, capítulos, música) y miniatura, y publicar. Si cambia algo, repetir la escena en 480p y HD de los dos idiomas
+  (26:22) y HD `../videoMath2/P00_Notation.mp4` (26:25), del 2026-12-30. **Marcos escuchó y dio por buenos los dos idiomas el 2026-12-30.**
+  Ficha `fichas/P00.toml` (capítulos de esos HD; descripción sin revisar por Marcos; sin lista, por decidir) y miniaturas
+  `miniaturas/P00_{es,en}.png`. **No se publica hasta que la última versión de NAcAL esté en PyPI** (Marcos, 2026-12-30: el vídeo enlaza a
+  su web); entonces, comprobar las dos líneas de código del vídeo con esa versión y subir. Si cambia algo, repetir la escena en 480p y HD de los dos idiomas
   (`tmp/p00_herramientas/rend.py`, `rend_en.py`, `rend_hd.py`, `rend_hd_en.py`; montaje `tmp/montaje_p00_{es,en}.sh`). Criterio para este
   vídeo: tras cada idea, pausa; cada cosa nombrada se señala; los órdenes o tipos, escritos bajo cada símbolo. A Marcos, las escenas se le
   nombran por su título y el minuto del vídeo montado, no por su número.

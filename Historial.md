@@ -1385,6 +1385,9 @@ L02-V08 se quitó `L02_V08_E01_Raciones`, escena que ya no existe. Falta que Mar
   Minutos del 480p español: tercera decisión 9:58, demostraciones 16:28 (suma 16:52, escalar 17:21, **A**(**B**c) 17:56, cuatro igualdades
   18:53, transpuesta 20:22). Sin escuchar por Marcos: las tomas nuevas de las demostraciones en los dos idiomas. Copias del org antes de cada
   repaso en `tmp/p00_herramientas/P00-antes-repaso33.org` a `-repaso43.org`.
+  **2026-12-30**: Marcos escuchó las tomas nuevas: bien. La penúltima línea de la transpuesta, con menos paréntesis: `Bᵀ(Aᵀ|j)` (solo imagen;
+  los cuatro vídeos vueltos a montar, mismas duraciones). Ficha `fichas/P00.toml` con los capítulos de los HD. Decisión de Marcos: no publicar
+  hasta que la última versión de NAcAL esté en PyPI (el vídeo enlaza a su web y PyPI sigue con la 0.5.19).
 
 **L02-V07, el mismo día (Marcos)**: en el arranque, «...se distribuye en las sumas, y es asociativo respecto al producto por un
 escalar» / «...and it is associative with respect to scalar multiplication» (antes «podemos sacar el escalar»; fórmula de

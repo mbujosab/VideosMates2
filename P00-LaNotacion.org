@@ -2526,7 +2526,7 @@ tit_t = M(r"\Transp{\Mat{AB}}=\MatT{B}\MatT{A}", 40).move_to([0, 2.65, 0])
 sumas_t = VGroup(M(r"\big((AB)^T\big)_{ij} = (AB)_{ji} = \sum_{k=1}^n a_{jk}b_{ki}", 28),
                  M(r"({B}^T{A}^T)_{ij}=\sum_{k=1}^n{(B^T)}_{ik}{(A^T)}_{kj}=\sum_{k=1}^nb_{ki}a_{jk}", 28)).arrange(RIGHT, buff=1.0).move_to([0, 1.8, 0])
 cad_t = [M(f, 38) for f in (r"\elemR{\Transp{\Mat{AB}}}{j}", r"=\elemLp{\Mat{AB}}{j}", r"=\VectFpE{A}{j}\Mat{B}", r"=\MatT{B}\VectFpE{A}{j}",
-                             r"=\MatT{B}\Big(\VectTC{A}{j}\Big)", r"=\elemRP{\MatT{B}\MatT{A}}{j}")]
+                             r"=\MatT{B}\big(\elemR{\MatT{A}}{j}\big)", r"=\elemRP{\MatT{B}\MatT{A}}{j}")]
 for k, l in enumerate(cad_t):
     l.move_to([0, 0.8 - 0.7*k, 0]).align_to([-4.6 + (0.5 if k else 0), 0, 0], LEFT)
 reg_t = [T(e, i, 28, COLOR_REGLA).move_to([0, l.get_y(), 0]).align_to([0.2, 0, 0], LEFT) for (e, i), l in zip(
@@ -2775,9 +2775,9 @@ pasos = [(tr("""Al quitar la transposición, el selector cambia de lado.<bookmar
          (tr("""Al transponer la matriz B, <bookmark mark='v'/> el vector cambia de lado.<bookmark mark='v3'/>""", """When the matrix B is transposed, <bookmark mark='v'/> the vector changes sides."""),
           [(0, 0), (6, 1)], [(k, k + 2) for k in range(1, 6)], dict(nuevos=(2,))),
          (tr("""Al transponer la matriz 'A', el selector vuelve a cambiar de lado.""", """When the matrix 'A' is transposed, the selector changes sides again."""),
-          [(0, 0), (1, 1), (2, 2), (3, 3), (6, 5), (7, 10)], [(4, 9), (5, 8)], dict(nuevos=(4, 6, 7))),
+          [(0, 0), (1, 1), (2, 2), (3, 3), (6, 4), (7, 8)], [(4, 7), (5, 6)], dict(nuevos=(5,))),     # sin paréntesis en la transpuesta de A (Marcos, 2026-12-30)
          (tr("""Y la definición del producto permite desplazar otra vez los paréntesis.""", """And the definition of the product lets us move the parentheses once more."""),
-          [(0, 0), (1, 2), (2, 3), (5, 4), (6, 5), (8, 7), (9, 8)], [(3, 1), (10, 6)], dict(idos=(4, 7)))]
+          [(0, 0), (1, 2), (2, 3), (4, 4), (5, 5), (6, 7), (7, 8)], [(3, 1), (8, 6)], {})]
 for k, (frase, fijos, moviles, mas) in enumerate(pasos):
     if k == 2:     # el vector que cambia de lado es la fila de A: se enciende al nombrarlo
         v3 = VGroup(*G[2][1:6]); v3_0 = v3.copy()
