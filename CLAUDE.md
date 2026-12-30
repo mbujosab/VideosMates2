@@ -725,7 +725,7 @@ el último repaso** a cada vídeo, unos días después de aprobarlo.
 | L02-V04 | Rectas y planos                         | `zO7zypxwjNc` | `T81VVs6soM8` |
 | L02-V05 | Matriz por vector                       | `oeXxoVnB-Ek` | `An-S6JNwAzc` |
 | L02-V06 | Matriz por vector, por componentes      | `og6u2dYrXIU` | `mPPrWHpCwcQ` |
-| L02-V07 | Matriz por vector: lineal en el vector  | `8QCGzqQpk7Y` |               |
+| L02-V07 | Matriz por vector: lineal en el vector  | `8QCGzqQpk7Y` | `l_7YBP0Etjs` |
 
 Ids sacados de las fichas (`youtube = ...` en cada idioma), que son la referencia. L01-V14 es y L01-V15 es/en se
 sustituyeron el 2026-12-06 (ids antiguos `Y1Fgr43z_cw`, `TzMJx2767EI`, `4pREKEpa7Qc`, ahora en la lista de sustituidos).
@@ -824,9 +824,8 @@ consultarlo antes de retocar un vídeo. Al terminar una tanda, el detalle va all
 - **L02-V07**: **español publicado el domingo 2026-12-27** (`8QCGzqQpk7Y`, adelantado del jueves a petición de Marcos), tras dos auditorías
   externas más y varios retoques de ese día (detalle en `Historial.md`), con HD, ficha `fichas/L02_V07.toml` y miniaturas aprobadas. Tarjetas y pantallas
   finales puestas ese día (`Tarjetas.org`).
-  **Inglés**: auditoría externa 2 (Fable, `tmp/auditoria_L02V07_en_2_fable.md`: se puede publicar) aplicada; 480p del 2026-12-27
-  (`../videoMath2/L02_V07_MatrixVectorLinearity_azure480p.mp4`, 6:02). Faltan que Marcos lo vea y escuche (tomas nuevas en 0:06, 2:04,
-  2:09, 3:43 y 5:01), el HD (repasar con él los capítulos de la ficha) y publicarlo.
+  **Inglés publicado el miércoles 2026-12-30** (`l_7YBP0Etjs`, adelantado del sábado a petición de Marcos), tras la auditoría externa 2 de Fable.
+  Tarjetas y pantallas finales del inglés puestas ese día. **Publicado en los dos idiomas.**
 - **L02-V08**: auditoría externa 1 (2026-12-17, `tmp/auditoria_L02V08_1.md`: funciona, retoques pequeños) aplicada el
   2026-12-18 con las indicaciones de Marcos (detalle en `Historial.md`): colores del bloque (**A** naranja, **B** morado,
   **b** azul, **c** verde; a prueba), `paso`/`nace_l` de L02-V07 (indicación sostenida, el «=» con la línea), enunciado

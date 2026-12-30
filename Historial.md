@@ -1476,3 +1476,7 @@ L02-V06 es, fila en `README.org` e `index.html`, html del org y aviso a los Note
   arriba desde su auditoría 1.
   **Para la auditoría de L02-V08**: su escena 1 recuerda las reglas de L02-V07 con otros colores (**A** azul, **b** y
   **c** naranjas); anotado en su encargo, `tmp/HANDOFF_L02V08_auditoria1_es.md`, pregunta 7.
+
+**L02-V07: inglés publicado el miércoles 2026-12-30** por la API (`l_7YBP0Etjs`; hubo que renovar el permiso de YouTube), con subtítulos, lista y
+miniatura. HD de ese día (`../videoMath2/L02_V07_MatrixVectorLinearity.mp4`, 6:02), sin tomas nuevas; «Next video» en la ficha de L02-V06 en, enlace
+en `README.org` e `index.html` y aviso a los Notebooks. Encargo de tarjetas: `tmp/HANDOFF_L02V07_en_tarjetas_studio.md`.

@@ -2,7 +2,7 @@
 # Rutas relativas a la raíz del repositorio. Se usa con lib/subir_youtube.py:
 #   ~/.venvs/manim/bin/python lib/subir_youtube.py subir fichas/L02_V07.toml es
 # Los capítulos son los inicios de escena que imprime el bloque `montaje` (es, HD del 2026-12-27: 6,0 / 28,783 / 114,033 / 221,467 / 316,1 / créditos 343,65).
-# En inglés son PROVISIONALES (del 480p del 2026-12-27): repasarlos con el HD, sin renderizar todavía.
+# En inglés, HD del 2026-12-30: 6,0 / 30,45 / 114,8 / 223,083 / 316,85 / créditos 347,233.
 
 [comun]
 erratas = ""   # correcciones tras publicar: comentario fijado + nota en la descripción (Comprobaciones.org, 6c)
@@ -50,10 +50,11 @@ Licencia: Creative Commons BY-SA 4.0 (https://creativecommons.org/licenses/by-sa
 """
 
 [en]
+youtube = "l_7YBP0Etjs"   # subido por la API el 2026-12-30
 video = "../videoMath2/L02_V07_MatrixVectorLinearity.mp4"
 subtitulos = "../videoMath2/L02_V07_MatrixVectorLinearity.srt"
 idioma = "en"
-titulo = "Matrix times vector: linear in the vector | Linear algebra 2.7"   # 62 caracteres (la serie se queda en 60): por decidir
+titulo = "Matrix times vector: linear in the vector | Linear algebra 2.7"   # 62 caracteres; ficha aprobada por Marcos el 2026-12-27
 titulo_miniatura = "Matrix times vector:\nlinear in the vector"
 miniatura = "miniaturas/L02_V07_en.png"
 lista = "Linear Algebra Course"
@@ -70,7 +71,7 @@ Seventh video of the second lecture of the linear algebra course.
 01:54 The product of a vector by a scalar
 03:43 A matrix times a linear combination
 05:16 Key takeaways
-05:46 Closing credits
+05:47 Closing credits
 
 We prove both rules component by component, using what we already know: each component of the product of a matrix by a vector is a dot product, and the dot product is linear. We first write the scalar on the right of the vector, where we only need to move the parentheses, and from there we get the rule with the scalar on the left. Finally, we look at a consequence: a matrix times a linear combination of vectors is another linear combination, with the same vector of coefficients.
 

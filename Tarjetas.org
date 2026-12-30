@@ -100,6 +100,10 @@ de reproducción y la lista se reordena por tiempo; comprobar qué fila se edita
 | L02-V07 | es   | 0:46   | L02-V06 es (og6u2dYrXIU) | Por componentes          | Regla: vídeo 2.6          | «Contamos con dos reglas ya demostradas: cada componente...» | 2026-12-27 |
 | L02-V07 | es   | 1:57   | V15 es nuevo (Kpxu5AfbA40) | El escalar a la derecha | Convenio: vídeo 1.15     | «Recuerde que el escalar puede escribirse a cualquier lado» | 2026-12-27 |
 | L02-V06 | es   | 4:08   | L02-V07 es (8QCGzqQpk7Y) | Lineal en el vector      | Siguiente: vídeo 2.7      | «En el próximo vídeo veremos las propiedades del...» (4:07,8) | 2026-12-27 |
+| L02-V07 | en   | 0:06   | L02-V02 en (E8wsvGDd7ew) | The dot product is linear | Linearity: video 2.2     | «We have already seen that the dot product is linear...» | 2026-12-30 |
+| L02-V07 | en   | 0:49   | L02-V06 en (mPPrWHpCwcQ) | By components            | Rule: video 2.6           | «We can use two rules that we have already proved: each...» (0:48,8) | 2026-12-30 |
+| L02-V07 | en   | 1:58   | V15 en nuevo (k-xW1ubd06Y) | The scalar on the right | Convention: video 1.15   | «Remember that the scalar may be written on either side» (1:57,9) | 2026-12-30 |
+| L02-V06 | en   | 4:06   | L02-V07 en (l_7YBP0Etjs) | Linear in the vector     | Next: video 2.7           | «In the next video we will see the properties...» (4:05,9) | 2026-12-30 |
 | V14   | en     | 4:50   | V15 en (4pREKEpa7Qc) | The scalar on the right  | Next: video 1.15          | «In the next video we will see one last extension of...» | 2026-12-02 |
 | L02-V01 | es   | 2:12   | V05 es (nfftYHyi0hU) | Propiedades de los reales | Propiedades: vídeo 1.5   | «…la propiedad conmutativa de los números reales» | 2026-12-03 |
 | L02-V01 | es   | 3:51   | V12 es (zKef0mF4YHQ) | La matriz identidad      | Identidad: vídeo 1.12     | «Tomemos ahora la matriz identidad de orden tres» | 2026-12-03 |
@@ -206,6 +210,8 @@ elemento, Studio lo pone en los 20 últimos segundos: corregir siempre su inicio
 | L02-V06 | en   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 4:13:00 (créditos a las 4:12,0 en el HD; a 4:12:59 ya se ven en la vista previa) | 2026-12-26 |
 | L02-V06 | es   | L02-V07 es añadido (4:14:00, arriba en el centro, separado de la lista) | 2026-12-27 |
 | L02-V07 | es   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 5:44:00 (créditos a las 5:43,65 en el HD; a 5:43:59 ya se ven en la vista previa) | 2026-12-27 |
+| L02-V06 | en   | L02-V07 en añadido (4:13:00, arriba en el centro, separado de la lista) | 2026-12-30 |
+| L02-V07 | en   | sin vídeo siguiente: lista (arriba a la izquierda) y suscribirse (arriba a la derecha) desde 5:48:00, importada de L02-V06 en (créditos a las 5:47,2 en el HD; a 5:47:59 ya se ven en la vista previa) | 2026-12-30 |
 
 Sustituciones del 2026-12-06 (V14 es, V15 es, V15 en): en los tres antiguos, comentario fijado «Este vídeo ha sido
 sustituido por una versión corregida: https://youtu.be/ID» / «This video has been replaced by a corrected version:
